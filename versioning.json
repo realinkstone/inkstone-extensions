@@ -2320,14 +2320,14 @@
     {
       "id": "mangafire",
       "name": "MangaFire",
-      "version": "1.4.1",
+      "version": "1.5.0",
       "medium": "comics",
       "website": "https://mangafire.to",
       "iconUrl": "https://inkstone.web.app/mangafire/icon.png",
       "hosts": [
         "mangafire.to"
       ],
-      "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Web View",
+      "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks\n・Web View",
       "capabilities": [
         "browse",
         "search",
@@ -2338,7 +2338,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "55c3fa75a48b1b41150458dcdaf3f9c83bc4b437b89f1ed11af3ffb83ee01776"
+      "sha256": "7d0f2f268444faf088281037b8700b51e23222d4e7d45f962dc2a60583cf99b6"
     },
     {
       "id": "hiperdex",
