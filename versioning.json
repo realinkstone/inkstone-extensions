@@ -3394,7 +3394,7 @@
     {
       "id": "atsu",
       "name": "Atsumaru",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "medium": "both",
       "website": "https://atsu.moe",
       "iconUrl": "https://inkstone.web.app/atsu/icon.png",
@@ -3413,7 +3413,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "1684fdbbd9a0d3279ae47e19956471d7158a45678e397a6435c39a760fddf33f"
+      "sha256": "f36166e483a03020eeb65751e5754b6481e6d5fc3f9cf7abb1441e0b4d5106b1"
     },
     {
       "id": "anikoto",
