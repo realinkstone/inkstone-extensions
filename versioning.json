@@ -10652,7 +10652,7 @@
     {
       "id": "mangolibreria",
       "name": "MangoLibreria",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://lectorfenix.com",
       "iconUrl": "https://inkstone.web.app/mangolibreria/icon.png",
@@ -10672,7 +10672,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "e59142b5952ecc55325df71fb7a09024428b142110b42043a1b85dadbfa7d9e9"
+      "sha256": "51b361da0db404251a8e6e16f36cd0f6019edc0cceabf1971811774cd88cdfb3"
     },
     {
       "id": "lectulandia",

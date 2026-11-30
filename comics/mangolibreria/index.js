@@ -26,6 +26,10 @@ function nsfw(comic) {
   return comic.isNsfw || comic.is_content_nsfw ? 18 : undefined;
 }
 
+function img(src) {
+  return typeof src === 'string' && /^https?:\/\/[^/]*ikigaimangas\.cloud\//.test(src) ? `${SITE}/api/img/ikigai.webp?url=${encodeURIComponent(src)}` : src;
+}
+
 function slugOf(path) {
   return (/\/comics\/([^/?#]+)/.exec(path || '') || [])[1];
 }
@@ -84,7 +88,7 @@ class Source {
       .filter((name) => name && !name.includes(','));
     const list = await this.comicsList(page, sort, search, chosen.length ? encodeURIComponent(chosen.join(',')) : '');
     const results = list.comics
-      .map((comic) => ({ mangaId: slugOf(comic.urlPath), title: comic.name, image: comic.urlCover || comic.coverImage, headers: IMAGE_HEADERS, ageRating: nsfw(comic), medium: 'comics' }))
+      .map((comic) => ({ mangaId: slugOf(comic.urlPath), title: comic.name, image: img(comic.urlCover || comic.coverImage), headers: IMAGE_HEADERS, ageRating: nsfw(comic), medium: 'comics' }))
       .filter((title) => title.mangaId && title.title);
     return { results, metadata: results.length && list.page < list.totalPages ? { page: page + 1 } : undefined };
   }
@@ -94,7 +98,7 @@ class Source {
     return {
       mangaInfo: {
         title: comic.title || mangaId,
-        image: comic.coverImage,
+        image: img(comic.coverImage),
         headers: IMAGE_HEADERS,
         ageRating: nsfw(comic),
         desc: comic.description || '',
@@ -128,7 +132,7 @@ class Source {
 
   async getChapterDetails(mangaId, chapterId) {
     const chapter = payload(await this.get(`${SITE}/comics/${encodeURIComponent(mangaId)}/chapters/${encodeURIComponent(chapterId)}/__data.json?x-sveltekit-invalidated=01`), 'url_pages', 'urlPages');
-    const pages = (chapter.url_pages || chapter.urlPages || []).filter((src) => typeof src === 'string' && !/banner/i.test(src));
+    const pages = (chapter.url_pages || chapter.urlPages || []).filter((src) => typeof src === 'string' && !/banner/i.test(src)).map(img);
     return { id: chapterId, mangaId, pages, headers: IMAGE_HEADERS };
   }
 
