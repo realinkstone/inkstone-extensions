@@ -11140,6 +11140,48 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "d24dad62d7b9d6ddbdfca6847e263aad8e8599d2245f8892cbc0f8c9fbccfd63"
+    },
+    {
+      "id": "animacerieslatino",
+      "name": "Animaceries Latino",
+      "version": "1.0.1",
+      "medium": "anime",
+      "website": "https://veramericandadlatino.blogspot.com",
+      "iconUrl": "https://veramericandadlatino.blogspot.com/favicon.ico",
+      "hosts": [
+        "veramericandadlatino.blogspot.com",
+        "verpadredefamiliagratis.blogspot.com",
+        "vermalcolmeldeenmediogratis.blogspot.com",
+        "vertheclevelandshowgratis.blogspot.com",
+        "blogger.googleusercontent.com",
+        "*.bp.blogspot.com",
+        "voe.sx",
+        "*.voe.sx",
+        "shanelocaldog.com",
+        "shannoncoldalready.com",
+        "ashleyhardat.com",
+        "arianathankspecial.com",
+        "caseyseemavoid.com",
+        "*.caseyseemavoid.com",
+        "playmogo.com",
+        "*.playmogo.com",
+        "*.cloudatacdn.com",
+        "*.dood.video",
+        "*.d000d.com"
+      ],
+      "description": "Series animadas en latino: American Dad, Padre de familia, Malcolm el de en medio y The Cleveland Show\n\nCatalog・4 series, 1,100+ episodios",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "277c3b3e7604c32e37aaf304c902e83c7196e61499a7cd82f6df1976d690aa49"
     }
   ]
 }
