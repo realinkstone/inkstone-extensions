@@ -88,7 +88,7 @@ Do these checks in one batch (one script, or a few curl calls sent together), th
 | `mangatoon` | HTML and embedded JSON, paid episodes marked locked, an optional email sign-in |
 | `abertoverse` | Novels from a Next.js site with no API: the data is read from the strings the page streams to its own scripts (`self.__next_f.push`), and the images go through the site's own image optimizer |
 | `navercomic` | Server-rendered pages, an age wall, and an optional login with session cookies |
-| `mangafire` | A site that needs the web view: one page visit per title, shared by details and chapters (not yet timed inside the app) |
+| `mangafire` | A site whose API answers are encrypted and only its own page can read them: the web view opens the page and the source reads what the page draws (cards, chapter rows, reader images). Details, chapters and volumes are separate visits (not yet timed inside the app) |
 | `anikoto` | Anime, for the video apps: HTML pages, an embed player page whose source data is AES encrypted (read with the bundled CryptoJS), and subtitle tracks |
 | `aniworld` | Anime in German, for the video apps: HTML pages and an embedded payload that is reversed base64 JSON (`App.base64Decode`) |
 | `serienstream` | Series in German, for the video apps: HTML pages and the same kind of reversed base64 JSON payload |

@@ -55,7 +55,7 @@ Prefer to review a written plan before any code is written? This repo works with
 
 ## Extensions
 
-421 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
+422 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
 
 Each extension lives in the folder for what it offers: `comics`, `novels`, `mixed` for those that do both, or `anime`. The site still serves every one at `inkstone.web.app/<id>/index.js`, so the folders change nothing in the apps.
 
@@ -78,7 +78,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Aster Scans](comics/asterscans/index.js) | asterscans.com | English | Safe | 1.0.1 |
 | [AsuraScans](mixed/asurascans/index.js) | asurascans.com | English | Safe | 2.4.0 |
 | [Athrea Scans](comics/athreascans/index.js) | athreascans.com | English | Adult | 1.0.1 |
-| [Atsumaru](mixed/atsu/index.js) | atsu.moe | English | Mature | 1.0.1 |
+| [Atsumaru](mixed/atsu/index.js) | atsu.moe | English | Mature | 1.0.2 |
 | [Bega Translation](comics/begatranslation/index.js) | begatranslation.com | Spanish | Adult | 1.0.1 |
 | [BL village](comics/blvillage/index.js) | blvillage.com | Japanese | Adult | 1.1.1 |
 | [BloomScans](comics/bloomscans/index.js) | bloomscans.com | Spanish | Mature | 1.0.0 |
@@ -179,7 +179,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [MangaDE](comics/mangade/index.js) | mangade.io | English | Mature | 1.0.0 |
 | [MangaDex](comics/mangadex/index.js) | mangadex.org | English | Safe | 1.4.1 |
 | [MangaDot](comics/mangadot/index.js) | mangadot.net | English | Mature | 1.0.0 |
-| [MangaFire](comics/mangafire/index.js) | mangafire.to | English | Safe | 1.4.1 |
+| [MangaFire](comics/mangafire/index.js) | mangafire.to | English | Safe | 1.5.0 |
 | [MangaFox](comics/mangafox/index.js) | fanfox.net | English | Adult | 1.0.0 |
 | [MangaFreak](comics/mangafreak/index.js) | mangafreak.me | English | Adult | 1.0.1 |
 | [MangaGo](comics/mangago/index.js) | mangago.me | English | Adult | 1.1.1 |
@@ -341,7 +341,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [17K Novel Network](novels/17k/index.js) | 17k.com | Chinese | Mature | 1.3.1 |
 | [AbertoVerse](novels/abertoverse/index.js) | abertoverse.com | English | Safe | 1.0.0 |
 | [AsuraScans](mixed/asurascans/index.js) | asurascans.com | English | Safe | 2.4.0 |
-| [Atsumaru](mixed/atsu/index.js) | atsu.moe | English | Mature | 1.0.1 |
+| [Atsumaru](mixed/atsu/index.js) | atsu.moe | English | Mature | 1.0.2 |
 | [Baka-Tsuki](novels/bakatsuki/index.js) | baka-tsuki.org | English | Mature | 1.0.0 |
 | [BookFrom](novels/bookfrom/index.js) | bookfrom.net | English | Mature | 1.0.0 |
 | [Chikari](mixed/chikari/index.js) | chikari.moe | English | Adult | 4.4.2 |
@@ -491,6 +491,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [1Flex](western/1flex/index.js) | 1flex.org | English | Mature | 1.0.1 |
 | [7Movies](western/7movies/index.js) | 7movies.ac | English | Mature | 1.0.0 |
 | [AniCine](western/anicine/index.js) | anicine.sbs | English | Mature | 1.0.0 |
+| [Animaceries Latino](western/animacerieslatino/index.js) | veramericandadlatino.blogspot.com | Spanish | Mature | 1.0.0 |
 | [arc018](western/arc018/index.js) | arc018.stream | English | Mature | 1.0.0 |
 | [ArrowTV](western/arrowtv/index.js) | arrowtv.net | English | Mature | 1.0.0 |
 | [Atlantic](western/atlantic/index.js) | atlantic.bz | English | Mature | 1.0.1 |
@@ -539,7 +540,7 @@ These extensions are known to be broken right now:
 
 Thanks to the people who built extensions for Inkstone.
 
-- [matsukiender-star](https://github.com/matsukiender-star): AnimeAV1, AnimeJL, AnimeLatinoHD, AnimeMovil, AnimeOnline.Ninja, AnzManga, ApollComics, AsiaLiveAction, AsiaLotus, Beatz Anime, BloomScans, ByMichiScan, CerberusSeries, CineCalidad, CinePlus123, Cuevana, DoramasFlix, DoramasYT, DoujinHentai, Dragon Translation, Dynasty (Manhuako), Elejandría, Eternal Mangas, Gcomics, Gnula, HeavenManga, HentaiLA, HentaiMode, Ikigai Mangas, JKAnime, Katanime, KuManga, Latanime, Lector Asteria, Lectulandia, Leer Manhwas, LeerCapitulo, LeerMangaEsp, Luscious, MangaMukai, MangaOni, Mangas.in, MangaTV, MangoLibreria, Manhwa Latino, ManhwaShot, ManhwaWeb, Marmota, MegaBanana, Menudo-Fansub, Miau Scan, MonosChinos, MundoDonghua, MundoManhwa, NamiComi, Novela en Español, NovelasLigeras, PelisForte, Platinum Lily Scan, PoseidonHD, Pzykosis666HFansub, RagnaScans, Ranoa, RavenManga, Ritto, Seinagi, Seraphic Deviltry, Shadow Manga, SkyMangas, SpnManga, SubManhwa, SwordMangas, TaurusFansub, TioAnime, TmoManhwa, Traducciones Isekai, Traducciones Moonlight, Traducciones Moonlight Novelas, VerAnime, VerAnimes, Wikisource (Español), ZonaTMO.org
+- [matsukiender-star](https://github.com/matsukiender-star): Animaceries Latino, AnimeAV1, AnimeJL, AnimeLatinoHD, AnimeMovil, AnimeOnline.Ninja, AnzManga, ApollComics, AsiaLiveAction, AsiaLotus, Beatz Anime, BloomScans, ByMichiScan, CerberusSeries, CineCalidad, CinePlus123, Cuevana, DoramasFlix, DoramasYT, DoujinHentai, Dragon Translation, Dynasty (Manhuako), Elejandría, Eternal Mangas, Gcomics, Gnula, HeavenManga, HentaiLA, HentaiMode, Ikigai Mangas, JKAnime, Katanime, KuManga, Latanime, Lector Asteria, Lectulandia, Leer Manhwas, LeerCapitulo, LeerMangaEsp, Luscious, MangaMukai, MangaOni, Mangas.in, MangaTV, MangoLibreria, Manhwa Latino, ManhwaShot, ManhwaWeb, Marmota, MegaBanana, Menudo-Fansub, Miau Scan, MonosChinos, MundoDonghua, MundoManhwa, NamiComi, Novela en Español, NovelasLigeras, PelisForte, Platinum Lily Scan, PoseidonHD, Pzykosis666HFansub, RagnaScans, Ranoa, RavenManga, Ritto, Seinagi, Seraphic Deviltry, Shadow Manga, SkyMangas, SpnManga, SubManhwa, SwordMangas, TaurusFansub, TioAnime, TmoManhwa, Traducciones Isekai, Traducciones Moonlight, Traducciones Moonlight Novelas, VerAnime, VerAnimes, Wikisource (Español), ZonaTMO.org
 - [omfgitsjesus](https://discord.com/users/177424485526274048): HiperDEX
 
 ## Contributing
