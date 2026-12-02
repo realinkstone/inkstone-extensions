@@ -261,7 +261,7 @@ class Source {
           season: Number(p.season.seasonNumber),
         };
         const time = timeOf(e.airDate);
-        if (time !== undefined) row.time = time;
+        if (time !== undefined && time > 1e11) row.time = time;
         if (heading) row.title = heading;
         const still = imageUrl(field(e, 'stillPath'), 'w300');
         if (still) row.thumbnail = still;

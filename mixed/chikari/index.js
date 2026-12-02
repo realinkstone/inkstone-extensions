@@ -75,9 +75,9 @@ class Source {
       .filter(Boolean);
     const sort = SORT_MAP[feed] || 'popular';
 
-    if (tagIds[0] === BLOCKED_GENRE_SLUG) return { results: [], metadata: undefined };
+    if (tagIds.indexOf(BLOCKED_GENRE_SLUG) !== -1) return { results: [], metadata: undefined };
 
-    if (query && medium === 'comics') {
+    if (query && medium === 'comics' && tagIds.length === 0) {
       if (page > 1) return { results: [], metadata: undefined };
       const found = await this.requestJSON(`${API_BASE}/search?${qs({ q: query })}`);
       return {
@@ -93,8 +93,8 @@ class Source {
         sort: sort === 'trending-week' ? 'trending-week' : sort,
         period: sort === 'trending-week' ? 'week' : undefined,
         type: medium === 'comics' ? ['manga', 'manhwa', 'manhua'] : 'novel',
-        genre: tagIds.length ? tagIds[0] : undefined,
-        q: medium === 'novel' && query ? query : undefined,
+        genre: tagIds.length ? tagIds : undefined,
+        q: query && (medium === 'novel' || tagIds.length > 0) ? query : undefined,
         limit: PAGE_SIZE,
         offset: (page - 1) * PAGE_SIZE,
       })}`

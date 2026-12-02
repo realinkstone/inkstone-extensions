@@ -126,6 +126,85 @@ async function pool(items, limit, fn) {
   return out;
 }
 
+const SUBTITLE_SERVICE = 'https://opensubtitles-v3.strem.io';
+const OTHER_SUBTITLE_BUDGET_MS = 2500;
+const SUBTITLE_LANGUAGES = {
+  eng: ['English', 'en'], spa: ['Spanish', 'es'], pob: ['Portuguese (Brazil)', 'pt-BR'], por: ['Portuguese', 'pt'], fre: ['French', 'fr'], fra: ['French', 'fr'], ger: ['German', 'de'],
+  deu: ['German', 'de'], ita: ['Italian', 'it'], ara: ['Arabic', 'ar'], rus: ['Russian', 'ru'], tur: ['Turkish', 'tr'], ind: ['Indonesian', 'id'], jpn: ['Japanese', 'ja'], kor: ['Korean', 'ko'],
+  chi: ['Chinese', 'zh'], zho: ['Chinese', 'zh'], hin: ['Hindi', 'hi'], dut: ['Dutch', 'nl'], nld: ['Dutch', 'nl'], pol: ['Polish', 'pl'], ell: ['Greek', 'el'], gre: ['Greek', 'el'],
+  heb: ['Hebrew', 'he'], vie: ['Vietnamese', 'vi'], tha: ['Thai', 'th'], swe: ['Swedish', 'sv'], dan: ['Danish', 'da'], nor: ['Norwegian', 'no'], fin: ['Finnish', 'fi'], cze: ['Czech', 'cs'],
+  ces: ['Czech', 'cs'], hun: ['Hungarian', 'hu'], rum: ['Romanian', 'ro'], ron: ['Romanian', 'ro'], bul: ['Bulgarian', 'bg'], hrv: ['Croatian', 'hr'], ukr: ['Ukrainian', 'uk'], per: ['Persian', 'fa'],
+  fas: ['Persian', 'fa'], may: ['Malay', 'ms'], msa: ['Malay', 'ms'], ben: ['Bengali', 'bn'], tam: ['Tamil', 'ta'], tel: ['Telugu', 'te'],
+};
+const SUBTITLE_ORDER = ['spa', 'pob', 'por', 'fre', 'fra', 'ger', 'deu', 'ita', 'ara', 'rus', 'tur', 'ind', 'jpn', 'kor', 'chi', 'zho', 'hin', 'dut', 'nld', 'pol'];
+const subtitleLists = new Map();
+
+function releaseTag(release) {
+  const m = /(WEB-?DL|WEB-?Rip|Blu-?Ray|BDRip|BRRip|HDRip|HDTV|DVDRip|AMZN|NF|DSNP|ATVP|HMAX)/i.exec(String(release || ''));
+  if (!m) return '';
+  return m[1].replace(/^web-?dl$/i, 'WEB-DL').replace(/^web-?rip$/i, 'WEBRip');
+}
+
+function pickSubtitles(files) {
+  const byLanguage = new Map();
+  for (const f of Array.isArray(files) ? files : []) {
+    if (!f || !/^https:\/\//.test(String(f.url || '')) || !SUBTITLE_LANGUAGES[f.lang]) continue;
+    const code = SUBTITLE_LANGUAGES[f.lang][1];
+    if (!byLanguage.has(code)) byLanguage.set(code, []);
+    byLanguage.get(code).push(f);
+  }
+  byLanguage.forEach((list) => list.sort((a, b) => Number(b.SubEncoding === 'UTF-8') - Number(a.SubEncoding === 'UTF-8')));
+  const out = [];
+  const used = new Set();
+  const add = (f, name) => {
+    let label = name;
+    for (let n = 2; used.has(label.toLowerCase()); n++) label = `${name} ${n}`;
+    used.add(label.toLowerCase());
+    out.push({ url: String(f.url), label, language: SUBTITLE_LANGUAGES[f.lang][1], format: 'srt' });
+  };
+  (byLanguage.get('en') || []).slice(0, 3).forEach((f) => {
+    const tag = releaseTag(f.movieReleaseName || f.subtitleFileName);
+    add(f, tag ? `English (${tag})` : 'English');
+  });
+  const others = [...byLanguage.keys()].filter((c) => c !== 'en');
+  const place = (c) => {
+    const at = SUBTITLE_ORDER.findIndex((l) => SUBTITLE_LANGUAGES[l][1] === c);
+    return at < 0 ? 99 : at;
+  };
+  others.sort((a, b) => place(a) - place(b) || (a < b ? -1 : a > b ? 1 : 0));
+  others.slice(0, 9).forEach((c) => add(byLanguage.get(c)[0], SUBTITLE_LANGUAGES[byLanguage.get(c)[0].lang][0]));
+  return out;
+}
+
+async function imdbSubtitles(requests, type, imdb, season, episode) {
+  if (!/^tt\d+$/.test(String(imdb || ''))) return [];
+  const key = type === 'movie' ? `movie/${imdb}` : `series/${imdb}:${Number(season)}:${Number(episode)}`;
+  const kept = subtitleLists.get(key);
+  if (kept && Date.now() - kept.at < 2 * 60 * 1000) return kept.tracks;
+  let list = null;
+  try {
+    const answer = await Promise.race([
+      requests.schedule(App.createRequest({ url: `${SUBTITLE_SERVICE}/subtitles/${key}.json`, method: 'GET', headers: { Accept: 'application/json' } })),
+      new Promise((resolve) => setTimeout(() => resolve(null), OTHER_SUBTITLE_BUDGET_MS)),
+    ]);
+    if (answer && answer.status === 200) list = JSON.parse(String(answer.data || 'null'));
+  } catch (e) {
+    if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+    list = null;
+  }
+  const tracks = list && Array.isArray(list.subtitles) ? pickSubtitles(list.subtitles) : [];
+  if (list) {
+    subtitleLists.set(key, { at: Date.now(), tracks });
+    if (subtitleLists.size > 40) subtitleLists.delete(subtitleLists.keys().next().value);
+  }
+  return tracks;
+}
+
+function withSubtitles(entry, subtitles) {
+  if (subtitles && subtitles.length) entry.subtitles = subtitles;
+  return entry;
+}
+
 class Source {
   constructor() {
     this.listCalls = new Map();
@@ -398,7 +477,7 @@ class Source {
     return rows.map((r) => {
       const out = { id: r.id, chapterId: r.chapterId, name: r.name, number: r.number };
       if (r.title) out.title = r.title;
-      if (r.time !== undefined) out.time = r.time;
+      if (r.time !== undefined && r.time > 1e11) out.time = r.time;
       if (many) {
         out.season = String(r.season);
         out.seasonName = `Season ${r.season}`;
@@ -417,11 +496,15 @@ class Source {
     let sources;
     let next = null;
     let minutes = 0;
+    let imdb = '';
+    let season = 0;
+    let episode = 0;
     if (kind === 'movie') {
       const d = await this.detail('movie', id);
       key = `movie/${id}`;
       sources = d.sources;
       minutes = Number(d.runtime) || 0;
+      imdb = clean(d.imdbId);
     } else {
       const m = /^(\d+):(\d+)$/.exec(String(chapterId));
       if (!m) throw new Error('Cno.to: unknown episode id ' + chapterId);
@@ -434,6 +517,9 @@ class Source {
       }
       key = `tv/${id}/${m[1]}/${m[2]}`;
       sources = d.sources;
+      imdb = clean(d.show && d.show.imdbId);
+      season = Number(m[1]);
+      episode = Number(m[2]);
       next = d.next && Number.isFinite(Number(d.next.season)) && Number.isFinite(Number(d.next.episode)) ? { season: Number(d.next.season), episode: Number(d.next.episode) } : null;
       minutes = Number(d.episode && d.episode.runtime) || Number(d.show && d.show.runtime) || 0;
     }
@@ -445,7 +531,8 @@ class Source {
     const embeds = embedsOf(sources);
     if (!owns.length) {
       if (!embeds.length) throw new Error(`Cno.to has no player for this ${kind === 'movie' ? 'movie' : 'episode'}`);
-      return embeds;
+      const loose = await imdbSubtitles(this.requests, kind === 'movie' ? 'movie' : 'series', imdb, season, episode);
+      return embeds.map((e) => withSubtitles(e, loose));
     }
     const relative = (u) => String(u).replace(/^https?:\/\/[^/]+/, '');
     const [masters, subtitles, skips] = await Promise.all([
@@ -479,7 +566,8 @@ class Source {
       videos.push(video);
     });
     if (!videos.length && !embeds.length) throw new Error("Cno.to's own stream is not ready for this title yet. Try again in a minute.");
-    return videos.concat(embeds);
+    const loose = embeds.length ? await imdbSubtitles(this.requests, kind === 'movie' ? 'movie' : 'series', imdb, season, episode) : [];
+    return videos.concat(embeds.map((e) => withSubtitles(e, loose)));
   }
 
   async subtitles(key, stream) {
@@ -487,7 +575,7 @@ class Source {
     let best = null;
     let shift = 0;
     try {
-      const bestPath = `/api/subs/best/${key}/en?stream=${encodeURIComponent(stream)}`;
+      const bestPath = stream ? `/api/subs/best/${key}/en?stream=${encodeURIComponent(stream)}` : '';
       const started = Date.now();
       const left = () => Math.max(0, SUBTITLE_BUDGET_MS - (Date.now() - started));
       const within = (promise) => Promise.race([promise, pause(left()).then(() => null)]);
@@ -497,7 +585,7 @@ class Source {
         this.listCalls.set(key, listCall);
         if (this.listCalls.size > 40) this.listCalls.delete(this.listCalls.keys().next().value);
       }
-      let [list, pick] = await Promise.all([within(listCall.promise), within(this.call(bestPath).catch(() => null))]);
+      let [list, pick] = await Promise.all([within(listCall.promise), bestPath ? within(this.call(bestPath).catch(() => null)) : null]);
       for (let wait = 0; wait < 4 && pick && pick.status === 'pending' && left() > 1200; wait++) {
         await pause(1000);
         pick = await within(this.call(bestPath).catch(() => null));

@@ -35,9 +35,9 @@ const GENRES = [
 ];
 
 const RATED_GENRES = [
-  { id: 1366, age: 18 },
-  { id: 344, age: 16 },
-  { id: 819, age: 16 },
+  { slug: 'hentai', age: 18 },
+  { slug: 'ecchi', age: 16 },
+  { slug: 'gore', age: 16 },
 ];
 
 function clean(text) {
@@ -263,32 +263,31 @@ class Source {
     if (!this.ratings) {
       const promise = (async () => {
         const map = new Map();
-        const add = (genre, body) => {
-          const rows = JSON.parse(body);
-          for (const row of rows) if (row && row.id) map.set(Number(row.id), Math.max(map.get(Number(row.id)) || 0, genre.age));
-          return rows.length;
+        const add = (genre, html) => {
+          const re = /id="watchlist-(\d+)"/g;
+          let m;
+          let count = 0;
+          while ((m = re.exec(html))) {
+            const id = Number(m[1]);
+            map.set(id, Math.max(map.get(id) || 0, genre.age));
+            count++;
+          }
+          return count;
         };
-        const read = async (genre, p) => {
-          const r = await this.send(`${SITE}/wp-json/wp/v2/anime?genre=${genre.id}&per_page=100&page=${p}&_fields=id`, { accept: 'application/json' });
-          if (r.status < 200 || r.status >= 300) throw new Error(`AniHQ: the genre list answered HTTP ${r.status}`);
-          return r;
-        };
+        const read = (genre, p) => this.advanced([['genre[]', genre.slug], ['orderby', 'title'], ['order', 'ASC']], p);
+        await this.nonce();
         await Promise.all(
           RATED_GENRES.map(async (genre) => {
             const first = await read(genre, 1);
-            const headers = first.headers || {};
-            const total = Number(headers['x-wp-totalpages'] || headers['X-WP-TotalPages']) || 0;
-            let count = add(genre, String(first.data || ''));
-            if (total > 1) {
-              const rest = [];
-              for (let p = 2; p <= total; p++) rest.push(p);
-              const more = await mapLimit(rest, 3, async (p) => String((await read(genre, p)).data || ''));
-              for (const body of more) add(genre, body);
-            } else if (!total) {
-              for (let p = 2; count % 100 === 0 && count > 0 && p <= 40; p++) count = add(genre, String((await read(genre, p)).data || ''));
-            }
+            add(genre, first.html);
+            const rest = [];
+            for (let p = 2; p <= Math.min(first.pages, 40); p++) rest.push(p);
+            const more = await mapLimit(rest, 2, async (p) => (await read(genre, p)).html);
+            for (const html of more) add(genre, html);
           })
         );
+        const hentai = Array.from(map.values()).filter((age) => age >= 18).length;
+        if (!hentai) throw new Error('AniHQ: the genre lists came back empty');
         return map;
       })().catch((e) => {
         this.ratings = null;

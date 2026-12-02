@@ -67,9 +67,9 @@ function parseJsonBody(text) {
   return JSON.parse((pre.length ? pre.text() : $('body').text()).trim());
 }
 
-function cdnUrl(path) {
+function cdnUrl(path, poster) {
   if (!path) return undefined;
-  const p = String(path).replace(/\.avif$/i, '.webp');
+  const p = poster === false ? String(path) : String(path).replace(/\.avif$/i, '.webp');
   if (/^https?:\/\//i.test(p)) return p;
   if (p.indexOf('/static/') === 0) return CDN_BASE + p;
   return `${CDN_BASE}/static/${p.replace(/^\/+/, '')}`;
@@ -263,7 +263,7 @@ class Source {
       const pages = (Array.isArray(read.pages) ? read.pages : [])
         .slice()
         .sort((a, b) => (a.number || 0) - (b.number || 0))
-        .map((p) => cdnUrl(p && p.image))
+        .map((p) => cdnUrl(p && p.image, false))
         .filter(Boolean);
       if (pages.length > 0) return { id: chapterId, mangaId, pages };
     }
@@ -283,7 +283,7 @@ class Source {
     if (novelFirst) {
       const comic = await this._get(`${API_BASE}/read/chapter?mangaId=${id}&chapterId=${chapter}`);
       const pages = ((comic && comic.readChapter && comic.readChapter.pages) || [])
-        .map((p) => cdnUrl(p && p.image))
+        .map((p) => cdnUrl(p && p.image, false))
         .filter(Boolean);
       if (pages.length > 0) return { id: chapterId, mangaId, pages };
     }

@@ -124,6 +124,61 @@ function familyOf(url) {
   return host || 'Unknown';
 }
 
+const SUB_LANGUAGES = [
+  ['Albanian', 'sq', 'sqi', 'alb'], ['Arabic', 'ar', 'ara'], ['Bengali', 'bn', 'ben'], ['Bulgarian', 'bg', 'bul'], ['Cantonese', 'yue'],
+  ['Catalan', 'ca', 'cat'], ['Chinese', 'zh', 'chi', 'zho'], ['Croatian', 'hr', 'hrv'], ['Czech', 'cs', 'cze', 'ces'], ['Danish', 'da', 'dan'],
+  ['Dutch', 'nl', 'nld', 'dut'], ['English', 'en', 'eng'], ['Estonian', 'et', 'est'], ['Filipino', 'fil', 'tgl'], ['Finnish', 'fi', 'fin'],
+  ['French', 'fr', 'fre', 'fra'], ['German', 'de', 'ger', 'deu'], ['Greek', 'el', 'ell', 'gre'], ['Hebrew', 'he', 'heb'], ['Hindi', 'hi', 'hin'],
+  ['Hungarian', 'hu', 'hun'], ['Icelandic', 'is', 'ice', 'isl'], ['Indonesian', 'id', 'ind'], ['Italian', 'it', 'ita'], ['Japanese', 'ja', 'jpn'],
+  ['Korean', 'ko', 'kor'], ['Latvian', 'lv', 'lav'], ['Lithuanian', 'lt', 'lit'], ['Macedonian', 'mk', 'mac', 'mkd'], ['Malay', 'ms', 'may', 'msa'],
+  ['Norwegian', 'no', 'nor'], ['Norwegian Bokmål', 'nb', 'nob'], ['Norwegian Nynorsk', 'nn', 'nno'], ['Persian', 'fa', 'per', 'fas'],
+  ['Polish', 'pl', 'pol'], ['Portuguese', 'pt', 'por'], ['Romanian', 'ro', 'rum', 'ron'], ['Russian', 'ru', 'rus'], ['Serbian', 'sr', 'srp'],
+  ['Slovak', 'sk', 'slo', 'slk'], ['Slovenian', 'sl', 'slv'], ['Spanish', 'es', 'spa'], ['Swedish', 'sv', 'swe'], ['Tamil', 'ta', 'tam'],
+  ['Telugu', 'te', 'tel'], ['Thai', 'th', 'tha'], ['Turkish', 'tr', 'tur'], ['Ukrainian', 'uk', 'ukr'], ['Urdu', 'ur', 'urd'], ['Vietnamese', 'vi', 'vie'],
+];
+const SUB_BY_CODE = {};
+const SUB_BY_NAME = {};
+SUB_LANGUAGES.forEach((entry) => {
+  SUB_BY_NAME[entry[0].toLowerCase()] = entry;
+  entry.slice(1).forEach((code) => {
+    SUB_BY_CODE[code] = SUB_BY_CODE[code] || entry;
+  });
+});
+
+function subtitleTrack(url, raw) {
+  const text = cleanText(raw);
+  const sdh = /\bsdh\b/i.test(text);
+  const bracket = /\[([A-Za-z]{2,3})\]/.exec(text);
+  let code = bracket ? bracket[1].toLowerCase() : '';
+  let name = text.replace(/\s*\[[^\]]*\]\s*\d*\s*$/, '').replace(/\s*-\s*sdh\b/i, '').replace(/\s*-\s*$/, '').trim();
+  const sub = /^sub\s+([a-z]{2,3})\b/i.exec(text);
+  if (sub) {
+    code = sub[1].toLowerCase();
+    name = '';
+  } else if (/^[a-z]{2,3}$/i.test(text)) {
+    code = text.toLowerCase();
+    name = '';
+  }
+  const file = /\/([a-z]+)\.(?:vtt|srt|ass)(?:[?#]|$)/i.exec(url);
+  const known = SUB_BY_CODE[code] || SUB_BY_NAME[name.toLowerCase()] || (file && SUB_BY_NAME[file[1].toLowerCase()]);
+  if (known) return { url, label: known[0] + (sdh ? ' (SDH)' : ''), language: known[1] };
+  return { url, label: name && !/^undefined$/i.test(name) ? name : code ? code.toUpperCase() : 'Subtitles', language: code };
+}
+
+function subtitleList(list) {
+  const tracks = [];
+  (list || []).forEach((s) => {
+    if (s && /^https?:\/\//i.test(s.url || '')) tracks.push(subtitleTrack(s.url, s.label || s.language || s.lang));
+  });
+  tracks.sort((a, b) => Number(b.language === 'en') - Number(a.language === 'en') || Number(/SDH/.test(a.label)) - Number(/SDH/.test(b.label)));
+  const seen = {};
+  tracks.forEach((t) => {
+    seen[t.label] = (seen[t.label] || 0) + 1;
+    if (seen[t.label] > 1) t.label = `${t.label} ${seen[t.label]}`;
+  });
+  return tracks;
+}
+
 function softsubLabel(names) {
   if (!names.length) return '';
   if (names.length <= 2) return `Softsub: ${names.join(', ')}`;
@@ -267,7 +322,7 @@ class Source {
     return rows.map((r) => {
       const id = `s${r.season}e${r.number}`;
       const out = { id, chapterId: id, name: r.name ? `Episode ${r.number}: ${r.name}` : `Episode ${r.number}`, number: r.number };
-      if (r.time !== undefined) out.time = r.time;
+      if (r.time !== undefined && r.time > 1e11) out.time = r.time;
       if (r.name) out.title = r.name;
       if (r.still) out.thumbnail = posterOf(r.still, 'w300');
       if (r.runtime > 0) out.duration = r.runtime * 60;
@@ -354,10 +409,7 @@ class Source {
     if (answer.status !== 200 || !data || !Array.isArray(data.sources) || !data.sources.length) {
       throw new Error(`${id}: ${answer.status === 404 ? 'no stream for this title' : answer.status === 410 ? 'the answer expired' : answer.status >= 500 ? 'the server failed' : `HTTP ${answer.status}`}`);
     }
-    const subtitles = [];
-    (data.subtitles || []).forEach((s) => {
-      if (s && /^https?:\/\//i.test(s.url || '')) subtitles.push({ url: s.url, label: cleanText(s.language) || 'Subtitles', language: cleanText(s.lang) || 'en' });
-    });
+    const subtitles = subtitleList(data.subtitles);
     const out = [];
     for (const s of data.sources) {
       if (!s || !/^https:\/\//.test(s.url || '') || SKIP_FAMILIES.test(s.url)) continue;

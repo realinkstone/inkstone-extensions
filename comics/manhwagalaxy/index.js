@@ -5,7 +5,58 @@ const CONFIG = {
   "searchParam": "q",
   "referer": true,
   "imageHeaders": false,
-  "genres": "none"
+  "genres": "list",
+  "genreList": [
+    "action=Action",
+    "adult=Adult",
+    "adventure=Adventure",
+    "comedy=Comedy",
+    "cooking=Cooking",
+    "crime=Crime",
+    "demons=Demons",
+    "doujinshi=Doujinshi",
+    "drama=Drama",
+    "ecchi=Ecchi",
+    "fantasy=Fantasy",
+    "game=Game",
+    "gender-bender=Gender Bender",
+    "gl=GL",
+    "harem=Harem",
+    "hentai=Hentai",
+    "historical=Historical",
+    "horror=Horror",
+    "isekai=Isekai",
+    "josei=Josei",
+    "magic=Magic",
+    "manhua=Manhua",
+    "manhwa=Manhwa",
+    "martial-arts=Martial Arts",
+    "mature=Mature",
+    "medical=Medical",
+    "military=Military",
+    "mystery=Mystery",
+    "psychological=Psychological",
+    "reincarnation=Reincarnation",
+    "revenge=Revenge",
+    "romance=Romance",
+    "rpg=RPG",
+    "school-life=School Life",
+    "sci-fi=Sci-Fi",
+    "seinen=Seinen",
+    "shoujo=Shoujo",
+    "shounen=Shounen",
+    "slice-of-life=Slice of Life",
+    "smut=Smut",
+    "sports=Sports",
+    "superhero=Superhero",
+    "supernatural=Supernatural",
+    "thriller=Thriller",
+    "tragedy=Tragedy",
+    "uncensored=Uncensored",
+    "webtoon=Webtoon",
+    "webtoons=Webtoons",
+    "yuri=Yuri"
+  ]
 };
 const SITE_BASE = CONFIG.origin;
 const UA =
@@ -80,6 +131,12 @@ class Source {
   async getSearchTags() {
     if (CONFIG.genres === 'none') return [];
     if (this._genres) return this._genres;
+    if (CONFIG.genres === 'list') {
+      this._genres = (CONFIG.genreList || [])
+        .map((s) => ({ id: s.slice(0, s.indexOf('=')), label: s.slice(s.indexOf('=') + 1) }))
+        .filter((t) => t.id && t.label && !isBlockedGenre(t.label));
+      return this._genres;
+    }
     try {
       const $ = cheerio.load(await this.requestHTML(SITE_BASE + '/'));
       const seen = new Set();
@@ -115,7 +172,13 @@ class Source {
     else if (feed === 'popular' && CONFIG.popularHome) url = SITE_BASE + '/';
     else url = listUrl([], page);
 
-    const $ = cheerio.load(await this.requestHTML(url));
+    let $;
+    try {
+      $ = cheerio.load(await this.requestHTML(url));
+    } catch (e) {
+      if (genre && !title && / HTTP 404$/.test(String(e && e.message))) return { results: [], metadata: undefined };
+      throw e;
+    }
     const results = [];
     const seen = new Set();
     const rows = feed === 'popular' && !title && !genre && CONFIG.popularHome ? $('.item-move') : $('.latest-list .latest-item, .list .list-item');

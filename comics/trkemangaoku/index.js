@@ -262,7 +262,7 @@ function parseGrid($) {
   return results;
 }
 
-function parseSearch($) {
+function parseSearch($, evidence) {
   const results = [];
   const seen = new Set();
   $('.c-tabs-item__content').each((_, el) => {
@@ -276,6 +276,10 @@ function parseSearch($) {
     const manga = { mangaId, title, image: coverFrom(link.find('img').first()), medium: 'comics' };
     withImageAuth(manga);
     manga.webURL = detailUrlOf(mangaId);
+    if (evidence && !cardCarriesGenre($, card, evidence)) {
+      evidence.dropped += 1;
+      return;
+    }
     const author = cleanText(card.find('.mg_author .summary-content').first().text());
     if (author) manga.author = author;
     results.push(manga);
@@ -285,6 +289,30 @@ function parseSearch($) {
 
 function hasNextLink($) {
   return $('a.nextpostslink, a.next.page-numbers, .pagination a[rel="next"], link[rel="next"], .nav-previous a').length > 0;
+}
+
+function slugKey(text) {
+  let t = String(text || '');
+  try {
+    t = decodeURIComponent(t);
+  } catch (e) {
+  }
+  return t.toLowerCase();
+}
+
+function cardCarriesGenre($, card, evidence) {
+  if (!evidence.any) return true;
+  let listed = false;
+  let hit = false;
+  card.find('.mg_genres a').each((_, a) => {
+    const parts = ((($(a).attr('href') || '').replace(/^https?:\/\/[^/]+/i, '')).split(/[?#]/)[0]).split('/').filter(Boolean);
+    if (parts.length < 2) return;
+    listed = true;
+    if (!evidence.base) evidence.base = '/' + parts.slice(0, -1).join('/') + '/';
+    if (evidence.want[slugKey(parts[parts.length - 1])]) hit = true;
+  });
+  if (listed) evidence.listed += 1;
+  return !listed || hit;
 }
 
 class Source {
@@ -359,8 +387,35 @@ class Source {
       throw e;
     }
     const $ = cheerio.load(html);
-    const results = parse($);
+    const want = {};
+    tags.forEach((t) => {
+      want[slugKey(t.id)] = true;
+    });
+    const evidence = { any: tags.length > 0, want, dropped: 0, listed: 0, base: '' };
+    const results = parse($, evidence);
+    if (evidence.dropped > 0 && tags.length === 1 && !query && evidence.base) return this.genrePage(evidence.base, tags[0].id, feed, page);
+    if (evidence.any && evidence.listed === 0 && tags.length === 1 && !query && results.length > 0) {
+      const settled = await this.genrePage('/manga-genre/', tags[0].id, feed, page, true);
+      if (settled) return settled;
+    }
     const more = results.length > 0 && (hasNextLink($) || results.length >= CONFIG.pageSize);
+    return { results, metadata: more ? { page: page + 1 } : undefined };
+  }
+
+  async genrePage(base, id, feed, page, strict) {
+    const order = CONFIG.feeds.some((f) => f.id === feed) ? feed : CONFIG.feeds[0].id;
+    const url = `${SITE_BASE}${base}${seg(id)}/${page > 1 ? `page/${page}/` : ''}?m_orderby=${encodeURIComponent(order)}`;
+    let html;
+    try {
+      html = await this.requestHTML(url);
+    } catch (e) {
+      return strict ? null : { results: [], metadata: undefined };
+    }
+    const $ = cheerio.load(html);
+    const all = parseGrid($);
+    const skip = CONFIG.skipTitle ? new RegExp(CONFIG.skipTitle, 'i') : null;
+    const results = skip ? all.filter((r) => !skip.test(r.title || '')) : all;
+    const more = all.length > 0 && (hasNextLink($) || all.length >= CONFIG.pageSize);
     return { results, metadata: more ? { page: page + 1 } : undefined };
   }
 

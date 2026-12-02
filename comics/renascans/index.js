@@ -7,6 +7,10 @@ const PER_PAGE = 30;
 const COVER_WIDTH = 300;
 const DETAIL_COVER_WIDTH = 480;
 
+function imageHeaders(referer) {
+  return { 'User-Agent': UA, Referer: referer };
+}
+
 const FEEDS = [
   { id: 'newest', name: 'Latest Update' },
   { id: 'popular', name: 'Most Popular' },
@@ -104,6 +108,7 @@ function parseItem(p) {
     tags,
     webURL: `${SITE_BASE}/manga/${p.slug}`,
     medium: 'comics',
+    headers: imageHeaders(`${SITE_BASE}/series`),
   };
   if (mapStatus(p.status) === 'COMPLETED') manga.completed = true;
   const age = ageRatingOf(tags);
@@ -136,7 +141,7 @@ class Source {
 
   async getSearchTags() {
     try {
-      const genres = await this.requestJSON(`${API_BASE}/genres`);
+      const genres = await this.requestJSON(`${API_BASE}/genres`, `${SITE_BASE}/series`);
       const seen = new Set();
       const tags = [];
       (Array.isArray(genres) ? genres : []).forEach((g) => {
@@ -175,7 +180,7 @@ class Source {
     });
     params.push(`exclude_genres=${encodeURIComponent(excluded.join(','))}`);
 
-    const response = await this.requestRaw(`${API_BASE}/manga?${params.join('&')}`);
+    const response = await this.requestRaw(`${API_BASE}/manga?${params.join('&')}`, `${SITE_BASE}/series`);
     const list = JSON.parse(response.data);
     const items = Array.isArray(list) ? list : [];
     const results = items
@@ -203,6 +208,7 @@ class Source {
       tags,
       webURL: `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}`,
       medium: 'comics',
+      headers: imageHeaders(`${SITE_BASE}/manga/${encodeURIComponent(mangaId)}`),
     };
     if (credits.length > 0) info.author = credits.join(' / ');
     if (status === 'COMPLETED') info.completed = true;
@@ -239,7 +245,7 @@ class Source {
   async getChapterDetails(mangaId, chapterId) {
     const [, data] = await Promise.all([
       this.requestManga(mangaId),
-      this.requestJSON(`${API_BASE}/chapters/${encodeURIComponent(chapterId)}`),
+      this.requestJSON(`${API_BASE}/chapters/${encodeURIComponent(chapterId)}`, `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}`),
     ]);
     const content = data && Array.isArray(data.content) ? data.content : [];
     if (content.length === 0) {
@@ -250,30 +256,30 @@ class Source {
       throw new Error('Renascans: no pages for this chapter (not published yet)');
     }
     const pages = content.map((p) => (/^https?:\/\//.test(p) ? p : `${SITE_BASE}/uploads/${String(p).replace(/^\/+/, '')}`));
-    return { id: chapterId, mangaId, pages };
+    return { id: chapterId, mangaId, pages, headers: imageHeaders(`${SITE_BASE}/manga/${encodeURIComponent(mangaId)}`) };
   }
 
   async requestManga(mangaId) {
-    const post = await this.requestJSON(`${API_BASE}/manga/${encodeURIComponent(mangaId)}`);
+    const post = await this.requestJSON(`${API_BASE}/manga/${encodeURIComponent(mangaId)}`, `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}`);
     if (!post || post.id === undefined || post.id === null) throw new Error(`Could not find series data for ${mangaId}`);
     if (hasBlockedGenre(post.genres)) throw new Error('title not available');
     return post;
   }
 
-  async requestRaw(url) {
+  async requestRaw(url, referer) {
     const manager = App.createRequestManager({});
     const request = App.createRequest({
       url,
       method: 'GET',
-      headers: { 'User-Agent': UA, Accept: 'application/json' },
+      headers: { 'User-Agent': UA, Accept: 'application/json', Referer: referer || `${SITE_BASE}/series` },
     });
     const response = await manager.schedule(request);
     if (response.status < 200 || response.status >= 300) throw new Error(`Renascans HTTP ${response.status} for ${url}`);
     return response;
   }
 
-  async requestJSON(url) {
-    return JSON.parse((await this.requestRaw(url)).data);
+  async requestJSON(url, referer) {
+    return JSON.parse((await this.requestRaw(url, referer)).data);
   }
 }
 

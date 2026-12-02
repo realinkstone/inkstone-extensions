@@ -161,7 +161,36 @@ function groupsOf(files) {
   return groups;
 }
 
-const LANGS = { en: 'English', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', ru: 'Russian', nl: 'Dutch', sv: 'Swedish', ja: 'Japanese', zh: 'Chinese' };
+const CAPTION_LANGUAGES = [
+  ['en', 'English', 'eng'], ['es', 'Spanish', 'spa', 'esp', 'espanol', 'castellano'], ['fr', 'French', 'fra', 'fre', 'francais'], ['de', 'German', 'deu', 'ger', 'deutsch'],
+  ['it', 'Italian', 'ita', 'italiano'], ['pt', 'Portuguese', 'por', 'portugues'], ['ru', 'Russian', 'rus'], ['nl', 'Dutch', 'nld', 'dut'], ['sv', 'Swedish', 'swe'],
+  ['ja', 'Japanese', 'jpn'], ['zh', 'Chinese', 'zho', 'chi'], ['ar', 'Arabic', 'ara'], ['hi', 'Hindi', 'hin'], ['ko', 'Korean', 'kor'], ['tr', 'Turkish', 'tur'],
+  ['pl', 'Polish', 'pol'], ['da', 'Danish', 'dan'], ['no', 'Norwegian', 'nor'], ['fi', 'Finnish', 'fin'], ['el', 'Greek', 'ell', 'gre'], ['he', 'Hebrew', 'heb'],
+  ['cs', 'Czech', 'ces', 'cze'], ['hu', 'Hungarian', 'hun'], ['ro', 'Romanian', 'ron', 'rum'], ['id', 'Indonesian', 'ind'], ['th', 'Thai', 'tha'], ['vi', 'Vietnamese', 'vie'],
+  ['uk', 'Ukrainian', 'ukr'], ['bg', 'Bulgarian', 'bul'], ['hr', 'Croatian', 'hrv'], ['sr', 'Serbian', 'srp'], ['fa', 'Persian', 'fas', 'per'], ['bn', 'Bengali', 'ben'],
+  ['ta', 'Tamil', 'tam'], ['te', 'Telugu', 'tel'], ['ur', 'Urdu', 'urd'],
+];
+const CAPTION_FLAGS = ['sdh', 'cc', 'forced', 'full', 'subs', 'sub', 'subtitles', 'captions', 'hans', 'hant'];
+
+function captionLanguage(word) {
+  const w = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
+  if (!w) return null;
+  for (const row of CAPTION_LANGUAGES) {
+    if (w === row[0] || w === row[1].toLowerCase() || row.indexOf(w, 2) >= 0) return [row[0], row[1]];
+  }
+  return null;
+}
+
+function captionLanguageOf(fileName, itemLanguages) {
+  const words = String(fileName || '').replace(/\.(srt|vtt)$/i, '').split(/[^A-Za-z]+/).filter(Boolean);
+  let at = words.length - 1;
+  while (at > 0 && CAPTION_FLAGS.indexOf(words[at].toLowerCase()) >= 0) at -= 1;
+  let named = words.length ? captionLanguage(words[at]) : null;
+  if (!named && at > 0 && words[at].length === 2) named = captionLanguage(words[at - 1]);
+  if (named) return named;
+  const own = Array.isArray(itemLanguages) && itemLanguages.length === 1 ? captionLanguage(itemLanguages[0]) : null;
+  return own && own[0] === 'en' ? own : null;
+}
 
 class Source {
   constructor() {
@@ -357,7 +386,7 @@ class Source {
 
   async getVideos(mangaId, chapterId) {
     const id = idOf(mangaId);
-    const { files } = await this.item(id);
+    const { metadata, files } = await this.item(id);
     const groups = groupsOf(files);
     const group = groups.find((g) => g.stem === chapterId) || (groups.length === 1 ? groups[0] : null);
     if (!group) throw new Error('Internet Archive: this part is no longer in the item');
@@ -368,9 +397,17 @@ class Source {
       if (/\.asr\.(srt|vtt)$/i.test(f.name)) continue;
       const sameStem = f.name.indexOf(group.stem + '.') === 0 || f.name.indexOf(group.stem + '_') === 0;
       if (!sameStem && groups.length > 1) continue;
-      const code = (/[._-]([a-z]{2})\.(?:srt|vtt)$/i.exec(f.name) || [])[1];
-      const language = (code || 'en').toLowerCase();
-      subtitles.push({ url: base + encodePath(f.name), label: LANGS[language] || 'Subtitles', language, format: /\.vtt$/i.test(f.name) ? 'vtt' : 'srt' });
+      const named = captionLanguageOf(f.name, listOf(metadata && metadata.language, true));
+      const track = { url: base + encodePath(f.name), label: named ? named[1] : 'Subtitles', format: /\.vtt$/i.test(f.name) ? 'vtt' : 'srt' };
+      if (named) track.language = named[0];
+      subtitles.push(track);
+    }
+    const counts = {};
+    for (const t of subtitles) counts[t.label] = (counts[t.label] || 0) + 1;
+    const seenLabels = {};
+    for (const t of subtitles) {
+      seenLabels[t.label] = (seenLabels[t.label] || 0) + 1;
+      if (counts[t.label] > 1 && seenLabels[t.label] > 1) t.label = `${t.label} ${seenLabels[t.label]}`;
     }
     const tracks = subtitles.slice(0, 6);
     const videos = [];

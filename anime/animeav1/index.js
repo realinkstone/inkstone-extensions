@@ -23,6 +23,42 @@ function slugOf(href) {
   return (/\/media\/([^/?#"]+)/.exec(href || '') || [])[1];
 }
 
+const STATUS_TAGS = [
+  { id: 'status:finalizado', label: 'Finalizado' },
+  { id: 'status:emision', label: 'En emisión' },
+  { id: 'status:proximamente', label: 'Próximamente' },
+];
+
+function catalogFilters(html) {
+  const text = (raw) => {
+    try {
+      return JSON.parse('"' + raw + '"');
+    } catch (e) {
+      return raw;
+    }
+  };
+  const genres = [];
+  const seenGenres = new Set();
+  for (const m of html.matchAll(/\{id:(\d+),name:"((?:[^"\\]|\\.)*)",type:\d+,slug:"([^"]+)"/g)) {
+    if (seenGenres.has(m[3])) continue;
+    seenGenres.add(m[3]);
+    genres.push({ id: m[3], label: text(m[2]) });
+  }
+  const categories = [];
+  const seenCategories = new Set();
+  const addCategory = (slug, name) => {
+    if (seenCategories.has(slug)) return;
+    seenCategories.add(slug);
+    categories.push({ id: 'category:' + slug, label: text(name), order: categories.length });
+  };
+  const found = [];
+  for (const m of html.matchAll(/\{id:(\d+),name:"((?:[^"\\]|\\.)*)",slug:"([^"]+)",malId:/g)) found.push({ n: Number(m[1]), slug: m[3], name: m[2] });
+  for (const m of html.matchAll(/\b([a-z])\.id=(\d+);\1\.name="((?:[^"\\]|\\.)*)";\1\.slug="([^"]+)";\1\.malId=/g)) found.push({ n: Number(m[2]), slug: m[4], name: m[3] });
+  found.sort((a, b) => a.n - b.n);
+  for (const c of found) addCategory(c.slug, c.name);
+  return { genres, categories: categories.map(({ id, label }) => ({ id, label })) };
+}
+
 const SEASON_ORDINALS = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 };
 const SEASON_NOISE = /\b(sub|subs|subtitulado|subtitulada|espanol|latino|castellano|dub|dublado|doblado|hd|tv|uncensored|sin censura)\b/g;
 const SEASON_MAX_SIBLINGS = 14;
@@ -312,11 +348,57 @@ class Source {
     ];
   }
 
+  loadFilterLists() {
+    if (!this.filterListsRead) {
+      this.filterListsRead = this.get(`${SITE}/catalogo`)
+        .then((html) => {
+          const lists = catalogFilters(html);
+          if (!lists.genres.length) throw new Error('AnimeAV1: the catalog page has no genre list');
+          return lists;
+        })
+        .catch((e) => {
+          this.filterListsRead = null;
+          throw e;
+        });
+    }
+    return this.filterListsRead;
+  }
+
+  async getSearchTags() {
+    try {
+      const lists = await this.loadFilterLists();
+      return lists.genres.concat(lists.categories, STATUS_TAGS);
+    } catch (e) {
+      console.error('AnimeAV1 getSearchTags failed:', e);
+      return [];
+    }
+  }
+
   async getSearchResultsRaw(request, metadata) {
     const query = ((request && request.title) || '').trim();
     const page = (metadata && metadata.page) || 1;
     const order = request && request.feed === 'latest_released' ? 'latest_released' : 'popular';
-    const url = query ? `${SITE}/catalogo?search=${encodeURIComponent(query)}&page=${page}` : `${SITE}/catalogo?order=${order}&page=${page}`;
+    const picked = ((request && request.includedTags) || []).map((t) => String((t && t.id) || '')).filter(Boolean);
+    let filter = '';
+    if (picked.length) {
+      const genres = [];
+      const categories = [];
+      let status = '';
+      for (const id of picked) {
+        if (id.indexOf('category:') === 0) categories.push(id.slice(9));
+        else if (id.indexOf('status:') === 0) status = status || id.slice(7);
+        else genres.push(id);
+      }
+      const lists = await this.loadFilterLists().catch(() => null);
+      const knownGenres = lists ? new Set(lists.genres.map((g) => g.id)) : null;
+      const knownCategories = lists ? new Set(lists.categories.map((c) => c.id.slice(9))) : null;
+      if (knownGenres && genres.some((g) => !knownGenres.has(g))) return { results: [], metadata: undefined };
+      if (knownCategories && categories.some((c) => !knownCategories.has(c))) return { results: [], metadata: undefined };
+      if (status && !STATUS_TAGS.some((s) => s.id === `status:${status}`)) return { results: [], metadata: undefined };
+      const unique = (list) => list.filter((value, index) => list.indexOf(value) === index);
+      filter = unique(categories).map((c) => `&category=${encodeURIComponent(c)}`).join('') + unique(genres).map((g) => `&genre=${encodeURIComponent(g)}`).join('') + (status ? `&status=${encodeURIComponent(status)}` : '');
+    }
+    const url = query ? `${SITE}/catalogo?search=${encodeURIComponent(query)}${filter}&page=${page}` : `${SITE}/catalogo?order=${order}${filter}&page=${page}`;
     const $ = cheerio.load(await this.get(url));
     const results = $('article[class*="group/item"]')
       .map((i, el) => {

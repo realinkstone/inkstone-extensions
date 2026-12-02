@@ -226,7 +226,7 @@ class Source {
 
     const seen = new Set();
     const pageOf = (url) => String(url).replace(/^\/\//, 'https://').replace(/^http:/, 'https:');
-    const NEVER_PLAYS = /(^|\.)(netu\.ac|netu\.tv|hqq\.to|hqq\.tv|waaw\.tv|sbface\.com)$/i;
+    const NEVER_PLAYS = /(^|\.)(netu\.ac|netu\.tv|hqq\.to|hqq\.tv|waaw\.tv|sbface\.com|cvid\.lat)$/i;
     const embedEntries = validEmbeds
       .filter((e, i) => !gone.has(e.url) && !(found[i] && /^https?:\/\//.test(found[i].url)) && /^https?:\/\//.test(pageOf(e.url)) && !NEVER_PLAYS.test((/^https?:\/\/([^/]+)/.exec(pageOf(e.url)) || [])[1] || '') && !seen.has(pageOf(e.url)) && seen.add(pageOf(e.url)))
       .map((e) => {

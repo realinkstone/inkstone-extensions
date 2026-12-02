@@ -1,5 +1,5 @@
 const SITE = 'https://dramahood.mom';
-const API = 'https://new.vidnest.fun';
+const API = 'https://promox.vidnest.fun';
 const SECURE_KEY = 'K3p8vQ2mX9rL5wZ0fN7bG1sH4tJ6dC9_y8S3wM1nQ5pL2';
 const VIDRIFT = 'https://vidrift-cf.money-1.workers.dev';
 const UA =

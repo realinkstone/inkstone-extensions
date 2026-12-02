@@ -469,12 +469,10 @@ class Source {
       );
     }
     if (!pending.length) return unreadable;
-    let timer = null;
     const budget = new Promise((resolve) => {
-      timer = setTimeout(resolve, 9000);
+      setTimeout(resolve, 9000);
     });
     await Promise.race([Promise.all(pending), budget]);
-    if (timer && typeof clearTimeout === 'function') clearTimeout(timer);
     return unreadable;
   }
 

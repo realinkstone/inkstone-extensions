@@ -6,7 +6,7 @@ const CONFIG = {
   "pageSize": 20,
   "referer": true,
   "imageHeaders": false,
-  "genres": "none",
+  "genres": "checkbox",
   "feeds": [
     {
       "id": "update",

@@ -477,8 +477,9 @@ class Source {
         const frame = $(el);
         const url = frame.attr('src') || frame.attr('data-src') || '';
         const item = frame.closest('.iframe-item');
-        const badge = item.find('.info-badge span').last().text().trim() || item.attr('data-servidor') || '';
-        const lang = /latino/i.test(badge) ? 'Latino' : /castellano/i.test(badge) ? 'Castellano' : /japon|sub/i.test(badge) ? 'Sub' : '';
+        const badges = item.find('.info-badge span').map((j, span) => $(span).text().trim()).get().filter(Boolean);
+        const badge = badges.join(' ') || item.attr('data-servidor') || '';
+        const lang = /latino/i.test(badge) ? 'Latino' : /castellano|espa[ñn]a/i.test(badge) ? 'Castellano' : badges.length > 1 || /japon|chino|coreano|sub/i.test(badge) ? 'Sub' : '';
         return /^https?:\/\//.test(url) ? { url, lang } : null;
       })
       .get()
@@ -502,8 +503,38 @@ class Source {
         if (BYSE_HOST.test((/^https?:\/\/([^/:?#]+)/i.exec(entry.url) || [])[1] || '')) embed.headers = { Referer: pageUrl };
         return embed;
       });
+    await Promise.all(
+      embeds.map(async (embed) => {
+        const tracks = await this.vidaraSubtitles(embed.url);
+        if (tracks.length) embed.subtitles = tracks;
+      })
+    );
     if (!videos.length && !embeds.length) throw new Error(`VerAnime: none of the ${entries.length} servers gave a playable video`);
     return videos.concat(embeds);
+  }
+
+  async vidaraSubtitles(url) {
+    try {
+      const host = (/^https?:\/\/([^/:?#]+)/i.exec(url) || [])[1] || '';
+      const code = (/\/e\/([^/?#]+)/.exec(url) || [])[1];
+      if (!/^(?:www\.)?vidara\.(?:so|to)$/i.test(host) || !code) return [];
+      const answer = JSON.parse(await this.send({ url: `https://${host}/api/stream`, method: 'POST', headers: { 'Content-Type': 'application/json', Referer: url }, body: JSON.stringify({ filecode: code, device: 'web' }) }));
+      const ISO = { english: 'en', spanish: 'es', portuguese: 'pt', french: 'fr', german: 'de', italian: 'it' };
+      const tracks = [];
+      for (const track of Array.isArray(answer && answer.subtitles) ? answer.subtitles : []) {
+        const name = String((track && track.language) || '').replace(/\s*\(.*$/, '').trim().toLowerCase();
+        const file = String((track && track.file_path) || '');
+        if (!ISO[name] || !/^https?:\/\//.test(file)) continue;
+        const text = String(await this.send({ url: file, method: 'GET', headers: { Accept: 'text/vtt,*/*' } })).replace(/^﻿/, '');
+        const lines = new Set((text.match(/-->[^\n]*\n[^\n]+/g) || []).map((cue) => cue.replace(/^-->[^\n]*\n/, '').replace(/<[^>]+>/g, '').trim()));
+        const drawings = (text.match(/^m -?\d+ -?\d+ l /gm) || []).length;
+        if (!/^WEBVTT/.test(text) || lines.size < 100 || drawings * 50 > (text.match(/-->/g) || []).length) continue;
+        tracks.push({ url: file, label: name.charAt(0).toUpperCase() + name.slice(1), language: ISO[name], format: 'vtt' });
+      }
+      return tracks.sort((a, b) => (b.language === 'en') - (a.language === 'en'));
+    } catch (e) {
+      return [];
+    }
   }
 
   async extract({ url, lang }) {

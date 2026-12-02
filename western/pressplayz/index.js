@@ -158,6 +158,85 @@ function today() {
   return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`;
 }
 
+const SUBTITLE_SERVICE = 'https://opensubtitles-v3.strem.io';
+const SUBTITLE_BUDGET_MS = 2500;
+const SUBTITLE_LANGUAGES = {
+  eng: ['English', 'en'], spa: ['Spanish', 'es'], pob: ['Portuguese (Brazil)', 'pt-BR'], por: ['Portuguese', 'pt'], fre: ['French', 'fr'], fra: ['French', 'fr'], ger: ['German', 'de'],
+  deu: ['German', 'de'], ita: ['Italian', 'it'], ara: ['Arabic', 'ar'], rus: ['Russian', 'ru'], tur: ['Turkish', 'tr'], ind: ['Indonesian', 'id'], jpn: ['Japanese', 'ja'], kor: ['Korean', 'ko'],
+  chi: ['Chinese', 'zh'], zho: ['Chinese', 'zh'], hin: ['Hindi', 'hi'], dut: ['Dutch', 'nl'], nld: ['Dutch', 'nl'], pol: ['Polish', 'pl'], ell: ['Greek', 'el'], gre: ['Greek', 'el'],
+  heb: ['Hebrew', 'he'], vie: ['Vietnamese', 'vi'], tha: ['Thai', 'th'], swe: ['Swedish', 'sv'], dan: ['Danish', 'da'], nor: ['Norwegian', 'no'], fin: ['Finnish', 'fi'], cze: ['Czech', 'cs'],
+  ces: ['Czech', 'cs'], hun: ['Hungarian', 'hu'], rum: ['Romanian', 'ro'], ron: ['Romanian', 'ro'], bul: ['Bulgarian', 'bg'], hrv: ['Croatian', 'hr'], ukr: ['Ukrainian', 'uk'], per: ['Persian', 'fa'],
+  fas: ['Persian', 'fa'], may: ['Malay', 'ms'], msa: ['Malay', 'ms'], ben: ['Bengali', 'bn'], tam: ['Tamil', 'ta'], tel: ['Telugu', 'te'],
+};
+const SUBTITLE_ORDER = ['spa', 'pob', 'por', 'fre', 'fra', 'ger', 'deu', 'ita', 'ara', 'rus', 'tur', 'ind', 'jpn', 'kor', 'chi', 'zho', 'hin', 'dut', 'nld', 'pol'];
+const subtitleLists = new Map();
+
+function releaseTag(release) {
+  const m = /(WEB-?DL|WEB-?Rip|Blu-?Ray|BDRip|BRRip|HDRip|HDTV|DVDRip|AMZN|NF|DSNP|ATVP|HMAX)/i.exec(String(release || ''));
+  if (!m) return '';
+  return m[1].replace(/^web-?dl$/i, 'WEB-DL').replace(/^web-?rip$/i, 'WEBRip');
+}
+
+function pickSubtitles(files) {
+  const byLanguage = new Map();
+  for (const f of Array.isArray(files) ? files : []) {
+    if (!f || !/^https:\/\//.test(String(f.url || '')) || !SUBTITLE_LANGUAGES[f.lang]) continue;
+    const code = SUBTITLE_LANGUAGES[f.lang][1];
+    if (!byLanguage.has(code)) byLanguage.set(code, []);
+    byLanguage.get(code).push(f);
+  }
+  byLanguage.forEach((list) => list.sort((a, b) => Number(b.SubEncoding === 'UTF-8') - Number(a.SubEncoding === 'UTF-8')));
+  const out = [];
+  const used = new Set();
+  const add = (f, name) => {
+    let label = name;
+    for (let n = 2; used.has(label.toLowerCase()); n++) label = `${name} ${n}`;
+    used.add(label.toLowerCase());
+    out.push({ url: String(f.url), label, language: SUBTITLE_LANGUAGES[f.lang][1], format: 'srt' });
+  };
+  (byLanguage.get('en') || []).slice(0, 3).forEach((f) => {
+    const tag = releaseTag(f.movieReleaseName || f.subtitleFileName);
+    add(f, tag ? `English (${tag})` : 'English');
+  });
+  const others = [...byLanguage.keys()].filter((c) => c !== 'en');
+  const place = (c) => {
+    const at = SUBTITLE_ORDER.findIndex((l) => SUBTITLE_LANGUAGES[l][1] === c);
+    return at < 0 ? 99 : at;
+  };
+  others.sort((a, b) => place(a) - place(b) || (a < b ? -1 : a > b ? 1 : 0));
+  others.slice(0, 9).forEach((c) => add(byLanguage.get(c)[0], SUBTITLE_LANGUAGES[byLanguage.get(c)[0].lang][0]));
+  return out;
+}
+
+async function imdbSubtitles(requests, type, imdb, season, episode) {
+  if (!/^tt\d+$/.test(String(imdb || ''))) return [];
+  const key = type === 'movie' ? `movie/${imdb}` : `series/${imdb}:${Number(season)}:${Number(episode)}`;
+  const kept = subtitleLists.get(key);
+  if (kept && Date.now() - kept.at < 2 * 60 * 1000) return kept.tracks;
+  let list = null;
+  try {
+    const answer = await Promise.race([
+      requests.schedule(App.createRequest({ url: `${SUBTITLE_SERVICE}/subtitles/${key}.json`, method: 'GET', headers: { Accept: 'application/json' } })),
+      new Promise((resolve) => setTimeout(() => resolve(null), SUBTITLE_BUDGET_MS)),
+    ]);
+    if (answer && answer.status === 200) list = JSON.parse(String(answer.data || 'null'));
+  } catch (e) {
+    if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+    list = null;
+  }
+  const tracks = list && Array.isArray(list.subtitles) ? pickSubtitles(list.subtitles) : [];
+  if (list) {
+    subtitleLists.set(key, { at: Date.now(), tracks });
+    if (subtitleLists.size > 40) subtitleLists.delete(subtitleLists.keys().next().value);
+  }
+  return tracks;
+}
+
+function withSubtitles(entry, subtitles) {
+  if (subtitles && subtitles.length) entry.subtitles = subtitles;
+  return entry;
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
@@ -313,7 +392,7 @@ class Source {
     const many = new Set(rows.map((r) => r.season)).size > 1;
     return rows.map((r) => {
       const out = { id: r.id, chapterId: r.id, name: r.name, number: r.number };
-      if (r.time !== undefined) out.time = r.time;
+      if (r.time !== undefined && r.time > 1e11) out.time = r.time;
       ['title', 'thumbnail', 'summary', 'duration'].forEach((k) => {
         if (r[k] !== undefined) out[k] = r[k];
       });
@@ -328,12 +407,17 @@ class Source {
   async getVideos(mangaId, chapterId) {
     const { kind, tmdb } = parseId(mangaId);
     let path;
+    let season = 0;
+    let episode = 0;
     if (kind === 'movie') path = `movie/${tmdb}`;
     else {
       const ep = /^s(\d+)e(\d+)$/.exec(String(chapterId || ''));
       if (!ep) throw new Error('PressPlayZ: unknown episode id ' + chapterId);
       path = `tv/${tmdb}/${ep[1]}/${ep[2]}`;
+      season = Number(ep[1]);
+      episode = Number(ep[2]);
     }
+    const lists = this.subtitlesOf(kind, tmdb, season, episode);
     const servers = await this.playerServers();
     const active = (pattern) => servers.some((s) => s && s.active !== false && pattern.test(`${s.id} ${s.movieUrl} ${s.tvUrl}`));
     const sparkListed = active(/moviesapi\.to|vidspark\.to/i);
@@ -351,7 +435,34 @@ class Source {
     }
     if (fastListed) out.push(this.vidFast(kind, tmdb, chapterId));
     if (!out.length) throw failure || new Error('PressPlayZ has no stream for this title');
+    const found = await lists;
+    out.forEach((v) => {
+      if (!(v.subtitles && v.subtitles.length)) withSubtitles(v, found);
+    });
     return out;
+  }
+
+  async imdbOf(kind, tmdb) {
+    const key = `${kind}~${tmdb}`;
+    if (!this.imdbIds) this.imdbIds = new Map();
+    if (this.imdbIds.has(key)) return this.imdbIds.get(key);
+    let imdb = '';
+    try {
+      const answer = await Promise.race([
+        this.requests.schedule(App.createRequest({ url: `https://cno.to/api/${kind === 'movie' ? 'movie' : 'tv'}/${tmdb}`, method: 'GET', headers: { Accept: 'application/json' } })),
+        new Promise((resolve) => setTimeout(() => resolve(null), 2000)),
+      ]);
+      if (answer && answer.status === 200) imdb = String((JSON.parse(String(answer.data || '{}')) || {}).imdbId || '');
+    } catch (e) {
+      if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+    }
+    if (/^tt\d+$/.test(imdb)) this.imdbIds.set(key, imdb);
+    return /^tt\d+$/.test(imdb) ? imdb : '';
+  }
+
+  async subtitlesOf(kind, tmdb, season, episode) {
+    const imdb = await this.imdbOf(kind, tmdb);
+    return imdbSubtitles(this.requests, kind === 'movie' ? 'movie' : 'series', imdb, season, episode);
   }
 
   vidFast(kind, tmdb, chapterId) {

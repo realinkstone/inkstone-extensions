@@ -6,7 +6,8 @@ const CONFIG = {
   "pageSize": 20,
   "referer": true,
   "imageHeaders": false,
-  "genres": "none",
+  "genres": "checkbox",
+  "archiveTitle": true,
   "feeds": [
     {
       "id": "update",
@@ -212,10 +213,11 @@ class Source {
     const page = (metadata && metadata.page) || 1;
 
     let url;
-    if (query) {
+    if (query && !(tags.length > 0 && CONFIG.archiveTitle)) {
       url = `${SITE_BASE}${page > 1 ? `/page/${page}/` : '/'}?s=${encodeURIComponent(query)}`;
     } else {
       let qs = `page=${page}&order=${encodeURIComponent(feed)}`;
+      if (query) qs += `&title=${encodeURIComponent(query)}`;
       tags.forEach((t) => String(t.id).split(',').forEach((id) => (qs += `&genre[]=${encodeURIComponent(id)}`)));
       url = `${SITE_BASE}${CONFIG.archivePath}?${qs}`;
     }
@@ -314,11 +316,13 @@ class Source {
     const html = await this.requestHTML(url);
     let pages = [];
     const m = /ts_reader\.run\((\{[\s\S]*?\})\)\s*;/.exec(html);
+    let siteHasNoImages = false;
     if (m) {
       try {
         const data = JSON.parse(m[1]);
         const source = (data.sources || [])[0];
         pages = ((source && source.images) || []).map((u) => absolute(u)).filter(Boolean);
+        siteHasNoImages = pages.length === 0 && /NO IMAGE YET/i.test(String(data.noimagehtml || ''));
       } catch (e) {
         pages = [];
       }
@@ -334,6 +338,7 @@ class Source {
         pages.push(absolute(src));
       });
     }
+    if (pages.length === 0 && siteHasNoImages) throw new Error(CONFIG.name + ' has no images for this chapter yet (its own reader shows NO IMAGE YET)');
     if (pages.length === 0) throw new Error(CONFIG.name + ' returned no pages for this chapter');
     const details = { id: chapterId, mangaId, pages };
     withImageAuth(details);

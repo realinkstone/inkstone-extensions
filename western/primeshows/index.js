@@ -166,6 +166,127 @@ function describeMaster(master) {
   return { audio, subs };
 }
 
+const SUBTITLE_SERVICE = 'https://cno.to';
+const SUBTITLE_BUDGET_MS = 2500;
+const SUBTITLE_CHECK_MS = 4000;
+const SUBTITLE_ORDER = ['es', 'pt-BR', 'pt', 'fr', 'de', 'it', 'ar', 'ru', 'tr', 'id', 'ja', 'ko', 'zh-CN', 'hi', 'nl', 'pl'];
+const subtitleLists = new Map();
+
+function releaseTag(release) {
+  const m = /(WEB-?DL|WEB-?Rip|Blu-?Ray|BDRip|BRRip|HDRip|HDTV|DVDRip|AMZN|NF|DSNP|ATVP|HMAX)/i.exec(String(release || ''));
+  if (!m) return '';
+  return m[1].replace(/^web-?dl$/i, 'WEB-DL').replace(/^web-?rip$/i, 'WEBRip');
+}
+
+function pickSubtitles(files, key) {
+  const byLanguage = new Map();
+  for (const f of Array.isArray(files) ? files : []) {
+    if (!f || !f.id || !f.lang) continue;
+    if (!byLanguage.has(f.lang)) byLanguage.set(f.lang, []);
+    byLanguage.get(f.lang).push(f);
+  }
+  byLanguage.forEach((list) => list.sort((a, b) => (b.synced === true) - (a.synced === true) || (Number(b.rank) || 0) - (Number(a.rank) || 0)));
+  const out = [];
+  const used = new Set();
+  const add = (f, name) => {
+    let label = name;
+    for (let n = 2; used.has(label.toLowerCase()); n++) label = `${name} ${n}`;
+    used.add(label.toLowerCase());
+    out.push({ url: `${SUBTITLE_SERVICE}/api/subs/file/${key}/${f.id}.vtt`, label, language: f.lang, format: 'vtt' });
+  };
+  (byLanguage.get('en') || []).slice(0, 3).forEach((f) => {
+    const tag = releaseTag(f.release);
+    add(f, tag ? `English (${tag})` : 'English');
+  });
+  const others = [...byLanguage.keys()].filter((l) => l !== 'en');
+  const place = (l) => (SUBTITLE_ORDER.indexOf(l) < 0 ? 99 : SUBTITLE_ORDER.indexOf(l));
+  others.sort((a, b) => place(a) - place(b) || (a < b ? -1 : a > b ? 1 : 0));
+  others.slice(0, 7).forEach((l) => add(byLanguage.get(l)[0], String(byLanguage.get(l)[0].label || l)));
+  return out;
+}
+
+function realSubtitle(text) {
+  const body = String(text || '').replace(/^\uFEFF/, '');
+  if (body.indexOf('WEBVTT') !== 0) return false;
+  const times = body.match(/\d{1,2}:\d\d:\d\d\.\d{3}\s*-->\s*\d{1,2}:\d\d:\d\d\.\d{3}/g) || [];
+  if (times.length < 20) return false;
+  const secs = (t) => t.split(':').reduce((n, v) => n * 60 + parseFloat(v), 0);
+  for (let i = 0; i < times.length; i++) {
+    const [a, b] = times[i].split('-->');
+    if (secs(b.trim()) - secs(a.trim()) >= 600) return false;
+  }
+  const count = {};
+  let top = 0;
+  body.split(/\r?\n\r?\n/).forEach((block) => {
+    const line = block.split(/\r?\n/).filter((l) => l && l.indexOf('-->') < 0 && !/^\d+$/.test(l) && l.indexOf('WEBVTT') !== 0).join(' ').replace(/<[^>]+>/g, '').trim();
+    if (line) top = Math.max(top, (count[line] = (count[line] || 0) + 1));
+  });
+  return top <= times.length / 3;
+}
+
+async function verifiedSubtitles(requests, tracks) {
+  const checks = tracks.map((t) =>
+    requests
+      .schedule(App.createRequest({ url: t.url, method: 'GET', headers: { Accept: 'text/vtt,*/*' } }))
+      .then((r) => r.status === 200 && realSubtitle(r.data), () => false)
+  );
+  const settled = await Promise.race([Promise.all(checks), new Promise((resolve) => setTimeout(() => resolve(null), SUBTITLE_CHECK_MS))]);
+  if (!settled) return [];
+  let english = 0;
+  let others = 0;
+  return tracks.filter((t, i) => {
+    if (!settled[i]) return false;
+    if (t.language === 'en') return ++english <= 2;
+    return ++others <= 5;
+  });
+}
+
+async function tmdbSubtitles(requests, kind, tmdb, season, episode) {
+  const id = Number(tmdb);
+  if (!(id > 0)) return [];
+  const key = kind === 'movie' ? `movie/${id}` : `tv/${id}/${Number(season)}/${Number(episode)}`;
+  const kept = subtitleLists.get(key);
+  if (kept && Date.now() - kept.at < 2 * 60 * 1000) return kept.tracks;
+  let list = null;
+  try {
+    const answer = await Promise.race([
+      requests.schedule(App.createRequest({ url: `${SUBTITLE_SERVICE}/api/subs/list/${key}`, method: 'GET', headers: { Accept: 'application/json' } })),
+      new Promise((resolve) => setTimeout(() => resolve(null), SUBTITLE_BUDGET_MS)),
+    ]);
+    if (answer && answer.status === 200) list = JSON.parse(String(answer.data || 'null'));
+  } catch (e) {
+    if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+    list = null;
+  }
+  let tracks = list && Array.isArray(list.files) ? pickSubtitles(list.files, key) : [];
+  const offered = tracks.length;
+  if (tracks.length) {
+    try {
+      tracks = await verifiedSubtitles(requests, tracks);
+    } catch (e) {
+      if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+      tracks = [];
+    }
+  }
+  if (list && !list.pending && (tracks.length || !offered)) {
+    subtitleLists.set(key, { at: Date.now(), tracks });
+    if (subtitleLists.size > 40) subtitleLists.delete(subtitleLists.keys().next().value);
+  }
+  return tracks;
+}
+
+function withSubtitles(entries, tracks, skip) {
+  if (!tracks || !tracks.length) return entries;
+  entries.forEach((e) => {
+    const foreign = e && e.headers && (e.headers.Referer || e.headers.Origin || e.headers.referer || e.headers.origin);
+    if (e && e.type !== 'embed' && !foreign && !(e.subtitles && e.subtitles.length) && !(skip && skip(e))) {
+      e.subtitles = tracks.map((t) => Object.assign({}, t));
+      if (!/softsub/i.test(String(e.quality || ''))) e.quality = [e.quality, tracks.some((t) => t.language === 'en') ? (tracks.length > 1 ? `Softsub: English and ${tracks.length - 1} more` : 'Softsub: English') : `Softsub: ${tracks.length} languages`].filter(Boolean).join(', ');
+    }
+  });
+  return entries;
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
@@ -402,7 +523,7 @@ class Source {
         if (cleanText(ep.overview)) row.summary = cleanText(ep.overview);
         if (Number(ep.runtime) > 0) row.duration = Math.round(Number(ep.runtime) * 60);
         const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(air);
-        if (m) row.time = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+        if (m && Date.UTC(+m[1], +m[2] - 1, +m[3]) > 1e11) row.time = Date.UTC(+m[1], +m[2] - 1, +m[3]);
         rows.push(row);
       });
     });
@@ -449,6 +570,8 @@ class Source {
       if (!ep) throw new Error('Primeshows: unknown episode id ' + chapterId);
       query += `&season=${ep[1]}&episode=${ep[2]}`;
     }
+    const epMatch = kind === 'tv' ? /^s(\d+)e(\d+)$/.exec(String(chapterId || '')) : null;
+    const subtitleTracks = tmdbSubtitles(this.requests, kind, tmdb, epMatch ? epMatch[1] : 0, epMatch ? epMatch[2] : 0).catch(() => []);
     const names = ['orion', 'callisto', 'luna'];
     const original = this.tmdb(kind === 'movie' ? `/movie/${tmdb}` : `/tv/${tmdb}`).then(
       (d) => (d && !d.__status && d.original_language ? String(d.original_language).toLowerCase() : ''),
@@ -461,11 +584,11 @@ class Source {
           if (stream && name === 'orion') list = stream.sources.map((s) => ({ video: this.orionVideo(s), probe: this.orionProbe(s), rank: 0 }));
           else if (stream && name === 'callisto') {
             const originalName = LANGUAGE_NAMES[await original] || '';
-            list = this.callistoVideos(stream, originalName).map((c) => ({ video: c.video, probe: { url: c.video.url }, rank: c.rank }));
+            list = this.callistoVideos(stream, originalName).map((c) => ({ video: c.video, probe: { url: c.video.url, mp4: c.video.type === 'mp4' }, rank: c.rank }));
           } else if (stream) list = stream.sources.map((s) => ({ video: this.lunaVideo(s), probe: null, rank: 0 }));
           await Promise.all(
             list.map(async (e) => {
-              e.alive = e.probe ? await this.alive(e.probe.url, e.probe.headers) : true;
+              e.alive = e.probe ? await this.alive(e.probe.url, e.probe.headers, e.probe.mp4) : true;
             })
           );
           return { name, list };
@@ -494,13 +617,13 @@ class Source {
       if (kind === 'tv') throw new Error('Primeshows has no stream for this episode. A brand new episode can take a few hours to appear, so try again later.');
       throw new Error('Primeshows has no stream for this title yet');
     }
-    return videos;
+    return withSubtitles(videos, await subtitleTracks, (v) => v.server === 'Orion');
   }
 
   async resolve(query, server) {
     let response = null;
     for (let attempt = 0; attempt < 2; attempt++) {
-      response = await this.send({ url: `${BOLT}/api/resolve?${query}&only=${server}${attempt ? `&r=${attempt}` : ''}`, method: 'GET', headers: { Accept: 'application/json' } });
+      response = await this.send({ url: `${BOLT}/api/resolve?${query}&only=${server}${attempt ? `&r=${attempt}` : ''}`, method: 'GET', headers: Object.assign({ Accept: 'application/json' }, BOLT_HEADERS) });
       if (response.status !== 429 && (response.status < 502 || response.status > 504)) break;
       await pause(600);
     }
@@ -539,9 +662,11 @@ class Source {
     return subtitles.length <= 3 ? 'Softsub: ' + subtitles.map((t) => t.label).join(', ') : english ? `Softsub: English and ${subtitles.length - 1} more` : `Softsub: ${subtitles.length} languages`;
   }
 
-  async alive(url, headers) {
+  async alive(url, headers, mp4) {
     try {
-      const response = await within(PROBE_MS, this.send({ url, method: 'GET', headers: Object.assign({ Accept: '*/*' }, headers || {}) }));
+      const extra = mp4 ? { Range: 'bytes=0-1023' } : {};
+      const response = await within(PROBE_MS, this.send({ url, method: 'GET', headers: Object.assign({ Accept: '*/*' }, extra, headers || {}) }));
+      if (mp4) return (response.status === 200 || response.status === 206) && (/^video\//i.test(String((response.headers || {})['content-type'] || '')) || /ftyp/.test(String(response.data || '').slice(0, 16)));
       return response.status >= 200 && response.status < 300 && /^\s*#EXTM3U/.test(String(response.data || '').slice(0, 64));
     } catch (e) {
       if (e && e.kind === 'challenge') throw e;
@@ -612,7 +737,7 @@ class Source {
     if (cleanText(source.quality)) parts.push(cleanText(source.quality));
     const note = this.subtitleNote(subtitles);
     if (note) parts.push(note);
-    const video = { url: source.url, quality: parts.join(', '), type: 'hls', server: 'Callisto' };
+    const video = { url: source.url, quality: parts.join(', '), type: source.kind === 'mp4' || /\.mp4(\?|$)/i.test(String(source.url)) ? 'mp4' : 'hls', server: 'Callisto' };
     if (subtitles.length) video.subtitles = subtitles;
     return video;
   }

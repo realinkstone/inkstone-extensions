@@ -38,6 +38,11 @@ function pause(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+const SUBTITLE_LANGUAGES = {
+  english: 'en', hindi: 'hi', telugu: 'te', tamil: 'ta', kannada: 'kn', malayalam: 'ml', bengali: 'bn', marathi: 'mr', urdu: 'ur', japanese: 'ja', korean: 'ko',
+  spanish: 'es', portuguese: 'pt', french: 'fr', german: 'de', italian: 'it', russian: 'ru', arabic: 'ar', indonesian: 'id', thai: 'th', vietnamese: 'vi', chinese: 'zh',
+};
+
 function parseId(mangaId) {
   const m = /^(series|movies)~([a-z0-9][a-z0-9-]*)$/.exec(String(mangaId || ''));
   if (!m) throw new Error('Watch Anime World: unknown title id ' + mangaId);
@@ -261,6 +266,7 @@ class Source {
     }
     const player = this.firePlayer(html);
     if (!player) throw new Error('Watch Anime World has this title only on players of other sites, which this extension does not open');
+    const pageRequest = this.text(`${player.origin}/video/${player.hash}`, { headers: { Referer: `${SITE}/` } }).catch(() => '');
     const answer = await this.text(`${player.origin}/player/index.php?data=${player.hash}&do=getVideo`, {
       method: 'POST',
       accept: '*/*',
@@ -289,15 +295,66 @@ class Source {
     }
     const rank = (n) => (n === 'Hindi' ? 0 : n === 'Japanese' ? 9 : 5);
     audio.sort((a, b) => rank(a) - rank(b));
+    const subtitles = await this.subtitleTracks(await Promise.race([pageRequest, pause(8000).then(() => '')]), headers);
+    const names = [];
+    for (const t of subtitles) if (names.indexOf(t.label.replace(/ \d+$/, '')) < 0) names.push(t.label.replace(/ \d+$/, ''));
+    const subtitleNote = names.length ? `, Subtitles: ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''}` : '';
     return [
       {
         url: master,
-        quality: `${top ? `Auto up to ${top}p` : 'Auto'}${audio.length ? `, Multi-Audio: ${audio.join(', ')}` : ''}`,
+        quality: `${top ? `Auto up to ${top}p` : 'Auto'}${audio.length ? `, Multi-Audio: ${audio.join(', ')}` : ''}${subtitleNote}`,
         type: 'hls',
         server: 'Multi-Audio',
+        subtitles,
         headers,
       },
     ];
+  }
+
+  async subtitleTracks(html, headers) {
+    const found = /var playerjsSubtitle\s*=\s*"([^"]*)"/.exec(String(html || ''));
+    if (!found) return [];
+    const rows = [];
+    const seen = new Set();
+    for (const part of found[1].split(/,(?=\[)/)) {
+      const m = /^\[([^\]]*)\](https?:\/\/\S+)$/.exec(part.trim());
+      if (!m || seen.has(m[2])) continue;
+      seen.add(m[2]);
+      rows.push({ name: clean(m[1]) || 'Subtitles', url: m[2] });
+    }
+    const probed = await Promise.all(
+      rows.slice(0, 12).map(async (row) => {
+        try {
+          const got = await Promise.race([this.send(row.url, { accept: '*/*', headers: Object.assign({ Range: 'bytes=0-2047' }, headers) }), pause(6000).then(() => null)]);
+          if (!got || got.status < 200 || got.status >= 300) return null;
+          const range = Object.keys(got.headers || {}).find((k) => k.toLowerCase() === 'content-range');
+          const body = String(got.data || '');
+          const total = range ? Number((/\/(\d+)\s*$/.exec(String(got.headers[range])) || [])[1]) : body.length;
+          if (/^\s*<(!doctype|html)/i.test(body)) return null;
+          return { total: Number.isFinite(total) && total > 0 ? total : body.length, head: body.replace(/^\uFEFF/, '') };
+        } catch (e) {
+          if (e && (e.kind === 'blocked' || e.kind === 'challenge')) throw e;
+          return null;
+        }
+      })
+    );
+    const tracks = [];
+    const languages = new Set();
+    let english = 0;
+    rows.slice(0, 12).forEach((row, i) => {
+      const info = probed[i];
+      const isEnglish = row.name.toLowerCase() === 'english';
+      if (!info || info.total < (isEnglish ? 6000 : 12000)) return;
+      if (isEnglish ? english >= 3 : languages.has(row.name.toLowerCase())) return;
+      if (isEnglish) english++;
+      else languages.add(row.name.toLowerCase());
+      const format = /^WEBVTT/.test(info.head) ? 'vtt' : /^\[Script Info\]/i.test(info.head) ? 'ass' : 'srt';
+      const track = { url: row.url, label: isEnglish && english > 1 ? `${row.name} ${english}` : row.name, format };
+      const code = SUBTITLE_LANGUAGES[row.name.toLowerCase()];
+      if (code) track.language = code;
+      tracks.push(track);
+    });
+    return tracks;
   }
 
   async playable(master, text, headers) {

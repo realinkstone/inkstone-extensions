@@ -124,7 +124,7 @@ function cleanText(text) {
   return String(text === undefined || text === null ? '' : text).replace(/\s+/g, ' ').trim();
 }
 
-const SUGGESTIVE_TITLE = /\b(hentai|erotic\w*|porn\w*|nsfw|xxx|sex(?:y|ual)?|nude|nudity|ecchi|lewd|futanari)\b/i;
+const SUGGESTIVE_TITLE = /\b(hentai|erotic\w*|porn\w*|nsfw|xxx|sex(?:y|ual)?|nude|nudity|ecchi|lewd|futanari|uncensored)\b/i;
 
 function ageOf(show) {
   if (!show) return 0;
@@ -178,8 +178,22 @@ function card(show) {
     ageRating: ageOf(show),
   };
   const image = imageOf(show.thumbnail);
+  if (!image && !cleanText(show.rating) && !(Array.isArray(show.genres) && show.genres.length)) return null;
   if (image) out.image = image;
   return out;
+}
+
+function clockSubtitles(list) {
+  const out = [];
+  for (const t of Array.isArray(list) ? list : []) {
+    const url = cleanText(t && (t.src || t.url || t.file));
+    if (!/^https:\/\//.test(url)) continue;
+    const code = cleanText(t.lang || t.language).toLowerCase();
+    const language = /^[a-z]{2}(-[a-z0-9]+)?$/.test(code) ? code : code === 'english' ? 'en' : '';
+    const label = cleanText(t.label) || (language === 'en' ? 'English' : cleanText(t.lang || t.language) || 'Subtitles');
+    out.push(Object.assign({ url, label }, language ? { language } : {}));
+  }
+  return out.filter((t) => t.language === 'en').concat(out.filter((t) => t.language !== 'en'));
 }
 
 class Source {
@@ -444,12 +458,13 @@ class Source {
         const headers = link.headers && typeof link.headers === 'object' ? link.headers : { Referer: `${SITE}/` };
         const probe = await this.requests.schedule(App.createRequest({ url: link.link, method: 'GET', headers: Object.assign({ Range: 'bytes=0-1023' }, headers) }));
         if (probe.status < 200 || probe.status >= 300) continue;
+        const subtitles = clockSubtitles(link.subtitles);
         if (link.hls === true) {
           if (String(probe.data).replace(/^\s+/, '').indexOf('#EXTM3U') !== 0) continue;
-          out.push({ type: 'hls', url: link.link, quality: `Auto ${label}`, server: NAME, headers });
+          out.push(Object.assign({ type: 'hls', url: link.link, quality: `Auto ${label}`, server: NAME, headers }, subtitles.length ? { subtitles } : {}));
         } else {
           const res = parseInt(link.resolutionStr, 10);
-          out.push({ type: 'mp4', url: link.link, quality: `${res > 0 ? res + 'p' : 'Auto'} ${label}`, server: NAME, headers });
+          out.push(Object.assign({ type: 'mp4', url: link.link, quality: `${res > 0 ? res + 'p' : 'Auto'} ${label}`, server: NAME, headers }, subtitles.length ? { subtitles } : {}));
         }
       }
       return out;

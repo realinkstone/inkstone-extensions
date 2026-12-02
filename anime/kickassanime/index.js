@@ -1,6 +1,91 @@
 const SITE = 'https://kaa.lt';
 const PLAYER_REFERER = 'https://krussdomi.com/';
 
+const LANGUAGE_CODES = {
+  eng: 'en', jpn: 'ja', chi: 'zh', zho: 'zh', ger: 'de', deu: 'de', fre: 'fr', fra: 'fr', spa: 'es', por: 'pt', ita: 'it', rus: 'ru', ara: 'ar', kor: 'ko', tha: 'th', vie: 'vi',
+  ind: 'id', may: 'ms', msa: 'ms', pol: 'pl', tur: 'tr', hin: 'hi', dut: 'nl', nld: 'nl', swe: 'sv', cze: 'cs', ces: 'cs', gre: 'el', ell: 'el', heb: 'he', ukr: 'uk', rum: 'ro', ron: 'ro',
+  hun: 'hu', dan: 'da', fin: 'fi', nor: 'no', bul: 'bg', hrv: 'hr', ben: 'bn', tam: 'ta', tel: 'te', per: 'fa', fas: 'fa', fil: 'fil',
+};
+const LANGUAGE_NAMES = {
+  en: 'English', ja: 'Japanese', zh: 'Chinese', de: 'German', fr: 'French', es: 'Spanish', pt: 'Portuguese', it: 'Italian', ru: 'Russian', ar: 'Arabic', ko: 'Korean', th: 'Thai',
+  vi: 'Vietnamese', id: 'Indonesian', ms: 'Malay', pl: 'Polish', tr: 'Turkish', hi: 'Hindi', nl: 'Dutch', sv: 'Swedish', cs: 'Czech', el: 'Greek', he: 'Hebrew', uk: 'Ukrainian',
+  ro: 'Romanian', hu: 'Hungarian', da: 'Danish', fi: 'Finnish', no: 'Norwegian', bg: 'Bulgarian', hr: 'Croatian', bn: 'Bengali', ta: 'Tamil', te: 'Telugu', fa: 'Persian', fil: 'Filipino',
+};
+
+function subtitleTrack(raw) {
+  const given = String(raw.language || '').trim();
+  const lower = given.toLowerCase();
+  const script = /^zh[-_](hans|hant)$/.exec(lower);
+  const code = LANGUAGE_CODES[lower] || (/^[a-z]{2,3}$/.test(lower) ? lower : script ? 'zh' : '');
+  const name = String(raw.name || '').replace(/\s+/g, ' ').trim();
+  let label = name;
+  const plain = /^[A-Za-z][A-Za-z ()\-]*$/.test(name) && !/^(default|bahasa\b)/i.test(name);
+  if (!plain) label = script ? `Chinese (${script[1] === 'hans' ? 'Simplified' : 'Traditional'})` : LANGUAGE_NAMES[code] || name || given || 'Subtitles';
+  const track = { url: absolute(raw.src), label };
+  if (code) track.language = code;
+  return track;
+}
+
+function subtitleTracks(list) {
+  const seen = new Set();
+  const tracks = [];
+  for (const raw of list) {
+    if (!raw || !raw.src) continue;
+    const track = subtitleTrack(raw);
+    const key = `${track.language || ''}|${track.label}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    tracks.push(track);
+  }
+  return tracks.filter((t) => t.language === 'en').concat(tracks.filter((t) => t.language !== 'en'));
+}
+
+const TYPE_LABELS = { tv: 'TV', movie: 'Movie', ona: 'ONA', ova: 'OVA', special: 'Special' };
+const TYPE_PREFIX = 'type:';
+
+function filterLists(html) {
+  const start = html.indexOf('window.KAA=(function(');
+  if (start < 0) return null;
+  const end = html.indexOf('</script>', start);
+  const script = html.slice(start, end < 0 ? html.length : end);
+  const head = /window\.KAA=\(function\(([^)]*)\)/.exec(script);
+  const at = script.lastIndexOf('}}(');
+  const lists = /filters:\{types:\[(.*?)\],genres:\[(.*?)\],years:\[/.exec(script);
+  if (!head || at < 0 || !lists) return null;
+  const params = head[1].split(',').map((s) => s.trim());
+  const tail = script.slice(at + 3);
+  const values = [];
+  let i = 0;
+  while (i < tail.length && tail[i] !== ')') {
+    if (tail[i] === ',') {
+      i++;
+    } else if (tail[i] === '"') {
+      let j = i + 1;
+      while (j < tail.length && tail[j] !== '"') j += tail[j] === '\\' ? 2 : 1;
+      values.push(JSON.parse(tail.slice(i, j + 1)));
+      i = j + 1;
+    } else {
+      let j = i;
+      while (j < tail.length && tail[j] !== ',' && tail[j] !== ')') j++;
+      values.push(tail.slice(i, j).trim());
+      i = j;
+    }
+  }
+  const named = new Map();
+  params.forEach((name, index) => named.set(name, values[index]));
+  const resolve = (list) => {
+    const out = [];
+    const pattern = /"((?:[^"\\]|\\.)*)"|([A-Za-z_$][\w$]*)/g;
+    let match;
+    while ((match = pattern.exec(list))) {
+      const value = match[1] !== undefined ? JSON.parse('"' + match[1] + '"') : named.get(match[2]);
+      if (typeof value === 'string' && value) out.push(value);
+    }
+    return out;
+  };
+  return { types: resolve(lists[1]), genres: resolve(lists[2]) };
+}
+
 function imageOf(picture, kind) {
   if (!picture || !picture.hq) return undefined;
   const format = Array.isArray(picture.formats) && picture.formats.indexOf('webp') !== -1 ? 'webp' : 'jpg';
@@ -347,12 +432,53 @@ class Source {
     return [{ id: 'latest', name: 'Latest' }];
   }
 
+  loadFilterLists() {
+    if (!this.filterListsRead) {
+      this.filterListsRead = this.text(`${SITE}/anime`, { Accept: 'text/html' })
+        .then((html) => {
+          const lists = filterLists(html);
+          if (!lists || !lists.genres.length) throw new Error('KickAssAnime: the /anime page has no genre list');
+          return lists;
+        })
+        .catch((e) => {
+          this.filterListsRead = null;
+          throw e;
+        });
+    }
+    return this.filterListsRead;
+  }
+
+  async getSearchTags() {
+    try {
+      const lists = await this.loadFilterLists();
+      const tags = lists.genres.map((name) => ({ id: name, label: name }));
+      for (const type of lists.types) {
+        if (TYPE_LABELS[type]) tags.push({ id: TYPE_PREFIX + type, label: TYPE_LABELS[type] });
+      }
+      return tags;
+    } catch (e) {
+      console.error('KickAssAnime getSearchTags failed:', e);
+      return [];
+    }
+  }
+
   async getSearchResultsRaw(request, metadata) {
     const query = ((request && request.title) || '').trim();
     const page = (metadata && metadata.page) || 1;
+    const picked = ((request && request.includedTags) || []).map((t) => String((t && t.id) || '')).filter(Boolean);
+    const filters = {};
+    const genres = picked.filter((id) => id.indexOf(TYPE_PREFIX) !== 0);
+    if (genres.length) filters.genres = genres.filter((id, i) => genres.indexOf(id) === i);
+    const typeId = picked.find((id) => id.indexOf(TYPE_PREFIX) === 0);
+    if (typeId) {
+      const type = typeId.slice(TYPE_PREFIX.length);
+      if (!Object.prototype.hasOwnProperty.call(TYPE_LABELS, type)) return { results: [], metadata: undefined };
+      filters.type = type;
+    }
+    const encoded = Object.keys(filters).length ? App.base64Encode(JSON.stringify(filters)) : '';
     const json = query
-      ? await this.json(`${SITE}/api/fsearch`, { method: 'POST', body: JSON.stringify({ query, page }) })
-      : await this.json(`${SITE}/api/anime?page=${page}`);
+      ? await this.json(`${SITE}/api/fsearch`, { method: 'POST', body: JSON.stringify(encoded ? { query, page, filters: encoded } : { query, page }) })
+      : await this.json(`${SITE}/api/anime?page=${page}${encoded ? `&filters=${encodeURIComponent(encoded)}` : ''}`);
     const shows = Array.isArray(json && json.result) ? json.result : [];
     const last = (json && json.maxPage) || page;
     const kept = shows.filter((show) => !(show && Array.isArray(show.locales) && show.locales.length === 0));
@@ -446,9 +572,7 @@ class Source {
         const page = await this.text(absolute(server.src), { Referer: `${SITE}/` });
         const props = playerProps(page);
         if (!props || !props.manifest) continue;
-        const subtitles = (Array.isArray(props.subtitles) ? props.subtitles : [])
-          .filter((s) => s && s.src)
-          .map((s) => ({ url: absolute(s.src), label: s.name || s.language || 'Subtitles', language: s.language }));
+        const subtitles = subtitleTracks(Array.isArray(props.subtitles) ? props.subtitles : []);
         const manifest = absolute(props.manifest);
         const kind = /\.mpd(?:[?#]|$)/i.test(manifest) ? 'dash' : /\.m3u8(?:[?#]|$)/i.test(manifest) ? 'hls' : undefined;
         videos.push({

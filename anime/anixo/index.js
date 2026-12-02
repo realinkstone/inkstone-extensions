@@ -18,6 +18,27 @@ const FEEDS = [
   { id: 'seasonal', name: 'Airing This Season', sort: 'POPULARITY_DESC', status: 'RELEASING' },
 ];
 
+const SITE_GENRES = [
+  'Action', 'Adventure', 'Avant Garde', 'Boys Love', 'Comedy', 'Demons', 'Drama', 'Ecchi', 'Fantasy', 'Girls Love', 'Gourmet', 'Harem', 'Horror', 'Isekai', 'Iyashikei',
+  'Josei', 'Kids', 'Magic', 'Mahou Shoujo', 'Martial Arts', 'Mecha', 'Military', 'Music', 'Mystery', 'Parody', 'Psychological', 'Reverse Harem', 'Romance', 'School',
+  'Sci-Fi', 'Seinen', 'Shoujo', 'Shounen', 'Slice of Life', 'Space', 'Sports', 'Super Power', 'Supernatural', 'Suspense', 'Thriller', 'Vampire',
+];
+
+const ANILIST_GENRES = [
+  'Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'Horror', 'Mahou Shoujo', 'Mecha', 'Music', 'Mystery', 'Psychological', 'Romance', 'Sci-Fi', 'Slice of Life',
+  'Sports', 'Supernatural', 'Thriller',
+];
+
+const GENRE_ALIASES = {
+  'Boys Love': "Boys' Love",
+  'Girls Love': 'Yuri',
+  Gourmet: 'Food',
+  Harem: 'Female Harem',
+  'Reverse Harem': 'Male Harem',
+  'Avant Garde': 'Psychological',
+  Suspense: 'Mystery',
+};
+
 const LANG_CODES = {
   english: 'en', arabic: 'ar', french: 'fr', german: 'de', italian: 'it', portuguese: 'pt', spanish: 'es', russian: 'ru', japanese: 'ja',
   chinese: 'zh', korean: 'ko', indonesian: 'id', malay: 'ms', thai: 'th', vietnamese: 'vi', turkish: 'tr', hindi: 'hi', polish: 'pl',
@@ -100,6 +121,17 @@ function langCodeOf(label) {
   return LANG_CODES[first] || undefined;
 }
 
+function tidyLabel(raw) {
+  let text = String(raw || '').replace(/\s+/g, ' ').trim();
+  const m = /^(.*?)\s*\(-\s*(.*)\)$/.exec(text);
+  if (m && m[1]) {
+    const inner = /\(([^()]*)\)/.exec(m[2]);
+    const note = (inner ? inner[1] : m[2]).trim();
+    text = note ? `${m[1]} (${note})` : m[1];
+  }
+  return text || 'Subtitles';
+}
+
 function resolveUrl(rel, base) {
   if (/^https?:\/\//i.test(rel)) return rel;
   const origin = (/^https?:\/\/[^/]+/i.exec(base) || [''])[0];
@@ -126,9 +158,26 @@ class Source {
     return FEEDS.map((f) => ({ id: f.id, name: f.name }));
   }
 
+  async getSearchTags() {
+    return SITE_GENRES.map((name) => ({ id: name, label: name }));
+  }
+
   async getSearchResults(request, metadata) {
     const query = String((request && request.title) || '').trim();
     const page = (metadata && metadata.page) || 1;
+    const picked = ((request && request.includedTags) || []).map((tag) => tag && tag.id).filter(Boolean);
+    if (picked.length) {
+      if (picked.some((id) => SITE_GENRES.indexOf(id) === -1)) return { results: [] };
+      const genres = [];
+      const tags = [];
+      picked.forEach((id) => {
+        const name = GENRE_ALIASES[id] || id;
+        const list = ANILIST_GENRES.indexOf(name) !== -1 ? genres : tags;
+        if (list.indexOf(name) === -1) list.push(name);
+      });
+      const known = FEEDS.find((f) => f.id === (request && request.feed));
+      return this.search(query, page, { genres, tags, sort: known ? known.sort : 'POPULARITY_DESC', status: known ? known.status : undefined });
+    }
     if (query) return this.search(query, page);
     const feed = FEEDS.find((f) => f.id === (request && request.feed)) || FEEDS[0];
     return this.browse(feed, page);
@@ -165,11 +214,20 @@ class Source {
     return { media: pageData.media || [], more: !!(pageData.pageInfo && pageData.pageInfo.hasNextPage) };
   }
 
-  async search(query, page) {
-    const q = `query($page:Int,$search:String){Page(page:$page,perPage:20){pageInfo{hasNextPage}media(type:ANIME,search:$search,isAdult:false,sort:SEARCH_MATCH){id title{romaji english} coverImage{medium large} format status episodes genres isAdult}}}`;
+  async search(query, page, filter) {
+    const q = filter
+      ? `query($page:Int,$search:String,$genres:[String],$tags:[String],$sort:[MediaSort],$status:MediaStatus){Page(page:$page,perPage:20){pageInfo{hasNextPage}media(type:ANIME,search:$search,genre_in:$genres,tag_in:$tags,status:$status,isAdult:false,sort:$sort){id title{romaji english} coverImage{medium large} format status episodes genres isAdult}}}`
+      : `query($page:Int,$search:String){Page(page:$page,perPage:20){pageInfo{hasNextPage}media(type:ANIME,search:$search,isAdult:false,sort:SEARCH_MATCH){id title{romaji english} coverImage{medium large} format status episodes genres isAdult}}}`;
     let current = page;
     for (let attempt = 0; attempt < 3; attempt++) {
-      const json = await this.graphql(q, { page: current, search: query });
+      const variables = { page: current, search: query || undefined };
+      if (filter) {
+        variables.genres = filter.genres.length ? filter.genres : undefined;
+        variables.tags = filter.tags.length ? filter.tags : undefined;
+        variables.sort = [query ? 'SEARCH_MATCH' : filter.sort];
+        variables.status = filter.status;
+      }
+      const json = await this.graphql(q, variables);
       const pageData = (json.data && json.data.Page) || {};
       let media = pageData.media || [];
       if (media.length) {
@@ -402,7 +460,7 @@ class Source {
     claimed[key] = true;
     if ((await this.verify(src.file)) === false) return false;
     const entry = { url: src.file, quality: ask.track === 'dub' ? 'Auto Dub' : 'Auto Sub', server: name };
-    const subs = this.subtitlesOf(data);
+    const subs = await this.liveSubtitles(this.subtitlesOf(data));
     if (subs.length) entry.subtitles = subs;
     const intro = this.range(data.intro);
     if (intro) entry.intro = intro;
@@ -432,7 +490,7 @@ class Source {
     for (let i = 0; i < list.length && out.length < MAX_SUBTITLES; i++) {
       const t = list[i];
       if (!t || !t.file || (t.kind && String(t.kind).toLowerCase() !== 'captions')) continue;
-      const label = String(t.label || 'Subtitles');
+      const label = tidyLabel(t.label);
       const sub = { url: t.file, label };
       const code = langCodeOf(label);
       if (code) sub.language = code;
@@ -440,6 +498,22 @@ class Source {
     }
     out.sort((a, b) => (a.language === 'en' ? 0 : 1) - (b.language === 'en' ? 0 : 1));
     return out;
+  }
+
+  async liveSubtitles(list) {
+    if (!list.length) return list;
+    const isVtt = async (track) => {
+      try {
+        const res = await this.raw(track.url, { Accept: 'text/vtt,*/*' });
+        return res.status === 200 && /^\uFEFF?\s*WEBVTT/.test(String(res.data));
+      } catch (e) {
+        if (e && (e.kind === 'blocked' || e.kind === 'challenge' || /allowed hosts/i.test(String(e.message)))) throw e;
+        return false;
+      }
+    };
+    if (!(await isVtt(list[0]))) return [];
+    const rest = await Promise.all(list.slice(1).map(isVtt));
+    return [list[0]].concat(list.slice(1).filter((t, i) => rest[i]));
   }
 
   async verify(masterUrl) {

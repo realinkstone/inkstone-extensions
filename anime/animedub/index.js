@@ -16,6 +16,11 @@ const GENRES = [
   ['Animation', 21], ['Sci-Fi & Fantasy', 22], ['Action & Adventure', 23], ['Horror', 25],
 ];
 
+const SUBTITLE_LANGUAGES = {
+  english: 'en', hindi: 'hi', telugu: 'te', tamil: 'ta', kannada: 'kn', malayalam: 'ml', bengali: 'bn', marathi: 'mr', urdu: 'ur', japanese: 'ja', korean: 'ko',
+  spanish: 'es', portuguese: 'pt', french: 'fr', german: 'de', italian: 'it', russian: 'ru', arabic: 'ar', indonesian: 'id', thai: 'th', vietnamese: 'vi', chinese: 'zh',
+};
+
 function clean(text) {
   return String(text || '').replace(/\s+/g, ' ').trim();
 }
@@ -362,6 +367,8 @@ class Source {
       }
     }
     if (!player) throw new Error('AnimeDUB has this episode only on ' + servers.map((s) => clean(s && s.name)).filter(Boolean).join(' and ') + ', players this extension does not open');
+    const pageRequest = this.playerPage(player, `${SITE}/series/${id}/x/${episode}`);
+    pageRequest.catch(() => {});
     const response = await this.send(`${PLAYER}/player/index.php?data=${player}&do=getVideo`, {
       method: 'POST',
       accept: '*/*',
@@ -391,14 +398,72 @@ class Source {
     const rank = (n) => (n === 'English' ? 0 : n === 'Japanese' ? 1 : 2);
     audio.sort((a, b) => rank(a) - rank(b));
     const shown = audio.slice(0, 3).join(', ') + (audio.length > 3 ? ` +${audio.length - 3}` : '');
-    return [
-      {
-        url: master,
-        quality: `${top ? `Auto up to ${top}p` : 'Auto'} Dub${audio.length ? ` (${shown})` : ''}`,
-        type: 'hls',
-        server: 'Multi',
-      },
-    ];
+    const subtitles = await this.subtitleTracks(await Promise.race([pageRequest, pause(8000).then(() => '')]));
+    const names = [];
+    for (const s of subtitles) if (names.indexOf(s.label.replace(/ \d+$/, '')) < 0) names.push(s.label.replace(/ \d+$/, ''));
+    const subtitleNote = names.length ? `, Subtitles: ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''}` : '';
+    const entry = {
+      url: master,
+      quality: `${top ? `Auto up to ${top}p` : 'Auto'} Dub${audio.length ? ` (${shown})` : ''}${subtitleNote}`,
+      type: 'hls',
+      server: 'Multi',
+    };
+    if (subtitles.length) entry.subtitles = subtitles;
+    return [entry];
+  }
+
+  async playerPage(player, referer) {
+    try {
+      const response = await this.send(`${PLAYER}/video/${player}`, { accept: 'text/html', headers: { Referer: referer } });
+      return response && response.status === 200 ? String(response.data || '') : '';
+    } catch (e) {
+      if (e && (e.kind === 'blocked' || e.kind === 'challenge')) throw e;
+      return '';
+    }
+  }
+
+  async subtitleTracks(html) {
+    const found = /var playerjsSubtitle = "([^"]*)"/.exec(String(html || ''));
+    if (!found) return [];
+    const rows = [];
+    const seen = new Set();
+    for (const part of found[1].split(/,(?=\[)/)) {
+      const m = /^\[([^\]]*)\](https?:\/\/\S+)$/.exec(part.trim());
+      if (!m || seen.has(m[2])) continue;
+      seen.add(m[2]);
+      rows.push({ name: clean(m[1]) || 'Subtitles', url: m[2] });
+    }
+    const probed = await Promise.all(
+      rows.slice(0, 12).map(async (row) => {
+        try {
+          const got = await Promise.race([this.send(row.url, { accept: '*/*', headers: { Range: 'bytes=0-2047' } }), pause(6000).then(() => null)]);
+          if (!got || got.status < 200 || got.status >= 300) return null;
+          const range = Object.keys(got.headers || {}).find((k) => k.toLowerCase() === 'content-range');
+          const total = range ? Number((/\/(\d+)\s*$/.exec(String(got.headers[range])) || [])[1]) : String(got.data || '').length;
+          return { total: Number.isFinite(total) && total > 0 ? total : String(got.data || '').length, head: String(got.data || '').replace(/^\uFEFF/, '') };
+        } catch (e) {
+          if (e && (e.kind === 'blocked' || e.kind === 'challenge')) throw e;
+          return null;
+        }
+      })
+    );
+    const tracks = [];
+    const languages = new Set();
+    let english = 0;
+    rows.slice(0, 12).forEach((row, i) => {
+      const info = probed[i];
+      const isEnglish = row.name.toLowerCase() === 'english';
+      if (!info || info.total < (isEnglish ? 6000 : 12000)) return;
+      if (isEnglish ? english >= 3 : languages.has(row.name.toLowerCase())) return;
+      if (isEnglish) english++;
+      else languages.add(row.name.toLowerCase());
+      const format = /^WEBVTT/.test(info.head) ? 'vtt' : /^\[Script Info\]/i.test(info.head) ? 'ass' : 'srt';
+      const track = { url: row.url, label: isEnglish && english > 1 ? `${row.name} ${english}` : row.name, format };
+      const code = SUBTITLE_LANGUAGES[row.name.toLowerCase()];
+      if (code) track.language = code;
+      tracks.push(track);
+    });
+    return tracks;
   }
 
   async getChapterDetails(mangaId, chapterId) {

@@ -24,13 +24,29 @@ class Source {
   }
 
   async getSearchTags() {
-    return [];
+    if (genreCache) return genreCache;
+    try {
+      const html = await this.requestText(`${SITE_BASE}/series`);
+      const tags = parseGenreTags(html);
+      if (tags.length) genreCache = tags;
+      return tags;
+    } catch (e) {
+      console.error('MangaBuddy getSearchTags failed:', e);
+      return [];
+    }
   }
 
   async getSearchResults(request, metadata) {
     const query = (request && request.title) || '';
     const feed = (request && request.feed) || 'latest';
     const page = (metadata && metadata.page) || 1;
+    const tagIds = ((request && request.includedTags) || [])
+      .map((t) => (t && t.id) || '')
+      .filter(Boolean);
+
+    if (tagIds.length) {
+      return this.searchByGenres(tagIds, feed, metadata);
+    }
 
     const params = { page };
     let url;
@@ -68,6 +84,34 @@ class Source {
       console.error('MangaBuddy getSearchResults failed:', e);
       throw e;
     }
+  }
+
+  async searchByGenres(tagIds, feed, metadata) {
+    const params = { genres: tagIds.join(',') };
+    switch (feed) {
+      case 'ongoing':
+        params.status = 'ongoing';
+        break;
+      case 'completed':
+        params.status = 'completed';
+        break;
+      case 'manhwa':
+      case 'manga':
+      case 'manhua':
+        params.type = feed;
+        break;
+      default:
+        break;
+    }
+    const cursor = metadata && typeof metadata.cursor === 'string' ? metadata.cursor : '';
+    if (cursor) params.cursor = cursor;
+
+    const html = await this.requestText(`${SITE_BASE}/series?${qs(params)}`);
+    const { results, nextCursor } = parseGenreCards(html);
+    return {
+      results,
+      metadata: results.length > 0 && nextCursor ? { cursor: nextCursor } : undefined,
+    };
   }
 
   async getMangaDetails(mangaId) {
@@ -175,6 +219,59 @@ class Source {
     }
     return response.data;
   }
+}
+
+let genreCache = null;
+
+function parseGenreTags(html) {
+  if (!html) return [];
+  const $ = cheerio.load(html);
+  const tags = [];
+  const seen = {};
+  $('#genres-menu .genre-item-row').each((_, el) => {
+    const row = $(el);
+    const id = (row.find('input.genre-item-checkbox').attr('value') || row.attr('data-slug') || '').trim();
+    const label = row.find('span').first().text().replace(/\s+/g, ' ').trim();
+    if (!id || !label || seen[id]) return;
+    seen[id] = true;
+    tags.push({ id, label });
+  });
+  return tags;
+}
+
+function parseGenreCards(html) {
+  if (!html) return { results: [], nextCursor: '' };
+  const $ = cheerio.load(html);
+  const results = [];
+  $('#comics-container .comic-item').each((_, el) => {
+    const card = $(el);
+    const slug = (card.attr('data-comic-slug') || '').trim();
+    if (!slug) return;
+    const title = card.find('h1').first().text().replace(/\s+/g, ' ').trim();
+    const img = card.find('img.series-card-img').first();
+    const image = (img.attr('data-src') || img.attr('src') || '').trim();
+    const score = parseFloat(card.find('.numscore').first().text());
+    const status = card.find('p.font-normal').first().text().trim();
+    results.push({
+      mangaId: slug,
+      title: title || slug,
+      image: image || undefined,
+      medium: 'comics',
+      rating: score > 0 ? score : undefined,
+      completed: isCompletedStatus(status),
+      webURL: `${SITE_BASE}/series/${slug}`,
+    });
+  });
+
+  let nextCursor = '';
+  $('a[href*="cursor="]').each((_, a) => {
+    if (nextCursor) return;
+    const link = $(a);
+    if (!/next/i.test(link.text())) return;
+    const m = (link.attr('href') || '').match(/[?&]cursor=([^&]+)/);
+    if (m) nextCursor = decodeURIComponent(m[1]);
+  });
+  return { results, nextCursor };
 }
 
 function hasMorePages(json, requestedPage, resultCount) {

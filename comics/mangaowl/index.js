@@ -112,16 +112,15 @@ function parseMangaList($) {
   $('.page-item-detail.manga').each((_, el) => {
     const card = $(el);
     const thumbLink = card.find('.item-thumb a').first();
-    const href = thumbLink.attr('href') || '';
+    const titleLink = card.find('.post-title a').first();
+    const href = thumbLink.attr('href') || titleLink.attr('href') || '';
     const slugMatch = href.match(/\/read-1\/([^/]+)\/?/);
     if (!slugMatch) return;
     const mangaId = slugMatch[1];
 
-    const titleLink = card.find('.post-title a').first();
     const title = cleanText(titleLink.text()) || cleanText(thumbLink.attr('title')) || mangaId;
 
     const image = (thumbLink.find('img').first().attr('src') || '').trim();
-    if (!image) return;
 
     results.push({
       mangaId,
@@ -141,16 +140,15 @@ function parseSearchList($) {
   $('.c-tabs-item__content').each((_, el) => {
     const card = $(el);
     const thumbLink = card.find('.tab-thumb a').first();
-    const href = thumbLink.attr('href') || '';
+    const titleLink = card.find('.post-title a').first();
+    const href = thumbLink.attr('href') || titleLink.attr('href') || '';
     const slugMatch = href.match(/\/read-1\/([^/]+)\/?/);
     if (!slugMatch) return;
     const mangaId = slugMatch[1];
 
-    const titleLink = card.find('.post-title a').first();
     const title = cleanText(titleLink.text()) || mangaId;
 
     const image = (thumbLink.find('img').first().attr('src') || '').trim();
-    if (!image) return;
 
     results.push({
       mangaId,

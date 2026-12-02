@@ -143,6 +143,22 @@ function originOf(url) {
   return match ? match[1] : SITE;
 }
 
+const VOE_SUBTITLE_LANGUAGES = ['de', 'en', 'tr', 'fr', 'es', 'it'];
+
+function voeSubtitles(captions, origin) {
+  const found = new Map();
+  for (const c of Array.isArray(captions) ? captions : []) {
+    const file = String((c && c.file) || '').trim();
+    const code = (/_([a-z]{2,3})\.(?:srt|vtt)(?:[?#].*)?$/i.exec(file) || [])[1];
+    if (!file || !code || !VOE_SUBTITLE_LANGUAGES.includes(code.toLowerCase()) || found.has(code.toLowerCase())) continue;
+    const label = String((c && c.label) || '').split(/,| \(/)[0].trim();
+    if (!label) continue;
+    const url = /^https?:\/\//i.test(file) ? file : origin + (file.charAt(0) === '/' ? '' : '/') + file;
+    found.set(code.toLowerCase(), { url, label, language: code.toLowerCase() });
+  }
+  return VOE_SUBTITLE_LANGUAGES.filter((code) => found.has(code)).map((code) => found.get(code));
+}
+
 function slugFromSerieHref(href) {
   const match = /\/serie\/([^/?#]+)/i.exec(String(href || '').trim());
   return match ? decodeURIComponent(match[1]) : '';
@@ -638,11 +654,13 @@ class Source {
     const $ = cheerio.load(embedHtml);
     const jsonScript = $('script[type="application/json"]').first().text().trim();
     let streamUrl = '';
+    let captions = [];
     if (jsonScript) {
       const parsed = JSON.parse(jsonScript);
       if (Array.isArray(parsed) && parsed[0]) {
         const decoded = decodeVoePayload(parsed[0]);
         streamUrl = decoded && decoded.source ? String(decoded.source) : '';
+        captions = decoded && Array.isArray(decoded.captions) ? decoded.captions : [];
       }
     }
     if (!streamUrl) {
@@ -654,15 +672,44 @@ class Source {
     }
     if (!streamUrl || !/^https?:\/\//i.test(streamUrl)) return null;
 
-    return {
+    const subtitles = await this.checkSubtitles(voeSubtitles(captions, playerOrigin), { Referer: `${playerOrigin}/`, 'User-Agent': UA });
+    const names = subtitles.map((t) => t.label);
+    const subtitleNote = names.length ? `, Subtitles: ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''}` : '';
+    const video = {
       url: streamUrl,
-      quality: qualityLabelOf(btn.langId, btn.langLabel),
+      quality: qualityLabelOf(btn.langId, btn.langLabel) + subtitleNote,
       server: 'VOE',
       headers: {
         Referer: `${playerOrigin}/`,
         'User-Agent': UA,
       },
     };
+    if (subtitles.length) video.subtitles = subtitles;
+    return video;
+  }
+
+  async checkSubtitles(candidates, headers) {
+    if (!candidates.length) return [];
+    const checked = await Promise.all(
+      candidates.map(async (track) => {
+        try {
+          const got = await Promise.race([
+            this.requests.schedule(App.createRequest({ url: track.url, method: 'GET', headers: Object.assign({ Range: 'bytes=0-2047' }, headers) })),
+            new Promise((resolve) => setTimeout(() => resolve(null), 6000)),
+          ]);
+          if (!got || got.status < 200 || got.status >= 300) return null;
+          const head = String(got.data || '').replace(/^\uFEFF/, '');
+          const rangeKey = Object.keys(got.headers || {}).find((k) => k.toLowerCase() === 'content-range');
+          const total = rangeKey ? Number((/\/(\d+)\s*$/.exec(String(got.headers[rangeKey])) || [])[1]) : head.length;
+          if (!(total >= 3000)) return null;
+          const format = /^WEBVTT/.test(head) ? 'vtt' : /^\[Script Info\]/i.test(head) ? 'ass' : /^\s*\d+\s*\r?\n\s*\d+:\d\d/.test(head) ? 'srt' : '';
+          return format ? Object.assign({}, track, { format }) : track;
+        } catch (e) {
+          return null;
+        }
+      })
+    );
+    return checked.filter(Boolean);
   }
 
   async fetchSeriesPage(mangaId) {

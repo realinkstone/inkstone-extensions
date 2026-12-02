@@ -66,8 +66,8 @@ function parseBgeCards($) {
     const title = cleanText(card.find('.kan h3').first().text());
     if (!title) return;
 
-    const image = (link.find('img').first().attr('src') || '').trim();
-    if (!image) return;
+    let image = (link.find('img').first().attr('src') || '').trim();
+    if (!/^https?:\/\//.test(image)) image = '';
 
     results.push({
       mangaId,
@@ -177,7 +177,8 @@ class Source {
     const titleCell = findTableValue($, 'Judul');
     const title = (titleCell ? cleanText(titleCell.text()) : '') || mangaId;
 
-    const image = ($('.ims img').first().attr('src') || '').trim();
+    let image = ($('.ims img').first().attr('src') || '').trim();
+    if (!/^https?:\/\//.test(image)) image = '';
 
     const authorCell = findTableValue($, 'Author');
     const author = authorCell ? cleanText(authorCell.text()) : undefined;
@@ -254,9 +255,10 @@ class Source {
 
     const pages = [];
     $('#Baca_Komik img.ww').each((_, img) => {
-      const src = ($(img).attr('src') || '').trim();
+      const src = ($(img).attr('data-src') || $(img).attr('data-lazy-src') || $(img).attr('src') || '').trim();
       if (/^https?:\/\//.test(src)) pages.push(src);
     });
+    if (pages.length === 0) throw new Error('Komiku: no pages found in this chapter');
 
     return { id: chapterId, mangaId, pages };
   }

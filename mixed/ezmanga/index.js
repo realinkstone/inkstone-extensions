@@ -222,6 +222,7 @@ class Source {
     if (query && query.length < 2) return { results: [], metadata: undefined };
 
     const ratedLookup = this._ratedSlugs();
+    if (query && wantedMedium === 'novel') return this._searchNovels(query, ratedLookup);
     const pagesToRead = query && wantedMedium ? MAX_FILTER_PAGES : 1;
     const results = [];
     let current = page;
@@ -239,6 +240,25 @@ class Source {
       current = next;
     }
     return { results, metadata: next ? { page: next } : undefined };
+  }
+
+  async _searchNovels(query, ratedLookup) {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const results = [];
+    const rated = await ratedLookup;
+    for (let p = 1; p <= 5; p += 1) {
+      const json = await this._get(`${API_V1}/series?page=${p}&perPage=100&sort=latest&type=NOVEL`);
+      const list = Array.isArray(json && json.data) ? json.data : [];
+      list
+        .filter((s) => s && s.slug && !s.redirectUrl && mediumOf(s) === 'novel')
+        .filter((s) => {
+          const text = `${s.title || ''} ${s.alternativeTitles || ''}`.toLowerCase();
+          return words.every((w) => text.indexOf(w) !== -1);
+        })
+        .forEach((s) => results.push(this._toPartial(s, rated)));
+      if (!json || !json.next) break;
+    }
+    return { results, metadata: undefined };
   }
 
   async getMangaDetails(mangaId) {

@@ -2,6 +2,8 @@ const SITE_BASE = 'https://raventard.xyz';
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
+const TYPE_PAGE_SIZE = 30;
+
 const FEEDS = [
   { id: 'latest', name: 'Latest Updates' },
   { id: 'comics', name: 'All Series' },
@@ -76,38 +78,82 @@ class Source {
     return FEEDS.map((f) => ({ id: f.id, name: f.name }));
   }
 
+  async projects() {
+    if (this.projectList && Date.now() - this.projectListAt < 600000) return this.projectList;
+    const html = await this.requestHTML(`${SITE_BASE}/comics`);
+    const m = /proyectos\s*=\s*(\[[\s\S]+?\])\s*;/.exec(html);
+    if (!m) return [];
+    let list = [];
+    try { list = JSON.parse(m[1]); } catch (e) { return []; }
+    this.projectList = Array.isArray(list) ? list : [];
+    this.projectListAt = Date.now();
+    return this.projectList;
+  }
+
+  async getSearchTags() {
+    const found = new Map();
+    (await this.projects()).forEach((it) => {
+      const o = it && it.origin;
+      const name = cleanText(o && o.nombre);
+      if (o && o.id !== undefined && name && !found.has(String(o.id))) found.set(String(o.id), name);
+    });
+    return Array.from(found.entries())
+      .sort((a, b) => Number(a[0]) - Number(b[0]))
+      .map((e) => ({ id: e[0], label: e[1] }));
+  }
+
+  projectCard(it, q) {
+    const title = cleanText(it && (it.title || it.nombre || it.name));
+    if (!title || (q && !title.toLowerCase().includes(q))) return null;
+    const slug = it.slug || it.url || '';
+    const mangaId = slug.indexOf('/') === 0 ? slug : `/sr2/${slug}`;
+    const img = absolute(it.portada || it.cover || it.imagen || it.image || it.thumbnail || '');
+    if (!mangaId || !img) return null;
+    return {
+      mangaId,
+      title,
+      image: img,
+      referer: SITE_BASE + '/',
+      webURL: absolute(mangaId),
+      medium: 'comics',
+    };
+  }
+
   async getSearchResults(request, metadata) {
     if (request && request.medium && request.medium !== 'comics') return { results: [] };
     const query = cleanText(request && request.title);
     const feed = FEEDS.find((f) => f.id === (request && request.feed)) || FEEDS[0];
     const page = (metadata && metadata.page) || 1;
+    const tagIds = ((request && request.includedTags) || []).map((t) => t && t.id).filter(Boolean).map(String);
+
+    if (tagIds.length) {
+      const wanted = (await this.getSearchTags()).filter((t) => tagIds.indexOf(t.id) !== -1).map((t) => t.id);
+      if (!wanted.length) return { results: [], metadata: undefined };
+      const q = query.toLowerCase();
+      const all = [];
+      const seen = new Set();
+      (await this.projects()).forEach((it) => {
+        if (!it || !it.origin || wanted.indexOf(String(it.origin.id)) === -1) return;
+        const card = this.projectCard(it, q);
+        if (!card || seen.has(card.mangaId)) return;
+        seen.add(card.mangaId);
+        all.push(card);
+      });
+      const start = (page - 1) * TYPE_PAGE_SIZE;
+      const results = all.slice(start, start + TYPE_PAGE_SIZE);
+      return { results, metadata: start + TYPE_PAGE_SIZE < all.length ? { page: page + 1 } : undefined };
+    }
 
     if (query) {
       if (page > 1) return { results: [], metadata: undefined };
-      const html = await this.requestHTML(`${SITE_BASE}/comics`);
-      const m = /proyectos\s*=\s*(\[[\s\S]+?\])\s*;/.exec(html);
-      if (!m) return { results: [] };
-      let list = [];
-      try { list = JSON.parse(m[1]); } catch (e) { return { results: [] }; }
       const q = query.toLowerCase();
       const results = [];
       const seen = new Set();
-      list.forEach((it) => {
-        const title = cleanText(it && (it.title || it.nombre || it.name));
-        if (!title || !title.toLowerCase().includes(q)) return;
-        const slug = it.slug || it.url || '';
-        const mangaId = slug.indexOf('/') === 0 ? slug : `/sr2/${slug}`;
-        const img = absolute(it.portada || it.cover || it.imagen || it.image || it.thumbnail || '');
-        if (!mangaId || !img || seen.has(mangaId)) return;
-        seen.add(mangaId);
-        results.push({
-          mangaId,
-          title,
-          image: img,
-          referer: SITE_BASE + '/',
-          webURL: absolute(mangaId),
-          medium: 'comics',
-        });
+      (await this.projects()).forEach((it) => {
+        const card = this.projectCard(it, q);
+        if (!card || seen.has(card.mangaId)) return;
+        seen.add(card.mangaId);
+        results.push(card);
       });
       return { results, metadata: undefined };
     }

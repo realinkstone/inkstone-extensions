@@ -78,7 +78,7 @@ function stripTrailingCreditImage(pages) {
   return pages;
 }
 
-function parseCards($) {
+function parseCards($, ratingHint) {
   const results = [];
   const seen = new Set();
 
@@ -87,9 +87,8 @@ function parseCards($) {
     const mangaId = mangaIdFromHref($el.attr('href'));
     if (!mangaId || seen.has(mangaId)) return;
 
-    const h3 = $el.find('h3').first();
-    if (h3.length === 0) return;
-    const title = cleanText(h3.text());
+    const box = $el.parent();
+    const title = cleanText($el.attr('title') || $el.find('img').first().attr('alt') || box.attr('title') || '');
     if (!title) return;
 
     const image = ($el.find('img').first().attr('src') || '').trim();
@@ -105,19 +104,19 @@ function parseCards($) {
       medium: 'comics',
     };
 
-    if ($el.text().indexOf('18+ Adult') !== -1) manga.ageRating = 18;
+    if (ratingHint) manga.ageRating = ratingHint;
 
-    const typeText = cleanText(
-      $el.find('span.font-medium.tracking-wide.leading-none').first().text()
-    );
-    if (typeText) manga.tags = [typeText];
-
-    $el.find('span').each((__, span) => {
-      const chapMatch = cleanText($(span).text()).match(/^Ch\.?\s*(\d+(?:\.\d+)?)$/);
-      if (!chapMatch) return;
-      manga.chapters = parseFloat(chapMatch[1]);
-      return false;
+    const info = box.find('a[href^="/title/"]').filter((__, a2) => $(a2).attr('href') !== $el.attr('href')).first();
+    let typeText = '';
+    info.find('div').each((__, d) => {
+      if ($(d).children().length > 0) return;
+      const t = cleanText($(d).text());
+      if (!t) return;
+      const chapMatch = t.match(/^Ch(?:ap(?:ter)?)?\.?\s*(\d+(?:\.\d+)?)$/i);
+      if (chapMatch && manga.chapters === undefined) manga.chapters = parseFloat(chapMatch[1]);
+      else if (/^(Manga|Manhwa|Manhua|Webtoon|Comic|Novel|OEL|Doujinshi)$/i.test(t) && !typeText) typeText = t;
     });
+    if (typeText) manga.tags = [typeText];
 
     results.push(manga);
   });
@@ -141,15 +140,15 @@ class Source {
       const $ = cheerio.load(html);
       const seen = new Set();
       const tags = [];
-      $('a[href^="/browse?genre="]').each((_, el) => {
-        const href = $(el).attr('href') || '';
-        const m = href.match(/genre=([^&]+)/);
-        if (!m) return;
-        const id = decodeURIComponent(m[1]);
-        if (seen.has(id)) return;
-        seen.add(id);
-        const label = cleanText($(el).text()) || id;
-        tags.push({ id, label });
+      $('select').each((_, sel) => {
+        const options = $(sel).find('option');
+        if (cleanText(options.first().text()) !== 'All Genres') return;
+        options.each((__, o) => {
+          const id = cleanText($(o).attr('value'));
+          if (!id || seen.has(id)) return;
+          seen.add(id);
+          tags.push({ id, label: cleanText($(o).text()) || id });
+        });
       });
       return tags;
     } catch (e) {
@@ -179,7 +178,9 @@ class Source {
     const url = `${SITE_BASE}/browse?${qs(params)}`;
     const html = await this.requestHTML(url);
     const $ = cheerio.load(html);
-    const results = parseCards($);
+    const wanted = includedTags.map((t) => String((t && t.id) || '').toLowerCase());
+    const hint = wanted.indexOf('adult') !== -1 ? 18 : wanted.indexOf('mature') !== -1 ? 16 : undefined;
+    const results = parseCards($, hint);
 
     return { results, metadata: results.length > 0 ? { page: page + 1 } : undefined };
   }
@@ -193,18 +194,26 @@ class Source {
     const image = ($('meta[property="og:image"]').attr('content') || '').trim();
 
     const desc = this.extractDescription($);
-    const author = this.fieldValue($, 'Author');
-    const status = mapStatus(this.fieldValue($, 'Status'));
+    const series = this.readSeries($);
+    const author = (series.author || [])
+      .map((a) => cleanText(a && a.name))
+      .filter(Boolean)
+      .join(', ') || this.fieldValue($, 'Author');
+    const status = mapStatus(series.creativeWorkStatus || this.fieldValue($, 'Status'));
 
     const tags = [];
     const seenTags = new Set();
-    $('a[href^="/browse?genre="][title^="Filter by "]').each((_, el) => {
-      const t = cleanText($(el).text());
+    const addTag = (value) => {
+      const t = cleanText(value);
       if (t && !seenTags.has(t)) {
         seenTags.add(t);
         tags.push(t);
       }
-    });
+    };
+    (Array.isArray(series.genre) ? series.genre : []).forEach(addTag);
+    if (tags.length === 0) {
+      $('a[href^="/browse?genre="][title^="Filter by "]').each((_, el) => addTag($(el).text()));
+    }
 
     const mangaInfo = {
       title,
@@ -224,19 +233,26 @@ class Source {
   }
 
   extractDescription($) {
-    const raw = $('script[type="application/ld+json"]').first().html();
-    if (raw) {
+    const comic = this.readSeries($);
+    if (comic.description) return cleanText(String(comic.description).split(/\s-{3}\s/)[0]);
+    return cleanText($('meta[name="description"]').attr('content') || '');
+  }
+
+  readSeries($) {
+    let found = {};
+    $('script[type="application/ld+json"]').each((_, el) => {
       try {
-        const parsed = JSON.parse(raw);
-        const list = Array.isArray(parsed) ? parsed : [parsed];
-        const comic = list.find((x) => x && x['@type'] === 'ComicSeries');
-        if (comic && comic.description) {
-          return cleanText(String(comic.description).split(/\s-{3}\s/)[0]);
+        const parsed = JSON.parse($(el).html());
+        const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed && parsed['@graph']) ? parsed['@graph'] : [parsed];
+        const hit = list.find((x) => x && [].concat(x['@type'] || []).indexOf('ComicSeries') !== -1);
+        if (hit) {
+          found = hit;
+          return false;
         }
       } catch (e) {
       }
-    }
-    return cleanText($('meta[name="description"]').attr('content') || '');
+    });
+    return found;
   }
 
   fieldValue($, label) {
@@ -255,35 +271,50 @@ class Source {
   async getChapters(mangaId) {
     const url = `${SITE_BASE}/title/${encodePiece(mangaId)}`;
     const html = await this.requestHTML(url);
-    const $ = cheerio.load(html);
 
     const raw = [];
     const seen = new Set();
-    $('a.py-4.group').each((_, el) => {
-      const $el = $(el);
-      const m = ($el.attr('href') || '').match(/^\/title\/[^/?#]+\/([^/?#]+)/);
-      if (!m || seen.has(m[1])) return;
-      seen.add(m[1]);
-      const chapterId = m[1];
+    const re = /\{\\"id\\":\\"[^"\\]*\\",\\"mangaId\\":\\"[^"\\]*\\",\\"title\\":\\"((?:[^"\\]|\\\\.)*?)\\",\\"slug\\":\\"[^"\\]*\\",\\"urlCode\\":\\"(\d+)\\",\\"chapterNumber\\":(-?\d+(?:\.\d+)?),\\"releasedAt\\":(?:\\"([^"\\]*)\\"|null)/g;
+    let m;
+    while ((m = re.exec(html))) {
+      const chapterId = `${m[2]}-chapter-${m[3]}`;
+      if (seen.has(chapterId)) continue;
+      seen.add(chapterId);
+      let name = m[1];
+      try {
+        name = JSON.parse(`"${m[1]}"`);
+      } catch (e) {
+      }
+      raw.push({ chapterId, name: cleanText(name), number: parseFloat(m[3]), date: m[4] });
+    }
 
-      const name = cleanText($el.find('span.text-zinc-100').first().text());
-      const dateText = cleanText($el.find('span.whitespace-nowrap').first().text());
-      raw.push({ chapterId, name, dateText });
+    if (raw.length > 0) {
+      raw.sort((a, b) => a.number - b.number);
+      return raw.map((r) => {
+        const chapter = {
+          id: r.chapterId,
+          chapterId: r.chapterId,
+          name: r.name || `Chapter ${r.number}`,
+          number: r.number,
+        };
+        const time = r.date ? Date.parse(r.date) : NaN;
+        if (!Number.isNaN(time)) chapter.time = time;
+        return chapter;
+      });
+    }
+
+    const $ = cheerio.load(html);
+    const rows = [];
+    $('a[href^="/title/"]').each((_, el) => {
+      const mm = ($(el).attr('href') || '').match(/^\/title\/[^/?#]+\/([^/?#]+)/);
+      if (!mm || seen.has(mm[1])) return;
+      const label = cleanText($(el).find('span').first().text());
+      if (!/^Ch\.?\s*\d/i.test(label)) return;
+      seen.add(mm[1]);
+      rows.push({ chapterId: mm[1], name: label });
     });
-
-    raw.reverse();
-
-    return raw.map((r) => {
-      const chapter = {
-        id: r.chapterId,
-        chapterId: r.chapterId,
-        name: r.name || r.chapterId,
-        number: chapterIdToNumber(r.chapterId),
-      };
-      const time = parseReleaseDate(r.dateText);
-      if (time !== undefined) chapter.time = time;
-      return chapter;
-    });
+    rows.reverse();
+    return rows.map((r) => ({ id: r.chapterId, chapterId: r.chapterId, name: r.name, number: chapterIdToNumber(r.chapterId) }));
   }
 
   async getChapterDetails(mangaId, chapterId) {

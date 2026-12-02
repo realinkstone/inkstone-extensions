@@ -120,28 +120,28 @@ class Source {
   }
 
   async getSearchTags() {
+    if (this._tags) return this._tags;
     try {
       const html = await this.requestHTML(BROWSE_URL);
       const $ = cheerio.load(html);
-
-      const genre = [];
-      $('input[name="genre[]"]').each((_, el) => {
-        const value = ($(el).attr('value') || '').trim();
-        const label = cleanText($(el).next('label').text());
-        if (value && label) genre.push({ id: `genre:${value}`, label });
-      });
-
-      const tema = [];
-      $('input[name="tema[]"]').each((_, el) => {
-        const value = ($(el).attr('value') || '').trim();
-        const label = cleanText($(el).next('label').text());
-        if (value && label) tema.push({ id: `tema:${value}`, label });
-      });
-
-      const groups = [];
-      if (genre.length > 0) groups.push({ id: 'genre', title: 'Genre', tags: genre });
-      if (tema.length > 0) groups.push({ id: 'tema', title: 'Tema', tags: tema });
-      return groups;
+      const seen = {};
+      const tags = [];
+      const read = (name, prefix, suffix) => {
+        $(`input[name="${name}"]`).each((_, el) => {
+          const value = ($(el).attr('value') || '').trim();
+          const label = cleanText($(el).next('label').text());
+          if (!value || !label) return;
+          if (/shotacon|lolicon/i.test(value) || /shotacon|lolicon/i.test(label)) return;
+          const id = `${prefix}:${value}`;
+          if (seen[id]) return;
+          seen[id] = true;
+          tags.push({ id, label: label + suffix });
+        });
+      };
+      read('genre[]', 'genre', '');
+      read('tema[]', 'tema', ' (Tema)');
+      if (tags.length > 0) this._tags = tags;
+      return tags;
     } catch (e) {
       console.error('Komikindo getSearchTags failed: ' + (e && e.message));
       return [];
@@ -154,7 +154,8 @@ class Source {
     }
 
     const page = (metadata && metadata.page) || 1;
-    const feed = (request && request.feed) || 'update';
+    const feedId = (request && request.feed) || 'update';
+    const feed = ['update', 'latest', 'popular', 'title', 'titlereverse'].indexOf(feedId) !== -1 ? feedId : 'update';
     const query = (request && request.title) || '';
     const includedTags = (request && request.includedTags) || [];
 

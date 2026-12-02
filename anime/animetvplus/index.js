@@ -18,6 +18,8 @@ const GENRES = ['Action', 'Adventure', 'Comedy', 'Drama', 'Ecchi', 'Fantasy', 'H
 
 const LANG = { eng: 'en', spa: 'es', pol: 'pl', ara: 'ar', fra: 'fr', fre: 'fr', ita: 'it', deu: 'de', ger: 'de', por: 'pt', rus: 'ru', jpn: 'ja', zho: 'zh', chi: 'zh', kor: 'ko', tha: 'th', vie: 'vi', ind: 'id', tur: 'tr', hin: 'hi', heb: 'he', ukr: 'uk', nld: 'nl', dut: 'nl', swe: 'sv', msa: 'ms', may: 'ms', fil: 'tl', ces: 'cs', cze: 'cs', ell: 'el', gre: 'el', hun: 'hu', ron: 'ro', rum: 'ro', bul: 'bg', dan: 'da', fin: 'fi', nor: 'no', cat: 'ca' };
 
+const LANG_NAMES = { english: 'en', spanish: 'es', portuguese: 'pt', french: 'fr', german: 'de', italian: 'it', arabic: 'ar', russian: 'ru', japanese: 'ja', chinese: 'zh', korean: 'ko', polish: 'pl', thai: 'th', vietnamese: 'vi', indonesian: 'id', turkish: 'tr' };
+
 function qs(params) {
   return Object.keys(params)
     .filter((k) => params[k] !== undefined && params[k] !== null && params[k] !== '')
@@ -439,19 +441,32 @@ class Source {
   }
 
   subtitleList(data, sdhOnly) {
-    const out = [];
-    const seen = new Set();
     const tracks = data && Array.isArray(data.tracks) ? data.tracks : [];
     const wanted = tracks
       .filter((t) => t && t.files && t.files.vtt && String(t.role || 'full') !== 'signs' && !/forced|signs/i.test(String(t.label || '')))
       .filter((t) => (sdhOnly ? String(t.role) === 'sdh' && /^eng/i.test(String(t.language || '')) : true));
-    wanted.sort((a, b) => Number(/^eng/i.test(String(b.language || ''))) - Number(/^eng/i.test(String(a.language || ''))) || Number(b.default === true) - Number(a.default === true));
-    for (const t of wanted) {
-      const label = String(t.label || t.language || 'Subtitles');
-      if (seen.has(label)) continue;
-      seen.add(label);
+    const named = wanted.map((t) => {
+      const raw = String(t.label || t.language || 'Subtitles').replace(/^Language \([a-z]+\)\s*/i, '');
+      const inner = /^[^(]*\((.*)\)\s*$/.exec(raw);
+      const label = (inner ? inner[1] : raw).replace(/\s+/g, ' ').trim() || 'Subtitles';
       const code = String(t.language || '').toLowerCase();
-      out.push({ url: String(t.files.vtt), label, language: LANG[code] || code || 'und' });
+      const first = label.split(/[\s(\[]/)[0].toLowerCase();
+      const language = LANG[code] || LANG_NAMES[first] || code || 'und';
+      return { t, label, language };
+    });
+    const english = (x) => x.language === 'en';
+    named.sort((a, b) => Number(english(b)) - Number(english(a)) || Number(b.t.default === true) - Number(a.t.default === true));
+    const out = [];
+    const seen = new Set();
+    const languages = new Set();
+    let englishCount = 0;
+    for (const x of named) {
+      if (seen.has(x.label)) continue;
+      if (english(x) ? englishCount >= 3 : languages.has(x.language)) continue;
+      seen.add(x.label);
+      if (english(x)) englishCount++;
+      else languages.add(x.language);
+      out.push({ url: String(x.t.files.vtt), label: x.label, language: x.language });
       if (out.length >= 12) break;
     }
     return out;

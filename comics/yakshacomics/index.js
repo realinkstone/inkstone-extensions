@@ -6,7 +6,55 @@ const CONFIG = {
   "pageSize": 20,
   "referer": true,
   "imageHeaders": false,
-  "genres": "none",
+  "genres": "list",
+  "genrePath": "/manga-tag/",
+  "genreJoin": "+",
+  "genreList": [
+    "action=Action",
+    "action-drama=Action drama",
+    "adorable-pets=Adorable Pets",
+    "adventure=Adventure",
+    "apocalypse=Apocalypse",
+    "battle=Battle",
+    "battle-and-growth=Battle and Growth",
+    "beast=Beast",
+    "brainrot=Brainrot",
+    "campus=campus",
+    "city=City",
+    "comedy=comedy",
+    "counterattack=counterattack",
+    "crime=crime",
+    "cultivation=Cultivation",
+    "drama=Drama",
+    "ecchi=Ecchi",
+    "evolution=Evolution",
+    "fantasy=fantasy",
+    "farming=farming",
+    "field=Field",
+    "goddess=Goddess",
+    "iq-online=IQ online",
+    "isekai=isekai",
+    "manhua=Manhua",
+    "martial-arts=martial arts",
+    "mecha=Mecha",
+    "mystery=mystery",
+    "novel=Novel",
+    "overpowered-system=Overpowered System",
+    "power=Power",
+    "rebirth=Rebirth",
+    "romance=romance",
+    "shounen=Shounen",
+    "shura=Shura",
+    "simp=Simp",
+    "simulation=Simulation",
+    "slice-of-life=slice of life",
+    "summon=Summon",
+    "system=system",
+    "time-travel=Time Travel",
+    "upgrading-with-a-cute-twist=Upgrading with a Cute Twist",
+    "wuxia=Wuxia",
+    "zombie=Zombie"
+  ],
   "feeds": [
     {
       "id": "latest",
@@ -239,12 +287,15 @@ class Source {
 
   async getSearchTags() {
     if (CONFIG.genres === 'none') return [];
+    if (CONFIG.genres === 'list') {
+      return (CONFIG.genreList || []).map((s) => ({ id: s.slice(0, s.indexOf('=')), label: s.slice(s.indexOf('=') + 1) }));
+    }
     try {
       const tags = [];
       const seen = new Set();
       if (CONFIG.genres === 'links') {
         const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}${CONFIG.archivePath}`));
-        $('a[href*="-genre/"]').each((_, el) => {
+        $(`a[href*="${CONFIG.genrePath || '-genre/'}"]`).each((_, el) => {
           const slug = ((($(el).attr('href') || '').split(/[?#]/)[0]).split('/').filter(Boolean).pop() || '').trim();
           const label = cleanText($(el).clone().children().remove().end().text()) || cleanText($(el).text());
           if (!slug || !label || seen.has(slug)) return;
@@ -283,7 +334,11 @@ class Source {
 
     let url;
     let parse;
-    if (query || tags.length > 0) {
+    if (CONFIG.genrePath && tags.length > 0) {
+      const ids = CONFIG.genreJoin ? tags.map((t) => encodeURIComponent(t.id)).join(CONFIG.genreJoin) : encodeURIComponent(tags[0].id);
+      url = `${SITE_BASE}${CONFIG.genrePath}${ids}/${page > 1 ? `page/${page}/` : ''}`;
+      parse = parseGrid;
+    } else if (query || tags.length > 0) {
       const path = page > 1 ? `/page/${page}/` : '/';
       let qs = `s=${encodeURIComponent(query)}&post_type=wp-manga`;
       tags.forEach((t) => (qs += `&genre[]=${encodeURIComponent(t.id)}`));
@@ -301,6 +356,7 @@ class Source {
       html = await this.requestHTML(url);
     } catch (e) {
       if (page > 1) return { results: [], metadata: undefined };
+      if (CONFIG.genrePath && tags.length > 0 && / HTTP 404$/.test(String(e && e.message))) return { results: [], metadata: undefined };
       throw e;
     }
     const $ = cheerio.load(html);

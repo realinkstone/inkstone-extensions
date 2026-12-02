@@ -190,6 +190,95 @@ async function __mfListing() {
   return { items: __mfCards(), total: isNaN(total) ? null : total };
 }
 
+async function __mfOpenGenres() {
+  var toggle = await __mfWait(
+    function () {
+      return document.querySelector('button[aria-label^="Genres"]');
+    },
+    30000,
+    'genres filter'
+  );
+  if (toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+  return __mfWait(
+    function () {
+      return document.querySelector('.genre-panel__group button.dropdown__option') ? document : null;
+    },
+    10000,
+    'genres menu'
+  );
+}
+
+async function __mfGenreList() {
+  var root = await __mfOpenGenres();
+  var out = [];
+  var seen = {};
+  var groups = root.querySelectorAll('.genre-panel__group');
+  for (var g = 0; g < groups.length; g++) {
+    var label = __mfText(groups[g], '.dropdown__group-label');
+    if (/^tags$/i.test(label)) continue;
+    var names = groups[g].querySelectorAll('button.dropdown__option .dropdown__option-name');
+    for (var i = 0; i < names.length; i++) {
+      var name = names[i].textContent.replace(/\s+/g, ' ').trim();
+      if (name && !seen[name]) {
+        seen[name] = true;
+        out.push({ name: name, group: label });
+      }
+    }
+  }
+  return { tags: out };
+}
+
+function __mfCountText() {
+  var count = document.querySelector('.results__count');
+  return count ? count.textContent.replace(/\s+/g, ' ').trim() : '';
+}
+
+function __mfFilterString() {
+  var params = new URLSearchParams(location.search);
+  var skip = ['keyword', 'sort', 'page', 'content_rating'];
+  for (var i = 0; i < skip.length; i++) params.delete(skip[i]);
+  return params.toString();
+}
+
+async function __mfGenreSearch(args) {
+  await __mfWait(
+    function () {
+      return /\d/.test(__mfCountText()) && (document.querySelector('a.manga-row') || document.querySelector('.results__empty')) ? true : null;
+    },
+    45000,
+    'result list'
+  );
+  var root = await __mfOpenGenres();
+  var buttons = root.querySelectorAll('.genre-panel__group button.dropdown__option');
+  for (var n = 0; n < args.names.length; n++) {
+    var want = args.names[n];
+    var button = null;
+    for (var b = 0; b < buttons.length; b++) {
+      var nameEl = buttons[b].querySelector('.dropdown__option-name');
+      if (nameEl && nameEl.textContent.replace(/\s+/g, ' ').trim() === want) button = buttons[b];
+    }
+    if (!button) throw new Error('the site has no genre called ' + want);
+    var beforeFilter = __mfFilterString();
+    var beforeCount = __mfCountText();
+    button.click();
+    var applied = await __mfUntil(function () {
+      return __mfFilterString() !== beforeFilter ? true : null;
+    }, 8000);
+    if (!applied) throw new Error('the genre ' + want + ' did not apply');
+    await __mfUntil(function () {
+      return __mfCountText() !== beforeCount ? true : null;
+    }, 5000);
+    await __mfSleep(250);
+  }
+  var filter = __mfFilterString();
+  if (!filter) throw new Error('the genre filter left nothing in the address');
+  await __mfUntil(function () {
+    return /\d/.test(__mfCountText()) ? true : null;
+  }, 5000);
+  var total = parseInt(__mfCountText().replace(/[^\d]/g, ''), 10);
+  return { items: __mfCards(), total: isNaN(total) ? null : total, filter: filter };
+}
+
 function __mfHero() {
   var hero = document.querySelector('.hero');
   var badges = [];
@@ -393,6 +482,11 @@ const PAGE_FUNCTIONS = [
   __mfWalk,
   __mfCards,
   __mfListing,
+  __mfOpenGenres,
+  __mfGenreList,
+  __mfCountText,
+  __mfFilterString,
+  __mfGenreSearch,
   __mfHero,
   __mfRows,
   __mfVolumeCards,
@@ -587,11 +681,34 @@ function toDetails(hero, base, asVolumes) {
   return info;
 }
 
+const EXPLICIT_GENRES = ['hentai', 'smut', 'adult', 'incest'];
+const SUGGESTIVE_GENRES = ['ecchi', 'mature'];
+const MINOR_TAGS = ['loli', 'shota'];
+const SAFE_RATINGS = 'safe,suggestive';
+
+function genreNames(request) {
+  const list = request && Array.isArray(request.includedTags) ? request.includedTags : [];
+  const out = [];
+  for (const tag of list) {
+    const id = String(tag && typeof tag === 'object' ? (tag.id !== undefined ? tag.id : tag.label) : tag || '').trim();
+    if (id && !out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
+function ratingForGenres(names) {
+  const lower = names.map((n) => n.toLowerCase());
+  if (lower.some((n) => EXPLICIT_GENRES.includes(n))) return 18;
+  if (lower.some((n) => SUGGESTIVE_GENRES.includes(n))) return 16;
+  return undefined;
+}
+
 class Source {
   constructor() {
     this._titles = new Map();
     this._listings = new Map();
     this._readers = new Map();
+    this._tags = null;
     this._requests = null;
   }
 
@@ -653,8 +770,13 @@ class Source {
   }
 
   async _listing(url, page) {
-    const value = await this._memo(this._listings, url, LISTING_TTL_MS, LISTING_MAX, () =>
-      this._pageTwice(url, '__mfListing', {}, LIST_TIMEOUT_MS)
+    const listed = await this._listingRaw(url, page, '__mfListing', {}, url);
+    return { results: listed.results, metadata: listed.metadata };
+  }
+
+  async _listingRaw(url, page, entry, args, key) {
+    const value = await this._memo(this._listings, key, LISTING_TTL_MS, LISTING_MAX, () =>
+      this._pageTwice(url, entry, args, LIST_TIMEOUT_MS)
     );
     const cards = Array.isArray(value && value.items) ? value.items : [];
     const total = value && typeof value.total === 'number' ? value.total : null;
@@ -662,12 +784,52 @@ class Source {
     return {
       results: cards.map((card) => toPartialManga(card)),
       metadata: hasNext && cards.length ? { page: page + 1 } : undefined,
+      filter: value && typeof value.filter === 'string' ? value.filter : '',
     };
+  }
+
+  async getSearchTags() {
+    if (!this._tags) {
+      this._tags = this._pageTwice(`${SITE_BASE}/browse?content_rating=${ALL_CONTENT_RATINGS}`, '__mfGenreList', {}, LIST_TIMEOUT_MS)
+        .then((value) => {
+          const tags = (value && Array.isArray(value.tags) ? value.tags : []).filter((t) => t && t.name).map((t) => ({ id: t.name, label: t.name }));
+          if (!tags.length) throw new Error('MangaFire genres failed: the filter menu was empty');
+          return tags;
+        })
+        .catch((e) => {
+          this._tags = null;
+          throw e;
+        });
+    }
+    return this._tags;
+  }
+
+  async _filtered(query, names, page, metadata) {
+    const ratings = names.some((n) => MINOR_TAGS.includes(n.toLowerCase())) ? SAFE_RATINGS : ALL_CONTENT_RATINGS;
+    const sort = query ? 'relevance:desc' : 'chapter_updated_at:desc';
+    const base = `${SITE_BASE}/browse?${query ? `keyword=${encodeURIComponent(query)}&` : ''}sort=${sort}`;
+    const known = metadata && typeof metadata.filter === 'string' ? metadata.filter : '';
+    let listed;
+    if (known && page > 1) {
+      const url = `${base}&${known}&page=${page}&content_rating=${ratings}`;
+      listed = await this._listingRaw(url, page, '__mfListing', {}, url);
+      listed.filter = known;
+    } else {
+      const url = `${base}&page=1&content_rating=${ratings}`;
+      listed = await this._listingRaw(url, 1, '__mfGenreSearch', { names }, `g:${url}|${names.join('|')}`);
+      if (!listed.filter) throw new Error('MangaFire genre filter failed: the page put no filter in its address');
+    }
+    const age = ratingForGenres(names);
+    const results = age === undefined ? listed.results : listed.results.map((r) => Object.assign({}, r, { ageRating: age }));
+    return { results, metadata: listed.metadata ? { page: listed.metadata.page, filter: listed.filter } : undefined };
   }
 
   async getSearchResults(request, metadata) {
     const query = ((request && request.title) || '').trim();
     const page = Math.max(1, (metadata && parseInt(metadata.page, 10)) || 1);
+
+    const names = genreNames(request);
+    if (names.length) return this._filtered(query, names, page, metadata);
 
     if (!query && request && request.feed === 'latest') {
       return this._listing(

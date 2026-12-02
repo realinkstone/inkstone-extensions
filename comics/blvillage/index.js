@@ -69,6 +69,17 @@ function totalFromText(html, re) {
   return m ? parseInt(m[1], 10) : null;
 }
 
+function restoreCutTitle(title, mangaId) {
+  if (!/\.\.\.$/.test(title) || mangaId.indexOf('series-') !== 0) return title;
+  const rebuilt = mangaId
+    .slice('series-'.length)
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join('-');
+  const head = title.slice(0, -3).toLowerCase();
+  return head && rebuilt.toLowerCase().indexOf(head) === 0 ? rebuilt : title;
+}
+
 function parseWorksGrid($, root) {
   const results = [];
   if (!root || root.length === 0) return results;
@@ -81,7 +92,8 @@ function parseWorksGrid($, root) {
     const article = $a.find('article').first();
     const img = $a.find('img').first();
     const image = absolutize(img.attr('src') || '');
-    const wrap = article.children('div').first();
+    const cardTitle = $a.find('.card-title').first();
+    const wrap = cardTitle.length > 0 ? cardTitle.parent() : article.children('div').first();
 
     let title = '';
     let chapterCount;
@@ -99,6 +111,7 @@ function parseWorksGrid($, root) {
       if (!title) title = t;
     });
     if (!title) title = cleanText(img.attr('alt') || '') || mangaId;
+    title = restoreCutTitle(title, mangaId);
 
     const manga = {
       mangaId,
@@ -142,6 +155,54 @@ const FEEDS = [
 ];
 const DEFAULT_FEED = 'doujin';
 
+let tagCache = null;
+
+const BLOCKED_TAG = /loli|shota/i;
+
+function safeDecode(text) {
+  try {
+    return decodeURIComponent(text);
+  } catch (e) {
+    return text;
+  }
+}
+
+function parseTagIndex($) {
+  const out = [];
+  const seen = {};
+  $('a.tag-button').each((_, a) => {
+    const $a = $(a);
+    const m = ($a.attr('href') || '').match(/^\/tag\/([^?#]+)/);
+    if (!m) return;
+    const name = safeDecode(m[1]);
+    const label = cleanText($a.find('.tag-button-label').text() || $a.text()) || name;
+    if (!name || seen[name] || BLOCKED_TAG.test(name) || BLOCKED_TAG.test(label)) return;
+    seen[name] = true;
+    out.push({ id: `tag/${name}`, label });
+  });
+  return out;
+}
+
+function parseCategoryDict($) {
+  const out = [];
+  const el = $('#category-dict').first();
+  if (el.length === 0) return out;
+  let dict = {};
+  try {
+    dict = JSON.parse(el.text() || '{}');
+  } catch (e) {
+    return out;
+  }
+  const seen = {};
+  Object.keys(dict).forEach((key) => {
+    const slug = String(dict[key] || '').trim();
+    if (!slug || seen[slug] || BLOCKED_TAG.test(slug)) return;
+    seen[slug] = true;
+    out.push({ id: `category/${slug}`, label: `${slug} (category)` });
+  });
+  return out;
+}
+
 function fixUtf8(text) {
   if (typeof text !== 'string' || !/[\u00c2-\u00f4][\u0080-\u00bf]/.test(text)) return text;
   try {
@@ -156,6 +217,27 @@ class Source {
     return FEEDS;
   }
 
+  async getSearchTags() {
+    if (tagCache) return tagCache;
+    const [tags, categories] = await Promise.all([
+      this.requestHTML(`${SITE_BASE}/original`)
+        .then((html) => parseTagIndex(cheerio.load(html)))
+        .catch((e) => {
+          console.warn('blvillage: tag index failed: ' + (e && e.message));
+          return [];
+        }),
+      this.requestHTML(`${SITE_BASE}/search`)
+        .then((html) => parseCategoryDict(cheerio.load(html)))
+        .catch((e) => {
+          console.warn('blvillage: category list failed: ' + (e && e.message));
+          return [];
+        }),
+    ]);
+    const all = tags.concat(categories);
+    if (all.length > 0) tagCache = all;
+    return all;
+  }
+
   async getSearchResults(request, metadata) {
     if (request && request.medium === 'novel') {
       return { results: [] };
@@ -163,6 +245,13 @@ class Source {
 
     const title = cleanText((request && request.title) || '');
     const page = (metadata && metadata.page) || 1;
+    const tagIds = ((request && request.includedTags) || [])
+      .map((t) => (t && t.id) || '')
+      .filter(Boolean);
+
+    if (tagIds.length > 0) {
+      return this.filterResults(tagIds[0], page);
+    }
 
     if (title) {
       return this.searchResults(title, page);
@@ -171,6 +260,26 @@ class Source {
     const requestedFeed = request && request.feed;
     const feedId = FEEDS.some((f) => f.id === requestedFeed) ? requestedFeed : DEFAULT_FEED;
     return this.browseFeed(feedId, page);
+  }
+
+  async filterResults(id, page) {
+    const isCategory = id.indexOf('category/') === 0;
+    const name = id.replace(/^(tag|category)\//, '');
+    const path = `${SITE_BASE}/${isCategory ? 'category' : 'tag'}/${encodeURIComponent(name)}`;
+    let html;
+    try {
+      html = await this.requestHTML(page > 1 ? `${path}?${qs({ page })}` : path);
+    } catch (e) {
+      if (isCategory && /HTTP (404|500)/.test(String(e && e.message))) return { results: [] };
+      throw e;
+    }
+    const $ = cheerio.load(html);
+    const results = parseWorksGrid($, $('.works-grid').first());
+    const total = isCategory
+      ? totalFromText(html, /(\d+)\s*works\s*\d+\s*[\u2013-]\s*\d+/)
+      : totalFromText(html, /Total tagged works:\s*(\d+)/);
+    const hasNext = results.length > 0 && total !== null && page * PAGE_SIZE < total;
+    return { results, metadata: hasNext ? { page: page + 1 } : undefined };
   }
 
   async browseFeed(feedId, page) {

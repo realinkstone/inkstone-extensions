@@ -1,3 +1,71 @@
+const GENRES = [
+  ['accion', 'Accion'],
+  ['adaptacion', 'Adaptacion'],
+  ['adaptation', 'Adaptation'],
+  ['adulta', 'Adulta'],
+  ['adulto', 'Adulto'],
+  ['ahegao', 'Ahegao'],
+  ['anal', 'Anal'],
+  ['apocaliptico', 'Apocaliptico'],
+  ['artes-marciales', 'Artes Marciales'],
+  ['aventura', 'Aventura'],
+  ['boys-love', 'Boys Love'],
+  ['ciencia-ficcion', 'Ciencia Ficcion'],
+  ['comedia', 'Comedia'],
+  ['crimen', 'Crimen'],
+  ['demonios', 'Demonios'],
+  ['deporte', 'Deporte'],
+  ['deportes', 'Deportes'],
+  ['drama', 'Drama'],
+  ['ecchi', 'Ecchi'],
+  ['familia', 'Familia'],
+  ['fantasia', 'Fantasia'],
+  ['girls-love', 'Girls Love'],
+  ['harem', 'Harem'],
+  ['historia', 'Historia'],
+  ['historica', 'Historica'],
+  ['historico', 'Historico'],
+  ['horror', 'Horror'],
+  ['isekai', 'Isekai'],
+  ['josei', 'Josei'],
+  ['madura', 'Madura'],
+  ['madure', 'Madure'],
+  ['maduro', 'Maduro'],
+  ['magia', 'Magia'],
+  ['misterio', 'Misterio'],
+  ['obsceno', 'Obsceno'],
+  ['psicoligico', 'Psicoligico'],
+  ['psicologico', 'Psicologico'],
+  ['recuentos-de-la-vida', 'Recuentos de la vida'],
+  ['reencarnacion', 'Reencarnacion'],
+  ['regresion', 'Regresion'],
+  ['romance', 'Romance'],
+  ['seinen', 'Seinen'],
+  ['shojo', 'Shojo'],
+  ['shonen', 'Shonen'],
+  ['shoujo', 'Shoujo'],
+  ['shounen', 'Shounen'],
+  ['sin-censura', 'Sin censura'],
+  ['slice-of-life', 'Slice of Life'],
+  ['smut', 'Smut'],
+  ['sobrenatural', 'Sobrenatural'],
+  ['supernatural', 'Supernatural'],
+  ['superpoderes', 'Superpoderes'],
+  ['supervivencia', 'Supervivencia'],
+  ['suspense', 'Suspense'],
+  ['suspenso', 'Suspenso'],
+  ['thriller', 'Thriller'],
+  ['tizon', 'Tizon'],
+  ['tragedia', 'Tragedia'],
+  ['transmigracion', 'Transmigracion'],
+  ['vampiros', 'Vampiros'],
+  ['venganza', 'Venganza'],
+  ['vida-escola', 'Vida Escola'],
+  ['vida-escolar', 'Vida escolar'],
+  ['yaoi', 'Yaoi'],
+  ['yuri', 'Yuri'],
+];
+
 const SITE_BASE = 'https://tmomanhwa.com';
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
@@ -84,13 +152,22 @@ class Source {
     return FEEDS.map((f) => ({ id: f.id, name: f.name }));
   }
 
+  async getSearchTags() {
+    return GENRES.map(([id, label]) => ({ id, label }));
+  }
+
   async getSearchResults(request, metadata) {
     if (request && request.medium && request.medium !== 'comics') return { results: [] };
     const query = cleanText(request && request.title);
     const page = (metadata && metadata.page) || 1;
+    const genre = ((request && request.includedTags) || [])
+      .map((tag) => String((tag && tag.id) || '').trim())
+      .find((id) => /^[a-z0-9-]{1,60}$/.test(id));
 
     let url;
-    if (query) {
+    if (genre) {
+      url = `${SITE_BASE}/genero/${genre}/` + (page > 1 ? `page/${page}/` : '');
+    } else if (query) {
       url = `${SITE_BASE}/search/?s=${encodeURIComponent(query)}` + (page > 1 ? `&page=${page}` : '');
     } else {
       const feed = FEEDS.find((f) => f.id === (request && request.feed)) || FEEDS[0];
@@ -101,7 +178,8 @@ class Source {
     try {
       html = await this.requestHTML(url);
     } catch (e) {
-      if (page > 1 || query) return { results: [], metadata: undefined };
+      const unknownGenre = genre && /HTTP 404/.test(String(e && e.message));
+      if (page > 1 || (query && !genre) || unknownGenre) return { results: [], metadata: undefined };
       throw e;
     }
     const $ = cheerio.load(html);

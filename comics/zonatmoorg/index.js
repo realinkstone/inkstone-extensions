@@ -78,21 +78,32 @@ class Source {
   async getMangaDetails(mangaId) {
     const $ = cheerio.load(await this.titlePage(mangaId));
     const after = (label) => $('h5.element-subtitle').filter((i, el) => $(el).text().trim() === label).first().next();
-    const people = (label) => after(label).find('a').map((i, el) => $(el).text().trim()).get().join(', ') || undefined;
-    const status = after('Estado').text().trim().toLowerCase();
-    return {
-      mangaInfo: {
-        title: $('h1.element-title').first().contents().filter((i, node) => node.type === 'text').text().trim() || mangaId,
-        image: $('img.book-thumbnail').attr('src'),
-        desc: $('#manga-synopsis').text().trim(),
-        author: people('Autor/es'),
-        artist: people('Artista/s'),
-        status: /emisi|public[aá]ndose|publicando/.test(status) ? 'ONGOING' : /complet|finaliz/.test(status) ? 'COMPLETED' : /pausa|hiatus/.test(status) ? 'HIATUS' : /cancel/.test(status) ? 'CANCELLED' : 'UNKNOWN',
-        tags: $('.element-header-content-text a[href*="/tag/"]').map((i, el) => $(el).text().trim()).get().filter(Boolean),
-        webURL: `${SITE}/library/${mangaId}`,
-        medium: 'comics',
-      },
+    const fact = (label) => {
+      const dd = $('dl.zt-hd__facts div').filter((i, el) => $(el).find('dt').first().text().trim().toLowerCase() === label).first().find('dd');
+      return dd.find('a').map((i, el) => $(el).text().trim()).get().join(', ') || dd.text().trim();
     };
+    const people = (label, newLabel) => fact(newLabel) || after(label).find('a').map((i, el) => $(el).text().trim()).get().join(', ') || undefined;
+    const status = ($('.zt-hd__state').first().text() || after('Estado').text()).trim().toLowerCase();
+    const title = $('h1.zt-hd__title').first().text().trim()
+      || $('h1.element-title').first().contents().filter((i, node) => node.type === 'text').text().trim()
+      || mangaId;
+    let tags = $('.zt-hd__genre').map((i, el) => $(el).text().trim()).get().filter(Boolean);
+    if (tags.length === 0) tags = $('.element-header-content-text a[href*="/tag/"]').map((i, el) => $(el).text().trim()).get().filter(Boolean);
+    const info = {
+      title,
+      image: $('.zt-hd__cover img').attr('src') || $('meta[property="og:image"]').attr('content') || $('img.book-thumbnail').attr('src'),
+      desc: $('#manga-synopsis').text().trim(),
+      author: people('Autor/es', 'autor'),
+      artist: people('Artista/s', 'artista'),
+      status: /emisi|public[aá]ndose|publicando/.test(status) ? 'ONGOING' : /complet|finaliz/.test(status) ? 'COMPLETED' : /pausa|hiatus/.test(status) ? 'HIATUS' : /cancel/.test(status) ? 'CANCELLED' : 'UNKNOWN',
+      tags,
+      webURL: `${SITE}/library/${mangaId}`,
+      medium: 'comics',
+    };
+    const plain = tags.map((t) => t.toLowerCase());
+    if (plain.some((t) => /^(\+?18\+?|adulto|hentai|erotico|erotica|er\u00f3tico|smut)$/.test(t))) info.ageRating = 18;
+    else if (plain.some((t) => /^(maduro|ecchi)$/.test(t))) info.ageRating = 16;
+    return { mangaInfo: info };
   }
 
   async getChapters(mangaId) {

@@ -44,6 +44,7 @@ const MONTHS_EN = {
 
 const ADULT_GENRE = /^(adult|adulto|hentai|smut|erotica|erótico|erotico|nsfw|\+18|18\+|gore)$/i;
 const SUGGESTIVE_GENRE = /^(mature|maduro|ecchi|bl|yaoi)$/i;
+const BLOCKED_TAG = /(^|[^a-z])(loli[a-z]*|shota[a-z]*|toddlercon|ni[nñ]os)([^a-z]|$)/i;
 
 function cleanText(text) {
   return String(text || '').replace(/\s+/g, ' ').trim();
@@ -80,8 +81,38 @@ class Source {
     return FEEDS.map((f) => ({ id: f.id, name: f.name }));
   }
 
-  getSearchTags() {
-    return GENRES.map((g) => ({ id: g.id, label: g.label }));
+  async getSearchTags() {
+    if (this.tagList) return this.tagList;
+    let tags = [];
+    try {
+      const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}/biblioteca`));
+      const seen = new Set(['cat:22']);
+      tags.push({ id: 'cat:22', label: 'Seinen' });
+      $('a.tag-chip[href*="genre=tag_"]').each((_, a) => {
+        const link = $(a);
+        const found = /genre=tag_([^&#]+)/.exec(link.attr('href') || '');
+        if (!found) return;
+        let slug = found[1];
+        try {
+          slug = decodeURIComponent(slug);
+        } catch (e) {
+          return;
+        }
+        slug = slug.toLowerCase();
+        const clone = link.clone();
+        clone.find('small').remove();
+        const label = cleanText(clone.text());
+        if (!slug || !label || seen.has(slug) || BLOCKED_TAG.test(slug) || BLOCKED_TAG.test(label)) return;
+        seen.add(slug);
+        tags.push({ id: slug, label });
+      });
+      if (tags.length < 30) tags = [];
+    } catch (e) {
+      tags = [];
+    }
+    if (!tags.length) return GENRES.map((g) => ({ id: g.id, label: g.label }));
+    this.tagList = tags;
+    return tags;
   }
 
   async getSearchResults(request, metadata) {
@@ -90,6 +121,7 @@ class Source {
     const feed = FEEDS.find((f) => f.id === (request && request.feed)) || FEEDS[0];
     const tags = ((request && request.includedTags) || []).map((t) => cleanText(t && (t.id || t.label)).toLowerCase()).filter(Boolean);
     const page = (metadata && metadata.page) || 1;
+    if (tags.some((t) => BLOCKED_TAG.test(t))) return { results: [], metadata: undefined };
 
     if (query) {
       const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}/biblioteca?search=${encodeURIComponent(query)}&page=${page}`));
@@ -141,11 +173,10 @@ class Source {
     }
 
     let filterQs = `page=${page}&sortBy=views&asc=false`;
-    if (tags.length > 0) {
-      const first = tags[0];
-      if (first.indexOf('cat:') === 0) filterQs += `&cat=${encodeURIComponent(first.slice(4))}`;
-      else filterQs += `&tag=${encodeURIComponent(first)}`;
-    }
+    tags.forEach((t) => {
+      if (t.indexOf('cat:') === 0) filterQs += `&cat=${encodeURIComponent(t.slice(4))}`;
+      else filterQs += `&tag=${encodeURIComponent(t)}`;
+    });
     const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}/filterList?${filterQs}`));
     const results = [];
     const seen = new Set();

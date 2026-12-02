@@ -40,25 +40,84 @@ class Source {
     ];
   }
 
+  async getSearchTags() {
+    if (this.tags) return this.tags;
+    const $ = cheerio.load(await this.get(`${LIST}/`));
+    const tags = [];
+    const seen = new Set();
+    $('select[name^="product-search-filter-"]').each((i, select) => {
+      const taxonomy = ($(select).attr('data-taxonomy') || '').trim();
+      if (!/^[a-z0-9_]+$/.test(taxonomy)) return;
+      const group = taxonomy === 'product_cat' ? '' : ($(select).closest('.product-search-filter-terms').attr('aria-label') || taxonomy.replace(/^pa_/, '')).trim();
+      $(select)
+        .find('option')
+        .each((j, option) => {
+          const term = ($(option).attr('value') || '').trim();
+          const name = $(option).text().trim().replace(/\s+/g, ' ');
+          const id = `${taxonomy}:${term}`;
+          if (!/^\d+$/.test(term) || !name || seen.has(id)) return;
+          seen.add(id);
+          tags.push({ id, label: group ? `${group}: ${name}` : name });
+        });
+    });
+    if (!tags.length) throw new Error('NovelasLigeras: the site listed no filters');
+    this.tags = tags;
+    return tags;
+  }
+
+  async filterOf(request) {
+    const groups = {};
+    const ids = [];
+    for (const t of (request && request.includedTags) || []) {
+      const raw = String(t && typeof t === 'object' ? (t.id !== undefined && t.id !== '' ? t.id : t.label) : t === undefined || t === null ? '' : t).trim();
+      if (!raw) continue;
+      const m = /^(?:([a-z0-9_]+):)?(\d+)$/.exec(raw);
+      if (!m) return null;
+      const taxonomy = m[1] || 'product_cat';
+      if (!groups[taxonomy]) groups[taxonomy] = [];
+      if (groups[taxonomy].indexOf(m[2]) < 0) groups[taxonomy].push(m[2]);
+      ids.push(`${taxonomy}:${m[2]}`);
+    }
+    if (!ids.length) return { query: '', age: undefined };
+    const query = Object.keys(groups)
+      .map((taxonomy) => groups[taxonomy].map((term) => `ixwpst%5B${taxonomy}%5D%5B%5D=${term}`).join('&'))
+      .join('&');
+    let age;
+    try {
+      const names = new Map((await this.getSearchTags()).map((t) => [t.id, t.label]));
+      for (const id of ids) {
+        const name = names.get(id) || '';
+        if (/^(\+18|adulto|smut)$/i.test(name)) age = 18;
+        else if (/^ecchi$/i.test(name) && age !== 18) age = 16;
+      }
+    } catch (e) {
+    }
+    return { query, age };
+  }
+
   async getSearchResults(request, metadata) {
     if (request && request.medium && request.medium !== 'novel') return { results: [] };
     const query = ((request && request.title) || '').trim();
     const page = (metadata && metadata.page) || 1;
+    const filter = await this.filterOf(request);
+    if (filter === null) return { results: [] };
+    const withAge = (list) => (filter.age === undefined ? list : list.map((card) => ({ ...card, ageRating: filter.age })));
+    const extra = filter.query ? `&${filter.query}` : '';
     if (query) {
-      const $ = cheerio.load(await this.get(`${LIST}/page/${page}/?s=${encodeURIComponent(query)}`));
+      const $ = cheerio.load(await this.get(`${LIST}/page/${page}/?s=${encodeURIComponent(query)}${extra}`));
       let results = cards($);
-      if (!results.length && page === 1 && $('div.summary.entry-summary h1').length) {
+      if (!results.length && page === 1 && !filter.query && $('div.summary.entry-summary h1').length) {
         const mangaId = pathOf($('link[rel="canonical"]').attr('href'));
         if (mangaId) results = [{ mangaId, title: $('div.summary.entry-summary h1').first().text().trim(), image: $('meta[property="og:image"]').attr('content'), medium: 'novel' }];
       }
       const next = $('a.nav-next, a.next.page-numbers').length;
-      return { results, metadata: results.length && next ? { page: page + 1 } : undefined };
+      return { results: withAge(results), metadata: results.length && next ? { page: page + 1 } : undefined };
     }
     const order = ['popularity', 'date', 'rating'].includes(request && request.feed) ? request.feed : 'popularity';
-    const $ = cheerio.load(await this.get(`${LIST}/page/${page}/?orderby=${order}`));
+    const $ = cheerio.load(await this.get(`${LIST}/page/${page}/?orderby=${order}${extra}`));
     const results = cards($);
     const next = $('a.nav-next, a.next.page-numbers').length;
-    return { results, metadata: results.length && next ? { page: page + 1 } : undefined };
+    return { results: withAge(results), metadata: results.length && next ? { page: page + 1 } : undefined };
   }
 
   async getMangaDetails(mangaId) {

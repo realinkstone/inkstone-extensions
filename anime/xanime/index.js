@@ -363,6 +363,39 @@ function collapseSeasons(page, request) {
   return results === page.results ? page : Object.assign({}, page, { results });
 }
 
+const SUBTITLE_CODES = {
+  english: 'en', arabic: 'ar', chinese: 'zh', indonesian: 'id', japanese: 'ja', malay: 'ms', portuguese: 'pt', spanish: 'es', german: 'de', french: 'fr',
+  italian: 'it', russian: 'ru', korean: 'ko', thai: 'th', vietnamese: 'vi', turkish: 'tr', polish: 'pl', dutch: 'nl', hindi: 'hi', tagalog: 'fil', filipino: 'fil',
+};
+function subtitleName(text) {
+  const raw = String(text || '').trim() || 'Subtitles';
+  const head = /^([A-Za-z]+)/.exec(raw);
+  const code = head ? SUBTITLE_CODES[head[1].toLowerCase()] : '';
+  let label = raw;
+  const doubled = head ? new RegExp('^' + head[1] + ' \\(' + head[1] + '(.*)\\)$', 'i').exec(raw) : null;
+  if (doubled) {
+    const groups = [];
+    let depth = 0;
+    let from = -1;
+    for (let i = 0; i < doubled[1].length; i++) {
+      const c = doubled[1][i];
+      if (c === '(') {
+        if (depth === 0) from = i + 1;
+        depth++;
+      } else if (c === ')' && depth > 0) {
+        depth--;
+        if (depth === 0) groups.push(doubled[1].slice(from, i));
+      }
+    }
+    label = head[1] + (groups.length > 1 ? ` (${groups[0].trim()})` : '');
+  }
+  return { label, language: code || '' };
+}
+function subtitleFormat(url) {
+  const m = /\.(ass|ssa|srt|vtt)(?:[?#]|$)/i.exec(url);
+  return m ? m[1].toLowerCase() : 'vtt';
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
@@ -539,11 +572,12 @@ class Source {
       for (const t of Array.isArray(s.track) ? s.track : []) {
         const url = clean(t && t.trackPath);
         if (!/^https?:\/\//.test(url) || (t.kind && String(t.kind) !== 'captions' && String(t.kind) !== 'subtitles')) continue;
-        const base = clean(t.label) || 'Subtitles';
+        const named = subtitleName(clean(t.label));
+        const base = named.label;
         let label = base;
         for (let n = 2; used.has(label.toLowerCase()); n++) label = `${base} ${n}`;
         used.add(label.toLowerCase());
-        subtitles.push({ url, label, language: /^english/i.test(base) ? 'en' : base, format: /\.srt(?:[?#]|$)/i.test(url) ? 'srt' : 'vtt' });
+        subtitles.push({ url, label, language: named.language, format: subtitleFormat(url) });
       }
       const english = subtitles.filter((t) => t.language === 'en');
       const ordered = english.concat(subtitles.filter((t) => t.language !== 'en'));

@@ -72,9 +72,7 @@ function parseSiteDate(text) {
 
 function coverUrl(raw) {
   if (!raw) return '';
-  const base = String(raw).split('@')[0].trim();
-  if (!base) return '';
-  return `${base}@w=600`;
+  return String(raw).split('@')[0].trim();
 }
 
 function bookInfoUrl(bookId) {

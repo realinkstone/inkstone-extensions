@@ -94,11 +94,11 @@ function pickLocalized(map) {
   return vals.length > 0 ? cleanText(vals[0]) : '';
 }
 
-function coverFromRels(titleId, rels) {
+function coverFromRels(titleId, rels, size) {
   const list = Array.isArray(rels) ? rels : [];
   const cov = list.find((r) => r && r.type === 'cover_art' && r.attributes && r.attributes.fileName);
   if (!cov) return '';
-  return `${CDN_BASE}/covers/${encodeURIComponent(titleId)}/${encodeURIComponent(cov.attributes.fileName)}`;
+  return `${CDN_BASE}/covers/${encodeURIComponent(titleId)}/${encodeURIComponent(cov.attributes.fileName)}${size ? '.' + size + '.jpg' : ''}`;
 }
 
 function mapStatus(st) {
@@ -155,7 +155,7 @@ class Source {
     const results = list.map((it) => {
       if (!it || !it.id || !it.attributes) return null;
       const title = pickLocalized(it.attributes.title) || it.attributes.slug || it.id;
-      const image = coverFromRels(it.id, it.relationships);
+      const image = coverFromRels(it.id, it.relationships, 256);
       if (!title || !image) return null;
       const item = {
         mangaId: String(it.id),
@@ -184,7 +184,7 @@ class Source {
     const attr = d.attributes;
     const title = pickLocalized(attr.title) || attr.slug || mangaId;
     const desc = pickLocalized(attr.description) || title;
-    const image = coverFromRels(d.id, d.relationships);
+    const image = coverFromRels(d.id, d.relationships, 512);
     const rels = Array.isArray(d.relationships) ? d.relationships : [];
     const authors = rels
       .filter((r) => r && r.type === 'organization' && r.attributes && r.attributes.name)

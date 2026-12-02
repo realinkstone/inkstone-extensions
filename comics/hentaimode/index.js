@@ -6,6 +6,10 @@ const FEEDS = [
   { id: 'latest', name: 'Latest Updates' },
 ];
 
+const BLOCKED_TAG_NAME = /(^|[^a-z])(loli|lolicon|shota|shotacon|toddlercon)([^a-z]|$)/i;
+
+const TAG_SCAN_PAGES = 4;
+
 function cleanText(text) {
   return String(text || '').replace(/\s+/g, ' ').trim();
 }
@@ -54,8 +58,50 @@ class Source {
     return FEEDS.map((f) => ({ id: f.id, name: f.name }));
   }
 
+  async getSearchTags() {
+    if (this.tagList && this.tagList.length) return this.tagList;
+    const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}/lista/etiquetas`));
+    const tags = [];
+    const seen = new Set();
+    $('a[href*="etiqueta/"]').each((_, el) => {
+      const a = $(el);
+      const m = /etiqueta\/(\d+)/.exec(a.attr('href') || '');
+      const label = cleanText(a.text());
+      if (!m || !label || seen.has(m[1])) return;
+      seen.add(m[1]);
+      if (BLOCKED_TAG_NAME.test(label)) return;
+      tags.push({ id: m[1], label });
+    });
+    this.tagList = tags;
+    return tags;
+  }
+
+  async tagPage(tagId, index) {
+    const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}/etiqueta/${tagId}/pag/${index}`));
+    const next = `etiqueta/${tagId}/pag/${index + 1}`;
+    const hasNext = $('a.btn-hentai[href]').filter((_, a) => ($(a).attr('href') || '').replace(/^\//, '') === next).length > 0;
+    return { results: parseList($), hasNext };
+  }
+
   async getSearchResults(request, metadata) {
     if (request && request.medium && request.medium !== 'comics') return { results: [] };
+    const tagIds = ((request && request.includedTags) || []).map((t) => t && t.id).filter(Boolean).map(String);
+    if (tagIds.length) {
+      const known = (await this.getSearchTags()).some((t) => t.id === tagIds[0]);
+      if (!known) return { results: [], metadata: undefined };
+      const needle = cleanText(request && request.title).toLowerCase();
+      let index = (metadata && metadata.tagPage) || 0;
+      let results = [];
+      let hasNext = false;
+      for (let scanned = 0; scanned < TAG_SCAN_PAGES; scanned++) {
+        const got = await this.tagPage(tagIds[0], index);
+        results = needle ? got.results.filter((r) => r.title.toLowerCase().indexOf(needle) !== -1) : got.results;
+        hasNext = got.hasNext;
+        index += 1;
+        if (!needle || results.length > 0 || !hasNext) break;
+      }
+      return { results, metadata: hasNext ? { tagPage: index } : undefined };
+    }
     const page = (metadata && metadata.page) || 1;
     if (page > 1) return { results: [], metadata: undefined };
     const query = cleanText(request && request.title);
@@ -92,6 +138,7 @@ class Source {
     };
 
     const tags = getInfo('Categorías');
+    if (tags.some((t) => BLOCKED_TAG_NAME.test(t))) throw new Error('This title is not available in this source.');
     const people = getInfo('Grupo').concat(getInfo('Artista')).filter((p, i, a) => p && a.indexOf(p) === i);
     const descLines = [];
     ['Serie', 'Tipo', 'Personajes', 'Idioma'].forEach((k) => {

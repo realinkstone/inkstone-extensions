@@ -1,4 +1,4 @@
-const SITES = ['https://anicine.sbs'];
+const SITES = ['https://anicine.live'];
 let SITE = SITES[0];
 const BOLTS = ['https://vidbolt.xyz', 'https://vidbolt.pro'];
 const MEGAPLAY = 'https://megaplay.buzz';

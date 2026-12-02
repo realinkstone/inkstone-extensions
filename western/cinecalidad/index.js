@@ -14,17 +14,126 @@ const VOE = /^https?:\/\/([a-z0-9-]+\.)*voe\.sx\//i;
 const VIMEOS = /^https?:\/\/([a-z0-9-]+\.)*vimeos\.(net|zip)\//i;
 const VOE_MARKERS = ['@$', '^^', '~@', '%?', '*~', '!!', '#&'];
 
+function voePayload(payload) {
+  const clean = VOE_MARKERS.reduce((text, marker) => text.split(marker).join(''), rot13(payload));
+  const shifted = App.base64Decode(clean).split('').map((ch) => String.fromCharCode(ch.charCodeAt(0) - 3)).join('');
+  return JSON.parse(App.base64Decode(shifted.split('').reverse().join('')));
+}
+
+const CAPTION_NAMES = { en: 'English', es: 'Spanish', pt: 'Portuguese', fr: 'French', de: 'German', it: 'Italian', ja: 'Japanese', ko: 'Korean', zh: 'Chinese', ar: 'Arabic', ru: 'Russian', tr: 'Turkish' };
+const CAPTION_ORDER = ['en', 'es'];
+const CAPTION_MIN_CUES = 100;
+const CAPTION_BUDGET_MS = 3000;
+
+function voeCaptions(captions, pageUrl) {
+  const origin = (/^(https?:\/\/[^/]+)/i.exec(pageUrl) || [])[1] || '';
+  const out = [];
+  (Array.isArray(captions) ? captions : []).forEach((c) => {
+    const file = c && typeof c.file === 'string' ? c.file : '';
+    const code = ((/_([a-z]{2,3}(?:-[A-Za-z]+)?)\.(?:srt|vtt)$/i.exec(file) || [])[1] || '').toLowerCase();
+    if (!file || !code) return;
+    const url = /^https?:\/\//i.test(file) ? file : origin ? `${origin}${file.charAt(0) === '/' ? '' : '/'}${file}` : '';
+    if (!url) return;
+    const lang = code.split('-')[0];
+    const label = CAPTION_NAMES[lang] || String((c.label || code).split(',')[0]).trim() || code;
+    out.push({ url, label, language: code, format: /\.vtt$/i.test(file) ? 'vtt' : 'srt' });
+  });
+  const place = (t) => (CAPTION_ORDER.indexOf(t.language.split('-')[0]) < 0 ? 99 : CAPTION_ORDER.indexOf(t.language.split('-')[0]));
+  return out.sort((a, b) => place(a) - place(b));
+}
+
+function tmdbOf(embeds) {
+  for (const embed of embeds) {
+    const m = /^https?:\/\/videoapp\.zip\/e\/(?:movie\/(\d+)|tv\/(\d+)\/(\d+)\/(\d+))/i.exec(String((embed && embed.url) || ''));
+    if (m) return m[1] ? { kind: 'movie', id: Number(m[1]), season: 0, episode: 0 } : { kind: 'tv', id: Number(m[2]), season: Number(m[3]), episode: Number(m[4]) };
+  }
+  return null;
+}
+
+const SUBTITLE_SERVICE = 'https://opensubtitles-v3.strem.io';
+const SUBTITLE_BUDGET_MS = 2500;
+const SUBTITLE_LANGUAGES = {
+  eng: ['English', 'en'], spa: ['Spanish', 'es'], pob: ['Portuguese (Brazil)', 'pt-BR'], por: ['Portuguese', 'pt'], fre: ['French', 'fr'], fra: ['French', 'fr'], ger: ['German', 'de'],
+  deu: ['German', 'de'], ita: ['Italian', 'it'], ara: ['Arabic', 'ar'], rus: ['Russian', 'ru'], tur: ['Turkish', 'tr'], ind: ['Indonesian', 'id'], jpn: ['Japanese', 'ja'], kor: ['Korean', 'ko'],
+  chi: ['Chinese', 'zh'], zho: ['Chinese', 'zh'], hin: ['Hindi', 'hi'], dut: ['Dutch', 'nl'], nld: ['Dutch', 'nl'], pol: ['Polish', 'pl'], ell: ['Greek', 'el'], gre: ['Greek', 'el'],
+  heb: ['Hebrew', 'he'], vie: ['Vietnamese', 'vi'], tha: ['Thai', 'th'], swe: ['Swedish', 'sv'], dan: ['Danish', 'da'], nor: ['Norwegian', 'no'], fin: ['Finnish', 'fi'], cze: ['Czech', 'cs'],
+  ces: ['Czech', 'cs'], hun: ['Hungarian', 'hu'], rum: ['Romanian', 'ro'], ron: ['Romanian', 'ro'], bul: ['Bulgarian', 'bg'], hrv: ['Croatian', 'hr'], ukr: ['Ukrainian', 'uk'], per: ['Persian', 'fa'],
+  fas: ['Persian', 'fa'], may: ['Malay', 'ms'], msa: ['Malay', 'ms'], ben: ['Bengali', 'bn'], tam: ['Tamil', 'ta'], tel: ['Telugu', 'te'],
+};
+const SUBTITLE_ORDER = ['spa', 'pob', 'por', 'fre', 'fra', 'ger', 'deu', 'ita', 'ara', 'rus', 'tur', 'ind', 'jpn', 'kor', 'chi', 'zho', 'hin', 'dut', 'nld', 'pol'];
+const subtitleLists = new Map();
+
+function releaseTag(release) {
+  const m = /(WEB-?DL|WEB-?Rip|Blu-?Ray|BDRip|BRRip|HDRip|HDTV|DVDRip|AMZN|NF|DSNP|ATVP|HMAX)/i.exec(String(release || ''));
+  if (!m) return '';
+  return m[1].replace(/^web-?dl$/i, 'WEB-DL').replace(/^web-?rip$/i, 'WEBRip');
+}
+
+function pickSubtitles(files) {
+  const byLanguage = new Map();
+  for (const f of Array.isArray(files) ? files : []) {
+    if (!f || !/^https:\/\//.test(String(f.url || '')) || !SUBTITLE_LANGUAGES[f.lang]) continue;
+    const code = SUBTITLE_LANGUAGES[f.lang][1];
+    if (!byLanguage.has(code)) byLanguage.set(code, []);
+    byLanguage.get(code).push(f);
+  }
+  byLanguage.forEach((list) => list.sort((a, b) => Number(b.SubEncoding === 'UTF-8') - Number(a.SubEncoding === 'UTF-8')));
+  const out = [];
+  const used = new Set();
+  const add = (f, name) => {
+    let label = name;
+    for (let n = 2; used.has(label.toLowerCase()); n++) label = `${name} ${n}`;
+    used.add(label.toLowerCase());
+    out.push({ url: String(f.url), label, language: SUBTITLE_LANGUAGES[f.lang][1], format: 'srt' });
+  };
+  (byLanguage.get('en') || []).slice(0, 3).forEach((f) => {
+    const tag = releaseTag(f.movieReleaseName || f.subtitleFileName);
+    add(f, tag ? `English (${tag})` : 'English');
+  });
+  const others = [...byLanguage.keys()].filter((c) => c !== 'en');
+  const place = (c) => {
+    const at = SUBTITLE_ORDER.findIndex((l) => SUBTITLE_LANGUAGES[l][1] === c);
+    return at < 0 ? 99 : at;
+  };
+  others.sort((a, b) => place(a) - place(b) || (a < b ? -1 : a > b ? 1 : 0));
+  others.slice(0, 9).forEach((c) => add(byLanguage.get(c)[0], SUBTITLE_LANGUAGES[byLanguage.get(c)[0].lang][0]));
+  return out;
+}
+
+async function imdbSubtitles(requests, type, imdb, season, episode) {
+  if (!/^tt\d+$/.test(String(imdb || ''))) return [];
+  const key = type === 'movie' ? `movie/${imdb}` : `series/${imdb}:${Number(season)}:${Number(episode)}`;
+  const kept = subtitleLists.get(key);
+  if (kept && Date.now() - kept.at < 2 * 60 * 1000) return kept.tracks;
+  let list = null;
+  try {
+    const answer = await Promise.race([
+      requests.schedule(App.createRequest({ url: `${SUBTITLE_SERVICE}/subtitles/${key}.json`, method: 'GET', headers: { Accept: 'application/json' } })),
+      new Promise((resolve) => setTimeout(() => resolve(null), SUBTITLE_BUDGET_MS)),
+    ]);
+    if (answer && answer.status === 200) list = JSON.parse(String(answer.data || 'null'));
+  } catch (e) {
+    if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+    list = null;
+  }
+  const tracks = list && Array.isArray(list.subtitles) ? pickSubtitles(list.subtitles) : [];
+  if (list) {
+    subtitleLists.set(key, { at: Date.now(), tracks });
+    if (subtitleLists.size > 40) subtitleLists.delete(subtitleLists.keys().next().value);
+  }
+  return tracks;
+}
+
+function withSubtitles(entry, subtitles) {
+  if (subtitles && subtitles.length) entry.subtitles = subtitles;
+  return entry;
+}
+
 function rot13(text) {
   return text.replace(/[a-zA-Z]/g, (ch) => {
     const base = ch <= 'Z' ? 65 : 97;
     return String.fromCharCode(((ch.charCodeAt(0) - base + 13) % 26) + base);
   });
-}
-
-function voeSource(payload) {
-  const clean = VOE_MARKERS.reduce((text, marker) => text.split(marker).join(''), rot13(payload));
-  const shifted = App.base64Decode(clean).split('').map((ch) => String.fromCharCode(ch.charCodeAt(0) - 3)).join('');
-  return JSON.parse(App.base64Decode(shifted.split('').reverse().join(''))).source;
 }
 
 const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -178,10 +287,19 @@ class Source {
     const embeds = (data && data.data && data.data.embeds) || [];
     const usable = embeds.filter((embed) => embed && embed.url && (VOE.test(embed.url) || VIMEOS.test(embed.url)));
     const players = usable.filter((embed) => VOE.test(embed.url)).concat(usable.filter((embed) => !VOE.test(embed.url)));
-    const found = await Promise.all(players.map((embed) => (VOE.test(embed.url) ? this.extractVoe(embed) : this.extract(embed)).catch(() => null)));
+    const tmdb = tmdbOf(embeds);
+    const [found, listed] = await Promise.all([
+      Promise.all(players.map((embed) => (VOE.test(embed.url) ? this.extractVoe(embed) : this.extract(embed)).catch(() => null))),
+      tmdb ? this.subtitlesOf(tmdb.kind, tmdb.id, tmdb.season, tmdb.episode).catch(() => []) : [],
+    ]);
     const videos = found.flat().filter((video) => video && /^https?:\/\//.test(video.url));
     if (!videos.length) throw new Error(`CineCalidad: none of the ${embeds.length} servers gave a playable video`);
-    return videos;
+    const isEnglish = (track) => /^en/i.test(String(track.language));
+    return videos.map((video) => {
+      const own = video.subtitles || [];
+      const extra = own.length ? (own.some(isEnglish) ? [] : listed.filter(isEnglish)) : listed;
+      return extra.length ? Object.assign({}, video, { subtitles: own.concat(extra) }) : video;
+    });
   }
 
   async extract(embed) {
@@ -200,13 +318,60 @@ class Source {
 
   async extractVoe(embed) {
     let html = await this.get(embed.url, 'text/html');
+    let page = embed.url;
     const redirect = /window\.location\.href\s*=\s*'([^']+)'/.exec(html);
-    if (redirect) html = await this.get(redirect[1], 'text/html');
+    if (redirect) {
+      page = redirect[1];
+      html = await this.get(page, 'text/html');
+    }
     const json = /<script type="application\/json">([\s\S]*?)<\/script>/.exec(html);
     if (!json) throw new Error('CineCalidad: the VOE page has no player data');
-    const url = voeSource(JSON.parse(json[1])[0]);
+    const data = voePayload(JSON.parse(json[1])[0]);
     const quality = [embed.lang, embed.quality].filter(Boolean).join(' ') || 'Online';
-    return [{ url, quality, type: 'hls', server: 'VOE', headers: VIDEO_HEADERS }];
+    const captions = await this.checkCaptions(voeCaptions(data.captions, page));
+    const names = captions.map((track) => track.label);
+    const softsub = names.length ? ` Softsub: ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` and ${names.length - 3} more` : ''}` : '';
+    const entry = { url: data.source, quality: `${quality}${softsub}`, type: 'hls', server: 'VOE', headers: VIDEO_HEADERS };
+    if (captions.length) entry.subtitles = captions;
+    return [entry];
+  }
+
+  async checkCaptions(tracks) {
+    const check = async (track) => {
+      try {
+        const res = await this.requests.schedule(App.createRequest({ url: track.url, method: 'GET', headers: { Accept: '*/*', ...VIDEO_HEADERS } }));
+        const text = String(res.data || '');
+        if (res.status < 200 || res.status >= 300 || /<html|<!doctype/i.test(text.slice(0, 300))) return false;
+        return (text.match(/-->/g) || []).length >= CAPTION_MIN_CUES;
+      } catch (e) {
+        return true;
+      }
+    };
+    const verdicts = await Promise.race([Promise.all(tracks.map(check)), new Promise((resolve) => setTimeout(() => resolve(tracks.map(() => true)), CAPTION_BUDGET_MS))]);
+    return tracks.filter((track, i) => verdicts[i]);
+  }
+
+  async imdbOf(kind, tmdb) {
+    const key = `${kind}~${tmdb}`;
+    if (!this.imdbIds) this.imdbIds = new Map();
+    if (this.imdbIds.has(key)) return this.imdbIds.get(key);
+    let imdb = '';
+    try {
+      const answer = await Promise.race([
+        this.requests.schedule(App.createRequest({ url: `https://cno.to/api/${kind === 'movie' ? 'movie' : 'tv'}/${tmdb}`, method: 'GET', headers: { Accept: 'application/json' } })),
+        new Promise((resolve) => setTimeout(() => resolve(null), 2000)),
+      ]);
+      if (answer && answer.status === 200) imdb = String((JSON.parse(String(answer.data || '{}')) || {}).imdbId || '');
+    } catch (e) {
+      if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+    }
+    if (/^tt\d+$/.test(imdb)) this.imdbIds.set(key, imdb);
+    return /^tt\d+$/.test(imdb) ? imdb : '';
+  }
+
+  async subtitlesOf(kind, tmdb, season, episode) {
+    const imdb = await this.imdbOf(kind, tmdb);
+    return imdbSubtitles(this.requests, kind === 'movie' ? 'movie' : 'series', imdb, season, episode);
   }
 
   async getChapterDetails(mangaId, chapterId) {

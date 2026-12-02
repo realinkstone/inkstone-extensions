@@ -39,7 +39,7 @@ function extractChapterId(href, mangaId) {
 }
 
 function chapterSlugToNumber(chapterId) {
-  const m = (chapterId || '').match(/^chap-(\d+)(?:-(\d+))?$/);
+  const m = (chapterId || '').match(/^chap-(\d+)(?:[-.](\d+))?$/);
   if (!m) return 0;
   return m[2] !== undefined ? parseFloat(`${m[1]}.${m[2]}`) : parseFloat(m[1]);
 }

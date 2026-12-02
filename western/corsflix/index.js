@@ -487,7 +487,7 @@ class Source {
           season: String(l.season),
           seasonName: `Season ${l.season}`,
         };
-        if (Number.isFinite(time)) row.time = time;
+        if (Number.isFinite(time) && time > 1e11) row.time = time;
         if (label && !/^Episode \d+$/i.test(label)) row.title = label;
         if (e.still_path) row.thumbnail = posterOf(e.still_path, 'w300');
         if (e.runtime > 0) row.duration = Math.round(e.runtime * 60);

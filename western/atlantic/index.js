@@ -1,4 +1,5 @@
 const IMG = 'https://image.tmdb.org/t/p/';
+const CLOSED_SERVERS = ['Bolo', 'Vixsrc'];
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const ASTRA_KEY = 'cc668a8304b57864709efdfc0051a619e146c0c8b486f190a06d1c1cf96af698';
 
@@ -138,6 +139,94 @@ function openAstra(value) {
   }
   if (!/^https?:\/\//.test(text)) throw new Error('Astra payload did not decrypt');
   return text;
+}
+
+const SUBTITLE_DB = 'https://api.thesubtitledb.org/v1';
+const SUBTITLE_BUDGET_MS = 3000;
+const SUBTITLE_CHECK_MS = 4000;
+const subtitleLists = new Map();
+
+function releaseTag(release) {
+  const m = /(WEB-?DL|WEB-?Rip|Blu-?Ray|BDRip|BRRip|HDRip|HDTV|DVDRip|AMZN|NF|DSNP|ATVP|HMAX)/i.exec(String(release || ''));
+  if (!m) return '';
+  return m[1].replace(/^web-?dl$/i, 'WEB-DL').replace(/^web-?rip$/i, 'WEBRip');
+}
+
+function realSubtitle(text) {
+  const body = String(text || '').replace(/^\uFEFF/, '');
+  if (/^\[Script Info\]/i.test(body) || /\nDialogue:/.test(body)) return (body.match(/\nDialogue:/g) || []).length >= 20;
+  if (!/^(WEBVTT|\s*\d+\s*\r?\n\s*(?:\d{1,2}:)?\d\d:\d\d[.,]\d{3}\s*-->)/.test(body)) return false;
+  const times = body.match(/(?:\d{1,2}:)?\d\d:\d\d[.,]\d{3}\s*-->\s*(?:\d{1,2}:)?\d\d:\d\d[.,]\d{3}/g) || [];
+  if (times.length < 20) return false;
+  const secs = (t) => t.replace(',', '.').split(':').reduce((n, v) => n * 60 + parseFloat(v), 0);
+  for (let i = 0; i < times.length; i++) {
+    const [a, b] = times[i].split('-->');
+    if (secs(b.trim()) - secs(a.trim()) >= 600) return false;
+  }
+  const count = {};
+  let top = 0;
+  body.split(/\r?\n\r?\n/).forEach((block) => {
+    const line = block.split(/\r?\n/).filter((l) => l && l.indexOf('-->') < 0 && !/^\d+$/.test(l) && l.indexOf('WEBVTT') !== 0).join(' ').replace(/<[^>]+>/g, '').trim();
+    if (line) top = Math.max(top, (count[line] = (count[line] || 0) + 1));
+  });
+  return top <= times.length / 3;
+}
+
+async function tmdbSubtitles(requests, kind, tmdb, season, episode) {
+  const id = Number(tmdb);
+  if (!(id > 0)) return [];
+  const key = kind === 'movie' ? `movie/${id}` : `tv/${id}/season/${Number(season)}/episode/${Number(episode)}`;
+  const kept = subtitleLists.get(key);
+  if (kept && Date.now() - kept.at < 2 * 60 * 1000) return kept.tracks;
+  let list = null;
+  try {
+    const answer = await Promise.race([
+      requests.schedule(App.createRequest({ url: `${SUBTITLE_DB}/by-tmdb/${key}?lang=en&limit=40`, method: 'GET', headers: { Accept: 'application/json' } })),
+      new Promise((resolve) => setTimeout(() => resolve(null), SUBTITLE_BUDGET_MS)),
+    ]);
+    if (answer && answer.status === 200) list = JSON.parse(String(answer.data || 'null'));
+  } catch (e) {
+    if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+    list = null;
+  }
+  const items = list && list.subtitles && Array.isArray(list.subtitles.items) ? list.subtitles.items : [];
+  const usable = items.filter((i) => i && i.language === 'en' && /^https:\/\/api\.thesubtitledb\.org\/get\/\d+$/.test(String(i.download_url || '')) && /^(srt|vtt|ass|ssa)$/.test(String(i.format)) && !i.ai_transcribed && Number(i.cues) >= 100);
+  usable.sort((a, b) => Number(!!a.hearing_impaired) - Number(!!b.hearing_impaired) || (Number(b.cues) || 0) - (Number(a.cues) || 0));
+  const seen = new Set();
+  const candidates = usable.filter((i) => !seen.has(i.cues + i.format) && seen.add(i.cues + i.format)).slice(0, 4);
+  const checks = candidates.map((i) =>
+    requests
+      .schedule(App.createRequest({ url: i.download_url, method: 'GET', headers: { Accept: '*/*' } }))
+      .then((r) => r.status === 200 && realSubtitle(r.data), () => false)
+  );
+  const settled = candidates.length ? await Promise.race([Promise.all(checks), new Promise((resolve) => setTimeout(() => resolve(null), SUBTITLE_CHECK_MS))]) : [];
+  const tracks = [];
+  const used = new Set();
+  (settled || []).forEach((ok, n) => {
+    if (!ok || tracks.length >= 2) return;
+    const i = candidates[n];
+    const tag = releaseTag(i.release_name);
+    let label = i.hearing_impaired ? 'English (SDH)' : tag ? `English (${tag})` : 'English';
+    for (let k = 2; used.has(label); k++) label = `${i.hearing_impaired ? 'English (SDH)' : 'English'} ${k}`;
+    used.add(label);
+    tracks.push({ url: i.download_url, label, language: 'en', format: i.format === 'ssa' ? 'ssa' : i.format });
+  });
+  if (settled && (tracks.length || !candidates.length) && list) {
+    subtitleLists.set(key, { at: Date.now(), tracks });
+    if (subtitleLists.size > 40) subtitleLists.delete(subtitleLists.keys().next().value);
+  }
+  return tracks;
+}
+
+function withSubtitles(entries, tracks) {
+  if (!tracks || !tracks.length) return entries;
+  entries.forEach((e) => {
+    if (e && e.type !== 'embed' && !(e.subtitles && e.subtitles.length)) {
+      e.subtitles = tracks.map((t) => Object.assign({}, t));
+      if (!/softsub/i.test(String(e.quality || ''))) e.quality = [e.quality, tracks.length > 1 ? 'Softsub: English and 1 more' : 'Softsub: English'].filter(Boolean).join(', ');
+    }
+  });
+  return entries;
 }
 
 class Source {
@@ -284,7 +373,7 @@ class Source {
       const d = await this.tmdb(`movie/${tmdb}`);
       const row = { id: 'movie', chapterId: 'movie', name: 'Full movie', number: 1 };
       const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d.release_date || ''));
-      if (m) row.time = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+      if (m && Date.UTC(+m[1], +m[2] - 1, +m[3]) > 1e11) row.time = Date.UTC(+m[1], +m[2] - 1, +m[3]);
       return [row];
     }
     const show = await this.tmdb(`tv/${tmdb}`);
@@ -314,7 +403,7 @@ class Source {
         if (cleanText(ep.overview)) row.summary = cleanText(ep.overview);
         if (Number(ep.runtime) > 0) row.duration = Number(ep.runtime) * 60;
         const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(air);
-        if (m) row.time = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+        if (m && Date.UTC(+m[1], +m[2] - 1, +m[3]) > 1e11) row.time = Date.UTC(+m[1], +m[2] - 1, +m[3]);
         rows.push(row);
       });
     });
@@ -341,6 +430,7 @@ class Source {
         return await this.tmdb(`tv/${tmdb}/season/${n}`);
       } catch (e) {
         if (e && e.kind === 'challenge') throw e;
+        if (e && /HTTP 404/.test(String(e.message))) return { episodes: [] };
         last = e;
         await pause(300 * (attempt + 1));
       }
@@ -368,8 +458,9 @@ class Source {
       ['Bolo', () => this.bolo(kind, tmdb, season, episode)],
       ['Vidbox', () => this.vidbox(q)],
       ['Vixsrc', () => this.vixsrc(q)],
-    ];
+    ].filter(([name]) => CLOSED_SERVERS.indexOf(name) === -1);
     const skips = this.skipTimes(kind, tmdb, season, episode).catch(() => ({}));
+    const subtitleTracks = tmdbSubtitles(this.requests, kind, tmdb, season, episode).catch(() => []);
     const answers = await Promise.all(tasks.map(([name, run]) => within(14000, run()).then((video) => ({ name, video }), (error) => ({ name, error }))));
     const found = answers.filter((a) => a.video).map((a) => a.video);
     if (!found.length) {
@@ -387,7 +478,7 @@ class Source {
         if (skip.outro) v.outro = skip.outro;
       });
     }
-    return found;
+    return withSubtitles(found, await subtitleTracks);
   }
 
   streamHeaders(b) {

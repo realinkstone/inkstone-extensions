@@ -192,6 +192,27 @@ function absolute(url) {
   return SITE_BASE + (u.charAt(0) === '/' ? '' : '/') + u;
 }
 
+function protectedPages(html) {
+  const dm = /var\s+chapter_data\s*=\s*'([\s\S]*?)'\s*;/.exec(html);
+  const pm = /wpmangaprotectornonce\s*=\s*'([^']*)'/.exec(html);
+  if (!dm || !pm) return [];
+  try {
+    const data = JSON.parse(dm[1]);
+    const cipher = CryptoJS.lib.CipherParams.create({ ciphertext: CryptoJS.enc.Base64.parse(data.ct), salt: CryptoJS.enc.Hex.parse(data.s) });
+    const text = CryptoJS.AES.decrypt(cipher, pm[1]).toString(CryptoJS.enc.Utf8);
+    let list = JSON.parse(text);
+    if (typeof list === 'string') list = JSON.parse(list);
+    if (!Array.isArray(list)) return [];
+    const origin = SITE_BASE.replace(/^https?:/i, '');
+    return list
+      .map((u) => String(u || '').trim())
+      .filter(Boolean)
+      .map((u) => (u.indexOf('http:' + origin) === 0 ? 'https:' + u.slice(5) : absolute(u)));
+  } catch (e) {
+    return [];
+  }
+}
+
 function coverFrom($img) {
   if (!$img || $img.length === 0) return '';
   const srcset = $img.attr('data-srcset') || $img.attr('srcset') || '';
@@ -520,13 +541,24 @@ class Source {
       seen.add(src);
       pages.push(absolute(src));
     });
+    if (pages.length === 0) {
+      for (const u of protectedPages(html)) {
+        if (!seen.has(u)) {
+          seen.add(u);
+          pages.push(u);
+        }
+      }
+    }
     if (pages.length === 0 || (MEDIUM === 'novel' && $('.chapter-type-text').length > 0)) {
       const body = $('.reading-content .text-left').first().length ? $('.reading-content .text-left').first() : $('.reading-content').first();
       body.find('script, style, .code-block, .adsbygoogle, ins, noscript').remove();
       const paragraphs = [];
+      body.find('br').replaceWith('\n');
       body.find('p').each((_, el) => {
-        const text = cleanText($(el).text());
-        if (text) paragraphs.push(text);
+        $(el).text().split(/\n+/).forEach((line) => {
+          const text = cleanText(line);
+          if (text) paragraphs.push(text);
+        });
       });
       if (paragraphs.join('').length >= 200) return { id: chapterId, mangaId, pages: [], text: paragraphs.join('\n\n') };
     }

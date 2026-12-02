@@ -216,6 +216,9 @@ class Source {
         if (src) pages.push(absolute(src));
       });
     }
+    if (pages.length === 0 && /P[aá]gina no encontrada/i.test(html)) {
+      throw new Error('DoujinHentai has no pages for this chapter (its own reader answers "Página no encontrada")');
+    }
     if (pages.length === 0) throw new Error('DoujinHentai returned no pages for this chapter');
     let gone = false;
     try {

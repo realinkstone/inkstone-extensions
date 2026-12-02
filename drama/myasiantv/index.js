@@ -1,31 +1,24 @@
-const SITE = 'https://ww7.myasiantv.rest';
+const SITE = 'https://myasiantv.here';
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
 const FEEDS = [
-  { id: 'drama', name: 'Dramas', path: '/drama-10/' },
-  { id: 'movies', name: 'Movies', path: '/movies-2/' },
-  { id: 'shows', name: 'KShows', path: '/shows-3/' },
-  { id: 'korean', name: 'Korean', path: '/country/korean/' },
-  { id: 'japanese', name: 'Japanese', path: '/country/japanese/' },
-  { id: 'chinese', name: 'Chinese', path: '/country/chinese/' },
-  { id: 'thailand', name: 'Thai', path: '/country/thailand/' },
-  { id: 'taiwanese', name: 'Taiwanese', path: '/country/taiwanese/' },
-  { id: 'philippines', name: 'Filipino', path: '/country/philippines/' },
-  { id: 'hong-kong', name: 'Hong Kong', path: '/country/hong-kong/' },
-  { id: 'malaysia', name: 'Malaysian', path: '/country/malaysia/' },
-  { id: 'singapore', name: 'Singaporean', path: '/country/singapore/' },
+  { id: 'drama', name: 'Dramas', path: '/drama-10' },
+  { id: 'movies', name: 'Movies', path: '/movies-2' },
+  { id: 'shows', name: 'KShows', path: '/shows-3' },
+  { id: 'korean', name: 'Korean', country: 'korean' },
+  { id: 'japanese', name: 'Japanese', country: 'japanese' },
+  { id: 'chinese', name: 'Chinese', country: 'chinese' },
+  { id: 'thailand', name: 'Thai', country: 'thailand' },
+  { id: 'taiwanese', name: 'Taiwanese', country: 'taiwanese' },
+  { id: 'philippines', name: 'Filipino', country: 'philippines' },
+  { id: 'hong-kong', name: 'Hong Kong', country: 'hong kong' },
+  { id: 'malaysia', name: 'Malaysian', country: 'malaysia' },
+  { id: 'singapore', name: 'Singaporean', country: 'singapore' },
 ];
 
-const GENRES = [
-  ['action', 'Action'], ['adventure', 'Adventure'], ['business', 'Business'], ['comedy', 'Comedy'], ['crime', 'Crime'],
-  ['documentary', 'Documentary'], ['drama', 'Drama'], ['family', 'Family'], ['fantasy', 'Fantasy'], ['food', 'Food'],
-  ['historical', 'Historical'], ['horror', 'Horror'], ['law', 'Law'], ['life', 'Life'], ['martial-arts', 'Martial Arts'],
-  ['mature', 'Mature'], ['medical', 'Medical'], ['melodrama', 'Melodrama'], ['military', 'Military'], ['music', 'Music'],
-  ['mystery', 'Mystery'], ['political', 'Political'], ['psychological', 'Psychological'], ['romance', 'Romance'],
-  ['school', 'School'], ['sci-fi', 'Sci-Fi'], ['sitcom', 'Sitcom'], ['sports', 'Sports'], ['supernatural', 'Supernatural'],
-  ['thriller', 'Thriller'], ['war', 'War'], ['wuxia', 'Wuxia'], ['youth', 'Youth'],
-];
+const PAGE_SIZE = 30;
+const EXPLICIT_TAGS = ['mature', 'erotic', 'hentai'];
 
 const PLAYERS = [
   { name: 'Vidmoly', test: /(^|\.)vidmoly\.(org|biz|net|to|me)$/i },
@@ -42,13 +35,13 @@ function absolute(url) {
   if (!u) return '';
   if (/^https?:\/\//i.test(u)) return u;
   if (u.indexOf('//') === 0) return 'https:' + u;
-  return SITE + (u.charAt(0) === '/' ? '' : '/') + u;
+  return SITE + '/' + u.replace(/^(?:\.{1,2}\/)+/, '').replace(/^\/+/, '');
 }
 
 function slugOf(href) {
   const path = String(href || '').replace(/^https?:\/\/[^/]+/i, '').split(/[?#]/)[0];
   const parts = path.split('/').filter(Boolean);
-  return parts.length ? parts[parts.length - 1] : '';
+  return parts.length ? parts[parts.length - 1].replace(/\.html$/i, '') : '';
 }
 
 function hostOf(url) {
@@ -57,11 +50,51 @@ function hostOf(url) {
 }
 
 function detailUrlOf(mangaId) {
-  return `${SITE}/series/${encodeURIComponent(mangaId)}/`;
+  return `${SITE}/series/${encodeURIComponent(mangaId)}.html`;
 }
 
 function episodeUrlOf(chapterId) {
-  return `${SITE}/${encodeURIComponent(chapterId)}/`;
+  return `${SITE}/episode/${encodeURIComponent(chapterId)}.html`;
+}
+
+const PLAYER_KEY_PARTS = [140, 69, 81, 94, 56, 20, 193, 209, 156, 211, 111, 97, 3, 16, 55, 160, 226, 163, 190, 106, 103, 11, 78, 223, 199, 217, 136, 131, 98, 119, 7, 2];
+const PLAYER_KEY_SALT = 229;
+function openPlayerAddress(sealed) {
+  try {
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+    const text = String(sealed || '').replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/, '');
+    const bytes = [];
+    let bits = 0;
+    let value = 0;
+    for (let i = 0; i < text.length; i++) {
+      const at = alphabet.indexOf(text.charAt(i));
+      if (at < 0) return '';
+      value = (value << 6) | at;
+      bits += 6;
+      if (bits >= 8) {
+        bits -= 8;
+        bytes.push((value >> bits) & 255);
+      }
+    }
+    if (bytes.length < 6 || bytes[0] !== 1) return '';
+    const seed = PLAYER_KEY_PARTS.map((c, i) => (c ^ ((PLAYER_KEY_SALT + i * 29) & 255)) & 255).concat(bytes.slice(1, 5));
+    let x = 2166136261;
+    for (let i = 0; i < seed.length; i++) {
+      x ^= seed[i];
+      x = Math.imul(x, 16777619) >>> 0;
+    }
+    x = x || 2654435769;
+    let out = '';
+    for (let i = 5; i < bytes.length; i++) {
+      x = (x ^ (x << 13)) >>> 0;
+      x = (x ^ (x >>> 17)) >>> 0;
+      x = (x ^ (x << 5)) >>> 0;
+      out += String.fromCharCode(bytes[i] ^ (x & 255));
+    }
+    return /^https?:\/\/[^\s"'<>]+$/i.test(out) ? out : '';
+  } catch (e) {
+    return '';
+  }
 }
 
 function decodeEntities(text) {
@@ -86,11 +119,11 @@ function parseCards($) {
   const seen = new Set();
   $('li').each((_, el) => {
     const card = $(el);
-    const link = card.children('a[href*="/series/"]').first();
+    const link = card.children('a[href*="series/"]').first();
     if (!link.length || !link.find('img').length) return;
     const mangaId = slugOf(link.attr('href'));
     if (!mangaId || seen.has(mangaId)) return;
-    const title = cleanText(card.find('h2 a').first().text()) || cleanText(link.attr('title'));
+    const title = cleanText(decodeEntities(card.find('h2 a').first().text())) || cleanText(decodeEntities(link.attr('title')));
     if (!title) return;
     seen.add(mangaId);
     results.push({ mangaId, title, image: absolute(link.find('img').first().attr('src') || link.find('img').first().attr('data-src')), medium: 'anime', webURL: detailUrlOf(mangaId) });
@@ -99,15 +132,11 @@ function parseCards($) {
 }
 
 function hasNext($) {
-  let next = false;
-  $('a').each((_, a) => {
-    if (/\/page\/\d+\//.test($(a).attr('href') || '') && /next|>/i.test(cleanText($(a).text()))) next = true;
-  });
-  return next;
+  return $('a.next, a.page-numbers.next').length > 0;
 }
 
 function ageFromGenres(genres) {
-  return (Array.isArray(genres) ? genres : []).some((g) => /^mature$/i.test(String(g).trim())) ? 18 : 0;
+  return (Array.isArray(genres) ? genres : []).some((g) => EXPLICIT_TAGS.indexOf(String(g).trim().toLowerCase()) >= 0) ? 18 : 0;
 }
 
 const SEASON_ORDINALS = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10 };
@@ -377,7 +406,7 @@ function collapseSeasons(page, request) {
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
-    this.matureIds = null;
+    this.catalogPromise = null;
   }
 
   getSourceFeeds() {
@@ -385,73 +414,101 @@ class Source {
   }
 
   async getSearchTags() {
-    return GENRES.map(([id, label]) => ({ id, label }));
+    const catalog = await this.catalog();
+    const counts = new Map();
+    catalog.titles.forEach((t) => t.genres.forEach((g) => counts.set(g.toLowerCase(), (counts.get(g.toLowerCase()) || 0) + 1)));
+    const seen = new Set();
+    const tags = [];
+    catalog.tags.forEach((name, index) => {
+      const key = name.toLowerCase();
+      if (!catalog.genreIndexes.has(index) || seen.has(key) || (counts.get(key) || 0) < 5 || !/[a-z]/i.test(name)) return;
+      seen.add(key);
+      tags.push({ id: name, label: name.charAt(0).toUpperCase() + name.slice(1), count: counts.get(key) });
+    });
+    tags.sort((x, y) => y.count - x.count);
+    return tags.map((t) => ({ id: t.id, label: t.label }));
   }
 
-  async matureSet() {
-    if (this.matureIds) return this.matureIds;
-    const ids = new Set();
-    try {
-      for (let page = 1; page <= 8; page++) {
-        const $ = cheerio.load(await this.requestHTML(`${SITE}/genre/mature/${page > 1 ? `page/${page}/` : ''}`));
-        const cards = parseCards($);
-        cards.forEach((c) => ids.add(c.mangaId));
-        if (!cards.length || !hasNext($)) break;
-      }
-    } catch (e) {
-      if (e && e.kind === 'challenge') throw e;
-      console.error('MyAsianTV could not read the Mature genre: ' + (e && e.message));
-      return ids;
+  async catalog() {
+    if (!this.catalogPromise) {
+      this.catalogPromise = (async () => {
+        const text = await this.requestHTML(`${SITE}/search-titles.js`);
+        const start = text.indexOf('{');
+        const end = text.lastIndexOf('}');
+        let data;
+        try {
+          data = JSON.parse(text.slice(start, end + 1));
+        } catch (e) {
+          throw new Error('MyAsianTV: the catalog of the site could not be read');
+        }
+        const tags = Array.isArray(data.t) ? data.t.map((x) => String(x)) : [];
+        const names = (list) => (Array.isArray(list) ? list : []).map((i) => tags[i]).filter(Boolean);
+        const genreIndexes = new Set();
+        const titles = (Array.isArray(data.r) ? data.r : [])
+          .filter((r) => Array.isArray(r) && /^series\/[^/]+\.html$/i.test(String(r[0] || '')))
+          .map((r) => {
+            (Array.isArray(r[9]) ? r[9] : []).forEach((i) => genreIndexes.add(i));
+            const genres = names(r[9]);
+            const countries = names(r[10]);
+            return {
+              mangaId: slugOf(r[0]),
+              title: cleanText(decodeEntities(r[1])),
+              native: cleanText(decodeEntities(r[2])),
+              image: absolute(r[3]),
+              genres,
+              countries,
+              ageRating: ageFromGenres(genres),
+            };
+          });
+        if (titles.length < 100) throw new Error('MyAsianTV: the catalog of the site came back almost empty');
+        const ratings = new Map(titles.map((t) => [t.mangaId, t.ageRating]));
+        return { tags, titles, genreIndexes, ratings };
+      })().catch((e) => {
+        this.catalogPromise = null;
+        throw e;
+      });
     }
-    this.matureIds = ids;
-    return ids;
+    return this.catalogPromise;
   }
 
   async getSearchResultsRaw(request, metadata) {
     const query = ((request && request.title) || '').trim();
     const tags = ((request && request.includedTags) || []).filter((t) => t && t.id);
     const feedId = (request && request.feed) || FEEDS[0].id;
+    const feed = FEEDS.find((f) => f.id === feedId) || FEEDS[0];
     const page = (metadata && metadata.page) || 1;
+    const catalog = await this.catalog();
+    const card = (t) => ({ mangaId: t.mangaId, title: t.title, image: t.image, medium: 'anime', webURL: detailUrlOf(t.mangaId), ageRating: t.ageRating });
 
-    let results = [];
-    let next = false;
-    if (query) {
-      const url = `${SITE}/wp-json/wp/v2/series?search=${encodeURIComponent(query)}&per_page=30&page=${page}&_fields=slug,link,title,yoast_head_json.og_image`;
-      let list;
-      try {
-        list = await this.requestJSON(url);
-      } catch (e) {
-        if (page > 1 && !(e && e.kind === 'challenge')) return { results: [], metadata: undefined };
-        throw e;
-      }
-      results = (Array.isArray(list) ? list : [])
-        .filter((r) => r && r.slug && r.title)
-        .map((r) => {
-          const cover = r.yoast_head_json && Array.isArray(r.yoast_head_json.og_image) && r.yoast_head_json.og_image[0];
-          return { mangaId: String(r.slug), title: cleanText(decodeEntities(r.title.rendered || r.title)), image: cover ? absolute(cover.url) : '', medium: 'anime', webURL: detailUrlOf(r.slug) };
+    if (query || tags.length || feed.country) {
+      const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+      const wanted = tags.map((t) => String(t.id).toLowerCase());
+      let list = catalog.titles;
+      if (feed.country && !query && !tags.length) list = list.filter((t) => t.countries.some((c) => c.toLowerCase() === feed.country));
+      if (wanted.length) list = list.filter((t) => wanted.every((w) => t.genres.some((g) => g.toLowerCase() === w) || t.countries.some((c) => c.toLowerCase() === w)));
+      if (words.length) {
+        list = list.filter((t) => {
+          const haystack = `${t.title} ${t.native} ${t.mangaId.replace(/-/g, ' ')}`.toLowerCase();
+          return words.every((w) => haystack.indexOf(w) >= 0);
         });
-      next = results.length === 30;
-    } else {
-      let base;
-      if (tags.length) base = `/genre/${encodeURIComponent(tags[0].id)}/`;
-      else base = (FEEDS.find((f) => f.id === feedId) || FEEDS[0]).path;
-      let html;
-      try {
-        html = await this.requestHTML(`${SITE}${base}${page > 1 ? `page/${page}/` : ''}`);
-      } catch (e) {
-        if (page > 1 && !(e && e.kind === 'challenge')) return { results: [], metadata: undefined };
-        throw e;
       }
-      const $ = cheerio.load(html);
-      results = parseCards($);
-      next = hasNext($);
+      const slice = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+      return { results: slice.map(card), metadata: list.length > page * PAGE_SIZE ? { page: page + 1 } : undefined };
     }
-    const mature = await this.matureSet();
-    const filteredMature = tags.some((t) => /^mature$/i.test(String(t.id)));
+
+    let html;
+    try {
+      html = await this.requestHTML(`${SITE}${feed.path}${page > 1 ? `/page/${page}` : ''}.html`);
+    } catch (e) {
+      if (page > 1 && !(e && e.kind === 'challenge')) return { results: [], metadata: undefined };
+      throw e;
+    }
+    const $ = cheerio.load(html);
+    const results = parseCards($);
     results.forEach((r) => {
-      if (mature.has(r.mangaId) || filteredMature) r.ageRating = 18;
+      r.ageRating = catalog.ratings.get(r.mangaId) || 0;
     });
-    return { results, metadata: results.length > 0 && next ? { page: page + 1 } : undefined };
+    return { results, metadata: results.length > 0 && hasNext($) ? { page: page + 1 } : undefined };
   }
 
   async getMangaDetails(mangaId) {
@@ -462,26 +519,36 @@ class Source {
       $('p').each((_, p) => {
         const strong = $(p).children('strong').first();
         if (strong.length && cleanText(strong.text()).replace(/:$/, '').toLowerCase() === label.toLowerCase()) {
-          value = cleanText($(p).clone().children('strong').remove().end().text());
+          value = cleanText(decodeEntities($(p).clone().children('strong').remove().end().text()));
           return false;
         }
       });
       return value;
     };
     const title = cleanText(decodeEntities($('h1').first().text())).replace(/\s*[-|]\s*Myasiantv.*$/i, '') || mangaId;
-    const image = absolute($('meta[property="og:image"]').attr('content') || $('.cover img, .pic img').first().attr('src'));
+    const image = absolute($('img.poster').first().attr('src') || $('.cover img, .pic img').first().attr('src') || $('meta[property="og:image"]').attr('content'));
     const genres = labeled('Genre').split(/\s*,\s*/).filter(Boolean);
     const country = labeled('Country');
     const tags = genres.slice();
     if (country && tags.indexOf(country) === -1) tags.push(country);
 
     let plot = '';
-    $('.right .info p, .info p').each((_, p) => {
-      const t = cleanText($(p).text());
-      if (t.length > plot.length) plot = t;
+    const alt = [];
+    $('div.info p').each((_, p) => {
+      const node = $(p);
+      const t = cleanText(decodeEntities(node.text()));
+      if (!t) return;
+      const label = cleanText(node.children('strong').first().text()).replace(/:$/, '').toLowerCase();
+      if (label === 'native title') {
+        const v = cleanText(t.replace(/^[^:]*:/, ''));
+        if (v) alt.push(v);
+      } else if (label === 'also known as') {
+        t.replace(/^[^:]*:/, '').split(/\s*,\s*/).forEach((n) => n && alt.push(cleanText(n)));
+      } else if (t.length > plot.length) {
+        plot = t;
+      }
     });
     const tail = /\s*(?:Native Title|Also Known As)\s*:/i.exec(plot);
-    const alt = [];
     if (tail) {
       const rest = plot.slice(tail.index);
       plot = plot.slice(0, tail.index).trim();
@@ -494,8 +561,8 @@ class Source {
     if (alt.length) info.altTitles = alt;
     const year = /(\d{4})/.exec(labeled('Release year'));
     if (year) info.releaseDate = year[1];
-    const mature = await this.matureSet();
-    if (mature.has(mangaId) || ageFromGenres(genres)) info.ageRating = 18;
+    const catalog = await this.catalog();
+    if (catalog.ratings.get(mangaId) || ageFromGenres(genres)) info.ageRating = 18;
     return { mangaInfo: info };
   }
 
@@ -527,16 +594,17 @@ class Source {
     const rows = [];
     const seen = new Set();
     $('ul.list-episode li').each((_, li) => {
-      const link = $(li).find('h2 a, a').first();
+      const link = $(li).find('h3 a, h2 a, a').first();
       const id = slugOf(link.attr('href'));
       if (!id || seen.has(id)) return;
       seen.add(id);
       const full = cleanText(decodeEntities(link.attr('title') || link.text()));
-      const number = /\bEp(?:isode)?\.?\s*(\d+(?:\.\d+)?)/i.exec(full) || /-ep-(\d+(?:\.\d+)?)/i.exec(id);
-      const movie = /full[- ]?movie|movie/i.test(id) && !number;
-      const row = { id, chapterId: id, name: number ? `Episode ${number[1]}` : movie ? 'Full movie' : full || id };
+      const run = /\bEp(?:isode)?s?\.?\s*(\d+)\s*-\s*(\d+)\b/i.exec(full) || /-ep-(\d+)-(\d+)-/i.exec(id);
+      const number = run ? null : /\bEp(?:isode)?\.?\s*(\d+(?:\.\d+)?)/i.exec(full) || /-ep-(\d+(?:\.\d+)?)/i.exec(id);
+      const movie = /full[- ]?movie|movie/i.test(id) && !number && !run;
+      const row = { id, chapterId: id, name: run ? `Episodes ${run[1]}-${run[2]} (full series)` : number ? `Episode ${number[1]}` : movie ? 'Full movie' : full || id };
       if (number) row.number = parseFloat(number[1]);
-      else if (movie) row.number = 1;
+      else if (movie || run) row.number = 1;
       rows.push(row);
     });
     if (!rows.length) throw new Error('MyAsianTV lists no episodes for this title yet');
@@ -549,7 +617,8 @@ class Source {
     let frame = '';
     const TRACKERS = /(^|\.)(googletagmanager|google-analytics|doubleclick|facebook|googlesyndication)\.(com|net)$/i;
     $('iframe').each((_, f) => {
-      const src = absolute($(f).attr('src') || $(f).attr('data-src') || '');
+      const sealed = $(f).attr('data-e');
+      const src = absolute($(f).attr('src') || $(f).attr('data-src') || (sealed ? openPlayerAddress(sealed) : ''));
       if (!/^https?:\/\//.test(src) || TRACKERS.test(hostOf(src))) return;
       if (!frame || (/\/embed\//.test(src) && !/\/embed\//.test(frame))) frame = src;
     });
@@ -597,7 +666,7 @@ class Source {
       for (const m of html.matchAll(/\{\s*file:\s*'([^']+)'\s*,\s*label:\s*'([^']*)'\s*,\s*kind:\s*'captions'/g)) {
         subtitles.push({ url: absolute(m[1]), label: cleanText(m[2]) || 'Subtitles', language: cleanText(m[2]).slice(0, 2).toLowerCase() });
       }
-      const video = { url: master, type: 'hls', quality: 'Auto' + (subtitles.length ? ', Softsub: ' + subtitles.map((s) => s.label).slice(0, 3).join(', ') : ''), server: 'Vidmoly' };
+      const video = { url: master, type: 'hls', quality: 'Auto' + (subtitles.length ? ', Softsub: ' + subtitles.map((s) => s.label).slice(0, 3).join(', ') : ', Hardsub English'), server: 'Vidmoly' };
       if (subtitles.length) video.subtitles = subtitles;
       return video;
     } catch (e) {

@@ -219,7 +219,7 @@ function parseGrid($) {
 }
 
 function hasNext($) {
-  return $('.hpage a.r, .pagination a.next, a.next.page-numbers, .pagination a[rel="next"]').length > 0;
+  return $('.hpage a.r, .pagination a.next, a.next.page-numbers, .pagination a[rel="next"], a[rel="next"]').length > 0;
 }
 
 function infoField($, label) {
@@ -244,6 +244,7 @@ class Source {
 
   async getSearchTags() {
     if (CONFIG.genres === 'none') return [];
+    if (this.tagList) return this.tagList;
     try {
       const html = await this.requestHTML(`${SITE_BASE}${CONFIG.archivePath}`);
       const $ = cheerio.load(html);
@@ -253,7 +254,10 @@ class Source {
         labels[$(el).attr('for')] = cleanText($(el).text());
       });
       $('input[name="genre[]"]').each((_, el) => {
-        const id = ($(el).attr('value') || '').trim();
+        const value = ($(el).attr('value') || '').trim();
+        const slug = (($(el).attr('id') || '').replace(/^genre-/, '')).trim();
+        const plain = /^[A-Za-z0-9\u00C0-\u024F \-]+$/.test(value);
+        const id = plain || !slug ? value : slug;
         const label = labels[$(el).attr('id')] || cleanText($(el).parent().text());
         if (!id || !label) return;
         const key = label.toLowerCase();
@@ -261,7 +265,24 @@ class Source {
         if (group.ids.indexOf(id) < 0) group.ids.push(id);
         groups.set(key, group);
       });
-      return [...groups.values()].map((g) => ({ id: g.ids.join(','), label: g.label }));
+      const tags = [...groups.values()].map((g) => ({ id: g.ids.join(','), label: g.label }));
+      const seen = {};
+      $('input[name="tipos[]"]').each((_, el) => {
+        const value = ($(el).attr('value') || '').trim();
+        const label = cleanText($(`label[for="${$(el).attr('id')}"]`).first().text()) || value;
+        if (!value || seen['t' + value.toLowerCase()]) return;
+        seen['t' + value.toLowerCase()] = true;
+        tags.push({ id: `tipo:${value}`, label: `${label} (type)` });
+      });
+      $('input[name="demografia"]').each((_, el) => {
+        const value = ($(el).attr('value') || '').trim();
+        const label = cleanText($(`label[for="${$(el).attr('id')}"]`).first().text()) || value;
+        if (!value || value === 'all' || seen['d' + value.toLowerCase()]) return;
+        seen['d' + value.toLowerCase()] = true;
+        tags.push({ id: `demografia:${value}`, label: `${label} (demographic)` });
+      });
+      if (tags.length > 0) this.tagList = tags;
+      return tags;
     } catch (e) {
       console.error(CONFIG.name + ' getSearchTags failed: ' + (e && e.message));
       return [];
@@ -272,7 +293,8 @@ class Source {
     if (request && request.medium && request.medium !== 'comics') return { results: [] };
     const query = ((request && request.title) || '').trim();
     const tags = ((request && request.includedTags) || []).filter((t) => t && t.id);
-    const feed = (request && request.feed) || CONFIG.feeds[0].id;
+    const feedId = (request && request.feed) || CONFIG.feeds[0].id;
+    const feed = CONFIG.feeds.some((f) => f.id === feedId) ? feedId : CONFIG.feeds[0].id;
     const page = (metadata && metadata.page) || 1;
 
     let url;
@@ -280,7 +302,14 @@ class Source {
       url = `${SITE_BASE}${CONFIG.archivePath}?s=${encodeURIComponent(query)}&page=${page}`;
     } else {
       let qs = `page=${page}&order=${encodeURIComponent(feed)}`;
-      tags.forEach((t) => String(t.id).split(',').forEach((id) => (qs += `&genre[]=${encodeURIComponent(id)}`)));
+      let demographic = '';
+      tags.forEach((t) => {
+        const id = String(t.id);
+        if (id.indexOf('tipo:') === 0) qs += `&tipos[]=${encodeURIComponent(id.slice(5))}`;
+        else if (id.indexOf('demografia:') === 0) demographic = demographic || id.slice(11);
+        else id.split(',').forEach((one) => (qs += `&genre[]=${encodeURIComponent(one)}`));
+      });
+      if (demographic) qs += `&demografia=${encodeURIComponent(demographic)}`;
       url = `${SITE_BASE}${CONFIG.archivePath}?${qs}`;
     }
 

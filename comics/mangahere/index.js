@@ -408,6 +408,9 @@ class Source {
 
     const unpacked = unpackPacked(html);
     if (!unpacked) {
+      if (/_tpimagearr\s*=/.test(html)) {
+        throw new Error('MangaHere has no images for this chapter on its own site (its reader page lists the page sizes but no image addresses), so it cannot be read here');
+      }
       throw new Error('MangaHere getChapterDetails: no packed reader script found on ' + readerUrl);
     }
 
@@ -430,6 +433,7 @@ class Source {
       pages = new Array(imageCount);
       let next = 1;
       let failedPage = 0;
+      let standIn = false;
       const lane = async () => {
         while (next <= imageCount && !failedPage) {
           const page = next;
@@ -440,10 +444,18 @@ class Source {
             failedPage = failedPage || page;
             return;
           }
+          if (/\/images\/war\.jpg$/.test(pageImage)) {
+            standIn = true;
+            failedPage = failedPage || page;
+            return;
+          }
           pages[page - 1] = pageImage;
         }
       };
       await Promise.all(Array.from({ length: Math.min(PAGE_LANES, imageCount) }, lane));
+      if (standIn) {
+        throw new Error('MangaHere has no images for this chapter on its own site (its page request answers a stand-in picture), so it cannot be read here');
+      }
       if (failedPage) {
         throw new Error(`MangaHere getChapterDetails: failed to parse page ${failedPage} of ${readerUrl}`);
       }

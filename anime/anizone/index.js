@@ -6,6 +6,19 @@ const FEEDS = [
   { id: 'az', name: 'A to Z', sort: 'title-asc' },
 ];
 
+const TYPE_PREFIX = 'type:';
+const TAG_PAGES_MAX = 40;
+const FILTER_PAGES_MAX = 8;
+const FILTER_WANTED = 10;
+const ARCHETYPE_TAG = /^(loli|shota)$/i;
+const EXPLICIT_TAG = /^(18 restricted|sex|rape|tentacle|bdsm|bondage|erotic torture|incest|sexual abuse\b.*)$/i;
+
+function explicitArchetype(item, chosen) {
+  const tags = Array.isArray(item.tags) ? item.tags : [];
+  const archetype = tags.some((t) => t && chosen.has(t.slug) && ARCHETYPE_TAG.test(String(t.name || '').trim()));
+  return archetype && tags.some((t) => t && EXPLICIT_TAG.test(String(t.name || '').trim()));
+}
+
 function htmlDecode(text) {
   return String(text || '')
     .replace(/&quot;/g, '"')
@@ -382,9 +395,144 @@ class Source {
     return FEEDS.map((feed) => ({ id: feed.id, name: feed.name }));
   }
 
+  async getSearchTags() {
+    const tags = [];
+    try {
+      const rows = await this.loadTagIndex();
+      for (const row of rows) {
+        if (row.anime_count === undefined || Number(row.anime_count) > 0) tags.push({ id: String(row.slug), label: String(row.name) });
+      }
+    } catch (e) {
+      console.error('AniZone getSearchTags (tags) failed:', e);
+    }
+    try {
+      for (const type of await this.loadTypes()) tags.push(type);
+    } catch (e) {
+      console.error('AniZone getSearchTags (types) failed:', e);
+    }
+    return tags;
+  }
+
+  loadTagIndex() {
+    if (!this.tagIndexRead) {
+      this.tagIndexRead = this.readTagIndex().catch((e) => {
+        this.tagIndexRead = null;
+        throw e;
+      });
+    }
+    return this.tagIndexRead;
+  }
+
+  async readTagIndex() {
+    const url = `${SITE}/tag`;
+    const page = await this.get(url);
+    const rows = firstList(page.html, 'anime_count').slice();
+    let cursor = cursorOf(page.html);
+    const seen = new Set();
+    while (cursor && !seen.has(cursor) && seen.size < TAG_PAGES_MAX) {
+      seen.add(cursor);
+      const next = await this.loadPage(url, 'pages.tag-index', cursor, {}, page);
+      rows.push(...next.items);
+      cursor = next.nextCursor;
+    }
+    const unique = new Map();
+    for (const row of rows) if (row && row.slug && row.name && !unique.has(row.slug)) unique.set(row.slug, row);
+    if (!unique.size) throw new Error('AniZone: the tag index has no tags');
+    return Array.from(unique.values());
+  }
+
+  loadTypes() {
+    if (!this.typesRead) {
+      this.typesRead = this.readTypes().catch((e) => {
+        this.typesRead = null;
+        throw e;
+      });
+    }
+    return this.typesRead;
+  }
+
+  async readTypes() {
+    const page = await this.get(`${SITE}/anime`);
+    const snapshot = snapshotOf(page.html, 'pages.anime-index');
+    const data = snapshot ? JSON.parse(snapshot).data : null;
+    const names = data && Array.isArray(data.typeOptions) && Array.isArray(data.typeOptions[0]) ? data.typeOptions[0] : [];
+    const types = [];
+    names.forEach((name, index) => {
+      if (index > 0 && name) types.push({ id: TYPE_PREFIX + index, label: String(name) });
+    });
+    if (!types.length) throw new Error('AniZone: the type list is missing');
+    return types;
+  }
+
+  async getFilteredResults(query, feed, picked, metadata) {
+    const none = { results: [], metadata: undefined };
+    const typeIds = picked.filter((id) => id.indexOf(TYPE_PREFIX) === 0);
+    const slugs = picked.filter((id, i) => id.indexOf(TYPE_PREFIX) !== 0 && picked.indexOf(id) === i);
+    let typeValue = '';
+    if (typeIds.length) {
+      let types = null;
+      try {
+        types = await this.loadTypes();
+      } catch (e) {
+        types = null;
+      }
+      if (types && !types.some((t) => t.id === typeIds[0])) return none;
+      typeValue = typeIds[0].slice(TYPE_PREFIX.length);
+      if (!/^\d{1,2}$/.test(typeValue)) return none;
+    }
+    let serverSlug = slugs.length ? slugs[0] : null;
+    let rest = slugs.slice(1);
+    if (rest.length) {
+      let rows = null;
+      try {
+        rows = await this.loadTagIndex();
+      } catch (e) {
+        rows = null;
+      }
+      if (rows) {
+        const counts = new Map(rows.map((r) => [r.slug, Number(r.anime_count) || 0]));
+        if (slugs.some((s) => !counts.has(s))) return none;
+        const ordered = slugs.slice().sort((a, b) => counts.get(a) - counts.get(b));
+        serverSlug = ordered[0];
+        rest = ordered.slice(1);
+      }
+    }
+    const pageUrl = serverSlug ? `${SITE}/tag/${encodeURIComponent(serverSlug)}` : `${SITE}/anime`;
+    const component = serverSlug ? 'pages.tag-show' : 'pages.anime-index';
+    const updates = { sort: feed.sort };
+    if (query) updates.search = query;
+    if (typeValue) updates.type = typeValue;
+    let page;
+    try {
+      page = await this.get(pageUrl);
+    } catch (e) {
+      if (e && e.status === 404) return none;
+      throw e;
+    }
+    const chosen = new Set(slugs);
+    const kept = [];
+    let cursor = (metadata && metadata.cursor) || null;
+    let next = null;
+    for (let i = 0; i < FILTER_PAGES_MAX; i++) {
+      const loaded = await this.loadPage(pageUrl, component, cursor, updates, page);
+      for (const item of loaded.items) {
+        const have = new Set((Array.isArray(item.tags) ? item.tags : []).map((t) => t && t.slug));
+        if (!rest.every((s) => have.has(s))) continue;
+        if (explicitArchetype(item, chosen)) continue;
+        kept.push(item);
+      }
+      next = loaded.nextCursor;
+      cursor = next;
+      if (!next || !rest.length || kept.length >= FILTER_WANTED) break;
+    }
+    return { results: kept.map(toTitle), metadata: next ? { cursor: next } : undefined };
+  }
+
   async getSearchResultsRaw(request, metadata) {
     const query = ((request && request.title) || '').trim();
     const feed = FEEDS.find((f) => f.id === (request && request.feed)) || FEEDS[0];
+    const picked = ((request && request.includedTags) || []).map((t) => String((t && t.id) || '')).filter(Boolean);
+    if (picked.length) return this.getFilteredResults(query, feed, picked, metadata);
     const sort = query ? null : feed.sort;
     const pageUrl = query ? `${SITE}/anime?search=${encodeURIComponent(query)}` : `${SITE}/anime`;
     const cursor = metadata && metadata.cursor;
@@ -502,9 +650,24 @@ class Source {
     return { id: chapterId, mangaId, pages: [] };
   }
 
+  async send(options) {
+    let response = await this.requests.schedule(App.createRequest(options));
+    for (let attempt = 0; attempt < 3 && response.status === 429; attempt++) {
+      const header = response.headers && (response.headers['retry-after'] || response.headers['Retry-After']);
+      const seconds = Math.min(60, Math.max(1, parseInt(header, 10) || 15));
+      await new Promise((resolve) => setTimeout(resolve, (seconds + 1) * 1000));
+      response = await this.requests.schedule(App.createRequest(options));
+    }
+    return response;
+  }
+
   async get(url) {
-    const response = await this.requests.schedule(App.createRequest({ url, method: 'GET', headers: { Accept: 'text/html' } }));
-    if (response.status < 200 || response.status >= 300) throw new Error(`AniZone: HTTP ${response.status}`);
+    const response = await this.send({ url, method: 'GET', headers: { Accept: 'text/html' } });
+    if (response.status < 200 || response.status >= 300) {
+      const error = new Error(`AniZone: HTTP ${response.status}`);
+      error.status = response.status;
+      throw error;
+    }
     return { html: String(response.data), cookie: cookiesOf(response.headers) };
   }
 
@@ -522,14 +685,12 @@ class Source {
       Origin: SITE,
     };
     if (page.cookie) headers.Cookie = page.cookie;
-    const response = await this.requests.schedule(
-      App.createRequest({
-        url: `${SITE}/livewire/update`,
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ _token: csrf[1], components: [{ snapshot, updates, calls: [{ path: '', method: 'loadPage', params: [cursor] }] }] }),
-      })
-    );
+    const response = await this.send({
+      url: `${SITE}/livewire/update`,
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ _token: csrf[1], components: [{ snapshot, updates, calls: [{ path: '', method: 'loadPage', params: [cursor] }] }] }),
+    });
     if (response.status < 200 || response.status >= 300) throw new Error(`AniZone: HTTP ${response.status} while paging`);
     const json = JSON.parse(response.data);
     const component0 = json && json.components && json.components[0];

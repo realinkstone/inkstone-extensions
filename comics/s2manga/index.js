@@ -27,10 +27,6 @@ const CONFIG = {
     {
       "id": "views",
       "name": "Most Views"
-    },
-    {
-      "id": "trending",
-      "name": "Trending"
     }
   ]
 };

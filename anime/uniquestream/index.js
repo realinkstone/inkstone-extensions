@@ -7,6 +7,14 @@ const FEEDS = [
   { id: 'popular', name: 'Popular', path: 'videos/popular' },
 ];
 
+const FACET_TAGS = [
+  { id: 'status:ongoing', label: 'Ongoing' },
+  { id: 'status:completed', label: 'Completed' },
+  { id: 'audio:sub', label: 'Sub' },
+  { id: 'audio:dub', label: 'Dub' },
+  { id: 'type:movies', label: 'Movies' },
+];
+
 function bigPoster(url) {
   return url ? String(url).replace(/\/posters\/\d+x\d+\//, '/posters/480x720/') : undefined;
 }
@@ -111,9 +119,75 @@ class Source {
     return FEEDS.map((feed) => ({ id: feed.id, name: feed.name }));
   }
 
+  loadGenres() {
+    if (!this.genresRead) {
+      this.genresRead = this.json(`${API}/genres`)
+        .then((json) => {
+          const list = Array.isArray(json && json.data) ? json.data : [];
+          const genres = list
+            .filter((g) => g && g.name && (g.series_count === undefined || Number(g.series_count) > 0))
+            .map((g) => ({ id: String(g.name).trim().toLowerCase().replace(/\s+/g, '-'), label: String(g.title || g.name) }));
+          if (!genres.length) throw new Error('UniqueStream: the genre list is empty');
+          return genres;
+        })
+        .catch((e) => {
+          this.genresRead = null;
+          throw e;
+        });
+    }
+    return this.genresRead;
+  }
+
+  async getSearchTags() {
+    let tags = [];
+    try {
+      tags = (await this.loadGenres()).slice();
+    } catch (e) {
+      console.error('UniqueStream getSearchTags failed:', e);
+    }
+    return tags.concat(FACET_TAGS);
+  }
+
+  async getFilteredResults(query, picked, page) {
+    const none = { results: [], metadata: undefined };
+    const facets = {};
+    let movies = false;
+    for (const raw of picked) {
+      const id = String(raw).trim().toLowerCase();
+      const colon = id.indexOf(':');
+      if (colon < 0) {
+        if (!facets.genre) facets.genre = id.replace(/\s+/g, '-');
+      } else {
+        const kind = id.slice(0, colon);
+        const value = id.slice(colon + 1);
+        if (kind === 'type' && value === 'movies') movies = true;
+        else if (kind === 'status' && (value === 'ongoing' || value === 'completed')) facets.status = facets.status || value;
+        else if (kind === 'audio' && (value === 'sub' || value === 'dub')) facets.audio = facets.audio || value;
+        else return none;
+      }
+    }
+    if (movies && !query && !Object.keys(facets).length) {
+      const json = await this.json(`${API}/videos/movies?limit=${PAGE_SIZE}&page=${page}`);
+      const items = Array.isArray(json) ? json : [];
+      return { results: items.map(toTitle), metadata: items.length >= PAGE_SIZE ? { page: page + 1 } : undefined };
+    }
+    let url = `${API}/search?page=${page}&limit=${PAGE_SIZE}&t=${movies ? 'movies' : 'all'}`;
+    if (query) url += `&query=${encodeURIComponent(query)}`;
+    for (const key of Object.keys(facets)) url += `&${key}=${encodeURIComponent(facets[key])}`;
+    const json = await this.json(url);
+    const series = Array.isArray(json.series) ? json.series : [];
+    const films = Array.isArray(json.movies) ? json.movies : [];
+    const totals = (json && json.totals) || {};
+    const total = Math.max(Number(totals.series) || 0, Number(totals.movies) || 0);
+    const more = total ? page * PAGE_SIZE < total : series.length + films.length >= PAGE_SIZE;
+    return { results: series.concat(films).map(toTitle), metadata: more ? { page: page + 1 } : undefined };
+  }
+
   async getSearchResults(request, metadata) {
     const query = ((request && request.title) || '').trim();
     const page = (metadata && metadata.page) || 1;
+    const picked = ((request && request.includedTags) || []).map((t) => String((t && t.id) || '')).filter(Boolean);
+    if (picked.length) return this.getFilteredResults(query, picked, page);
     if (query) {
       const json = await this.json(`${API}/search?page=${page}&limit=${PAGE_SIZE}&query=${encodeURIComponent(query)}&t=all`);
       const items = [].concat(Array.isArray(json.series) ? json.series : [], Array.isArray(json.movies) ? json.movies : []);

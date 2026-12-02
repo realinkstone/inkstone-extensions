@@ -314,18 +314,65 @@ class Source {
     ];
   }
 
+  loadFilterLists() {
+    if (!this.filterListsRead) {
+      this.filterListsRead = this.get(`${SITE}/animes`)
+        .then((html) => {
+          const $ = cheerio.load(html);
+          const options = (selector) =>
+            $(`${selector} option`)
+              .map((i, el) => ({ value: ($(el).attr('value') || '').trim(), label: $(el).text().trim() }))
+              .get()
+              .filter((o) => o.value && o.value !== 'false' && o.label);
+          const genres = options('#selectGenero').map((o) => ({ id: o.value, label: o.label }));
+          const categories = options('#selectCategoria').map((o) => ({ id: `category:${o.value}`, label: o.label }));
+          if (!genres.length) throw new Error('Latanime: the directory page has no genre list');
+          return { genres, categories };
+        })
+        .catch((e) => {
+          this.filterListsRead = null;
+          throw e;
+        });
+    }
+    return this.filterListsRead;
+  }
+
+  async getSearchTags() {
+    try {
+      const lists = await this.loadFilterLists();
+      return lists.genres.concat(lists.categories);
+    } catch (e) {
+      console.error('Latanime getSearchTags failed:', e);
+      return [];
+    }
+  }
+
   async getSearchResultsRaw(request, metadata) {
     const query = ((request && request.title) || '').trim();
     const page = (metadata && metadata.page) || 1;
     const list = request && request.feed === 'emision' ? 'emision' : 'animes';
-    const url = query ? `${SITE}/buscar?q=${encodeURIComponent(query)}&p=${page}` : `${SITE}/${list}?p=${page}`;
+    const picked = ((request && request.includedTags) || []).map((t) => String((t && t.id) || '')).filter(Boolean);
+    let url = query ? `${SITE}/buscar?q=${encodeURIComponent(query)}&p=${page}` : `${SITE}/${list}?p=${page}`;
+    if (picked.length) {
+      const genre = picked.find((id) => id.indexOf('category:') !== 0);
+      const category = picked.find((id) => id.indexOf('category:') === 0);
+      const lists = await this.loadFilterLists().catch(() => null);
+      if (lists) {
+        if (genre && !lists.genres.some((g) => g.id === genre)) return { results: [], metadata: undefined };
+        if (category && !lists.categories.some((c) => c.id === category)) return { results: [], metadata: undefined };
+      }
+      const params = [];
+      if (genre) params.push(`genero=${encodeURIComponent(genre)}`);
+      if (category) params.push(`categoria=${encodeURIComponent(category.slice(9))}`);
+      url = `${SITE}/animes?${params.join('&')}&p=${page}`;
+    }
     const $ = cheerio.load(await this.get(url));
     const results = $('a[href*="/anime/"]')
       .filter((i, el) => $(el).find('.seriedetails').length > 0)
       .map((i, el) => {
         const mangaId = (/\/anime\/([^/?#]+)/.exec($(el).attr('href')) || [])[1];
-        const image = $(el).find('img.lozad').attr('data-src');
-        return mangaId && { mangaId, title: $(el).find('.seriedetails h3').text().trim(), image, medium: 'anime' };
+        const image = $(el).find('img.lozad').attr('data-src') || $(el).find('img').first().attr('src');
+        return mangaId && { mangaId, title: $(el).find('.seriedetails h2, .seriedetails h3').first().text().trim(), image, medium: 'anime' };
       })
       .get()
       .filter(Boolean);
@@ -338,7 +385,7 @@ class Source {
     const status = $('button').text();
     return {
       mangaInfo: {
-        title: $('h2').first().text().trim() || mangaId,
+        title: $('h1').first().text().trim() || $('h2').first().text().trim() || mangaId,
         image: $('img.img-fluid2').not('.lozad').first().attr('src'),
         desc: $('p.my-2').first().text().trim(),
         status: /Finalizado/.test(status) ? 'COMPLETED' : /En emisi/.test(status) ? 'ONGOING' : 'UNKNOWN',

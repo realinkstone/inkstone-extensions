@@ -2,6 +2,7 @@ const SITE = 'https://www.stumfilm.dk';
 const BASE = SITE + '/en/stumfilm';
 const FILM = BASE + '/streaming/film/';
 const PAGE_SIZE = 24;
+const SEARCH_PAGE = 12;
 const CACHE_MS = 10 * 60 * 1000;
 
 const FEEDS = [
@@ -161,10 +162,66 @@ class Source {
     return { results, metadata: start + PAGE_SIZE < list.length ? { page: page + 1 } : undefined };
   }
 
+  async getSearchTags() {
+    if (this.genreTags) return this.genreTags;
+    const $ = cheerio.load(await this.html(`${BASE}/films`));
+    const tags = [];
+    $('select[name="filters[Genres]"] option').each((_, el) => {
+      const value = clean($(el).attr('value'));
+      const label = clean($(el).text());
+      if (value && value !== '_none' && label && !tags.some((t) => t.id === value)) tags.push({ id: value, label });
+    });
+    if (tags.length) this.genreTags = tags;
+    return tags;
+  }
+
+  async byGenre(genres, title, page) {
+    const params = [
+      `query=${encodeURIComponent(title)}`,
+      'additional%5Bgrouping%5D=stumfilm_film_en',
+      'additional%5Ballow_empty_query%5D=true',
+      `filters%5BGenres%5D=${encodeURIComponent(genres.join(','))}`,
+    ];
+    if (page > 1) params.push(`page=${page - 1}`);
+    const $ = cheerio.load(await this.html(`${SITE}/en/search?${params.join('&')}`));
+    const total = parseInt((/Films\s*\((\d+)\)/.exec($('.search__group h3').first().text()) || [])[1], 10) || 0;
+    let known = new Map();
+    try {
+      known = new Map((await this.cards('films/all-titles')).map((c) => [c.key, c]));
+    } catch (e) {
+      console.error('Danish Silent Film: the all-titles page failed, using the search cards:', e && e.message);
+    }
+    const onlyErotic = genres.length > 0 && genres.every((g) => /erotic/i.test(g));
+    const seen = new Set();
+    const results = [];
+    $('.search__result .list__item a.beside').each((_, el) => {
+      const item = $(el);
+      const m = /\/streaming\/film\/([^/?#]+)/.exec(String(item.attr('href') || ''));
+      if (!m) return;
+      const key = decodeURIComponent(m[1]);
+      if (seen.has(key)) return;
+      const title = clean(item.find('.beside__title').first().text());
+      let c = known.get(key);
+      if (!c) {
+        if (!title) return;
+        const year = /(\d{4})\s*$/.exec(clean(item.find('.beside__subtitle').first().text()));
+        c = { key, title, year: year ? year[1] : '', minutes: 0, text: clean(item.find('.beside__text').first().text()), image: String(item.find('img.picture__image').first().attr('src') || '') };
+      }
+      seen.add(key);
+      const out = this.card(c);
+      if (onlyErotic) out.ageRating = Math.max(out.ageRating || 0, 16);
+      results.push(out);
+    });
+    const more = results.length >= SEARCH_PAGE && page * SEARCH_PAGE < total;
+    return { results, metadata: more ? { page: page + 1 } : undefined };
+  }
+
   async getSearchResults(request, metadata) {
     const query = clean(request && request.title).toLowerCase();
     const feedId = (request && request.feed) || FEEDS[0].id;
     const page = Math.max(1, (metadata && metadata.page) || 1);
+    const genres = ((request && request.includedTags) || []).map((tag) => tag && tag.id).filter(Boolean);
+    if (genres.length) return this.byGenre(genres, clean(request && request.title), page);
     if (query) {
       const words = query.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
       const all = await this.cards('films/all-titles');

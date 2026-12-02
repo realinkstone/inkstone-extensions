@@ -17,6 +17,97 @@ const FEEDS = [
   { id: 'top-movies', name: 'Top Rated Movies', path: 'best/movies' },
 ];
 
+const SUBTITLE_SERVICE = 'https://opensubtitles-v3.strem.io';
+const SUBTITLE_BUDGET_MS = 2500;
+const SUBTITLE_LANGUAGES = {
+  eng: ['English', 'en'], spa: ['Spanish', 'es'], pob: ['Portuguese (Brazil)', 'pt-BR'], por: ['Portuguese', 'pt'], fre: ['French', 'fr'], fra: ['French', 'fr'], ger: ['German', 'de'],
+  deu: ['German', 'de'], ita: ['Italian', 'it'], ara: ['Arabic', 'ar'], rus: ['Russian', 'ru'], tur: ['Turkish', 'tr'], ind: ['Indonesian', 'id'], jpn: ['Japanese', 'ja'], kor: ['Korean', 'ko'],
+  chi: ['Chinese', 'zh'], zho: ['Chinese', 'zh'], hin: ['Hindi', 'hi'], dut: ['Dutch', 'nl'], nld: ['Dutch', 'nl'], pol: ['Polish', 'pl'], ell: ['Greek', 'el'], gre: ['Greek', 'el'],
+  heb: ['Hebrew', 'he'], vie: ['Vietnamese', 'vi'], tha: ['Thai', 'th'], swe: ['Swedish', 'sv'], dan: ['Danish', 'da'], nor: ['Norwegian', 'no'], fin: ['Finnish', 'fi'], cze: ['Czech', 'cs'],
+  ces: ['Czech', 'cs'], hun: ['Hungarian', 'hu'], rum: ['Romanian', 'ro'], ron: ['Romanian', 'ro'], bul: ['Bulgarian', 'bg'], hrv: ['Croatian', 'hr'], ukr: ['Ukrainian', 'uk'], per: ['Persian', 'fa'],
+  fas: ['Persian', 'fa'], may: ['Malay', 'ms'], msa: ['Malay', 'ms'], ben: ['Bengali', 'bn'], tam: ['Tamil', 'ta'], tel: ['Telugu', 'te'],
+};
+const SUBTITLE_ORDER = ['spa', 'pob', 'por', 'fre', 'fra', 'ger', 'deu', 'ita', 'ara', 'rus', 'tur', 'ind', 'jpn', 'kor', 'chi', 'zho', 'hin', 'dut', 'nld', 'pol'];
+const subtitleLists = new Map();
+
+function releaseTag(release) {
+  const m = /(WEB-?DL|WEB-?Rip|Blu-?Ray|BDRip|BRRip|HDRip|HDTV|DVDRip|AMZN|NF|DSNP|ATVP|HMAX)/i.exec(String(release || ''));
+  if (!m) return '';
+  return m[1].replace(/^web-?dl$/i, 'WEB-DL').replace(/^web-?rip$/i, 'WEBRip');
+}
+
+function pickSubtitles(files) {
+  const byLanguage = new Map();
+  for (const f of Array.isArray(files) ? files : []) {
+    if (!f || !/^https:\/\//.test(String(f.url || '')) || !SUBTITLE_LANGUAGES[f.lang]) continue;
+    const code = SUBTITLE_LANGUAGES[f.lang][1];
+    if (!byLanguage.has(code)) byLanguage.set(code, []);
+    byLanguage.get(code).push(f);
+  }
+  byLanguage.forEach((list) => list.sort((a, b) => Number(b.SubEncoding === 'UTF-8') - Number(a.SubEncoding === 'UTF-8')));
+  const out = [];
+  const used = new Set();
+  const add = (f, name) => {
+    let label = name;
+    for (let n = 2; used.has(label.toLowerCase()); n++) label = `${name} ${n}`;
+    used.add(label.toLowerCase());
+    out.push({ url: String(f.url), label, language: SUBTITLE_LANGUAGES[f.lang][1], format: 'srt' });
+  };
+  (byLanguage.get('en') || []).slice(0, 3).forEach((f) => {
+    const tag = releaseTag(f.movieReleaseName || f.subtitleFileName);
+    add(f, tag ? `English (${tag})` : 'English');
+  });
+  const others = [...byLanguage.keys()].filter((c) => c !== 'en');
+  const place = (c) => {
+    const at = SUBTITLE_ORDER.findIndex((l) => SUBTITLE_LANGUAGES[l][1] === c);
+    return at < 0 ? 99 : at;
+  };
+  others.sort((a, b) => place(a) - place(b) || (a < b ? -1 : a > b ? 1 : 0));
+  others.slice(0, 9).forEach((c) => add(byLanguage.get(c)[0], SUBTITLE_LANGUAGES[byLanguage.get(c)[0].lang][0]));
+  return out;
+}
+
+async function imdbSubtitles(requests, type, imdb, season, episode) {
+  if (!/^tt\d+$/.test(String(imdb || ''))) return [];
+  const key = type === 'movie' ? `movie/${imdb}` : `series/${imdb}:${Number(season)}:${Number(episode)}`;
+  const kept = subtitleLists.get(key);
+  if (kept && Date.now() - kept.at < 2 * 60 * 1000) return kept.tracks;
+  let list = null;
+  try {
+    const answer = await Promise.race([
+      requests.schedule(App.createRequest({ url: `${SUBTITLE_SERVICE}/subtitles/${key}.json`, method: 'GET', headers: { Accept: 'application/json' } })),
+      new Promise((resolve) => setTimeout(() => resolve(null), SUBTITLE_BUDGET_MS)),
+    ]);
+    if (answer && answer.status === 200) list = JSON.parse(String(answer.data || 'null'));
+  } catch (e) {
+    if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+    list = null;
+  }
+  const tracks = list && Array.isArray(list.subtitles) ? pickSubtitles(list.subtitles) : [];
+  if (list) {
+    subtitleLists.set(key, { at: Date.now(), tracks });
+    if (subtitleLists.size > 40) subtitleLists.delete(subtitleLists.keys().next().value);
+  }
+  return tracks;
+}
+
+function withSubtitles(entry, subtitles) {
+  if (subtitles && subtitles.length) entry.subtitles = subtitles;
+  return entry;
+}
+
+const CINEMETA = 'https://v3-cinemeta.strem.io';
+const CINEMETA_BUDGET_MS = 2000;
+const IMDB_PLAYER = /\/(movie|tv)\/(tt\d+)(?:\/(\d+)\/(\d+))?(?:[/?#]|$)/;
+
+function wordsOf(text) {
+  return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+}
+
+function shareOf(needles, haystack) {
+  return needles.length ? needles.filter((w) => haystack.indexOf(w) >= 0).length / needles.length : 0;
+}
+
 function clean(text) {
   return String(text === undefined || text === null ? '' : text).replace(/\s+/g, ' ').trim();
 }
@@ -44,6 +135,7 @@ function absolute(url) {
 class Source {
   constructor() {
     this.requests = App.createRequestManager({ rateLimit: { requestsPerSecond: 6 } });
+    this.metas = new Map();
   }
 
   getSourceFeeds() {
@@ -217,8 +309,42 @@ class Source {
         };
       });
     if (!videos.length) throw new Error('OnlyFlix: this title has no server yet');
+    const subtitles = await this.subtitlesFor(mangaId, players).catch(() => []);
+    videos.forEach((video) => withSubtitles(video, subtitles));
     const first = (v) => (/vidfast/i.test(v.server) ? 0 : 1);
     return videos.map((v, i) => ({ v, i })).sort((a, b) => first(a.v) - first(b.v) || a.i - b.i).map((x) => x.v);
+  }
+
+  async cinemeta(type, imdb) {
+    const key = `${type}:${imdb}`;
+    if (this.metas.has(key)) return this.metas.get(key);
+    let meta = null;
+    try {
+      const answer = await Promise.race([
+        this.requests.schedule(App.createRequest({ url: `${CINEMETA}/meta/${type}/${imdb}.json`, method: 'GET', headers: { Accept: 'application/json' } })),
+        new Promise((resolve) => setTimeout(() => resolve(null), CINEMETA_BUDGET_MS)),
+      ]);
+      if (answer && answer.status === 200) meta = (JSON.parse(String(answer.data || 'null')) || {}).meta || null;
+      else if (answer && answer.status === 404) meta = {};
+    } catch (e) {
+      meta = null;
+    }
+    if (meta !== null) this.metas.set(key, meta);
+    return meta;
+  }
+
+  async subtitlesFor(mangaId, players) {
+    const hit = players.map((p) => IMDB_PLAYER.exec(String((p && p.url) || ''))).find(Boolean);
+    if (!hit) return [];
+    const isMovie = hit[1] === 'movie';
+    const season = Number(hit[3] || 0);
+    const episode = Number(hit[4] || 0);
+    const meta = await this.cinemeta(isMovie ? 'movie' : 'series', hit[2]);
+    if (!meta || !meta.name) return [];
+    const titleWords = wordsOf(meta.name);
+    if (shareOf(titleWords, wordsOf(String(mangaId).replace(/^(movie|tv)~/, ''))) < 0.7) return [];
+    if (!isMovie && !(Array.isArray(meta.videos) && meta.videos.some((v) => Number(v.season) === season && Number(v.episode) === episode))) return [];
+    return imdbSubtitles(this.requests, isMovie ? 'movie' : 'series', hit[2], season, episode);
   }
 
   async getChapterDetails(mangaId, chapterId) {

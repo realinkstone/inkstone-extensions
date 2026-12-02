@@ -34,7 +34,20 @@ function imageUrl(path) {
   const p = String(path || '').trim();
   if (!p) return '';
   if (/^https?:\/\//i.test(p)) return p;
-  return IMAGES + p.replace(/^\/+/, '');
+  if (!/\.(?:webp|png|jpe?g|gif)$/i.test(p)) return '';
+  let rest = p.replace(/^\/+/, '');
+  try {
+    rest = encodeURI(decodeURI(rest));
+  } catch (e) {
+    rest = rest.replace(/ /g, '%20');
+  }
+  return IMAGES + rest;
+}
+
+function cinematic(s) {
+  const logo = imageUrl(s && s.logo);
+  const backdrop = imageUrl(s && s.imageCoverDesktop);
+  return logo && backdrop ? { logo, backdrop } : null;
 }
 
 function ageOf(text) {
@@ -173,12 +186,13 @@ class Source {
     return {
       mangaId: s._id,
       title: prettyTitle(s.title || s._id),
-      image: imageUrl(s.imagePoster || s.imageCoverBig),
+      image: (imageUrl(s.imagePoster) || imageUrl(s.imageCoverBig)),
       summary: summary || undefined,
       tags: tags.length ? tags : undefined,
       ageRating: age || undefined,
       webURL: `https://aryplus.tv/series/${s._id}`,
       medium: 'anime',
+      ...(cinematic(s) || {}),
     };
   }
 
@@ -358,8 +372,9 @@ class Source {
     return {
       mangaInfo: {
         title: prettyTitle(s.title || mangaId),
-        image: imageUrl(s.imagePoster || s.imageCoverBig),
+        image: (imageUrl(s.imagePoster) || imageUrl(s.imageCoverBig)),
         banner: imageUrl(s.imageCoverDesktop) || undefined,
+        ...(cinematic(s) || {}),
         author: cast.join(', ') || undefined,
         cast: await this.castOf(mangaId, s.title, cast),
         desc: String(s.description || '').trim() || undefined,

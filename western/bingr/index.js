@@ -10,24 +10,30 @@ const FEEDS = [
 ];
 
 const GENRES = {
-  action: { label: 'Action', movie: 28, tv: 10759 },
-  adventure: { label: 'Adventure', movie: 12, tv: 10759 },
-  animation: { label: 'Animation', movie: 16, tv: 16 },
-  comedy: { label: 'Comedy', movie: 35, tv: 35 },
-  crime: { label: 'Crime', movie: 80, tv: 80 },
-  documentary: { label: 'Documentary', movie: 99, tv: 99 },
-  drama: { label: 'Drama', movie: 18, tv: 18 },
-  family: { label: 'Family', movie: 10751, tv: 10751 },
-  fantasy: { label: 'Fantasy', movie: 14, tv: 10765 },
-  history: { label: 'History', movie: 36 },
-  horror: { label: 'Horror', movie: 27 },
-  music: { label: 'Music', movie: 10402 },
-  mystery: { label: 'Mystery', movie: 9648, tv: 9648 },
-  romance: { label: 'Romance', movie: 10749 },
-  'sci-fi': { label: 'Sci-Fi', movie: 878, tv: 10765 },
-  thriller: { label: 'Thriller', movie: 53 },
-  war: { label: 'War', movie: 10752, tv: 10768 },
-  western: { label: 'Western', movie: 37, tv: 37 },
+  action: { label: 'Action', movie: 28, tv: 10759, names: ['action', 'action & adventure'] },
+  adventure: { label: 'Adventure', movie: 12, tv: 10759, names: ['adventure', 'action & adventure'] },
+  animation: { label: 'Animation', movie: 16, tv: 16, names: ['animation'] },
+  comedy: { label: 'Comedy', movie: 35, tv: 35, names: ['comedy'] },
+  crime: { label: 'Crime', movie: 80, tv: 80, names: ['crime'] },
+  documentary: { label: 'Documentary', movie: 99, tv: 99, names: ['documentary'] },
+  drama: { label: 'Drama', movie: 18, tv: 18, names: ['drama'] },
+  family: { label: 'Family', movie: 10751, tv: 10751, names: ['family'] },
+  fantasy: { label: 'Fantasy', movie: 14, tv: 10765, names: ['fantasy', 'sci-fi & fantasy'] },
+  history: { label: 'History', movie: 36, names: ['history'] },
+  horror: { label: 'Horror', movie: 27, names: ['horror'] },
+  kids: { label: 'Kids', tv: 10762, names: ['kids'] },
+  music: { label: 'Music', movie: 10402, names: ['music'] },
+  mystery: { label: 'Mystery', movie: 9648, tv: 9648, names: ['mystery'] },
+  news: { label: 'News', tv: 10763, names: ['news'] },
+  reality: { label: 'Reality', tv: 10764, names: ['reality'] },
+  romance: { label: 'Romance', movie: 10749, names: ['romance'] },
+  'sci-fi': { label: 'Sci-Fi', movie: 878, tv: 10765, names: ['science fiction', 'sci-fi & fantasy'] },
+  soap: { label: 'Soap', tv: 10766, names: ['soap'] },
+  talk: { label: 'Talk', tv: 10767, names: ['talk'] },
+  thriller: { label: 'Thriller', movie: 53, names: ['thriller'] },
+  'tv-movie': { label: 'TV Movie', movie: 10770, names: ['tv movie'] },
+  war: { label: 'War', movie: 10752, tv: 10768, names: ['war', 'war & politics'] },
+  western: { label: 'Western', movie: 37, tv: 37, names: ['western'] },
 };
 
 const AUDIO_NAMES = { Ptbr: 'Portuguese (Brazil)', Esla: 'Spanish (Latin America)', Ukr: 'Ukrainian' };
@@ -35,6 +41,10 @@ const SUBTITLE_CODES = {
   English: 'en', 'Français': 'fr', 'Português': 'pt', 'Русский': 'ru', 'हिन्दी': 'hi',
   Indonesian: 'id', Malay: 'ms', Filipino: 'fil', Kiswahili: 'sw', '中文': 'zh', 'Українська': 'uk',
   'বাংলা': 'bn', 'ਪੰਜਾਬੀ': 'pa', Spanish: 'es', 'Español': 'es', Deutsch: 'de', Italiano: 'it',
+  'اَلْعَرَبِيَّةُ': 'ar', 'العربية': 'ar', Arabic: 'ar', 'اُردُو': 'ur', 'فارسی': 'fa', 'ภาษาไทย': 'th', 'Türkçe': 'tr', 'tiếng Việt': 'vi', 'Tiếng Việt': 'vi',
+  '日本語': 'ja', '한국어': 'ko', 'עברית': 'he', Polski: 'pl', Nederlands: 'nl', 'Ελληνικά': 'el', 'Română': 'ro', 'தமிழ்': 'ta', 'తెలుగు': 'te', 'മലയാളം': 'ml',
+  'ಕನ್ನಡ': 'kn', 'मराठी': 'mr', 'ગુજરાતી': 'gu', 'Čeština': 'cs', Magyar: 'hu', Svenska: 'sv', Dansk: 'da', Suomi: 'fi', Norsk: 'no', 'Български': 'bg',
+  Hindi: 'hi', French: 'fr', Portuguese: 'pt', Russian: 'ru', German: 'de', Italian: 'it', Turkish: 'tr', Thai: 'th', Vietnamese: 'vi', Chinese: 'zh', Japanese: 'ja', Korean: 'ko',
 };
 
 function cleanText(text) {
@@ -156,6 +166,8 @@ function flightOf(html) {
 }
 
 function sealedOf(all) {
+  const inline = /"sealed":"(v1\.[A-Za-z0-9_-]+)"/.exec(all);
+  if (inline) return inline[1];
   const ref = /"sealed":"\$([0-9a-f]+)"/.exec(all);
   if (!ref) return null;
   const chunk = new RegExp('(?:^|\\n)' + ref[1] + ':T([0-9a-f]+),').exec(all);
@@ -170,10 +182,11 @@ function tokenOf(all) {
 }
 
 const ALTERNATES = {
+  prism: { label: 'Bingr', quiet: true },
   singularity: { label: 'Edge', headers: true },
+  evion: { label: 'Edge', headers: true },
   citadel: { label: 'Citadel' },
   flux: { label: 'Flux' },
-  evion: { label: 'Evion', headers: true },
   nimbus: { label: 'Nimbus' },
 };
 const ALTERNATE_LIMIT_MS = 12000;
@@ -213,10 +226,132 @@ function subtitleFormat(url) {
   return m ? m[1].toLowerCase() : undefined;
 }
 
+const SUBTITLE_SERVICE = 'https://cno.to';
+const SUBTITLE_BUDGET_MS = 2500;
+const SUBTITLE_CHECK_MS = 4000;
+const SUBTITLE_ORDER = ['es', 'pt-BR', 'pt', 'fr', 'de', 'it', 'ar', 'ru', 'tr', 'id', 'ja', 'ko', 'zh-CN', 'hi', 'nl', 'pl'];
+const subtitleLists = new Map();
+
+function releaseTag(release) {
+  const m = /(WEB-?DL|WEB-?Rip|Blu-?Ray|BDRip|BRRip|HDRip|HDTV|DVDRip|AMZN|NF|DSNP|ATVP|HMAX)/i.exec(String(release || ''));
+  if (!m) return '';
+  return m[1].replace(/^web-?dl$/i, 'WEB-DL').replace(/^web-?rip$/i, 'WEBRip');
+}
+
+function pickSubtitles(files, key) {
+  const byLanguage = new Map();
+  for (const f of Array.isArray(files) ? files : []) {
+    if (!f || !f.id || !f.lang) continue;
+    if (!byLanguage.has(f.lang)) byLanguage.set(f.lang, []);
+    byLanguage.get(f.lang).push(f);
+  }
+  byLanguage.forEach((list) => list.sort((a, b) => (b.synced === true) - (a.synced === true) || (Number(b.rank) || 0) - (Number(a.rank) || 0)));
+  const out = [];
+  const used = new Set();
+  const add = (f, name) => {
+    let label = name;
+    for (let n = 2; used.has(label.toLowerCase()); n++) label = `${name} ${n}`;
+    used.add(label.toLowerCase());
+    out.push({ url: `${SUBTITLE_SERVICE}/api/subs/file/${key}/${f.id}.vtt`, label, language: f.lang, format: 'vtt' });
+  };
+  (byLanguage.get('en') || []).slice(0, 3).forEach((f) => {
+    const tag = releaseTag(f.release);
+    add(f, tag ? `English (${tag})` : 'English');
+  });
+  const others = [...byLanguage.keys()].filter((l) => l !== 'en');
+  const place = (l) => (SUBTITLE_ORDER.indexOf(l) < 0 ? 99 : SUBTITLE_ORDER.indexOf(l));
+  others.sort((a, b) => place(a) - place(b) || (a < b ? -1 : a > b ? 1 : 0));
+  others.slice(0, 7).forEach((l) => add(byLanguage.get(l)[0], String(byLanguage.get(l)[0].label || l)));
+  return out;
+}
+
+function realSubtitle(text) {
+  const body = String(text || '').replace(/^\uFEFF/, '');
+  if (body.indexOf('WEBVTT') !== 0) return false;
+  const times = body.match(/\d{1,2}:\d\d:\d\d\.\d{3}\s*-->\s*\d{1,2}:\d\d:\d\d\.\d{3}/g) || [];
+  if (times.length < 20) return false;
+  const secs = (t) => t.split(':').reduce((n, v) => n * 60 + parseFloat(v), 0);
+  for (let i = 0; i < times.length; i++) {
+    const [a, b] = times[i].split('-->');
+    if (secs(b.trim()) - secs(a.trim()) >= 600) return false;
+  }
+  const count = {};
+  let top = 0;
+  body.split(/\r?\n\r?\n/).forEach((block) => {
+    const line = block.split(/\r?\n/).filter((l) => l && l.indexOf('-->') < 0 && !/^\d+$/.test(l) && l.indexOf('WEBVTT') !== 0).join(' ').replace(/<[^>]+>/g, '').trim();
+    if (line) top = Math.max(top, (count[line] = (count[line] || 0) + 1));
+  });
+  return top <= times.length / 3;
+}
+
+async function verifiedSubtitles(requests, tracks) {
+  const checks = tracks.map((t) =>
+    requests
+      .schedule(App.createRequest({ url: t.url, method: 'GET', headers: { Accept: 'text/vtt,*/*' } }))
+      .then((r) => r.status === 200 && realSubtitle(r.data), () => false)
+  );
+  const settled = await Promise.race([Promise.all(checks), new Promise((resolve) => setTimeout(() => resolve(null), SUBTITLE_CHECK_MS))]);
+  if (!settled) return [];
+  let english = 0;
+  let others = 0;
+  return tracks.filter((t, i) => {
+    if (!settled[i]) return false;
+    if (t.language === 'en') return ++english <= 2;
+    return ++others <= 5;
+  });
+}
+
+async function tmdbSubtitles(requests, kind, tmdb, season, episode) {
+  const id = Number(tmdb);
+  if (!(id > 0)) return [];
+  const key = kind === 'movie' ? `movie/${id}` : `tv/${id}/${Number(season)}/${Number(episode)}`;
+  const kept = subtitleLists.get(key);
+  if (kept && Date.now() - kept.at < 2 * 60 * 1000) return kept.tracks;
+  let list = null;
+  try {
+    const answer = await Promise.race([
+      requests.schedule(App.createRequest({ url: `${SUBTITLE_SERVICE}/api/subs/list/${key}`, method: 'GET', headers: { Accept: 'application/json' } })),
+      new Promise((resolve) => setTimeout(() => resolve(null), SUBTITLE_BUDGET_MS)),
+    ]);
+    if (answer && answer.status === 200) list = JSON.parse(String(answer.data || 'null'));
+  } catch (e) {
+    if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+    list = null;
+  }
+  let tracks = list && Array.isArray(list.files) ? pickSubtitles(list.files, key) : [];
+  const offered = tracks.length;
+  if (tracks.length) {
+    try {
+      tracks = await verifiedSubtitles(requests, tracks);
+    } catch (e) {
+      if (e && (e.kind === 'blocked' || /allowed hosts/i.test(String(e.message)))) throw e;
+      tracks = [];
+    }
+  }
+  if (list && !list.pending && (tracks.length || !offered)) {
+    subtitleLists.set(key, { at: Date.now(), tracks });
+    if (subtitleLists.size > 40) subtitleLists.delete(subtitleLists.keys().next().value);
+  }
+  return tracks;
+}
+
+function withSubtitles(entries, tracks, skip) {
+  if (!tracks || !tracks.length) return entries;
+  entries.forEach((e) => {
+    const foreign = e && e.headers && (e.headers.Referer || e.headers.Origin || e.headers.referer || e.headers.origin);
+    if (e && e.type !== 'embed' && !foreign && !(e.subtitles && e.subtitles.length) && !(skip && skip(e))) {
+      e.subtitles = tracks.map((t) => Object.assign({}, t));
+      if (!/softsub/i.test(String(e.quality || ''))) e.quality = [e.quality, tracks.some((t) => t.language === 'en') ? (tracks.length > 1 ? `Softsub: English and ${tracks.length - 1} more` : 'Softsub: English') : `Softsub: ${tracks.length} languages`].filter(Boolean).join(', ');
+    }
+  });
+  return entries;
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
     this.ages = new Map();
+    this.genreNames = new Map();
   }
 
   getSourceFeeds() {
@@ -248,6 +383,7 @@ class Source {
       const d = await this.json(`${API}/api/details/${kind}/${tmdb}?v=1`);
       const age = d.adult === true ? 18 : ageRatingOfCertificate(d.certification, d.mature);
       this.ages.set(mangaId, age);
+      this.genreNames.set(mangaId, (Array.isArray(d.genres) ? d.genres : []).map((g) => cleanText(g && g.name ? g.name : g).toLowerCase()).filter(Boolean));
       return age;
     } catch (e) {
       console.error('Bingr certificate lookup failed for ' + mangaId + ': ' + (e && e.message));
@@ -269,25 +405,50 @@ class Source {
   async getSearchResults(request, metadata) {
     const query = cleanText(request && request.title);
     const page = (metadata && metadata.page) || 1;
-    let url;
-    if (query) url = `${API}/api/search?q=${encodeURIComponent(query)}&type=multi&page=${page}`;
-    else {
-      const feed = FEEDS.find((f) => f.id === (request && request.feed)) || FEEDS[0];
-      const included = Array.isArray(request && request.includedTags) ? request.includedTags : [];
-      const tag = included.length ? String(included[0].id || included[0]) : '';
-      url = `${API}${feed.path}?page=${page}`;
-      if (tag && feed.kind) {
-        const genre = GENRES[tag] && GENRES[tag][feed.kind];
-        if (!genre) return { results: [] };
-        url += `&with_genres=${genre}`;
+    const included = Array.isArray(request && request.includedTags) ? request.includedTags : [];
+    const tags = included.map((t) => String((t && t.id) || t || '')).filter(Boolean);
+    const chosen = tags.map((t) => GENRES[t]).filter(Boolean);
+    if (tags.length > 0 && chosen.length === 0) return { results: [] };
+    if (query) {
+      const data = await this.json(`${API}/api/search?q=${encodeURIComponent(query)}&type=multi&page=${page}`);
+      const list = data && Array.isArray(data.results) ? data.results : [];
+      let results = list.map((x) => this.mapItem(x)).filter(Boolean);
+      results = await this.rate(results);
+      if (chosen.length > 0) {
+        results = results.filter((r) => {
+          const names = this.genreNames.get(r.mangaId) || [];
+          return chosen.every((g) => g.names.some((n) => names.indexOf(n) !== -1));
+        });
       }
+      const total = Math.min(Number((data && data.total_pages) || 1), 500);
+      return list.length > 0 && page < total ? { results, metadata: { page: page + 1 } } : { results };
     }
-    const data = await this.json(url);
-    const list = data && Array.isArray(data.results) ? data.results : [];
-    let results = list.map((x) => this.mapItem(x)).filter(Boolean);
-    if (query) results = await this.rate(results);
-    const total = Math.min(Number((data && data.total_pages) || 1), 500);
-    return results.length > 0 && page < total ? { results, metadata: { page: page + 1 } } : { results };
+    const feed = FEEDS.find((f) => f.id === (request && request.feed)) || FEEDS[0];
+    if (chosen.length === 0) {
+      const data = await this.json(`${API}${feed.path}?page=${page}`);
+      const list = data && Array.isArray(data.results) ? data.results : [];
+      const results = list.map((x) => this.mapItem(x)).filter(Boolean);
+      const total = Math.min(Number((data && data.total_pages) || 1), 500);
+      return results.length > 0 && page < total ? { results, metadata: { page: page + 1 } } : { results };
+    }
+    const kinds = feed.kind ? [feed.kind] : ['movie', 'tv'];
+    const lists = [];
+    let more = false;
+    for (const kind of kinds) {
+      const ids = chosen.map((g) => g[kind]);
+      if (ids.some((id) => !id)) continue;
+      const data = await this.json(`${API}/api/discover/${kind}?page=${page}&with_genres=${ids.filter((id, i) => ids.indexOf(id) === i).join(',')}`);
+      const list = data && Array.isArray(data.results) ? data.results : [];
+      lists.push(list.map((x) => this.mapItem(x)).filter(Boolean));
+      if (list.length > 0 && page < Math.min(Number((data && data.total_pages) || 1), 500)) more = true;
+    }
+    const results = [];
+    for (let i = 0; lists.some((l) => i < l.length); i++) {
+      lists.forEach((l) => {
+        if (i < l.length) results.push(l[i]);
+      });
+    }
+    return results.length > 0 && more ? { results, metadata: { page: page + 1 } } : { results };
   }
 
   async getMangaDetails(mangaId) {
@@ -352,7 +513,7 @@ class Source {
         if (/^https?:\/\//.test(String(ep.still || ''))) row.thumbnail = String(ep.still);
         if (cleanText(ep.overview)) row.summary = cleanText(ep.overview);
         const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(air);
-        if (m) row.time = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+        if (m && Date.UTC(+m[1], +m[2] - 1, +m[3]) > 1e11) row.time = Date.UTC(+m[1], +m[2] - 1, +m[3]);
         rows.push(row);
       });
     });
@@ -395,6 +556,8 @@ class Source {
       if (!ep) throw new Error('Bingr: unknown episode id ' + chapterId);
       path = `/watch/tv/${tmdb}/${ep[1]}/${ep[2]}`;
     }
+    const epNumbers = kind === 'tv' ? /^s(\d+)e(\d+)$/.exec(String(chapterId || '')) : null;
+    const subtitleTracks = tmdbSubtitles(this.requests, kind, tmdb, epNumbers ? epNumbers[1] : 0, epNumbers ? epNumbers[2] : 0).catch(() => []);
     let payload = null;
     let token = '';
     const fresh = Date.now().toString(36);
@@ -423,9 +586,11 @@ class Source {
     const rank = (s) => (/^english$/i.test(s.language) ? 0 : /^original$/i.test(s.language) ? 1 : 2);
     const height = (s) => parseInt(String(s.quality || '').replace(/\D/g, ''), 10) || 0;
     main.sort((x, y) => rank(x) - rank(y) || String(x.language).localeCompare(String(y.language)) || height(y) - height(x));
-    const videos = main.map((s) => this.videoOf(s));
+    const defaultId = payload.provider && payload.provider.id;
+    const videos = main.map((s) => this.videoOf(s, ALTERNATES[defaultId]));
 
-    const ids = (Array.isArray(payload.servers) ? payload.servers : []).map((x) => x && x.id).filter((id) => ALTERNATES[id]);
+    const listed = (Array.isArray(payload.servers) ? payload.servers : []).map((x) => x && x.id);
+    const ids = Object.keys(ALTERNATES).filter((id) => listed.indexOf(id) !== -1 && id !== defaultId && !(ALTERNATES[id] === ALTERNATES[defaultId]));
     const answers = token
       ? await Promise.all(
           ids.map((id) =>
@@ -445,7 +610,7 @@ class Source {
       if (kind === 'tv') throw new Error('Bingr has no stream for this episode yet. A new episode usually appears a few hours after it airs, so try again later.');
       throw new Error(`Bingr: ${cleanText(payload.error) || 'no stream for this title yet'}`);
     }
-    return videos;
+    return withSubtitles(videos, await subtitleTracks, (v) => v.server === 'Flux');
   }
 
   async alternate(kind, tmdb, provider, token, chapterId) {
@@ -463,7 +628,7 @@ class Source {
   videoOf(stream, server) {
     const lang = cleanText(stream.language);
     const parts = [];
-    if (server) parts.push(server.label);
+    if (server && !server.quiet) parts.push(server.label);
     if (lang) {
       const hard = /^(.*?)\s+sub$/i.exec(lang);
       const name = AUDIO_NAMES[lang] || lang;
@@ -478,7 +643,8 @@ class Source {
     (Array.isArray(stream.subtitles) ? stream.subtitles : []).forEach((t) => {
       if (!t || !/^https?:\/\//.test(String(t.url || ''))) return;
       const label = cleanText(t.label || t.lang) || 'Subtitles';
-      const entry = { url: t.url, label, language: SUBTITLE_CODES[label] || SUBTITLE_CODES[cleanText(t.lang)] || label };
+      const given = cleanText(t.lang);
+      const entry = { url: t.url, label, language: SUBTITLE_CODES[label] || SUBTITLE_CODES[given] || (/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(given) ? given : label) };
       const format = subtitleFormat(t.url);
       if (format) entry.format = format;
       subtitles.push(entry);
@@ -487,7 +653,8 @@ class Source {
       const english = subtitles.some((t) => t.language === 'en');
       parts.push(subtitles.length <= 3 ? 'Softsub: ' + subtitles.map((t) => t.label).join(', ') : english ? `Softsub: English and ${subtitles.length - 1} more` : `Softsub: ${subtitles.length} languages`);
     }
-    const video = { url: stream.url, quality: parts.join(', ') || 'Auto', type: 'hls', server: server && server.label ? server.label : 'Bingr' };
+    const mp4 = /^mp4$/i.test(String(stream.type || '')) || /\.mp4(\?|$)/i.test(String(stream.url || '').split('#')[0]);
+    const video = { url: stream.url, quality: parts.join(', ') || 'Auto', type: mp4 ? 'mp4' : 'hls', server: server && server.label ? server.label : 'Bingr' };
     if (subtitles.length) video.subtitles = subtitles;
     if (server && server.headers) video.headers = { Referer: `${SITE}/`, Origin: SITE };
     return video;

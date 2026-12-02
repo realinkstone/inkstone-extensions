@@ -319,6 +319,7 @@ class Source {
     if (!item || !item.id) return null;
     const title = titleOf(item.title);
     if (!title) return null;
+    if (String(item.status || '').toUpperCase() === 'NOT_YET_RELEASED') return null;
     const out = { mangaId: String(item.id), title, image: clean(item.coverImage && item.coverImage.large), medium: 'anime' };
     const count = Number(item.episodes);
     const bits = [];
@@ -384,7 +385,11 @@ class Source {
       if (!(data && data.anikoto && data.anikoto.error)) break;
       if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 600));
     }
-    if (data && data.anikoto && data.anikoto.error) throw new Error(`Nekomiru: ${clean(String(data.anikoto.error)).slice(0, 120)}`);
+    if (data && data.anikoto && data.anikoto.error) {
+      const said = clean(String(data.anikoto.error));
+      if (/no confident|no data found/i.test(said)) throw new Error('Nekomiru has no episodes for this title yet (its library has no match for it)');
+      throw new Error(`Nekomiru: ${said.slice(0, 120)}`);
+    }
     const lists = (data && data.anikoto && data.anikoto.episodes) || {};
     const sub = Array.isArray(lists.sub) ? lists.sub : [];
     const dub = Array.isArray(lists.dub) ? lists.dub : [];
@@ -460,9 +465,9 @@ class Source {
     const [sub, dub] = await Promise.all([this.audio(mangaId, number, 'sub').catch((e) => ({ __error: e })), dubKnown ? this.audio(mangaId, number, 'dub') : Promise.resolve(null)]);
     const videos = [];
     const taken = new Set();
-    const add = (data, kind) => {
+    const add = async (data, kind) => {
       if (!data || data.__error || !Array.isArray(data.streams)) return;
-      const subs = this.subtitlesOf(data);
+      const subs = await this.sortedSubtitles(this.subtitlesOf(data));
       for (const s of data.streams) {
         if (!s || s.type !== 'hls' || !/^https?:\/\//.test(String(s.url || '')) || taken.has(s.url)) continue;
         taken.add(s.url);
@@ -477,8 +482,8 @@ class Source {
         videos.push(video);
       }
     };
-    add(sub, 'sub');
-    add(dub, 'dub');
+    await add(sub, 'sub');
+    await add(dub, 'dub');
     if (!videos.length) {
       if (sub && sub.__error) throw sub.__error;
       throw new Error('Nekomiru has no stream for this episode yet');
@@ -494,15 +499,48 @@ class Source {
     for (const t of list) {
       if (t.source !== server) continue;
       const raw = clean(t.label) || 'Subtitles';
-      const base = clean(raw.split(' (')[0].replace(/^[-\s]+/, '')) || raw;
-      const qualifier = (/(Brazilian|Castilian|Latin American|European|Simplified|Traditional|SDH|Crunchyroll)/i.exec(raw) || [])[1];
+      const base = clean(raw.split(' (')[0].replace(/^[-\s]+/, '').replace(/\s+\d+$/, '')) || raw;
+      const qualifier = (/(Brazilian|Castilian|Latin American|European|Simplified|Traditional|SDH|Crunchyroll)/i.exec(raw) || [])[1] || (/\bAI\b/.test(raw) ? 'AI' : '');
       const named = qualifier && qualifier.toLowerCase() !== base.toLowerCase() ? `${base} (${qualifier})` : base;
       let label = named;
       for (let n = 2; seen.has(label.toLowerCase()); n++) label = `${named} ${n}`;
       seen.add(label.toLowerCase());
-      out.push({ url: clean(t.proxyUrl || t.url), label, language: LANGUAGES[base.toLowerCase()] || base, format: 'vtt' });
+      const track = { url: clean(t.proxyUrl || t.url), label, format: 'vtt' };
+      const language = LANGUAGES[base.toLowerCase()];
+      if (language) track.language = language;
+      out.push(track);
     }
     return out.filter((t) => t.language === 'en').concat(out.filter((t) => t.language !== 'en'));
+  }
+
+  async sortedSubtitles(list) {
+    const key = (t) => t.language || t.label;
+    const twins = list.filter((t) => list.filter((o) => key(o) === key(t)).length > 1);
+    if (!twins.length || twins.length > 8) return list;
+    const cues = new Map();
+    await Promise.all(
+      twins.map(async (t) => {
+        try {
+          const res = await this.requests.schedule(App.createRequest({ url: t.url, method: 'GET', headers: { 'User-Agent': UA, Accept: 'text/vtt,*/*' } }));
+          cues.set(t, res.status === 200 && /^\uFEFF?\s*WEBVTT/.test(String(res.data)) ? (String(res.data).match(/-->/g) || []).length : -1);
+        } catch (e) {
+          if (e && (e.kind === 'blocked' || e.kind === 'challenge')) throw e;
+          cues.set(t, -1);
+        }
+      })
+    );
+    const isShort = (t) => cues.has(t) && cues.get(t) >= 0 && cues.get(t) < 20 && twins.some((o) => o !== t && key(o) === key(t) && cues.get(o) >= 20);
+    const taken = new Set(list.map((t) => t.label.toLowerCase()));
+    const marked = list.map((t) => {
+      if (!isShort(t)) return t;
+      const root = t.label.replace(/\s+\d+$/, '').replace(/\s*\(Signs\)$/, '');
+      let label = `${root} (Signs)`;
+      for (let n = 2; taken.has(label.toLowerCase()) && label !== t.label; n++) label = `${root} (Signs) ${n}`;
+      taken.add(label.toLowerCase());
+      return Object.assign({}, t, { label });
+    });
+    const short = new Set(marked.filter((t) => /\(Signs\)/.test(t.label) && list.some((o) => o.url === t.url && isShort(o))));
+    return marked.filter((t) => t.language === 'en' && !short.has(t)).concat(marked.filter((t) => t.language === 'en' && short.has(t)), marked.filter((t) => t.language !== 'en' && !short.has(t)), marked.filter((t) => t.language !== 'en' && short.has(t)));
   }
 
   async getChapterDetails(mangaId, chapterId) {

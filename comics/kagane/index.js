@@ -20,6 +20,14 @@ function mirrorFailed(error) {
   return code >= 500 || code === 403 || (code >= 300 && code < 400);
 }
 
+function isChallenge(e) {
+  return !!e && e.kind === 'challenge';
+}
+
+function checkError(origin) {
+  return { message: "Kagane: Cloudflare's check was not cleared", kind: 'challenge', origin };
+}
+
 const SERIES_TTL_MS = 5 * 60 * 1000;
 
 function ageRatingFor(item) {
@@ -283,7 +291,10 @@ class Source {
         timeoutMs: 170000,
         runBeforePageScripts: true,
       });
-      if ('error' in answer) throw new Error('Kagane chapter fetch failed: ' + answer.error);
+      if ('error' in answer) {
+        if (/security check not cleared/i.test(String(answer.error))) throw checkError(base);
+        throw new Error('Kagane chapter fetch failed: ' + answer.error);
+      }
       return answer;
     }, 2);
     const value = result.value;
@@ -312,11 +323,11 @@ class Source {
       const [series, index] = await Promise.all([this._plain(seriesPath), this._plain(indexPath)]);
       return { series, index };
     } catch (plainError) {
-      const value = await this._inPage(`
+      const value = await this._afterPlain(plainError, () => this._inPage(`
         Promise.all([__fetchJSON(${JSON.stringify(seriesPath)}), __fetchJSON(${JSON.stringify(indexPath)})])
           .then(function (r) { __reportResult({ series: r[0], index: r[1] }); },
                 function (e) { __reportError('series failed: ' + e.message); });
-      `);
+      `));
       if (!value || !value.series || !value.index) throw plainError;
       return value;
     }
@@ -326,7 +337,15 @@ class Source {
     try {
       return await this._plain(path);
     } catch (plainError) {
-      return this._inPage(`__fetchJSON(${JSON.stringify(path)}).then(__reportResult, function (e) { __reportError(e.message); });`);
+      return this._afterPlain(plainError, () => this._inPage(`__fetchJSON(${JSON.stringify(path)}).then(__reportResult, function (e) { __reportError(e.message); });`));
+    }
+  }
+
+  async _afterPlain(plainError, fallback) {
+    try {
+      return await fallback();
+    } catch (e) {
+      throw isChallenge(plainError) && !isChallenge(e) ? plainError : e;
     }
   }
 
@@ -341,6 +360,7 @@ class Source {
         return result;
       } catch (e) {
         lastError = e;
+        if (isChallenge(e)) throw e;
         if (!mirrorFailed(e)) {
           mirrorIx = ix;
           throw e;
@@ -389,13 +409,13 @@ class Source {
         return parseJsonBody(response.data);
       });
     } catch (plainError) {
-      return this._inPage(`
+      return this._afterPlain(plainError, () => this._inPage(`
         __fetchJSON(${JSON.stringify(path)}, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: ${JSON.stringify(JSON.stringify(body))},
         }).then(__reportResult, function (e) { __reportError('search failed: ' + e.message); });
-      `);
+      `));
     }
   }
 
@@ -408,7 +428,10 @@ class Source {
         timeoutMs: 170000,
         runBeforePageScripts: false,
       });
-      if ('error' in result) throw new Error('Kagane request failed: ' + result.error);
+      if ('error' in result) {
+        if (/security check not cleared/i.test(String(result.error))) throw checkError(base);
+        throw new Error('Kagane request failed: ' + result.error);
+      }
       return result.value;
     }, 2);
   }

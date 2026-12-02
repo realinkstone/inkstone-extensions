@@ -74,10 +74,71 @@ class Source {
     this.start = 0;
     this.series = new Map();
     this.cartoons = null;
+    this.genreTags = null;
+    this.genreLists = new Map();
   }
 
   getSourceFeeds() {
     return FEEDS.map((f) => ({ id: f.id, name: f.name }));
+  }
+
+  async getSearchTags() {
+    if (this.genreTags) return this.genreTags;
+    const $ = cheerio.load(await this.html('/'));
+    const tags = [];
+    const seenId = new Set();
+    const seenLabel = new Set();
+    $('a[href*="search-by-genre/page/"]').each((_, a) => {
+      const m = /search-by-genre\/page\/(\d+)\/?$/.exec(String($(a).attr('href') || ''));
+      const label = cleanText($(a).text());
+      if (!m || !label || seenId.has(m[1])) return;
+      seenId.add(m[1]);
+      const shown = seenLabel.has(label.toLowerCase()) ? `${label} (${m[1]})` : label;
+      seenLabel.add(label.toLowerCase());
+      tags.push({ id: m[1], label: shown });
+    });
+    if (!tags.length) throw new Error('WCO: the genre list is empty');
+    this.genreTags = tags;
+    return tags;
+  }
+
+  async genreSeries(id) {
+    if (this.genreLists.has(id)) return this.genreLists.get(id);
+    const $ = cheerio.load(await this.html(`/search-by-genre/page/${id}`));
+    if (!$('#ddmcc_container').length) throw new Error('WCO: the genre page did not list series');
+    const list = [];
+    const seen = new Set();
+    $('#ddmcc_container li a').each((_, a) => {
+      const slug = slugOfHref($(a).attr('href'));
+      const title = cleanText($(a).text());
+      if (!slug || !title || seen.has(slug)) return;
+      seen.add(slug);
+      list.push({ mangaId: slug, title });
+    });
+    this.genreLists.set(id, list);
+    return list;
+  }
+
+  async genreIntersection(tagIds) {
+    let result = null;
+    const known = new Set((await this.getSearchTags()).map((t) => t.id));
+    for (const id of tagIds) {
+      if (!known.has(id)) return [];
+      let list;
+      try {
+        list = await this.genreSeries(id);
+      } catch (e) {
+        if (e && /HTTP 404/.test(String(e.message))) return [];
+        throw e;
+      }
+      if (result === null) result = list;
+      else {
+        const keep = new Set(list.map((c) => c.mangaId));
+        result = result.filter((c) => keep.has(c.mangaId));
+      }
+      if (!result.length) return [];
+    }
+    return result || [];
   }
 
   async seriesInfo(slug) {
@@ -118,6 +179,18 @@ class Source {
   async getSearchResults(request, metadata) {
     const query = cleanText(request && request.title);
     const page = (metadata && metadata.page) || 1;
+    const tagIds = [];
+    for (const t of (request && request.includedTags) || []) {
+      const id = String(t && typeof t === 'object' ? (t.id !== undefined && t.id !== '' ? t.id : t.label) : t === undefined || t === null ? '' : t).trim();
+      if (id && tagIds.indexOf(id) === -1) tagIds.push(id);
+    }
+    const inGenre = tagIds.length ? await this.genreIntersection(tagIds) : null;
+    if (inGenre && !query) {
+      const from = (page - 1) * PAGE_SIZE;
+      const cards = inGenre.slice(from, from + PAGE_SIZE).map((c) => ({ mangaId: c.mangaId, title: c.title, image: '', webURL: `${SITES[0]}/anime/${c.mangaId}`, medium: 'anime' }));
+      await this.enrich(cards);
+      return from + PAGE_SIZE < inGenre.length ? { results: cards, metadata: { page: page + 1 } } : { results: cards };
+    }
     if (query) {
       if (page > 1) return { results: [] };
       const html = await this.send('/search', {
@@ -137,6 +210,10 @@ class Source {
         seen.add(slug);
         cards.push({ mangaId: slug, title, image: absolute($(a).find('img').attr('src')), webURL: `${SITES[0]}/anime/${slug}`, medium: 'anime' });
       });
+      if (inGenre) {
+        const keep = new Set(inGenre.map((c) => c.mangaId));
+        return { results: await this.enrich(cards.filter((c) => keep.has(c.mangaId))) };
+      }
       return { results: await this.enrich(cards) };
     }
     const feed = FEEDS.find((f) => f.id === (request && request.feed)) || FEEDS[0];

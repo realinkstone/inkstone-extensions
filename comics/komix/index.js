@@ -297,11 +297,11 @@ class Source {
     let gone = false;
     try {
       const probe = await this.requests.schedule(App.createRequest({ url: pages[0], method: 'HEAD', headers: {} }));
-      gone = probe.status === 404;
+      gone = probe.status === 404 || probe.status === 403;
     } catch (e) {
       gone = false;
     }
-    if (gone) throw new Error('Komix no longer has the images of this chapter (its image server answers Not Found, in its own reader too)');
+    if (gone) throw new Error('Komix no longer has the images of this chapter (its image server answers Not Found or Forbidden, in its own reader too)');
     return { id: chapterId, mangaId, pages };
   }
 }

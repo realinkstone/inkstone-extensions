@@ -209,9 +209,9 @@ class Source {
   }
 
   async getSearchTags() {
-    return GENRES.map((g) => ({ id: 'genre:' + g[0], label: g[1] })).concat(
-      TAGS.map((t) => ({ id: 'tag:' + t[0], label: t[1] })),
-    );
+    return GENRES.filter((g) => g[0] !== 'lolicon')
+      .map((g) => ({ id: 'genre:' + g[0], label: g[1] }))
+      .concat(TAGS.map((t) => ({ id: 'tag:' + t[0], label: t[1] })));
   }
 
   async getSearchResults(request, metadata) {
@@ -219,6 +219,7 @@ class Source {
     if (request.medium && request.medium !== 'novel') return { results: [] };
     const title = clean(request.title);
     const chosen = (request.includedTags || []).map((t) => String((t && t.id) || '')).filter(Boolean);
+    if (chosen.indexOf('genre:lolicon') !== -1) return { results: [] };
     const genres = chosen.filter((x) => x.indexOf('genre:') === 0).map((x) => x.slice(6));
     const tags = chosen.filter((x) => x.indexOf('tag:') === 0).map((x) => x.slice(4));
     const page = (metadata && metadata.page) || 1;
@@ -227,15 +228,13 @@ class Source {
       return this.searchCatalogue(title, genres, tags, page);
     }
 
-    let q;
+    const feed = FEEDS.filter((f) => f.id === request.feed)[0] || FEEDS[0];
+    let q = feed.q;
     if (genres.length || tags.length) {
-      const parts = [];
+      const parts = [feed.q];
       if (genres.length) parts.push('genre=' + encodeURIComponent(genres[0]));
       if (tags.length) parts.push('tag=' + encodeURIComponent(tags[0]));
       q = parts.join('&');
-    } else {
-      const feed = FEEDS.filter((f) => f.id === request.feed)[0] || FEEDS[0];
-      q = feed.q;
     }
     const url = SITE + '/novel?' + q + '&page=' + page;
     const res = await this.send(url, true);

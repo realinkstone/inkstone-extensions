@@ -492,7 +492,7 @@ class Source {
 
   async extract(url) {
     const cleanUrl = url.replace(/^http:/, 'https:');
-    const host = (/^https?:\/\/([^/]+)/.exec(cleanUrl) || [])[1] || '';
+    const host = ((/^https?:\/\/([^/]+)/.exec(cleanUrl) || [])[1] || '').toLowerCase();
     const origin = `https://${host}/`;
     const isVidHide = /(^|\.)(vidhide\w*\.com|morencius\.com|minochinos\.com|dhtpre\.com|peytonepre\.com|smoothpre\.com|earnvids\.com|ryderjet\.com|bingezove\.com)$/.test(host);
     const isStreamWish = /(^|\.)(streamwish\.\w+|playerwish\.com|wishonly\.site|swhoi\.com|swdyu\.com|strwish\.com|wishembed\.pro)$/.test(host);

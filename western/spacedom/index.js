@@ -212,7 +212,7 @@ class Source {
     return rows.map((r) => {
       const id = `s${r.season}e${r.number}`;
       const out = { id, chapterId: id, name: r.name ? `Episode ${r.number}: ${r.name}` : `Episode ${r.number}`, number: r.number };
-      if (r.time !== undefined) out.time = r.time;
+      if (r.time !== undefined && r.time > 1e11) out.time = r.time;
       if (r.name) out.title = r.name;
       if (r.still) out.thumbnail = posterOf(r.still, 'w300');
       if (r.runtime > 0) out.duration = r.runtime * 60;

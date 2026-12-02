@@ -1,5 +1,14 @@
 const SITE = 'https://projectsuki.com';
 
+const GENRES = [
+  'action', 'adult', 'adventure', 'comedy', 'drama', 'ecchi', 'fantasy', 'gender+bender', 'harem', 'historical', 'horror', 'isekai', 'josei', 'magic',
+  'martial+arts', 'mature', 'mecha', 'mystery', 'psychological', 'romance', 'school+life', 'sci-fi', 'seinen', 'shoujo', 'shounen', 'shounen+ai',
+  'slice+of+life', 'sports', 'supernatural', 'tragedy', 'wuxia',
+];
+const GENRE_MIN = 10;
+const BLOCKED_GENRES = ['lolicon', 'shotacon'];
+const GENRE_MAX_LISTS = 4;
+
 const FEEDS = [
   { id: 'popular', name: 'Popular' },
   { id: 'latest', name: 'Latest Updates' },
@@ -111,7 +120,7 @@ class Source {
   }
 
   async getSearchTags() {
-    return [];
+    return GENRES.map((g) => ({ id: g, label: genreLabel(g) }));
   }
 
   async fetchHtml(path) {
@@ -167,8 +176,10 @@ class Source {
     const html = await this.fetchHtml(`/book/${encodeURIComponent(id)}`);
     const top = topOf(html);
     const cover = /srcset="([^"\s]+)\s+210w/.exec(top);
+    const slugs = slugsOf(top);
     const value = {
-      age: ageOfSlugs(slugsOf(top)),
+      age: ageOfSlugs(slugs),
+      genres: slugs,
       chapters: (html.match(/href="\/read\/\d+\/\d+\/1"/g) || []).length,
       cover: cover ? cover[1].replace(/&amp;/g, '&') : '',
     };
@@ -200,7 +211,44 @@ class Source {
     return { cards: readable, more: parsed.hasNext && readable.length === parsed.cards.length };
   }
 
+  async genreResults(request, tagIds, metadata) {
+    let page = Math.max(0, Number((metadata && metadata.page) || 0));
+    const query = oneLine(request && request.title);
+    const results = [];
+    let more = true;
+    let scanned = 0;
+    while (more && results.length < GENRE_MIN && !(results.length > 0 && scanned >= GENRE_MAX_LISTS)) {
+      scanned += 1;
+      const listed = this.sorted(this.cards(await this.fetchHtml(`/search?q=${query ? encodeURIComponent(query) : '%25'}&adv=1${page ? `&page=${page}` : ''}`)));
+      const rated = await Promise.all(
+        listed.cards.map(async (c) => {
+          try {
+            return { c, s: await this.summary(c.id) };
+          } catch (e) {
+            return { c, s: null };
+          }
+        }),
+      );
+      for (const { c, s } of rated) {
+        if (!s || s.chapters === 0) continue;
+        if (!tagIds.every((t) => s.genres.indexOf(t) >= 0)) continue;
+        if (s.genres.some((g) => BLOCKED_GENRES.indexOf(g) >= 0)) continue;
+        const card = { mangaId: c.id, title: c.title, image: c.image, medium: 'comics', ageRating: s.age };
+        if (s.cover && /\/thumb(\?|$)/.test(c.image)) card.image = cleanImage(s.cover);
+        if (c.summary) card.summary = c.summary;
+        results.push(card);
+      }
+      more = listed.more;
+      page += 1;
+    }
+    return { results, metadata: more ? { page } : undefined };
+  }
+
   async getSearchResults(request, metadata) {
+    const tagIds = ((request && request.includedTags) || [])
+      .map((t) => String((t && t.id) || '').trim().toLowerCase())
+      .filter(Boolean);
+    if (tagIds.length) return this.genreResults(request, tagIds, metadata);
     const page = Math.max(0, Number((metadata && metadata.page) || 0));
     const listed = await this.feedCards(request, page);
     const rated = await Promise.all(

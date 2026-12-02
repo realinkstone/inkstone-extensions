@@ -494,7 +494,7 @@ class Source {
       const time = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(ep.air_date || ''));
       if (time) {
         const ms = Date.UTC(+time[1], +time[2] - 1, +time[3]);
-        if (Number.isFinite(ms)) out.time = ms;
+        if (Number.isFinite(ms) && ms > 1e11) out.time = ms;
       }
       if (cleanText(ep.name)) out.title = cleanText(ep.name);
       if (ep.still_path) out.thumbnail = poster(ep.still_path, 'w300');
@@ -577,7 +577,8 @@ class Source {
     (Array.isArray(data.subtitles) ? data.subtitles : []).forEach((s) => {
       if (!s || !s.url || languageName(s.language) !== 'English' || /forced/i.test(String(s.title))) return;
       if (subtitles.length >= 3) return;
-      subtitles.push({ url: s.url, label: cleanText(s.title) || 'English', language: 'en' });
+      const named = cleanText(s.title);
+      subtitles.push({ url: s.url, label: !named ? 'English' : /english/i.test(named) ? named : 'English ' + named, language: 'en' });
     });
     if (subtitles.length) parts.push('Softsub: English');
     const video = { url, quality: parts.join(', '), type: 'hls', server: 'Jennifer 4K', headers: { Referer: PLAYER_REFERER } };

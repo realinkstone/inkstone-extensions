@@ -138,6 +138,48 @@ function buildProxiedM3u8Url(streamUrl, referer, rotate) {
   return `${PROXY_BASE}${obfUrl}${obfRef ? `~${obfRef}` : isRotate ? '~' : ''}${isRotate ? '~anon' : ''}/pl.m3u8`;
 }
 
+function proxiedSubtitleUrl(fileUrl, referer, format) {
+  const obfUrl = obfuscateForProxy(fileUrl);
+  const obfRef = referer ? `~${obfuscateForProxy(referer)}` : '';
+  return `${PROXY_BASE}${obfUrl}${obfRef}/sub.${format === 'srt' ? 'srt' : 'vtt'}`;
+}
+
+const SUBTITLE_LANGUAGES = {
+  english: 'en', japanese: 'ja', chinese: 'zh', german: 'de', french: 'fr', spanish: 'es', portuguese: 'pt', italian: 'it', russian: 'ru', arabic: 'ar', korean: 'ko', thai: 'th',
+  vietnamese: 'vi', indonesian: 'id', bahasa: 'id', malay: 'ms', polish: 'pl', turkish: 'tr', hindi: 'hi', dutch: 'nl', swedish: 'sv', czech: 'cs', greek: 'el', hebrew: 'he',
+  ukrainian: 'uk', romanian: 'ro', hungarian: 'hu', danish: 'da', finnish: 'fi', norwegian: 'no', bulgarian: 'bg', croatian: 'hr', bengali: 'bn', tamil: 'ta', telugu: 'te',
+  persian: 'fa', filipino: 'fil', tagalog: 'fil',
+};
+const SUBTITLE_CODES = {
+  eng: 'en', jpn: 'ja', chi: 'zh', zho: 'zh', ger: 'de', deu: 'de', fre: 'fr', fra: 'fr', spa: 'es', por: 'pt', ita: 'it', rus: 'ru', ara: 'ar', kor: 'ko', tha: 'th', vie: 'vi',
+  ind: 'id', may: 'ms', msa: 'ms', pol: 'pl', tur: 'tr', hin: 'hi', dut: 'nl', nld: 'nl', swe: 'sv', cze: 'cs', ces: 'cs', gre: 'el', ell: 'el', heb: 'he', ukr: 'uk', rum: 'ro',
+  ron: 'ro', hun: 'hu', dan: 'da', fin: 'fi', nor: 'no', bul: 'bg', hrv: 'hr', ben: 'bn', tam: 'ta', tel: 'te', per: 'fa', fas: 'fa', fil: 'fil',
+  po: 'pt', sp: 'es', ba: 'id', in: 'id', ja: 'ja', ch: 'zh',
+};
+
+function subtitleLanguage(label, given) {
+  if (/^bahasa\s+melayu/i.test(String(label || ''))) return 'ms';
+  const first = String(label || '').toLowerCase().replace(/\(.*$/, '').trim().split(/[\s,/-]+/)[0];
+  if (SUBTITLE_LANGUAGES[first]) return SUBTITLE_LANGUAGES[first];
+  const code = String(given || '').trim().toLowerCase();
+  if (SUBTITLE_CODES[code]) return SUBTITLE_CODES[code];
+  return /^[a-z]{2}(-[a-z0-9]+)?$/.test(code) ? code : '';
+}
+
+function subtitleLabel(raw, language) {
+  let text = String(raw || '').replace(/\s+/g, ' ').trim();
+  const m = /^(.*?)\s*\(-\s*(.*)\)$/.exec(text);
+  if (m && m[1]) {
+    const inner = /\(([^()]*)\)/.exec(m[2]);
+    const note = inner ? inner[1].trim() : /^(espa(?:n|ñ)ol|portugu(?:e|ê)s|fran(?:c|ç)ais|deutsch|italiano)$/i.test(m[2].trim()) ? '' : m[2].trim();
+    text = note ? `${m[1]} (${note})` : m[1];
+  }
+  text = text.replace(/\s*\((espa(?:n|ñ)ol|portugu(?:e|ê)s|fran(?:c|ç)ais|deutsch|italiano)\)/i, '');
+  if (/^bahasa indonesia$/i.test(text)) return 'Indonesian';
+  if (/^bahasa melayu$/i.test(text)) return 'Malay';
+  return text || (language === 'en' ? 'English' : 'Subtitles');
+}
+
 function parseSvelteKitPage(html) {
   const resolved = {};
   const kit = {
@@ -701,7 +743,7 @@ class Source {
     const data = parseSvelteKitPage(html);
     const sourcesData = data && data.sourcesData;
     if (!sourcesData || !Array.isArray(sourcesData.tracks)) {
-      throw new Error(`Miruro: no video sources found for ${cleanMangaId} episode ${epNum}`);
+      throw new Error(`Miruro has no stream for episode ${epNum} yet (the site lists it with no sources)`);
     }
 
     const config = sourcesData.config || {};
@@ -736,13 +778,17 @@ class Source {
 
         const subtitles = (Array.isArray(prov && prov.subtitles) ? prov.subtitles : [])
           .filter((s) => s && s.file && (s.format === 'vtt' || s.format === 'srt' || !s.format))
-          .map((s) => ({
-            url: String(s.file),
-            label: String(s.label || s.language || 'English').trim(),
-            language: String(s.language || 'en').trim(),
-            ...(s.format ? { format: String(s.format).toLowerCase() } : {}),
-          }))
-          .filter((s) => /^https?:\/\//i.test(s.url));
+          .map((s) => {
+            const language = subtitleLanguage(s.label || s.language, s.language);
+            return {
+              url: String(s.file),
+              label: subtitleLabel(s.label || s.language || 'English', language),
+              ...(language ? { language } : {}),
+              ...(s.format ? { format: String(s.format).toLowerCase() } : {}),
+            };
+          })
+          .filter((s) => /^https?:\/\//i.test(s.url))
+          .sort((a, b) => (a.language === 'en' ? 0 : 1) - (b.language === 'en' ? 0 : 1));
 
         let intro;
         let outro;
@@ -791,12 +837,13 @@ class Source {
             }
 
             const resLabel = st && st.quality ? ` ${st.quality}` : '';
+            const tracks = isHls && useProxy && referer ? subtitles.map((t) => Object.assign({}, t, { url: proxiedSubtitleUrl(t.url, referer, t.format) })) : subtitles;
             videos.push({
               url: streamUrl,
               quality: `${trackLabel} · ${provLabel} (${srvName})${resLabel}`,
               server: provLabel,
               headers: reqHeaders,
-              subtitles: subtitles.length ? subtitles : undefined,
+              subtitles: tracks.length ? tracks : undefined,
               intro,
               outro,
             });

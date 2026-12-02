@@ -101,27 +101,100 @@ function parseSeriesTiles($) {
   return results;
 }
 
+function seriesKey(slug) {
+  return String(slug || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
 class Source {
   getSourceFeeds() {
     return FEEDS.map((f) => ({ id: f.id, name: f.name }));
+  }
+
+  async getSearchTags() {
+    if (this.genreTags && this.genreTags.length) return this.genreTags;
+    const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}/manga-books/genres`));
+    const tags = [];
+    const seen = new Set();
+    $('a[href]').each((_, el) => {
+      const a = $(el);
+      const label = normalizeWhitespace(a.find('h4').first().text());
+      const m = (a.attr('href') || '').match(/^\/([a-z0-9-]+)$/);
+      if (!label || !m || seen.has(m[1])) return;
+      seen.add(m[1]);
+      tags.push({ id: m[1], label });
+    });
+    this.genreTags = tags;
+    return tags;
+  }
+
+  async genreSeriesKeys(genreId) {
+    this.genreKeys = this.genreKeys || {};
+    if (this.genreKeys[genreId]) return this.genreKeys[genreId];
+    const page = await this.requestHTML(`${SITE_BASE}/${genreId}`);
+    let sectionId = '';
+    const sections = /<h3[^>]*section_title[^>]*>([\s\S]*?)<\/h3>[\s\S]*?\/section\/(\d+)\/more"/g;
+    let m;
+    while ((m = sections.exec(page)) !== null) {
+      if (!sectionId) sectionId = m[2];
+      if (/manga/i.test(m[1])) {
+        sectionId = m[2];
+        break;
+      }
+    }
+    if (!sectionId) {
+      const any = page.match(/\/section\/(\d+)\/more"/);
+      sectionId = any ? any[1] : '';
+    }
+    const keys = new Set();
+    if (sectionId) {
+      const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}/manga-books/${genreId}/section/${sectionId}/more`));
+      $('a[href^="/manga-books/"]').each((_, el) => {
+        const sm = ($(el).attr('href') || '').match(/^\/manga-books\/([^/]+)\/section\//);
+        if (sm) keys.add(seriesKey(sm[1]));
+      });
+    }
+    this.genreKeys[genreId] = keys;
+    return keys;
+  }
+
+  async chosenGenreKeys(tagIds) {
+    const genres = await this.getSearchTags();
+    let common = null;
+    for (const id of tagIds) {
+      if (!genres.some((g) => g.id === id)) return null;
+      const keys = await this.genreSeriesKeys(id);
+      common = common ? new Set([...common].filter((k) => keys.has(k))) : keys;
+    }
+    return common;
   }
 
   async getSearchResults(request, metadata) {
     if (request && request.medium === 'novel') return { results: [] };
 
     const query = (request && request.title) || '';
+    const tagIds = ((request && request.includedTags) || [])
+      .map((t) => t && t.id)
+      .filter((id) => id !== undefined && id !== null && id !== '')
+      .map(String);
+    let chosen = null;
+    if (tagIds.length) {
+      chosen = await this.chosenGenreKeys(tagIds);
+      if (!chosen) return { results: [] };
+    }
+    const keep = (list) => (chosen ? list.filter((r) => chosen.has(seriesKey(r.mangaId))) : list);
+
     if (query) {
       const url = `${SITE_BASE}/search?${qs({ search: query, category: 'SjChapterSeries' })}`;
       const html = await this.requestHTML(url);
       const $ = cheerio.load(html);
-      return { results: parseSeriesTiles($) };
+      return { results: keep(parseSeriesTiles($)) };
     }
 
-    const feedId = (request && request.feed) || FEEDS[0].id;
+    const feedId = chosen ? FEEDS[0].id : (request && request.feed) || FEEDS[0].id;
     const feed = FEEDS.find((f) => f.id === feedId) || FEEDS[0];
     const html = await this.requestHTML(`${SITE_BASE}${feed.path}`);
     const $ = cheerio.load(html);
-    return { results: parseSeriesTiles($) };
+    return { results: keep(parseSeriesTiles($)) };
   }
 
   async getMangaDetails(mangaId) {
