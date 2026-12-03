@@ -11215,6 +11215,53 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "81f25b8ba187569ff4dd727a8c38f1abf27d8f3dc132cb768f89f38523cb8195"
+    },
+    {
+      "id": "weloma",
+      "name": "Weloma",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://weloma.art",
+      "hosts": [
+        "weloma.art",
+        "*.weloma.art"
+      ],
+      "description": "Manga\n\nCatalog・8,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "ja",
+      "contentRating": "mature",
+      "sha256": "b84bfec98fa0eaa654a5747b6a634efe9d2f353c8310a90350d600dd5e2b44e2"
+    },
+    {
+      "id": "novelupdates",
+      "name": "NovelUpdates",
+      "version": "1.0.0",
+      "medium": "novel",
+      "website": "https://www.novelupdates.com",
+      "iconUrl": "https://inkstone.web.app/novelupdates/icon.png",
+      "hosts": [
+        "novelupdates.com",
+        "*.novelupdates.com"
+      ],
+      "description": "Web Novels・Light Novels・Novels\n\nRestrictions:\n・Cloudflare Checks\n・Rate Limit\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "62edd023ce5113180f78d26c9aed076ed75f6c4ffae214ca4377a2c20e0f8980"
     }
   ]
 }

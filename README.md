@@ -55,7 +55,7 @@ Prefer to review a written plan before any code is written? This repo works with
 
 ## Extensions
 
-422 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
+424 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
 
 Each extension lives in the folder for what it offers: `comics`, `novels`, `mixed` for those that do both, or `anime`. The site still serves every one at `inkstone.web.app/<id>/index.js`, so the folders change nothing in the apps.
 
@@ -324,6 +324,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [WEBTOON](comics/webtoons/index.js) | webtoons.com | English | Safe | 1.2.0 |
 | [Webtoon Hatti](comics/webtoonhatti/index.js) | webtoonhatti.club | Turkish | Safe | 1.0.1 |
 | [Weeb Central](comics/weebcentral/index.js) | weebcentral.com | English | Adult | 1.0.0 |
+| [Weloma](comics/weloma/index.js) | weloma.art | Japanese | Mature | 1.0.0 |
 | [YakshaComics](comics/yakshacomics/index.js) | yakshacomics.com | English | Safe | 1.1.0 |
 | [Yuri on Air](comics/yurionair/index.js) | yurionair.top | Brazilian Portuguese | Safe | 1.0.0 |
 | [Yuri-Online](comics/yurionline/index.js) | yuri-online.com | Spanish | Safe | 1.0.3 |
@@ -369,6 +370,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [NovelHi](novels/novelhi/index.js) | novelhi.com | English | Mature | 1.0.0 |
 | [NovelPing](novels/novelping/index.js) | novelping.com | English | Mature | 1.0.0 |
 | [NovelsTime](novels/novelstime/index.js) | novelstime.com | English | Mature | 1.0.0 |
+| [NovelUpdates](novels/novelupdates/index.js) | novelupdates.com | English | Mature | 1.0.0 |
 | [Novgo](novels/novgo/index.js) | novgo.net | English | Mature | 1.0.1 |
 | [Qi Manga](mixed/qimanga/index.js) | qimanga.com | English | Safe | 1.1.2 |
 | [Qidian](novels/qidian/index.js) | qidian.com | Chinese | Safe | 1.2.0 |
