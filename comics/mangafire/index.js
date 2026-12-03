@@ -443,19 +443,24 @@ async function __mfReader() {
   collect();
   var holder = document.querySelector('.swiper');
   var swiper = holder ? holder.swiper : null;
+  function slideNodes() {
+    return holder ? holder.querySelectorAll('.swiper-slide') : [];
+  }
   for (var pass = 0; pass < 2; pass++) {
     if (total && !missing(total).length) break;
     if (!swiper) break;
-    for (var s = 0; s < swiper.slides.length; s++) {
+    var slideCount = slideNodes().length;
+    for (var s = 0; s < slideCount; s++) {
       swiper.slideTo(s, 0);
       await __mfUntil(
         function () {
-          var slide = swiper.slides[s];
+          var slide = slideNodes()[s];
           return slide && slide.querySelector('img.reader-page__image') ? true : null;
         },
         pass ? 1500 : 600
       );
       collect();
+      if (total && !missing(total).length) break;
     }
   }
   var count = total || highest();

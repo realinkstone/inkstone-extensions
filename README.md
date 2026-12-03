@@ -179,7 +179,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [MangaDE](comics/mangade/index.js) | mangade.io | English | Mature | 1.0.0 |
 | [MangaDex](comics/mangadex/index.js) | mangadex.org | English | Safe | 1.4.1 |
 | [MangaDot](comics/mangadot/index.js) | mangadot.net | English | Mature | 1.0.0 |
-| [MangaFire](comics/mangafire/index.js) | mangafire.to | English | Mature | 1.5.2 |
+| [MangaFire](comics/mangafire/index.js) | mangafire.to | English | Mature | 1.5.3 |
 | [MangaFox](comics/mangafox/index.js) | fanfox.net | English | Adult | 1.0.0 |
 | [MangaFreak](comics/mangafreak/index.js) | mangafreak.me | English | Adult | 1.0.1 |
 | [MangaGo](comics/mangago/index.js) | mangago.me | English | Adult | 1.1.1 |
