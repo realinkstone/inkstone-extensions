@@ -144,7 +144,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [KlikManga](comics/klikmanga/index.js) | klikmanga.org | Indonesian | Safe | 1.1.0 |
 | [Kmansin09](comics/kmansin09/index.js) | kmansin09.top | Japanese | Safe | 1.0.2 |
 | [KokoMangas](comics/kokomangas/index.js) | kokomangas.com | English | Adult | 1.1.0 |
-| [Komikindo](comics/komikindo/index.js) | komikindo.ch | Indonesian | Adult | 1.0.3 |
+| [Komikindo](comics/komikindo/index.js) | komikindo.ch | Indonesian | Adult | 1.0.4 |
 | [Komiku](comics/komiku/index.js) | komiku.org | Indonesian | Adult | 1.0.1 |
 | [Komiwa](comics/komiwa/index.js) | komiwa.net | Spanish | Mature | 1.0.0 |
 | [Komix](comics/komix/index.js) | komix.to | English | Mature | 1.0.2 |
@@ -174,7 +174,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Manga-Corporation](comics/mangacorporation/index.js) | manga-corporation.com | French | Safe | 1.0.1 |
 | [Manga-Scantrad](comics/mangascantrad/index.js) | manga-scantrad.io | French | Adult | 1.0.1 |
 | [Mangabat](comics/mangabats/index.js) | mangabats.com | English | Adult | 1.0.0 |
-| [MangaBuddy](comics/mangabuddy/index.js) | mangabuddy1.co.uk | English | Adult | 1.4.0 |
+| [MangaBuddy](comics/mangabuddy/index.js) | mangabuddy1.co.uk | English | Adult | 1.4.1 |
 | [MangaCK](comics/mangack/index.js) | mangack.com | English | Mature | 1.0.0 |
 | [MangaDE](comics/mangade/index.js) | mangade.io | English | Mature | 1.0.0 |
 | [MangaDex](comics/mangadex/index.js) | mangadex.org | English | Safe | 1.4.1 |
@@ -187,7 +187,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [MangaHub](comics/mangahub/index.js) | mangahub.io | English | Adult | 1.0.1 |
 | [MangaIsekaiThai](comics/mangaisekaithai/index.js) | mangaisekaithai.net | Thai | Safe | 1.0.1 |
 | [MangaK](comics/mangak/index.js) | mangak.io | English | Mature | 1.0.0 |
-| [Mangakakalot](comics/mangakakalot/index.js) | katamanga.com | English | Adult | 1.3.0 |
+| [Mangakakalot](comics/mangakakalot/index.js) | mangagoku.com | English | Adult | 1.3.1 |
 | [MangaKatana](comics/mangakatana/index.js) | mangakatana.com | English | Adult | 1.1.3 |
 | [MangaKimi](comics/mangakimi/index.js) | mangakimi.com | Thai | Mature | 1.0.1 |
 | [Mangalink](comics/mangalink/index.js) | linkmanga.com | English | Mature | 1.0.0 |
@@ -240,7 +240,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Monopoly Scan](comics/monopolyscan/index.js) | monopolymanhua.com | Spanish | Safe | 1.0.4 |
 | [MundoManhwa](comics/mundomanhwa/index.js) | mundomanhwa.com | Spanish | Adult | 1.0.1 |
 | [NamiComi](comics/namicomi/index.js) | namicomi.com | Spanish | Mature | 1.0.3 |
-| [Natomanga](comics/natomanga/index.js) | natumanga.com | English | Adult | 1.3.0 |
+| [Natomanga](comics/natomanga/index.js) | saiyanmanga.com | English | Adult | 1.3.1 |
 | [Naver Webtoon](comics/navercomic/index.js) | comic.naver.com | Korean | Mature | 1.2.0 |
 | [Nebulosa Scan](comics/nebulosascan/index.js) | nebulosascan.com | Brazilian Portuguese | Mature | 1.0.3 |
 | [NekoScans](comics/nekoscans/index.js) | nekoproject.org | Spanish | Safe | 1.0.0 |
@@ -300,14 +300,14 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Tilki Scans](comics/tilkiscans/index.js) | tilkiscans.com | Turkish | Mature | 1.1.0 |
 | [TmoManhwa](comics/tmomanhwa/index.js) | tmomanhwa.com | Spanish | Adult | 1.1.0 |
 | [TonizuToon](comics/tonizutoon/index.js) | tonizu.top | Turkish | Safe | 1.0.0 |
-| [ToonGod](comics/toongod/index.js) | toongod.org | English | Adult | 1.0.1 |
+| [ToonGod](comics/toongod/index.js) | toongod.org | English | Adult | 1.1.0 |
 | [ToonGrab](comics/toongrab/index.js) | toongrab.com | English | Safe | 1.0.0 |
 | [Toonily](comics/toonily/index.js) | toonily.com | English | Adult | 1.3.0 |
 | [Toonizy](comics/toonizy/index.js) | toonizy.com | English | Safe | 1.0.1 |
 | [Tortuga Ceviri](comics/tortugaceviri/index.js) | tortugaceviri.com | Turkish | Safe | 1.1.0 |
 | [Traducciones Moonlight](comics/traduccionesmoonlight/index.js) | traduccionesmoonlight.com | Spanish | Adult | 1.0.0 |
 | [Tritinia Scans](comics/tritinia/index.js) | tritinia.org | English | Mature | 1.0.2 |
-| [TruyenQQ](comics/truyenqq/index.js) | truyenqqgo.com | Vietnamese | Safe | 1.0.0 |
+| [TruyenQQ](comics/truyenqq/index.js) | truyenqqko.com | Vietnamese | Safe | 1.0.1 |
 | [TruyenTuoiTho](comics/truyentuoitho/index.js) | truyentuoitho.com | Vietnamese | Safe | 1.0.4 |
 | [Tsundoku Traduções](comics/tsundokutradues/index.js) | tsundoku.com.br | Brazilian Portuguese | Adult | 1.0.2 |
 | [Türkçe Manga Oku](comics/trkemangaoku/index.js) | trmangaoku.com | Turkish | Safe | 1.0.4 |

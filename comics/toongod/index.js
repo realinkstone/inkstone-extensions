@@ -1,4 +1,4 @@
-const SITE_BASE = 'https://toongod.org';
+const SITE_BASE = 'https://www.toongod.org';
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
@@ -10,16 +10,25 @@ const MONTHS = {
 const GENRES = [
   { id: 'action', label: 'Action' },
   { id: 'adventure', label: 'Adventure' },
+  { id: 'ai-art', label: 'AI Art' },
   { id: 'bl', label: 'BL' },
+  { id: 'borderline-h', label: 'Borderline H' },
   { id: 'comedy', label: 'Comedy' },
+  { id: 'crime', label: 'Crime' },
   { id: 'drama', label: 'Drama' },
   { id: 'ecchi', label: 'Ecchi' },
+  { id: 'explicit-sex', label: 'Explicit Sex' },
   { id: 'fantasy', label: 'Fantasy' },
+  { id: 'full-color', label: 'Full Color' },
+  { id: 'ghosts', label: 'Ghosts' },
   { id: 'gl', label: 'GL' },
   { id: 'harem', label: 'Harem' },
   { id: 'historical', label: 'Historical' },
   { id: 'horror', label: 'Horror' },
+  { id: 'incest', label: 'Incest' },
+  { id: 'isekai', label: 'Isekai' },
   { id: 'josei', label: 'Josei' },
+  { id: 'magical', label: 'Magical' },
   { id: 'martial-arts', label: 'Martial Arts' },
   { id: 'mature', label: 'Mature' },
   { id: 'mystery', label: 'Mystery' },
@@ -35,10 +44,21 @@ const GENRES = [
   { id: 'supernatural', label: 'Supernatural' },
   { id: 'thriller', label: 'Thriller' },
   { id: 'uncensored', label: 'Uncensored' },
+  { id: 'vampire', label: 'Vampire' },
+  { id: 'yuri', label: 'Yuri' },
 ];
 
 function cleanText(text) {
   return (text || '').replace(/\s+/g, ' ').trim();
+}
+
+const EXPLICIT_GENRES = ['explicit sex', 'uncensored', 'smut', 'incest', 'borderline h'];
+const SUGGESTIVE_GENRES = ['mature', 'ecchi'];
+function ageFromGenres(names) {
+  const list = (names || []).map((n) => cleanText(n).toLowerCase());
+  if (list.some((n) => EXPLICIT_GENRES.indexOf(n) !== -1)) return 18;
+  if (list.some((n) => SUGGESTIVE_GENRES.indexOf(n) !== -1)) return 16;
+  return 0;
 }
 
 function mapStatus(text) {
@@ -177,6 +197,12 @@ function parseSearchCards($) {
       medium: 'comics',
     };
     if (statusText.toLowerCase().indexOf('complet') !== -1) manga.completed = true;
+    const genreNames = [];
+    $el.find('.post-content_item.mg_genres .summary-content a').each((_, a) => {
+      genreNames.push($(a).text());
+    });
+    const age = ageFromGenres(genreNames);
+    if (age) manga.ageRating = age;
     results.push(manga);
   });
   return results;
@@ -294,7 +320,8 @@ class Source {
       webURL: url,
       medium: 'comics',
     };
-    if (isAdult) mangaInfo.ageRating = 18;
+    const age = Math.max(isAdult ? 18 : 0, ageFromGenres(tags));
+    if (age) mangaInfo.ageRating = age;
 
     return { mangaInfo };
   }
@@ -358,6 +385,19 @@ class Source {
     });
     const response = await manager.schedule(request);
     if (response.status < 200 || response.status >= 300) {
+      const body = String(response.data || '').slice(0, 4000);
+      const headers = response.headers || {};
+      const mitigated = String(headers['cf-mitigated'] || headers['Cf-Mitigated'] || '').toLowerCase() === 'challenge';
+      if (
+        (response.status === 403 || response.status === 503) &&
+        (mitigated || /<title>\s*Just a moment|Verify you are human|challenges\.cloudflare\.com/i.test(body))
+      ) {
+        throw {
+          message: "ToonGod: Cloudflare's check page came back instead of the site",
+          kind: 'challenge',
+          origin: SITE_BASE,
+        };
+      }
       throw new Error(`HTTP ${response.status}`);
     }
     return response.data;

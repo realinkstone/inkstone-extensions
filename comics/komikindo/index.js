@@ -108,6 +108,15 @@ function parseListingCards($) {
   return results;
 }
 
+function fixMojibake(text) {
+  if (typeof text !== 'string' || !/[\u00c2-\u00f4][\u0080-\u00bf]/.test(text)) return text;
+  try {
+    return decodeURIComponent(escape(text));
+  } catch (e) {
+    return text;
+  }
+}
+
 class Source {
   getSourceFeeds() {
     return [
@@ -288,7 +297,7 @@ class Source {
     if (response.status < 200 || response.status >= 300) {
       throw new Error(`HTTP ${response.status}`);
     }
-    return response.data;
+    return fixMojibake(response.data);
   }
 }
 
