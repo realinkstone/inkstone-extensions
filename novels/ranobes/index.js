@@ -96,9 +96,11 @@ function parseMangaList($) {
 
     const title = cleanText(link.text()) || mangaId;
 
-    const coverStyle = $el.find('figure.cover').first().attr('style') || '';
-    const coverMatch = coverStyle.match(/url\(([^)]+)\)/);
-    const image = coverMatch ? absolute(coverMatch[1].replace(/^['"]|['"]$/g, '')) : '';
+    const figure = $el.find('figure.cover').first();
+    const coverImg = figure.find('img').first();
+    const coverMatch = (figure.attr('style') || '').match(/url\(([^)]+)\)/);
+    const coverSrc = coverImg.attr('data-src') || coverImg.attr('src') || (coverMatch ? coverMatch[1].replace(/^['"]|['"]$/g, '') : '');
+    const image = coverSrc ? absolute(coverSrc) : '';
 
     const summary = cleanText($el.find('.cont-in > div').first().text());
 
@@ -376,3 +378,43 @@ class Source {
 }
 
 module.exports = { Source };
+
+(() => {
+  const RULES = [
+    {
+      hosts: ['ranobes.top'],
+      match: (u) => /\/uploads\/posts\/.*\/thumbs\/[^/]+$/.test(u),
+      high: (u) => u.replace(/\/thumbs\/([^/]+)$/, '/$1'),
+    },
+  ];
+  const hostOf = (u) => (/^https?:\/\/([^/?#]+)/i.exec(u) || [])[1];
+  const made = new Set();
+  const swap = (url, level, kind) => {
+    if (typeof url !== 'string' || made.has(level + url)) return url;
+    let out = url;
+    for (const rule of RULES) {
+      if (rule[level] && (!rule.hosts || rule.hosts.includes(hostOf(out))) && rule.match(out)) out = rule[level](out, kind);
+    }
+    if (out !== url) made.add(level + out);
+    return out;
+  };
+  const resize = (item, level) => {
+    if (!item) return item;
+    const copy = Object.assign({}, item);
+    if (copy.image) copy.image = swap(copy.image, level, 'image');
+    if (copy.backdrop) copy.backdrop = swap(copy.backdrop, level, 'backdrop');
+    return copy;
+  };
+  const wrap = (name, apply) => {
+    const original = Source.prototype[name];
+    Source.prototype[name] = async function (...args) {
+      const result = await original.apply(this, args);
+      const level = App.getSourceSetting('coverQuality');
+      return result && (level === 'low' || level === 'high') ? apply(result, level) : result;
+    };
+  };
+  wrap('getSearchResults', (result, level) =>
+    Array.isArray(result.results) ? Object.assign({}, result, { results: result.results.map((item) => resize(item, level)) }) : result);
+  wrap('getMangaDetails', (result, level) =>
+    result.mangaInfo ? Object.assign({}, result, { mangaInfo: resize(result.mangaInfo, level) }) : result);
+})();

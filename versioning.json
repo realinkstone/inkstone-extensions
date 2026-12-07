@@ -87,7 +87,7 @@
     {
       "id": "toonily",
       "name": "Toonily",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "medium": "comics",
       "website": "https://toonily.com",
       "iconUrl": "https://inkstone.web.app/toonily/icon.png",
@@ -103,7 +103,25 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "fcc8338aa622104669acf8d1bf7ce858121918651e095191a823e495a9e34ec0"
+      "sha256": "e324e1619cb50b230448a10a248a85478f96da2599e7759c121fb92787b5b6ac",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mangakatana",
@@ -188,7 +206,7 @@
     {
       "id": "royalroad",
       "name": "Royal Road",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "medium": "novel",
       "website": "https://www.royalroad.com",
       "iconUrl": "https://inkstone.web.app/royalroad/icon.png",
@@ -203,7 +221,25 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "b0484ff366c0da8df3f19d29b7704376a50080a08a95a8e2092cc2e38e96404f"
+      "sha256": "81478785a509e1c0383bff79616a0a7daa3bcbd68b5c1bb79c04c6fb2c2f8c8c",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mangafreak",
@@ -710,7 +746,7 @@
     {
       "id": "manhwatop",
       "name": "ManhwaTop",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "medium": "comics",
       "website": "https://manhwatop.com",
       "iconUrl": "https://inkstone.web.app/manhwatop/icon.png",
@@ -725,7 +761,25 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "399394802f72826761fc4515351528e2d200fc0416bf0ea38dbe3b329db53f75"
+      "sha256": "b991b7b2ffde0a9476499fe4e09d261f1f05ff8b927313b88425f9a770c83ab4",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "kunmanga",
@@ -956,7 +1010,7 @@
     {
       "id": "toongod",
       "name": "ToonGod",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "medium": "comics",
       "website": "https://www.toongod.org",
       "iconUrl": "https://inkstone.web.app/toongod/icon.png",
@@ -971,7 +1025,29 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "a1a0ae2bbdf0c8b27929e11fbbdaa404abfa36e60a632c3d380e1330472c3a35"
+      "sha256": "e7b867ee881c9114e56ac0dc4d73a85c3543215fc90508391823f4c608b39ab5",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "nettruyen",
@@ -1156,7 +1232,7 @@
     {
       "id": "webnovel",
       "name": "Webnovel",
-      "version": "1.4.4",
+      "version": "1.5.0",
       "medium": "novel",
       "website": "https://www.webnovel.com",
       "iconUrl": "https://inkstone.web.app/webnovel/icon.png",
@@ -1171,7 +1247,29 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "9e8288f6ab4906b659e7abf2aa0cec0ea89968b953690b9f01c9644e6e9a03a2"
+      "sha256": "25c1a863f7c07e8440b2463adb94517256b0dd63d8aaecb326e3a1307173961d",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "manhuahot",
@@ -1706,7 +1804,7 @@
     {
       "id": "mangascantrad",
       "name": "Manga-Scantrad",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "medium": "comics",
       "website": "https://manga-scantrad.io",
       "iconUrl": "https://inkstone.web.app/mangascantrad/icon.png",
@@ -1721,7 +1819,29 @@
       ],
       "language": "fr",
       "contentRating": "adult",
-      "sha256": "41f362d32fbe751647433afcccd8eb2533fdb6b3190401835afadce4d1279477"
+      "sha256": "344b71a23b10a5ee905790a7268cbc6ef13339234299378d4e0af644bdb2a9ef",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mangaread",
@@ -1764,7 +1884,7 @@
     {
       "id": "ranobes",
       "name": "Ranobes",
-      "version": "1.1.1",
+      "version": "1.2.1",
       "medium": "novel",
       "website": "https://ranobes.top",
       "iconUrl": "https://inkstone.web.app/ranobes/icon.png",
@@ -1779,7 +1899,25 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "535f81a8ce0b871721fe1805d44588f5b1f522812df7ea2e9f6f72ea56d24b1a"
+      "sha256": "d98d6bf32092f88104c7230e25cb4b198e29d814bd6fb3fa062dbfc06f4be473",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "manhwahq",
@@ -7899,7 +8037,7 @@
     {
       "id": "amuy",
       "name": "Amuy",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "medium": "comics",
       "website": "https://www.apenasmaisumyaoi.com",
       "iconUrl": "https://inkstone.web.app/amuy/icon.png",
@@ -7918,7 +8056,29 @@
       ],
       "language": "pt-BR",
       "contentRating": "adult",
-      "sha256": "fb47abc3c5a33db917bd032d5190ec1dd7a757f4fde6e18153c2a64a2d3f3a73"
+      "sha256": "ffe96f81596552314126c0821f40a7609c929016383482f2e33df06c47336f69",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "1668manga",
@@ -7971,7 +8131,7 @@
     {
       "id": "begatranslation",
       "name": "Bega Translation",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "medium": "comics",
       "website": "https://begatranslation.com",
       "iconUrl": "https://inkstone.web.app/begatranslation/icon.png",
@@ -7990,12 +8150,34 @@
       ],
       "language": "es",
       "contentRating": "adult",
-      "sha256": "3af41ae6fd8a3e9942fdb8626d674945d627658beb8366c9dc92483ecda926e9"
+      "sha256": "6e450d9ced8c418a4b0ab23bd5e20f6737057087b82f03e496bea7872dccf8df",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High (very large files)"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "webtoonhatti",
       "name": "Webtoon Hatti",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "medium": "comics",
       "website": "https://webtoonhatti.club",
       "iconUrl": "https://inkstone.web.app/webtoonhatti/icon.png",
@@ -8014,12 +8196,34 @@
       ],
       "language": "tr",
       "contentRating": "safe",
-      "sha256": "f881f123f83738810791010ccd0a806563fba3574e6f57c6af3a3b671cbfbc5b"
+      "sha256": "c1b230ea41c4b76f01e4b82b4c21b34f1c11f635c8730a1cc8f8f7bb6753524a",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "gaiatoon",
       "name": "Gaiatoon",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "medium": "comics",
       "website": "https://gaiatoon.com",
       "iconUrl": "https://inkstone.web.app/gaiatoon/icon.png",
@@ -8038,7 +8242,25 @@
       ],
       "language": "tr",
       "contentRating": "mature",
-      "sha256": "6f953bc2b8d14c9748f847b7ff45b3f34199d07afa61b95eae31f6e3517f2631"
+      "sha256": "095e263b0ec3d5d54111fb662e569a537b356a385dd053d17e5de6b5c42b1faf",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High (very large files)"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "animegg",
@@ -8946,7 +9168,7 @@
     {
       "id": "animelatinohd",
       "name": "AnimeLatinoHD",
-      "version": "1.0.8",
+      "version": "1.1.0",
       "medium": "anime",
       "website": "https://www.animelatinohd.com",
       "iconUrl": "https://inkstone.web.app/animelatinohd/icon.png",
@@ -9024,7 +9246,29 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "32c031981a2c585a04284c0b25dcbb73fd07082f133621b994c080d41358c600"
+      "sha256": "1d572d8ac09dab96f76e6f90b45b69632a14d1fe6204ac289e01839fc469b730",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "animemovil",
@@ -10791,7 +11035,7 @@
     {
       "id": "mangadot",
       "name": "MangaDot",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "medium": "comics",
       "website": "https://mangadot.net",
       "iconUrl": "https://inkstone.web.app/mangadot/icon.png",
@@ -10809,7 +11053,29 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "d9d778f399a6f70302a8bfa1aab3bb9380d3317b880650363021e72583ad5f89"
+      "sha256": "6bc4db4c75d16149415a5891fd9e45e6c63f5e8f184c1765199b72c541c147f0",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mangack",
@@ -12037,7 +12303,7 @@
     {
       "id": "kuroko",
       "name": "Kuroko",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "medium": "anime",
       "website": "https://kuroko.cc",
       "iconUrl": "https://inkstone.web.app/kuroko/icon.png",
@@ -12058,7 +12324,25 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "ef909dba99aaf5b32372a0570d0435647a115c93f39af7249c6a3f06756eb002"
+      "sha256": "792049f28f1d88b96aa16bb2f6566bedc932a5462047f89850f95ce5b957db7c",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "nineime",
@@ -13133,7 +13417,7 @@
     {
       "id": "nepu",
       "name": "NEPU",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "medium": "anime",
       "website": "https://nepu.us/",
       "iconUrl": "https://inkstone.web.app/nepu/icon.png",
@@ -13148,7 +13432,29 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "57a0f327c6f75f21b868b66c24d0be05ca90f6bd5ea76afbe6c310e159868f81"
+      "sha256": "8613a6482aad080dc392af42465290de940ed3a452abbd25b7734e2de4eaede7",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "wco",
@@ -14898,7 +15204,7 @@
     {
       "id": "luscious",
       "name": "Luscious",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "medium": "comics",
       "website": "https://www.luscious.net",
       "iconUrl": "https://inkstone.web.app/luscious/icon.png",
@@ -14921,7 +15227,25 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "06675bef984e549e1033fda8ba827b16aecb593d9beb9a4e9fbe6d8eaf7b4770"
+      "sha256": "442aaca94b11772ba413408030dab3219d02e97774421438089bf6a2181e5b83",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "submanhwa",
