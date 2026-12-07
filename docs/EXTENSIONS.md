@@ -448,6 +448,16 @@ as settings and send what the site sends. `kagane` does: its content rating
 `content_lang` of its search request, and its default keeps what the extension
 did before the setting existed.
 
+Cover quality is one setting shared across the catalog. If your site serves the
+same art in more than one size, declare a `select` with the key `coverQuality`,
+the label `Cover quality`, the default `standard` and the values `low`,
+`standard` and `high`, listing only the levels the site can really serve.
+`standard` returns exactly what you returned before. The setting changes `image`
+and `backdrop` in list and title answers, never chapter pages. High must never
+hand over a smaller picture and Low never a bigger one, so fetch every size on
+real covers before you offer it. When High is a full original of several hundred
+kilobytes, label it `High (very large files)`.
+
 ### Known issues: the optional `status` and `statusNote` fields
 
 An extension that is known to be broken is marked with `"status": "broken"` and

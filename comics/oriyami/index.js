@@ -201,7 +201,7 @@ class Source {
     const slug = String(it.slug || '').trim();
     const title = oneLine(it.title);
     if (!slug || !title) return null;
-    return { mangaId: slug, title, image: thumbOf(it.cover_url), medium: 'comics', ageRating: age };
+    return { mangaId: slug, title, image: App.getSourceSetting('coverQuality') === 'high' ? fullCover(it.cover_url) : thumbOf(it.cover_url), medium: 'comics', ageRating: age };
   }
 
   async getSearchResults(request, metadata) {
@@ -267,7 +267,7 @@ class Source {
     const authors = (Array.isArray(d.mangakas) ? d.mangakas : []).map((a) => oneLine(typeof a === 'string' ? a : a && a.name)).filter(Boolean);
     const info = {
       title: oneLine(d.title),
-      image: fullCover(d.cover_url),
+      image: App.getSourceSetting('coverQuality') === 'low' ? thumbOf(d.cover_url) : fullCover(d.cover_url),
       desc: plain(d.synopsis) || undefined,
       status: statusOf(d.status),
       tags: genres,

@@ -145,7 +145,7 @@ function toPartial(comic) {
   const manga = {
     mangaId: slugOf(comic),
     title: cleanText(comic.title) || slugOf(comic),
-    image: absolute(comic.thumbnail_small || comic.thumbnail) || undefined,
+    image: absolute(App.getSourceSetting('coverQuality') === 'high' ? comic.thumbnail || comic.thumbnail_small : comic.thumbnail_small || comic.thumbnail) || undefined,
     status,
     completed: status === 'COMPLETED',
     ageRating: ageOf(comic),
@@ -228,7 +228,7 @@ class Source {
     const info = {
       mangaId,
       title: cleanText(comic.title) || mangaId,
-      image: absolute(comic.thumbnail) || undefined,
+      image: absolute(App.getSourceSetting('coverQuality') === 'low' ? comic.thumbnail_small || comic.thumbnail : comic.thumbnail) || undefined,
       author: people.join(', ') || undefined,
       desc: cleanText(String(comic.description || '').replace(/<[^>]+>/g, ' ')) || undefined,
       status,
