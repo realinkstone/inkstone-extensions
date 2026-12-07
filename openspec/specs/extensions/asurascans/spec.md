@@ -1,7 +1,7 @@
 # extensions/asurascans Specification
 
 ## Purpose
-AsuraScans (asurascans.com): Manhwa, Manhua and Novels; catalog of 300+ titles; restrictions: Locked Chapters
+AsuraScans (asurascans.com): Manhwa, Manhua and Novels; catalog of 500+ titles; restrictions: Locked Chapters
 
 ## Requirements
 
@@ -14,10 +14,10 @@ The extension SHALL be listed as `asurascans`, for comics and novels in English,
 - **AND** it declares the capabilities `browse`, `search`, `genres`, `details`, `chapters`, `reader`, `locked` and `login`
 
 ### Requirement: Browse feeds
-The extension SHALL provide the feeds Trending (`trending`), Popular (`popular`), Latest (`latest`), Top Rated (`rating`) and A–Z (`title`).
+The extension SHALL provide the feeds Latest (`latest`), Popular (`popular`), Top Rated (`rating`), Newest (`newest`) and A–Z (`title`).
 
 #### Scenario: Open a feed
-- **WHEN** the user opens the `trending` feed
+- **WHEN** the user opens the `latest` feed
 - **THEN** titles with covers are listed
 - **AND** scrolling loads the next page, which differs from the first
 

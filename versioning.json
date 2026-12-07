@@ -6,11 +6,11 @@
     {
       "id": "asurascans",
       "name": "AsuraScans",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "medium": "both",
       "website": "https://asurascans.com",
       "iconUrl": "https://inkstone.web.app/asurascans/icon.png",
-      "description": "Manhwa・Manhua・Novels\n\nCatalog・300+\n\nRestrictions:\n・Locked Chapters",
+      "description": "Manhwa・Manhua・Novels\n\nCatalog・500+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
         "search",
@@ -24,6 +24,22 @@
       "language": "en",
       "contentRating": "safe",
       "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            }
+          ]
+        },
         {
           "type": "section",
           "label": "Account (optional)"
@@ -42,7 +58,7 @@
           "placeholder": "Not for Google-only accounts"
         }
       ],
-      "sha256": "b9c2d51d5133baad1a3d4eeb6b3181dfc96e35903cad9e1e584c98cf221d473e"
+      "sha256": "10ee96d5628d0eb7a87d28622655b3c8b8afbc7b7fa56c35190dd36fad219140"
     },
     {
       "id": "chikari",

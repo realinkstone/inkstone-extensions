@@ -5,10 +5,10 @@ const PAGE_SIZE = 20;
 const NOVEL_PREFIX = 'novel:';
 
 const NOVEL_SORTS = {
-  trending: undefined,
   latest: undefined,
   popular: 'popular',
   rating: 'rating',
+  newest: 'newest',
   title: 'title',
 };
 
@@ -17,12 +17,12 @@ const SESSION_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 const SIGN_IN_RETRY_MS = 60 * 1000;
 
 const STAFF_ROLES = ['staff', 'moderator', 'uploader', 'admin'];
-const PAID_ROLES = ['premium', 'mythic'];
+const PAID_ROLES = { comics: ['premium', 'mythic'], novel: ['mythic'] };
 
-function sessionIsPremium(session) {
+function sessionUnlocksAll(session, medium) {
   const role = session.role || 'user';
   if (STAFF_ROLES.indexOf(role) !== -1) return true;
-  if (PAID_ROLES.indexOf(role) !== -1 && session.premiumUntil) {
+  if (PAID_ROLES[medium].indexOf(role) !== -1 && session.premiumUntil) {
     return Date.parse(session.premiumUntil) > Date.now();
   }
   return false;
@@ -38,14 +38,14 @@ function parseJSONOrNull(text) {
 
 function lockedNovelText(shardCost, account, problem) {
   const price = shardCost > 0 ? ` (${shardCost} shards)` : '';
-  const head = `This chapter is premium on Asura Scans${price}.`;
+  const head = `This chapter is locked on Asura Scans${price}.`;
   if (account === 'failed') {
     return `${head} Signing in failed${problem ? ` (${problem})` : ''}. Check the email and password in this source's settings.`;
   }
   if (account === 'signed-in') {
-    return `${head} The account signed in here has no access to it yet. Unlock it on asurascans.com, or get a premium plan, and it will open here.`;
+    return `${head} The account signed in here has not unlocked it. Unlock it with shards on asurascans.com, or subscribe to Asura+ Mythic (Premium does not include novels), and it will open here.`;
   }
-  return `${head} To read premium chapters, enter your Asura Scans email and password in this source's settings. Otherwise open it on asurascans.com.`;
+  return `${head} If your account has Asura+ Mythic or has unlocked this chapter, enter its email and password in this source's settings. Otherwise open it on asurascans.com.`;
 }
 
 const UA =
@@ -61,10 +61,10 @@ function qs(params) {
 class Source {
   getSourceFeeds() {
     return [
-      { id: 'trending', name: 'Trending' },
-      { id: 'popular', name: 'Popular' },
       { id: 'latest', name: 'Latest' },
+      { id: 'popular', name: 'Popular' },
       { id: 'rating', name: 'Top Rated' },
+      { id: 'newest', name: 'Newest' },
       { id: 'title', name: 'A–Z' },
     ];
   }
@@ -83,7 +83,8 @@ class Source {
 
   async getSearchResults(request, metadata) {
     const query = (request && request.title) || '';
-    const feed = (request && request.feed) || null;
+    const asked = request && request.feed;
+    const feed = this.getSourceFeeds().some((f) => f.id === asked) ? asked : 'latest';
     const tagIds = ((request && request.includedTags) || [])
       .map((t) => t.id)
       .filter(Boolean);
@@ -102,7 +103,7 @@ class Source {
       params.q = query;
       url = `${API_BASE}/search?${qs(params)}`;
     } else {
-      params.sort = feed || 'trending';
+      params.sort = feed;
       url = `${API_BASE}/series?${qs(params)}`;
     }
 
@@ -148,12 +149,12 @@ class Source {
     if (ref.medium === 'novel') {
       try {
         const json = await this.fetchNovel(ref.slug);
-        const premium = await this.isPremium();
+        const readsAll = await this.unlocksAll('novel');
         return (json.chapters || []).map((c) => {
           const number = Number(c.number);
           const title = typeof c.title === 'string' ? c.title.trim() : '';
           const baseName = title ? `Chapter ${number} - ${title}` : `Chapter ${number}`;
-          const locked = c.is_locked === true && !premium;
+          const locked = c.is_locked === true && !readsAll;
           const cost = Number(c.shard_cost);
           return {
             id: String(number),
@@ -173,12 +174,12 @@ class Source {
         `${API_BASE}/series/${encodeURIComponent(mangaId)}/chapters`,
         { auth: true }
       );
-      const premium = await this.isPremium();
+      const readsAll = await this.unlocksAll('comics');
       return (json.data || []).map((c) => {
         const baseName = c.title || `Chapter ${c.number}`;
         const unlockAt = c.early_access_until ? Date.parse(c.early_access_until) : NaN;
         const locked =
-          c.is_premium === true && Number.isFinite(unlockAt) && unlockAt > Date.now() && !premium;
+          c.is_premium === true && Number.isFinite(unlockAt) && unlockAt > Date.now() && !readsAll;
         return {
           id: String(c.number),
           chapterId: String(c.number),
@@ -349,9 +350,9 @@ class Source {
     }
   }
 
-  async isPremium() {
+  async unlocksAll(medium) {
     const session = await this.getSession();
-    return !!session && sessionIsPremium(session);
+    return !!session && sessionUnlocksAll(session, medium);
   }
 
   fetchNovel(slug) {
@@ -372,7 +373,7 @@ class Source {
   toPartialNovel(s) {
     return {
       mangaId: NOVEL_PREFIX + s.slug,
-      title: s.title,
+      title: cleanTitle(s.title),
       image: s.cover_url,
       author: s.author || undefined,
       summary: htmlToText(s.description),
@@ -389,7 +390,7 @@ class Source {
   toNovelInfo(s) {
     return {
       mangaInfo: {
-        title: s.title,
+        title: cleanTitle(s.title),
         image: s.cover_url,
         author: s.author || undefined,
         desc: htmlToText(s.description),
@@ -408,7 +409,7 @@ class Source {
   toPartialManga(s) {
     return {
       mangaId: s.slug,
-      title: s.title,
+      title: cleanTitle(s.title),
       image: s.cover,
       author: [s.author, s.artist].filter(Boolean).join(' / ') || undefined,
       summary: htmlToText(s.description),
@@ -425,7 +426,7 @@ class Source {
   toMangaInfo(s) {
     return {
       mangaInfo: {
-        title: s.title,
+        title: cleanTitle(s.title),
         image: s.cover,
         author: [s.author, s.artist].filter(Boolean).join(' / ') || undefined,
         desc: htmlToText(s.description),
@@ -452,6 +453,10 @@ function splitId(mangaId) {
     : { medium: 'comics', slug: id };
 }
 
+function cleanTitle(title) {
+  return String(title || '').trim();
+}
+
 function mapStatus(status) {
   switch (String(status || '').toLowerCase()) {
     case 'ongoing':
@@ -464,6 +469,7 @@ function mapStatus(status) {
       return 'HIATUS';
     case 'cancelled':
     case 'dropped':
+    case 'axed':
       return 'CANCELLED';
     default:
       return 'UNKNOWN';
@@ -544,3 +550,42 @@ function novelHtmlToText(html) {
 }
 
 module.exports = { Source };
+
+(() => {
+  const RULES = [
+    {
+      match: (u) => /cdn\.asurascans\.com\/asura-images\/covers\/[^/?]+\.[0-9a-f]{6}\.webp$/.test(u),
+      low: (u) => u.replace(/\.webp$/, '-400.webp'),
+    },
+  ];
+  const hostOf = (u) => (/^https?:\/\/([^/?#]+)/i.exec(u) || [])[1];
+  const made = new Set();
+  const swap = (url, level, kind) => {
+    if (typeof url !== 'string' || made.has(level + url)) return url;
+    let out = url;
+    for (const rule of RULES) {
+      if (rule[level] && (!rule.hosts || rule.hosts.includes(hostOf(out))) && rule.match(out)) out = rule[level](out, kind);
+    }
+    if (out !== url) made.add(level + out);
+    return out;
+  };
+  const resize = (item, level) => {
+    if (!item) return item;
+    const copy = Object.assign({}, item);
+    if (copy.image) copy.image = swap(copy.image, level, 'image');
+    if (copy.backdrop) copy.backdrop = swap(copy.backdrop, level, 'backdrop');
+    return copy;
+  };
+  const wrap = (name, apply) => {
+    const original = Source.prototype[name];
+    Source.prototype[name] = async function (...args) {
+      const result = await original.apply(this, args);
+      const level = App.getSourceSetting('coverQuality');
+      return result && (level === 'low' || level === 'high') ? apply(result, level) : result;
+    };
+  };
+  wrap('getSearchResults', (result, level) =>
+    Array.isArray(result.results) ? Object.assign({}, result, { results: result.results.map((item) => resize(item, level)) }) : result);
+  wrap('getMangaDetails', (result, level) =>
+    result.mangaInfo ? Object.assign({}, result, { mangaInfo: resize(result.mangaInfo, level) }) : result);
+})();
