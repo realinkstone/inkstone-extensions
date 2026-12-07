@@ -8424,7 +8424,7 @@
     {
       "id": "uniquestream",
       "name": "UniqueStream",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "medium": "anime",
       "website": "https://anime.uniquestream.net",
       "iconUrl": "https://inkstone.web.app/uniquestream/icon.png",
@@ -8506,7 +8506,7 @@
           ]
         }
       ],
-      "sha256": "8cbfe930859469b91b5b51f98a0b2b9799fcaf8b2bbc158bed12810a97202741"
+      "sha256": "975b74087a62f6f65ebada433e12d615b67fbad1c0e5efd79fa5e04faa983b36"
     },
     {
       "id": "animexin",

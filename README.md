@@ -441,7 +441,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [Nekomiru](anime/nekomiru/index.js) | nekomiru.com | English | Mature | 1.0.3 |
 | [SerienStream](anime/serienstream/index.js) | serienstream.to | German | Mature | 1.0.4 |
 | [TioAnime](anime/tioanime/index.js) | tioanime.com | Spanish | Mature | 1.0.10 |
-| [UniqueStream](anime/uniquestream/index.js) | anime.uniquestream.net | English | Mature | 1.3.0 |
+| [UniqueStream](anime/uniquestream/index.js) | anime.uniquestream.net | English | Mature | 1.4.0 |
 | [VerAnime](anime/veranime/index.js) | verani.me | Spanish | Mature | 1.1.0 |
 | [VerAnimes](anime/veranimes/index.js) | wwv.veranimes.net | Spanish | Mature | 1.0.13 |
 | [Watch Anime World](anime/watchanimeworld/index.js) | watchanimeworld.one | Hindi | Mature | 1.2.0 |
