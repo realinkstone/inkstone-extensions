@@ -16270,6 +16270,30 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "3dab461f47517ebd99ee17d138afaaf1fa5eeb92183651dfa44ac8b065253aa0"
+    },
+    {
+      "id": "xkcdes",
+      "name": "xkcd (ES)",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://es.xkcd.com",
+      "iconUrl": "https://inkstone.web.app/xkcdes/icon.png",
+      "hosts": [
+        "es.xkcd.com"
+      ],
+      "description": "Webcomic",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "dc3856d294de4371193b680c3b342bf26f76fb73292a4f67d94b482af227d48c"
     }
   ]
 }
