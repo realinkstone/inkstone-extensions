@@ -16589,6 +16589,60 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "7a984b0ab689a7e33545c4f4c914161989645a74891666611d22618612978669"
+    },
+    {
+      "id": "barmanga",
+      "name": "BarManga",
+      "version": "1.0.1",
+      "medium": "comics",
+      "website": "https://archiviumbar.com",
+      "iconUrl": "https://inkstone.web.app/barmanga/icon.png",
+      "hosts": [
+        "archiviumbar.com",
+        "*.archiviumbar.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・500+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "bb52f36a9135dafb8876feac46eefa5a90889a7733a8395d0e47d9f62d426aee"
+    },
+    {
+      "id": "lhentai",
+      "name": "lHentai",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://lhentai.com",
+      "iconUrl": "https://inkstone.web.app/lhentai/icon.png",
+      "hosts": [
+        "lhentai.com"
+      ],
+      "description": "Doujinshi・Hentai\n\nCatalog・100,000+\n\nRestrictions:\n・Rate Limit",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "adult",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "tags": [
+        "hentai"
+      ],
+      "sha256": "5406502da0d1c4162e148ba0de0c771792768ac75703e61310bb5797674b6e5f"
     }
   ]
 }
