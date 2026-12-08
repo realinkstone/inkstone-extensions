@@ -15384,7 +15384,7 @@
     {
       "id": "heavenmanga",
       "name": "HeavenManga",
-      "version": "1.0.0",
+      "version": "1.0.5",
       "medium": "comics",
       "website": "https://heavenmanga.com",
       "iconUrl": "https://inkstone.web.app/heavenmanga/icon.png",
@@ -15395,7 +15395,9 @@
         "i.ibb.co",
         "*.googleusercontent.com",
         "images2.imgbox.com",
-        "image.issuu.com"
+        "image.issuu.com",
+        "img1.heavenmanga.com",
+        "*.heavenmanga.com"
       ],
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
