@@ -16294,6 +16294,30 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "dc3856d294de4371193b680c3b342bf26f76fb73292a4f67d94b482af227d48c"
+    },
+    {
+      "id": "onepiecefans",
+      "name": "One Piece Fans",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://one-piece-fans2.com",
+      "iconUrl": "https://inkstone.web.app/onepiecefans/icon.png",
+      "hosts": [
+        "one-piece-fans2.com"
+      ],
+      "description": "One Piece・Several Spanish scanlators",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "937900aad49863c70c6d47ec2bc5f4e8df291b9076dd9d73816aab038577651e"
     }
   ]
 }
