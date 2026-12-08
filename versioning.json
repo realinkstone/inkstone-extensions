@@ -16047,6 +16047,32 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "0264c4855c20a19ee9f96d0ec962b414f2b0ec13bdb7e1c4a639dbca565b774f"
+    },
+    {
+      "id": "omniscientscan",
+      "name": "OmniscientScan",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://omniscan.site",
+      "iconUrl": "https://inkstone.web.app/omniscientscan/icon.png",
+      "hosts": [
+        "omniscan.site"
+      ],
+      "description": "Manhwa・Manhua\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader",
+        "locked"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "be91c01a59331270015fd5d240c760f8ca8fff7ecd2896fdd7cf21e5df27afef"
     }
   ]
 }
