@@ -16468,6 +16468,32 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "70945b0309d581dd79a65993046521313902208bc2b4ca21a5b5aa9384d8cbc0"
+    },
+    {
+      "id": "flixlatam",
+      "name": "FlixLatam",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://flixlatam.com",
+      "iconUrl": "https://inkstone.web.app/flixlatam/icon.png",
+      "hosts": [
+        "flixlatam.com",
+        "embed69.org"
+      ],
+      "description": "Western・Movies・Series・Anime in Latin Spanish\n\nCatalog・3000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "4b4e524fd61bb9ee96868d1861897aaf67225b4d77ca29fa1e76ef2371b32ea6"
     }
   ]
 }
