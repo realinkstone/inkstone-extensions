@@ -58,7 +58,7 @@
           "placeholder": "Not for Google-only accounts"
         }
       ],
-      "sha256": "10ee96d5628d0eb7a87d28622655b3c8b8afbc7b7fa56c35190dd36fad219140"
+      "sha256": "d8bd763723ad373ac19451c77ba68dc3e9e6f9588f60c2702c96955d4eb13a66"
     },
     {
       "id": "chikari",
@@ -78,7 +78,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "5c428f29950c7aff532c4474cce40135c27bac3b1a1eaeab2dd77d08d0ac7ee5"
+      "sha256": "73a8609c341e26b503200f9e3123ec21f905daa7b0052c68ecc1963201544525"
     },
     {
       "id": "novelfire",
@@ -98,7 +98,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "7dbc0de7ba8c4c5a321a00e1c2236f89114052336593f88d2a7f1f2a1b0dd6cd"
+      "sha256": "9088935f6fddb59579794aafc4d972e5ad16aace36b079e3cce7aabb930a5d13"
     },
     {
       "id": "toonily",
@@ -119,7 +119,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "e324e1619cb50b230448a10a248a85478f96da2599e7759c121fb92787b5b6ac",
+      "sha256": "418ad17b133483fcf2e86ab05cafeffb16f09f99b3749d666762f92f5396b88c",
       "settingsSchema": [
         {
           "type": "select",
@@ -157,7 +157,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "a8e7d3a4d93ba4d1926a93ab834462090cdb87ff8a4d6a3589268b9875448061"
+      "sha256": "44d8263c63ea53a6f3b997cacd3bd74e268cc354dd141b7c7b0c56f3e3d7f413"
     },
     {
       "id": "mangabuddy",
@@ -177,7 +177,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "7401af4aa94e63a8051f94c784132486bccb4b08e4d82644d42a5fa29513c8aa"
+      "sha256": "77e33a3af213c72a1f548d9620d901a46d23ee8cd4ffa3be7ab597ff0178dc8a"
     },
     {
       "id": "mangakakalot",
@@ -197,7 +197,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "ac06c91e8ea349b6f4e67f1bd620849785cbc0e37c53869dfeab0d1c054ad951"
+      "sha256": "b60aee463707a6bf0b8d4244a8477372a5043a9f658777f222ac6d7504ad122b"
     },
     {
       "id": "natomanga",
@@ -217,7 +217,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "424213db3df2843a7b49cbb75154844f412b471b4bd020220fbc81f1f7a25a5a"
+      "sha256": "e8997c0aed518710e5f485f785b3d21852129300ecec62eeae21e2acbef61a89"
     },
     {
       "id": "royalroad",
@@ -237,7 +237,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "81478785a509e1c0383bff79616a0a7daa3bcbd68b5c1bb79c04c6fb2c2f8c8c",
+      "sha256": "e9b778e1542507cfe204a7f16436a3369c09516030a3a68f89d9c57f9c1afe40",
       "settingsSchema": [
         {
           "type": "select",
@@ -275,7 +275,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "7ecaa7205940866211e55a17bc81928c32ae332da53c4b94aa7e7c8da872db7a"
+      "sha256": "e1aa53fea4607f7437adafecb10470b46383b81a56cf72132032ef7add671cbf"
     },
     {
       "id": "flamescans",
@@ -295,7 +295,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "37f02b5ea55dee9a0ed2817b9fbe75de9bcaabc307af45f3e6208fb71027def4"
+      "sha256": "f50a9ff5c1c2e8e04d7df6a8e1b62ac7dd74bfab6591f705934c178e537c11a2"
     },
     {
       "id": "mangapill",
@@ -315,7 +315,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "c4741421d8e9017a227aa9e99179b5b6ea65575fa61ca9c87fa8c66e1e9fdd78"
+      "sha256": "47fd2d178dee06c5c32b7b9efa5eddaeaeafb87fc26ee6e33400c3625f0fd08c"
     },
     {
       "id": "mgeko",
@@ -335,7 +335,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "fb68a0be4ce60f159ec5102405fd4eaf4296b6e9475c48c348fdbec9f5808cc9"
+      "sha256": "efc7f0ecb6b55823a43ae4cf28ee0a68d48618fea661a8dbbb1db5d38e784eed"
     },
     {
       "id": "manhuaplus",
@@ -355,7 +355,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "2944b7b6b263ca36713de18fff237f878f71ac95d1244b6045722aeaf7e60c5a"
+      "sha256": "920b6f75bbd97da23ea96152a2dc3860174e6942f9a56048a231c54ca532a621"
     },
     {
       "id": "kingofshojo",
@@ -375,7 +375,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "e0b941d2212585273979f296d8cb985f492dd67b856573721b29bb712a39e86e",
+      "sha256": "915e505669b67e2f27a2f1bc1e5d38b2167013c943ae57dc47af052708dd17a6",
       "settingsSchema": [
         {
           "type": "select",
@@ -417,7 +417,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "cc2c0fe66350c0125b109b123ed921327ce194cc083b152ffeaa6c292979bc1a"
+      "sha256": "34ce5de4d8df7111c4c91a108bcd8f838027f8f2c4417e6ffd768cafcf02a42f"
     },
     {
       "id": "komiku",
@@ -437,7 +437,7 @@
       ],
       "language": "id",
       "contentRating": "adult",
-      "sha256": "dda9d350c4f9c2c1d279296f6de7ce444349e08e11c8cbb67929e468f6747c91",
+      "sha256": "f087f163785ed353e3d3cf2861c9e4c523f80b38c39a3fc269470f11e5be1e0e",
       "settingsSchema": [
         {
           "type": "select",
@@ -479,7 +479,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "01036fe80773c2abc5fd342c103feda55d7e297691cb64f9cb6c021589725433"
+      "sha256": "132c34f8c560211f618f6298b963c438bc8cdaf3d09cbf51016d107cd91def3d"
     },
     {
       "id": "mangahere",
@@ -499,7 +499,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "edcb395900593039975db894437cdd52950aa2a0516b08de4031d61d314d0ae4"
+      "sha256": "1601111a99c9f7f7b650fcb723728ecc8116fba033d610a46b25404626a55a9d"
     },
     {
       "id": "rawkuma",
@@ -519,7 +519,7 @@
       ],
       "language": "ja",
       "contentRating": "adult",
-      "sha256": "7d3facfb1d36dcf2fdc5bc83884c098658220a842f8d714a9122c38803ad64b0",
+      "sha256": "72628cb9c4101f50bf97ba13872e7c0fab91d81a879f852df55e3b914721f29f",
       "settingsSchema": [
         {
           "type": "select",
@@ -557,7 +557,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "15d8f32bd3021ae1013b9593f196c25a389c5fdb703af2e56eeaf9ab47f87138",
+      "sha256": "0b713c5aa709c65030dacca81741fb944df2ec37c861ac209af5fea77ba04734",
       "settingsSchema": [
         {
           "type": "select",
@@ -599,7 +599,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "cd673c122ded443ed1ac519aadd57b75ffa8065ede9383a37e97d17244ec1189"
+      "sha256": "e16e9a3a056eb4dab56f28095f66ceae9ac832c97402038d9d4acd1df585f4cc"
     },
     {
       "id": "manhuagui",
@@ -619,7 +619,7 @@
       ],
       "language": "zh",
       "contentRating": "adult",
-      "sha256": "17989793420241538e45cfc9ba174d6cc47aad5c8a3b3941c9a9d2a5c225cb85",
+      "sha256": "34d17548ec8bbb0f5bddc7dd4a695de27ba25b8615bc44509c4fe7d2ed694df2",
       "settingsSchema": [
         {
           "type": "select",
@@ -657,7 +657,7 @@
       ],
       "language": "fr",
       "contentRating": "safe",
-      "sha256": "05ee0395addaf125413c42a20e58691f76817fdab7eade6115f3d73eae773d9f"
+      "sha256": "f2ef5c684130f008e39fffd922bc33732b811ecd511c98a60727c157e55efc0d"
     },
     {
       "id": "inmanga",
@@ -676,7 +676,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "d0db4023740a6e564212d20982afd44bd25cb93e91ac7715937634e22b5a0d37"
+      "sha256": "af40da96648830c6db0015222335615b075ccb23f541315121a42ee39f281247"
     },
     {
       "id": "olympusscans",
@@ -696,7 +696,7 @@
       ],
       "language": "es",
       "contentRating": "adult",
-      "sha256": "bffa44c6230b29eb1146349ac746015bd7a5959a49e4b619672e022cc627cec0",
+      "sha256": "11f34884be9f9e5e3c7162e61439c9437c2bcc438406cb9ca48773483e3b0ff4",
       "hosts": [
         "olympusxyz.com"
       ],
@@ -737,7 +737,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "bb307e04923ce3e4e055551a7abae1b08e9f908c77b5cf8a1da8498e6bc48b96"
+      "sha256": "dc65f46cdfd2690994d65d39af9f0a8d80775b821418484e6f2a35ff470d6d31"
     },
     {
       "id": "mangatown",
@@ -757,7 +757,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "b42ac88b4d8d155eaf2f8673f56095a25e3d1346e1fa835be7ba64eff1a9598d"
+      "sha256": "c92a22be024da7f8543da5d844edc0f3feb143933b32c8c008d88f1180ae3bc2"
     },
     {
       "id": "manhwatop",
@@ -777,7 +777,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "b991b7b2ffde0a9476499fe4e09d261f1f05ff8b927313b88425f9a770c83ab4",
+      "sha256": "694a6fcac28b31fa057b5ee0e9a6124e7d85a8c0c06e00034b9239498e026639",
       "settingsSchema": [
         {
           "type": "select",
@@ -815,7 +815,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "bf9be7dce318aea3d8fada03cc88801c5448095186f43b4f800b3b86cf471348"
+      "sha256": "f5f23c90384b05291e82b5e47127c74620123493029548f1e21d60c413098c99"
     },
     {
       "id": "manhwaclan",
@@ -835,7 +835,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "b2e6d0430d7d1164f6b56f8af86297fc3595bb34c54293477ac08bd5dccbab27"
+      "sha256": "d574cad76048f908f4d1b4791ea9da8ae763b5234d1cae13f8ecb5ef7ad77882"
     },
     {
       "id": "webtoons",
@@ -855,7 +855,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "76544fde314d5746c3b5a444e278bf5b1984dcc36a8759b321b9ffef484bce3f",
+      "sha256": "3b634fad065192cbcd9070ae18c9732ee82c87b909cd39a2d59406f725d700f0",
       "hosts": [
         "webtoons.com",
         "*.webtoons.com",
@@ -919,7 +919,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "8c4e771d34f55b5168fd8cd8afbb721b1732ff7eaf4c7f45ede812f0cc5082ec"
+      "sha256": "82f4fe8233a59f3b689db9c9ed16a5eb1f7a385b0d0d938a1fc4c5d64292aa9c"
     },
     {
       "id": "readnovelfull",
@@ -939,7 +939,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "2e4f23584626daf60eb41478afbe2354ca8a1c822f95bc8bea9c925bd8b8e689",
+      "sha256": "f2ba62d5fbcb41d3ee92f2a7ee27547e48e31f1c12b5ed674ed4c254596bfcc4",
       "settingsSchema": [
         {
           "type": "select",
@@ -977,7 +977,7 @@
       ],
       "language": "vi",
       "contentRating": "safe",
-      "sha256": "a1d40abb85ea3f389793bd47338f6cd1c8e95c0683d4127a17f76c626c9e9361"
+      "sha256": "17e9dc5455823fe39b7cc63b62c7b0f450b2f2fdfed6413562be449973457561"
     },
     {
       "id": "freewebnovel",
@@ -997,7 +997,7 @@
       "language": "en",
       "contentRating": "adult",
       "iconUrl": "https://inkstone.web.app/freewebnovel/icon.png",
-      "sha256": "67c28f9c2ea33146d41cc31a52c26c9ae8072fc04342a58a71a9b4be1e6c9435",
+      "sha256": "fc5557c02153068ebdbbd16d6616255becd5368a040a0390f967ec88ba46f138",
       "hosts": [
         "freewebnovel.com",
         "*.freewebnovel.com"
@@ -1021,7 +1021,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "31c94a6791067f404b134be74da0cf970b9987fc5db34e2f99032d8592a99047"
+      "sha256": "861fe7e09801eb311fd81e23ab0abbf63b113fac72a5eb9977d3ef703884ecb1"
     },
     {
       "id": "toongod",
@@ -1041,7 +1041,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "e7b867ee881c9114e56ac0dc4d73a85c3543215fc90508391823f4c608b39ab5",
+      "sha256": "d69f25aac9e62d88c6b608ba59183133db4d73053638e07806ef317c589f37ad",
       "settingsSchema": [
         {
           "type": "select",
@@ -1083,7 +1083,7 @@
       ],
       "language": "vi",
       "contentRating": "adult",
-      "sha256": "6340431866e031659572876d8306119b5d0fa6b42c62c2fa3944fef40748999d"
+      "sha256": "85092b7992d7df4f50e368a10a666dfeb99624d1f1c31e52dbe68a8b9b959f7c"
     },
     {
       "id": "viz",
@@ -1103,7 +1103,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "9ffa58e7e13a04c6798703eba47ef64c9f006d073790d1aa45357cfb5d456d39"
+      "sha256": "8de982b3c169b488a6307c216b20865f4034f7e9631eee0da3541113bfc84b0a"
     },
     {
       "id": "mangago",
@@ -1123,7 +1123,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "27891116fc003e569c19047e64c9b0038a62c29d2980a960f8d12fc284d190ee"
+      "sha256": "9c46661a592ba883ce4d19017507f34f807065612676ac0674aae047f040421c"
     },
     {
       "id": "manhuafast",
@@ -1143,7 +1143,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "b709921d3c1828b174ec9c1324ae8e547ab7b291f66d6886c1c118fba9a740b5"
+      "sha256": "32437a1865dd719026b6b8c3227b6ec5c960e574adfb7545497a8c4644e69cc0"
     },
     {
       "id": "manhwa18",
@@ -1163,7 +1163,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "3107cb616e7385eb0d17a794234e73099c1da23a9edff954d352e5a7625abd45"
+      "sha256": "272fa2a23a0f5ee6bea2009120a054d7d6836dba3d0e643635cd341416c4162b"
     },
     {
       "id": "mangahub",
@@ -1183,7 +1183,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "a062300ba3230cb2b84da7c1e19fd1084fd6ce0ff12b45f8acf2ecb9ad7d2969"
+      "sha256": "a16a5c802aa9e4356f81cfe29f7999b95e7d8517ccddfe400bee869aa1701e00"
     },
     {
       "id": "tapas",
@@ -1203,7 +1203,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "51a36c338f5f78c9ba92ffe49321ca25f2f9e3adf40784ef4d4e3ae7d3bc207d"
+      "sha256": "dd6ad1175da16742b6a07b0c0c2e775a14f5db209eef82bdcc353065db6e6039"
     },
     {
       "id": "wuxiaworld",
@@ -1223,7 +1223,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "55f7f65ea4e4266805ca45a14a71d50a1167f6c9071e4507f20751a51ac606e0"
+      "sha256": "a6a073865460ecc57fd3adc4d4f1fd2992ed93e0a3f319106342cbc7c85b9881"
     },
     {
       "id": "readwn",
@@ -1243,7 +1243,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "6580c20e5a79e0b062d18251c57b3de7dab5523d36619f76d7a5b7e631fbca44"
+      "sha256": "c51109f3695a54851422483a5f07ece9d9fa2615e81533ba4d5973f9c0a51ce3"
     },
     {
       "id": "webnovel",
@@ -1263,7 +1263,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "25c1a863f7c07e8440b2463adb94517256b0dd63d8aaecb326e3a1307173961d",
+      "sha256": "991b185fd591d26d2b3623f2fba53ef8420615d58539d768a721582497f20cb4",
       "settingsSchema": [
         {
           "type": "select",
@@ -1305,7 +1305,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "2a14145822eafc5169d02cb243a55fa8de55511735994507f82a21b338d5f395",
+      "sha256": "62b974c04e87af793e9bb7e86c4b37f7c9b8b0b288552854a279fbfa408cd91f",
       "settingsSchema": [
         {
           "type": "select",
@@ -1343,7 +1343,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "aeb82ed17afbe85f55581fce892a055d17b987049822a2985a889b0d38511b5e"
+      "sha256": "727ab54eeaa5ec1d993b4b46246f6295470516ea311d011393d5f3ac5ee1ba60"
     },
     {
       "id": "gdscans",
@@ -1363,7 +1363,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "c94cf3309d2d4ba71b390f3b3d874ab0e0bafdf8c43269c9097356f3fb2f2004",
+      "sha256": "e3a3b6e056df2a1a5c28ed34575e954d7bf3104451ed499f060546f38e64fcf9",
       "settingsSchema": [
         {
           "type": "select",
@@ -1400,7 +1400,7 @@
       ],
       "language": "fr",
       "contentRating": "safe",
-      "sha256": "1c760cd6011fe4e6c1a3bc5c5c32d0ea2a4a988ff30986eea7710d1aacf217ff"
+      "sha256": "49bee32e0096153a51fde7f0aa4e04690033461d614832de5b10fbef37edfc45"
     },
     {
       "id": "globalcomix",
@@ -1420,7 +1420,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "af786e6697a30dc6c87391e74cdec140213737bbdacf1888ab6b4c6d7543d66a",
+      "sha256": "fbfa207891fc30c5b9023f286c9fd16d35c373f1bba0db7a9b108827e9674ad0",
       "settingsSchema": [
         {
           "type": "select",
@@ -1458,7 +1458,7 @@
       ],
       "language": "fr",
       "contentRating": "mature",
-      "sha256": "d6fd7cf83b4540d775a1ee892180baa8064d08aee8584e888a9cefaa36231bfa"
+      "sha256": "08c4ba40a0f9bfa1631220d25731dd9516e2af0df35c9ca440f035979466fb6c"
     },
     {
       "id": "cmanga",
@@ -1478,7 +1478,7 @@
       ],
       "language": "vi",
       "contentRating": "adult",
-      "sha256": "c0b6246df25da925327bb373e4817f5a5e8ac9e3522c4cfa2de71aa7fcc5df2b"
+      "sha256": "45426c515e47cd2fb54ae53e3fa6b8c4791cfbf4404b304db9c439aec3f7416f"
     },
     {
       "id": "comicfury",
@@ -1498,7 +1498,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "d0413343e060afdfa794b02da8544ebed36b87780a5791aee7c0768dfe0bb452"
+      "sha256": "88a7764e705b2ac37ef67438d77ce24266cf973c5c9134de512048a8c12dc154"
     },
     {
       "id": "lectormanga",
@@ -1518,7 +1518,7 @@
       ],
       "language": "es",
       "contentRating": "adult",
-      "sha256": "e673bee7d37ad0ffbedf6ab14bf5c5b312d5978f56d038ddbac26495fa008db1"
+      "sha256": "93cb8f97057dbacb4d5ffe14ba0ad4ac946405e19dd9f0f86176ab55927d7d6a"
     },
     {
       "id": "komikindo",
@@ -1538,7 +1538,7 @@
       ],
       "language": "id",
       "contentRating": "adult",
-      "sha256": "902632b46f0cdd5790fb3ab4dad524e8d6d60f70e17cefa504930a36bc5cbda3",
+      "sha256": "3406368bf53094bdb619dae0f7f845ade1ec6b2a0449171f76003adbf76c4e07",
       "settingsSchema": [
         {
           "type": "select",
@@ -1576,7 +1576,7 @@
       ],
       "language": "vi",
       "contentRating": "adult",
-      "sha256": "4cc56149f35bb708aee8d360f28a8adeaa58b234677315039cb54cbb6c84f898"
+      "sha256": "80f27b2fa737cfb58716c88ecdb84cc10f473e5111c37d3bf12a0f9e6a697c3d"
     },
     {
       "id": "wamanga",
@@ -1596,7 +1596,7 @@
       ],
       "language": "ru",
       "contentRating": "adult",
-      "sha256": "68bd9d150948856d3b47d11ddfbb256cea84b53d8c9fa11d71cbcca502b48116"
+      "sha256": "0e85a798914708e1ab630cb852d0387c3b7a5ce21293f3bdecda3514d03cca12"
     },
     {
       "id": "nirvanamanga",
@@ -1616,7 +1616,7 @@
       ],
       "language": "tr",
       "contentRating": "adult",
-      "sha256": "530e071d846bab9724a8c917b9b17c1467f2985d9e7c14dcade95206b5b86aa9",
+      "sha256": "95dad978072f6a40c2d0128b7ef1bdf7bde407faee0fe274149f54c72e68f6ae",
       "status": "broken",
       "statusNote": "The site's server answers HTTP 521 (down) on every address (checked on 2026-11-18 and 2026-11-19)."
     },
@@ -1639,7 +1639,7 @@
       ],
       "language": "ru",
       "contentRating": "adult",
-      "sha256": "aa767bbfb589690a011236ed3ba09b18a66f54f744010056d41c05e192f1177a"
+      "sha256": "147ba2bc5f48a3532b0ae4be5935061b061399e5488bfe45539a00ac4f5ec8f2"
     },
     {
       "id": "turkmanga",
@@ -1659,7 +1659,7 @@
       ],
       "language": "tr",
       "contentRating": "adult",
-      "sha256": "2d5a6785ac4cde7ffa2461c8d6e0fa670ae71490e02a40830b28c1ebbcea1457"
+      "sha256": "adafa51e219ee06062b96aab5a8dddc8feb6c1521eaef57562f72186ee79f6d9"
     },
     {
       "id": "tilkiscans",
@@ -1679,7 +1679,7 @@
       ],
       "language": "tr",
       "contentRating": "mature",
-      "sha256": "0f58234c0481e99c025cffedeedca3c084b4b09d34736910f3cce0bae08aef43",
+      "sha256": "8c27b6c91f2c552035f66ddff6e333a05e719363f2cc7dc99624e50e44827e8d",
       "settingsSchema": [
         {
           "type": "select",
@@ -1717,7 +1717,7 @@
       ],
       "language": "ru",
       "contentRating": "mature",
-      "sha256": "5ecb0548536044dc2f4333f50e472636a83837cc3282b0a09c85f298fe65dbd0"
+      "sha256": "938f456d9f5d30a062cb2cdec12703b886055cff07ebd9abd09b8e606851294c"
     },
     {
       "id": "yurimanga",
@@ -1737,7 +1737,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "4cc6ce733c18cb2110600c65902be73239b280f52342fa3e66f97e86f89e30e2"
+      "sha256": "831b24ee12242a2e0dd06fee25963ca4866d70196211cfd69e8cac5de922968e"
     },
     {
       "id": "keikomik",
@@ -1757,7 +1757,7 @@
       ],
       "language": "id",
       "contentRating": "adult",
-      "sha256": "1b8ea9f54177d7dfe771ecba4caab0922af445d9ae4744c5de1c82834efb1fd3"
+      "sha256": "5fb3296e5d28198ac90de742571894700100c2d0486659e43aff2f0ec53c6c5c"
     },
     {
       "id": "blvillage",
@@ -1777,7 +1777,7 @@
       ],
       "language": "ja",
       "contentRating": "adult",
-      "sha256": "ebc3e1ae961511c1f21911a2f26f2b4ea8644f708e6ff831d8d8bd03bd67ae69"
+      "sha256": "88be0c545ebf40f6410e1e8570ecc457491ba1922accdee9e6e5285b68adba37"
     },
     {
       "id": "lelmanga",
@@ -1797,7 +1797,7 @@
       ],
       "language": "fr",
       "contentRating": "adult",
-      "sha256": "c468d5b4c257912ee437d5a06ef04f54d8d0973ae30a76261b286c7416225092",
+      "sha256": "9e1d2efa4f60023b67f3e9347431b37dc4601847525468f3849bc5e21d9900c3",
       "settingsSchema": [
         {
           "type": "select",
@@ -1835,7 +1835,7 @@
       ],
       "language": "fr",
       "contentRating": "adult",
-      "sha256": "344b71a23b10a5ee905790a7268cbc6ef13339234299378d4e0af644bdb2a9ef",
+      "sha256": "ecc0e79ac747b47c79b9324c9e8fbc3195edb0bc8322f7c2b2c0838bdf3b896a",
       "settingsSchema": [
         {
           "type": "select",
@@ -1877,7 +1877,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "84e4c2187a692dbf19094af02885dadac69c6c338ce341d20ff74c277d4f6ea5",
+      "sha256": "2b306cb9e3377dfe132854c5e4c32402112f4572793a21036c2decf32f0ce85c",
       "settingsSchema": [
         {
           "type": "select",
@@ -1915,7 +1915,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "d98d6bf32092f88104c7230e25cb4b198e29d814bd6fb3fa062dbfc06f4be473",
+      "sha256": "9986f69876b926c55bf31253b1c920fdda02e127a3bfcd802a1182d534f073cc",
       "settingsSchema": [
         {
           "type": "select",
@@ -1953,7 +1953,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "7f4c4ab4dafc153aaa3e5474241b15b1eeaf0b5361fb9230ad9fc18820108d18",
+      "sha256": "0540aa20fac962538bbba6899a88f8e143cc3369c2a6f1918ee25352e147149c",
       "settingsSchema": [
         {
           "type": "select",
@@ -1991,7 +1991,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "8fe609c454c3f671c9c1ec22f865124288fad5d78360d7c5f75f67c8c7eedc3a"
+      "sha256": "3fc5d1f4d52f9b0e79d255100544f7c310e255c498a2f9aaff0c30f2c2f068af"
     },
     {
       "id": "wattpad",
@@ -2011,7 +2011,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "7d282be8fa7767deacde0271773d4f3d7ed1f4545a2c89d7be6d0814a0c19531",
+      "sha256": "0be0d5dc1cbebfcd1dc17b9176be94972cd65303a4fee9b749497166897d06ae",
       "settingsSchema": [
         {
           "type": "select",
@@ -2053,7 +2053,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "7548b0c180875260dd883da489aa4a9507d195f94830698131e3f5205da4a1fe"
+      "sha256": "7697813c730f20615b8e047d1afa4dd8fc739611704b1a8dc3310e075082079c"
     },
     {
       "id": "qidian",
@@ -2073,7 +2073,7 @@
       ],
       "language": "zh",
       "contentRating": "safe",
-      "sha256": "09f575e27159914543a8891eff0662fa508e3c36d4f7e57739a6e5142f6afed2",
+      "sha256": "c42009fe49562c44729387b56d8c9a98c3653ebb6f04144f436b0322ef07ffa7",
       "settingsSchema": [
         {
           "type": "select",
@@ -2115,7 +2115,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "cadcd01435cb02cd46c66397fc0a57d885dd73e051864fb57e798e8839c71af4"
+      "sha256": "7fffc2253cfe9b7d8c24b870936637bdb4e49cf1a1cdb57ac9c10a4ec051c254"
     },
     {
       "id": "17k",
@@ -2135,7 +2135,7 @@
       ],
       "language": "zh",
       "contentRating": "mature",
-      "sha256": "3a57086f882481ef75ab7d98539d559546dcceb8a75372b8807f76bd600f7d25"
+      "sha256": "8be6a9f9a99556d163479968e0166a7dc3ee9a8721797f1b155364f4c787a155"
     },
     {
       "id": "mangaowl",
@@ -2155,7 +2155,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "33df5718dbf5574eb4c1c4361c366c376eeac0da16006de2626784d0e9fb377c"
+      "sha256": "0f9d8cd7d798084e0ec1fdf9895acb0482ad4ae3af05cffdbf1e179cb6246829"
     },
     {
       "id": "moboreader",
@@ -2175,7 +2175,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "c38bd6fe48e460b50014da7be94d7f727156288a787230b51318284ae8f78a09"
+      "sha256": "6103b3b0c44214184c0a4d16d33e4ebec20b541e40aa287bd9edcc9c3c1f65ef"
     },
     {
       "id": "dreame",
@@ -2195,7 +2195,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "f5ec6f82f27ff419467148736f278712114d7f5c8877a8a764b3a95f958748f7",
+      "sha256": "fc28b412f198ea9bc98d241ae2cc61043c65e786e98735b946a6f36d0494ed5e",
       "settingsSchema": [
         {
           "type": "select",
@@ -2237,7 +2237,7 @@
       ],
       "language": "zh",
       "contentRating": "mature",
-      "sha256": "3becfe64ab7198441b38390c0243a1849368c09c9a0cdb334a74611db3557dd0"
+      "sha256": "31493280dcfaf44fcbf63a9738dc26964f97ff1b711f65140e7a26acfa1b9324"
     },
     {
       "id": "mangaplaza",
@@ -2257,7 +2257,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "a38d817c40cdd148c9c73456e6e0e16e74422790dcb40a1f9d299b03209d7bfd"
+      "sha256": "fbe3599894411f57a388bcaad8e42d53c6d3d9363108d6a8c655e58d85fb95e0"
     },
     {
       "id": "navercomic",
@@ -2299,7 +2299,7 @@
       ],
       "language": "ko",
       "contentRating": "mature",
-      "sha256": "c896eed5b597c592a0fb50a4827feee2e30529045932006e6e7f473a85aa9db9"
+      "sha256": "0f5b66dd6adc4b43775291ea6bec9e844c480f343d0ad863a6781396bbbeff41"
     },
     {
       "id": "mangatoon",
@@ -2356,7 +2356,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "be9386f57b279d517b85d1ee50952f74c92ee7c3e3f0fc37c7c9c40a262c5355"
+      "sha256": "8c5c662bce9cf9e3af81661ff866202a02bbc58ca7ff35ab77f8cdcae134dcc3"
     },
     {
       "id": "mangadex",
@@ -2550,7 +2550,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "ced60302b455f79aa0bb79531c59b8448668c177481dbed03727222afb888f59"
+      "sha256": "b4aa807f933ad044f43d2dfc7a854e20829f7deacc910610498250942e5028b5"
     },
     {
       "id": "kagane",
@@ -2863,7 +2863,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "88d43c9eed0ba4e1f4802012aaeeb3198c7e3017aea3ae833f83f1e86d0b8d08"
+      "sha256": "39887d0d16b1257533a1dfe9c5b5c39319fc922f836ebf2dfedda863c67423ec"
     },
     {
       "id": "mangafire",
@@ -2887,7 +2887,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "3b791f6fd34efbf5f6b6c90b051b798539fb5151a0a6a5c9d2d41431d60e1e1a",
+      "sha256": "1f40c6ee98fa7976cbcb90dccb4dd3365eac5e6d902098bdd1afc331a14db8ab",
       "settingsSchema": [
         {
           "type": "select",
@@ -2930,7 +2930,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "77e747cabab56f4c151d1c187d62f36191d05b59b194a42f59178a45aeefeae1"
+      "sha256": "5032d6d041b45ef717a38e512dbf3fe6b137d01dd57ed95aa87a1a3b8dfd5530"
     },
     {
       "id": "toongrab",
@@ -2955,7 +2955,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "70c08930b07431822c88249b6d9880d10b6edc97110a5062bed0d72b0b30ecbc",
+      "sha256": "c41a06f02b51cf90e30a50827a586b7d2d7dc06175843a570e667e20847f32c0",
       "settingsSchema": [
         {
           "type": "select",
@@ -3001,7 +3001,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "41f230433530675d5675b85ba427852e0e1fa1e87a4dcd3756ea0e0123dc2603"
+      "sha256": "a72f46dd72de3a406a14403a9814a433d41e566be239aaccde0e2435b14052c0"
     },
     {
       "id": "comicland",
@@ -3025,7 +3025,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "71d2839c21eb543eb2f01df435efa00526bd0d7f551dee255855ef6bdbcc656c"
+      "sha256": "01a7ab4b28b7e5264bc6ad8982a9eaabd13cf3b64ffe29c4fa5c55d708623241"
     },
     {
       "id": "arenascans",
@@ -3049,7 +3049,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "e04268afcb12cf89230d22ebdbfad0c2286e760ad5daf1d520db4b42fb38398f"
+      "sha256": "b7603f5adbc24b0c588d82ba6a43b5e1d69afc8b6c3983afa7fbb921392947e7"
     },
     {
       "id": "athreascans",
@@ -3073,7 +3073,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "f11417ab57858ea330f90053c55cc1c21468a0a43572c16195a086b913d1ee4d",
+      "sha256": "3c6093c636b9db3b3d42cc31a411952927dab36e32201d0e026be890b3138229",
       "settingsSchema": [
         {
           "type": "select",
@@ -3115,7 +3115,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "6c47aa6a40c96953fa5b9961b715f285544c062739cf9d3daab407cc177fd3de"
+      "sha256": "77767e850e2fe0d874e9cb3c9820ff78d68333b7a05954ec9e583ef01da39b7e"
     },
     {
       "id": "evascans",
@@ -3139,7 +3139,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "b48ce46fd9ce1bb099a164b535b8c8e9f3affbb7876c757fc12aa3f3e1e9f0e4",
+      "sha256": "835885c9fc3a24831ab7fc070800f12f527a722fbd59fa68189ce76cd68d5439",
       "settingsSchema": [
         {
           "type": "select",
@@ -3185,7 +3185,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "983abfa51ad71e9d5824389cb4f2db5923ac86d255f936609d24997988d72aae",
+      "sha256": "354d649c16b4f33b99ab9824447f7e37c57ec4292d6457eaf32e6b67fec9cccf",
       "settingsSchema": [
         {
           "type": "select",
@@ -3230,7 +3230,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "ba3356278469338b546c1a3412d9335e8d63d10065c6c607f4194eca157cb78e",
+      "sha256": "74c4009731571ac558dbe34c7ff2cf39817d0f496c1be4c242fc3854fd07fef6",
       "settingsSchema": [
         {
           "type": "select",
@@ -3276,7 +3276,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "e0ada131cbfe72751bb4cb8dbf903d099cd7aed075444b3d0652e3af96df04b6",
+      "sha256": "8b1c175e3f7c22872ad913b06b287a41033b24611bbd995bc3680fef0e9f0488",
       "settingsSchema": [
         {
           "type": "select",
@@ -3318,7 +3318,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "acc2c387d5be5b31b5524dcaf25a832754c38ef803aa80ec006381aeb0b3f20e",
+      "sha256": "604a80de1762aba5d1528877545e0eb5351ba170a842b8fe2471cf31f9cf96eb",
       "settingsSchema": [
         {
           "type": "select",
@@ -3364,7 +3364,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "46b111f8a6d92d9536ca119dcc99492e81ee9751cdcb9ce0b61caff98f51c9e8",
+      "sha256": "e281ecb7290f1d334e081a6c41ff4c54c8d1d7863a71a56690edb289c0746213",
       "settingsSchema": [
         {
           "type": "select",
@@ -3410,7 +3410,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "2c333f0bf51422ee83dc5a263f779a0a2d6527b9b3091676bd07c300852c6f79",
+      "sha256": "7cda36c377591cdd5bfefc9f9b6ed92b9c6f66a900df95a659e94a9921984dc5",
       "settingsSchema": [
         {
           "type": "select",
@@ -3456,7 +3456,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "ca3a3e1a3468c2794cf3d40fb928140dbbd57f3f11609fdc88bfb39eb4d47f89",
+      "sha256": "3391d0e7805295015cc152b55fa0dd240e107ec2b99d857f63bbf3d2e8e5fca2",
       "settingsSchema": [
         {
           "type": "select",
@@ -3498,7 +3498,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "b49d5ef411e3464f668e9977eeac8d6e22565367a694010ed6722b1f39020619",
+      "sha256": "4f95804d55683e2e19c64fbffab83335bd31d05365d6903f4f3f89fa139f3d43",
       "settingsSchema": [
         {
           "type": "select",
@@ -3544,7 +3544,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "24bbefad3efcf525ea27f0a075c3eca22f931c5a86287dd4083efe50be6cd5f8",
+      "sha256": "60100ade78f9b4c5bf3e63699a67b6654c08a88467a4c7d6c460c98de6de2928",
       "settingsSchema": [
         {
           "type": "select",
@@ -3590,7 +3590,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "28a6fff5562c00cd1b9944ce28f8cb6484d577e66b788534493d0045094c9654"
+      "sha256": "68edd8546669b99ef86c1a29f2e24eadc420f91c2c959617962f23fe9fa7e7db"
     },
     {
       "id": "manhuanext",
@@ -3614,7 +3614,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "f43cc37dba347b303a94434b9be1608aae8dd89b3fbc7d2af83f8b81c0db93cc",
+      "sha256": "d3d1e0d734f3753c5c20cd6690218de7c818637e4842849f593093b5a7ef0f23",
       "settingsSchema": [
         {
           "type": "select",
@@ -3660,7 +3660,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "c5fe27d34ed0709dd5a79266cbb9b438498ca04596c87a8692cf6c60a16ee326"
+      "sha256": "9d2628bf722280aa0827db3b1eaa9c97d753ad63d93c3591a0c407a3e68b117f"
     },
     {
       "id": "rackus",
@@ -3684,7 +3684,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "74b0d35be2cdb46080dcc037ae7da66695d99a80eef9faf898cd36ba3a6fc90a",
+      "sha256": "4a95497e248f2c102ef8d59a6ddec301ede570b2f8531f234ae0692fbcc8e5dd",
       "settingsSchema": [
         {
           "type": "select",
@@ -3726,7 +3726,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "bf165d5a1304ed2e3606213363ecf71c104dff355b2b3fe638a737a0a8d45fa7"
+      "sha256": "8c1357854d2488161e6707b749e477e39736df406ab780cefa3e442481e15f19"
     },
     {
       "id": "s2manga",
@@ -3750,7 +3750,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "bacf3b8abec2871a948e1544e4c44f69a9507ebf225f326e29376ca154b3f199"
+      "sha256": "a1edc5f5ffba2338b0ec862a3ed88943b55d90084e05a8f368752e24e1914256"
     },
     {
       "id": "thunderscans",
@@ -3774,7 +3774,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "d1cdd12ee75158d5e77072f220e7c66c5fd579d1dea9e879e4700a037046c295",
+      "sha256": "b048b34da5a63499048ea2504414c76ed1c6de8f18b48cf228f4d849bc07c0da",
       "settingsSchema": [
         {
           "type": "select",
@@ -3816,7 +3816,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "e76c5ef73283adc04a194fb094cac122a843bd9e91cd97440f7b9e4b1d55c6e3",
+      "sha256": "a2bc0ec1bb6b93bdc2aa218b95644fe30ddc5d2f3546e8a3f96a5d79ab4aa965",
       "settingsSchema": [
         {
           "type": "select",
@@ -3858,7 +3858,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "96bb2be1bacc56bcdd0d6c02aa7633f776e86012659eb48c48c1ab13a13fb904",
+      "sha256": "a0475e9046e28e27bb18cd3147cc85655192b3c3ca51020a7653359f08b95c9f",
       "settingsSchema": [
         {
           "type": "select",
@@ -3904,7 +3904,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "c4a67ef2d485d5388e4c7c6681ec278f4d6ce878a181e585f770207720e2a744",
+      "sha256": "5993bfcf26ca405cb600114938e894625fb0c630af9bc05f630ff9e0ad1c4ba3",
       "settingsSchema": [
         {
           "type": "select",
@@ -3950,7 +3950,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "c93453899f50adbe59a13045f614b245a317d26ed092561de527ca9bf727b044"
+      "sha256": "00a935c064fb6eb767ad4ee62fd628ddec4f6f2cb02eaed43d37fb78ea89d57b"
     },
     {
       "id": "vortexscans",
@@ -3974,7 +3974,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "0bcf84093999d1650c5ab30d0ed8767f3c5ce869fd1510bf4e61d73caffc84bb"
+      "sha256": "93836407ffa5b40fca7edeb10e040b170a43994e461528980f48989fd36b0b8f"
     },
     {
       "id": "nyxscans",
@@ -3998,7 +3998,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "67296994ca94abf172729866a36443a8e8f607299caad018566fdff0fdbcfcd0"
+      "sha256": "998682ee43aec6bba167d0287979920bf5a9829e535ecf3ea6333525f547782c"
     },
     {
       "id": "sanascans",
@@ -4022,7 +4022,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "1bc159ae930883e039f90d6b6f77911c3023abb9a85c16f422adcd56cafdc53a"
+      "sha256": "b3f2271a5afd0be09c6c1391b46bfc61e82c107b11a47dc06df5b9694f50bdc4"
     },
     {
       "id": "hijala",
@@ -4046,7 +4046,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "7f2169949e8557669376c0917680463b532cf23e6f704a52ef8e4efc636d1d58"
+      "sha256": "01b0b9f42b0e5127be0d945e0e1a7e757db8149bd09eb01a48321cdfcf9f2aaa"
     },
     {
       "id": "orionscans",
@@ -4070,7 +4070,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "2f391cb003116e79f5645847f92847e1c5f89508a9542389b3f02af2dd695eb5"
+      "sha256": "72a51ff7552817c37d2c683be681891cce56ed2e63114a074d51cbf7535653be"
     },
     {
       "id": "renascans",
@@ -4094,7 +4094,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "fe3e7fb7ca2c5c2ea62bdadc2dfdce756c4d540add3f20811dbb80ecbfc1334b",
+      "sha256": "c6c94987a7bfffd044a5c92a8ea15a7cd83bb26afc3c9f3e38693fab4eaf3f79",
       "settingsSchema": [
         {
           "type": "select",
@@ -4140,7 +4140,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "150e2c879503d49e7fed3f903c35fb6535cd4843455fbbc781cf6e62540c3dd5"
+      "sha256": "be98eade7e5c95e0ec67019fd28f69074bcbd9dfa99fa96c9e590eac1d875280"
     },
     {
       "id": "kenscans",
@@ -4164,7 +4164,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "34a2a5e678c6b9ce4bf81bc39a4b117d59eb8c0d3f5576c3ca9ae8253971a30c",
+      "sha256": "16d1cd1f9059bf28c71d893e961d6636a73bc7a59190e7c48d7ec9ccfe464b95",
       "settingsSchema": [
         {
           "type": "select",
@@ -4208,7 +4208,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "3bdf1610a249115b78d0bd231e8c9680507c0a9e7e8f97eedf115cd877bfff7f"
+      "sha256": "db9b017dc0edee018f2b3872341d7b5dc9ca158a66aab7f0b94fb4138817910a"
     },
     {
       "id": "novelarchive",
@@ -4232,7 +4232,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "0683db1d10a909eaf425fb78368d46f82e82eca99cd9010ab0668ca37df227f4",
+      "sha256": "30221734a107fb0249cff0dae02008b3023017c1eaeff56fc3264e5d0b242e88",
       "settingsSchema": [
         {
           "type": "select",
@@ -4299,7 +4299,7 @@
           "placeholder": "Not for Google or Discord sign-ins"
         }
       ],
-      "sha256": "030fb31ff07e474ed0bb5db888093b3484e423b368b6fc3e0b41e54f89532379"
+      "sha256": "36ce2bf3dee368e1d7ecab33e410fea0507db506b7f49363d819095642c24ea7"
     },
     {
       "id": "exnovels",
@@ -4344,7 +4344,7 @@
           "placeholder": "Not for Google or Discord sign-ins"
         }
       ],
-      "sha256": "95b1cafff06dfd8994a68f9bc16628182d66789029310970f83b4f39ee528574"
+      "sha256": "d957407c0576353e0af41667af82039f480f3747822fbe5edeb4ade8c75ec234"
     },
     {
       "id": "ezmanga",
@@ -4387,7 +4387,7 @@
           "placeholder": "Not for Google or Discord sign-ins"
         }
       ],
-      "sha256": "27fc78ff394acc054fc061824d2d0fcce311fb9b3b1d58b1699dbdf4b845e65a"
+      "sha256": "690ff3fc2949cace16f18ab17cabad43b765f0cccf585a80ee1268fe85fb6314"
     },
     {
       "id": "atsu",
@@ -4411,7 +4411,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "c439314c5281042fd33275eb1d5b045f9137a261a7a7f45235624df801c6eaa5",
+      "sha256": "481c6d8041fcf8bec9dcf4908fe03c882cc8cb3076fa9aa5c142a31728d92f25",
       "settingsSchema": [
         {
           "type": "select",
@@ -4477,7 +4477,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "2926f7622ba77df2385c303a735ace9a53c6af959706d0e8783a4903f0b30429"
+      "sha256": "7c266e5b5ba687b83e8338e8b78393028313a1b5b154963b1adbc7b3b4e98ce8"
     },
     {
       "id": "aniworld",
@@ -4497,7 +4497,7 @@
       ],
       "language": "de",
       "contentRating": "mature",
-      "sha256": "d25d8be2186a38d1263f99d1bd2dd06bd79292cd10f9c7b5832cf1cbb7f4df17"
+      "sha256": "33498409bf71825402c030c992c84b4277e2aa1636d45c1c61de3de992ba89cd"
     },
     {
       "id": "serienstream",
@@ -4517,7 +4517,7 @@
       ],
       "language": "de",
       "contentRating": "mature",
-      "sha256": "e4ad49c76d7ce5b6683e1423c538eb3887b5c8620d96d0a26865de179b83bba4"
+      "sha256": "40e97572ac2f4494adfa64f158be7e319a391a6d034a62a4b92cfbb3e967e8df"
     },
     {
       "id": "miruro",
@@ -4552,7 +4552,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "f6bbab4f22cce58bf817c632eced06bc968a3b48024eacae78644407c877c308",
+      "sha256": "cb5a0282d477ce89d230544ccb94277d2ec7e1b5a92f2fd87eae23bd800b426c",
       "settingsSchema": [
         {
           "type": "select",
@@ -4598,7 +4598,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "974bc3ebb67de44dfd3af6750d7d9e81a0f901149e7d3389175dfdfbef887143",
+      "sha256": "24d3d44b8e1c78dba90bff73337d92fe88defe6eee8e5e1d32cca75316c3a3cb",
       "settingsSchema": [
         {
           "type": "select",
@@ -4640,7 +4640,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "56b06dd18a66cfb15e1e6544a9e116e2441fdb026ffdc6437ac24643d7018840",
+      "sha256": "3027acce479192a8851ba614ca9ff505fc1cfbda536db7f41b52489bd741f9d4",
       "settingsSchema": [
         {
           "type": "select",
@@ -4682,7 +4682,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "d432626bd791ac4b8393efc184840d547f1532fe55a4f9a67ede638a805fa594",
+      "sha256": "5ea816e45e0d87c7bb7d4433d52921ce52c4e4090bf96eb119d58a6c5de809b6",
       "settingsSchema": [
         {
           "type": "select",
@@ -4728,7 +4728,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "95f079d358f35b0d08a8b23ce67eefcfef358020143477ca77cdc6c4d3b0831d",
+      "sha256": "adbf42b6a57257ba2511651eef7e0775c8807cdc8eb8da5e3307143a261b2d3f",
       "settingsSchema": [
         {
           "type": "select",
@@ -4774,7 +4774,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "004eb2d6901e46976fbf6f747190bd33ee4d1d83364c5d71dc012b181a97b7a4",
+      "sha256": "4c42e89eab759925def060ea18b20a99de4b829d6305308b0950b51ba670314c",
       "settingsSchema": [
         {
           "type": "select",
@@ -4820,7 +4820,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "2bf09c69f95f0cee78653501b71337051439c2508516c540216b31390e292601",
+      "sha256": "257cae55ea9ff846adc02d1f9cae53b8fa6cb674679cec55c048fbd488ebca82",
       "settingsSchema": [
         {
           "type": "select",
@@ -4866,7 +4866,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "f1992f5393d85d31c7b0c5630fe66341981b22e6032f75246e737a2100cc1989",
+      "sha256": "fab6cfe3a772b691cf33784d12c9aa85788e2fb3a995ad4241bec9ced42ee0ea",
       "settingsSchema": [
         {
           "type": "select",
@@ -4908,7 +4908,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "1eb2c876b508da66664dc2128c13edbcc9c0fd812ef0a7dd8a6eb629418f5c94",
+      "sha256": "74de3fbe2e9c84a957537688e1e3a46315b29164062dcdedcd56f3a6e4155844",
       "settingsSchema": [
         {
           "type": "select",
@@ -4950,7 +4950,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "fee05d8120ac5e82426b4937afed43468954cb0eb1168da858094330277e69db",
+      "sha256": "b6c521a4c63777573cd030e9f7cc5a5183309f1b8f5a1e2107bf2e6abaf330af",
       "settingsSchema": [
         {
           "type": "select",
@@ -4991,7 +4991,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "7731927cb9a9dcfc10938232018c8c2faa27b4e966c237ea8849f95726312b8f",
+      "sha256": "7cf36cd9fc955a075affdfd626242a82c63ed8e1e179cd657582bb6f9245a31c",
       "iconUrl": "https://inkstone.web.app/mangafox/icon.png"
     },
     {
@@ -5016,7 +5016,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "963be57d40c0de1ed518580e7ec36d0b8acb7856595b12de7f2e6a48b0766828"
+      "sha256": "7d2962a6c1a48b2395b9240d81b8e2ead18187ae5cb4fb998cfa7dced4214895"
     },
     {
       "id": "mangademon",
@@ -5040,7 +5040,7 @@
       "language": "en",
       "contentRating": "mature",
       "iconUrl": "https://inkstone.web.app/mangademon/icon.png",
-      "sha256": "d73b29a88eaa8f67e0f3cce254a78b391bbb9fce1ab6709d5f884e32fc3ae054"
+      "sha256": "99de9736f4df052fd2adc6a4b72d52b3c2032213449dd8d08f4da03693da798a"
     },
     {
       "id": "roliascan",
@@ -5064,7 +5064,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "c5f9e0eff3d1855fd647ce77a4fbe27ebc055b3be630f93b09723d7e47ea0704"
+      "sha256": "231114c1eb3f3b8dac60698c8952f8ab7ef70dde50823cdc25ec219ff0e4c9f3"
     },
     {
       "id": "manhwabuddy",
@@ -5088,7 +5088,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "2ed21bc44447d5c66c12badc0dc908c5babae0ec903040b32074e221fe029e79"
+      "sha256": "696661ad3959c47e409d001b694d8c9b27cb10968a2a11661826b0b9600b3b5b"
     },
     {
       "id": "manhwagalaxy",
@@ -5112,7 +5112,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "ddb8afead1ae661f49380a06d632e5c87b4c8da9fee1fca360ec51fb79aee3c6"
+      "sha256": "2e302390b1d033eca0a101a142183b6c2456ab3f15aa4e54fc3fe8c002ea0f5e"
     },
     {
       "id": "manhwaonline",
@@ -5136,7 +5136,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "536c350f211945decd90b8970beb3413df59cebf8b435da45561b71b0ba0302f"
+      "sha256": "e4607f65e5d51a9d6382f8446230ac4bca1c8f1a7ca27e823851522bfe738491"
     },
     {
       "id": "manhwaddict",
@@ -5160,7 +5160,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "946b354b855d592749557e6d36d2392f457a57be23d93c3d802b5d28be87fc07"
+      "sha256": "52f468d1a1fd6a86a926e4823ec2a1b786c9105f6f6d5f51cdb045866de7b932"
     },
     {
       "id": "tcbscans",
@@ -5183,7 +5183,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "dd5b62d9e3d7a961f82529c4edab098b64c81dfbd9cac1a61d0064efdeef327a"
+      "sha256": "645a6ccbd1966fb500e37dd3fec251eb37b79d8824ed0f4658f58a12ff9d87f2"
     },
     {
       "id": "hadesnofansub",
@@ -5207,7 +5207,7 @@
       ],
       "language": "es",
       "contentRating": "adult",
-      "sha256": "74c54dfdb322261e5e3f368cc323a00004b0e45bd670f6e91eadb96d27306351",
+      "sha256": "8852d9584ea4880b01678088708d90fb97f5440c66aee922d184651c888677dd",
       "settingsSchema": [
         {
           "type": "select",
@@ -5253,7 +5253,7 @@
       ],
       "language": "es",
       "contentRating": "adult",
-      "sha256": "8dfa432bf36ed1ac0fa735e28d8c754a73feb7ad3951b640c40e4efc4aefa550",
+      "sha256": "11f5b6244a4940c6b4c7a7b991a985e19c5b5a940a3f206b373bfc6cb4ecbcd2",
       "settingsSchema": [
         {
           "type": "select",
@@ -5295,7 +5295,7 @@
       ],
       "language": "es",
       "contentRating": "mature",
-      "sha256": "8a87778b23fb9a4e6d5aa5d4a5e671fc8233b29c39d9352da6da65695b0a3f0d",
+      "sha256": "4e71474fd859b9d7df77e4ababbb5bb444acdcc9383ce4f066a47f11266c763c",
       "settingsSchema": [
         {
           "type": "select",
@@ -5341,7 +5341,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "ea58cece0722ad3d132cbf87e2cb44ab097752a6c9726a76883bcfe89cbe5676"
+      "sha256": "f900902dc6d9e7cbb3d2f017f8d669bdc900591b3bf854790c1fc8b4d8aefc1d"
     },
     {
       "id": "monopolyscan",
@@ -5365,7 +5365,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "b87c3e8be56c8853418999775642961d3c08ef495f8857461cd5e7ac1b1e89b3",
+      "sha256": "350a423aad1843778ad8db4345883b33fe3d559e7e93106fbbb422210ee45285",
       "settingsSchema": [
         {
           "type": "select",
@@ -5411,7 +5411,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "c913c366b283f1aa9c56b1a77d04f6b216bd3a06c9424307a9d1c882ca176e7b",
+      "sha256": "0d243b837e27ad05d55021aaf7d277ca2451bbe35346d4a96f2775b7d5467e1f",
       "settingsSchema": [
         {
           "type": "select",
@@ -5457,7 +5457,7 @@
       ],
       "language": "es",
       "contentRating": "mature",
-      "sha256": "f3d33a8695b43f51fbb485daf16b0b0af6456e9fcc388b15c795537ba9c25f2a",
+      "sha256": "f3bdb697436967eacb9ec7777c18f14ee82d1e8db334ad9efca9674b3f80bec2",
       "settingsSchema": [
         {
           "type": "select",
@@ -5503,7 +5503,7 @@
       ],
       "language": "es",
       "contentRating": "mature",
-      "sha256": "625e503c3a99842e0c157aeedec8eadd40c9efee931dde1c34b6ef92532b7e2d"
+      "sha256": "240743fba55ab16252568072847adb3d8efaf52f729ebed075b91cbd32dd3fb8"
     },
     {
       "id": "undertranslations",
@@ -5527,7 +5527,7 @@
       ],
       "language": "es",
       "contentRating": "mature",
-      "sha256": "9543b60625d5c2123511d203131ed6bf92f50b31773997fd9ad4609fa04a12ce",
+      "sha256": "29d28f1bbe8ff06f5739ab5474370378511754cac6572fb43c7483f5b9214ded",
       "settingsSchema": [
         {
           "type": "select",
@@ -5569,7 +5569,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "bc6c559f462829e0c4d28c370a07457d15ffccf8001efb556186c9fb1b47dd38",
+      "sha256": "fad40f53fd8a8a0fdee936d9d0c4b4bc273b67f9d8721b755112042053e6a5ed",
       "settingsSchema": [
         {
           "type": "select",
@@ -5615,7 +5615,7 @@
       ],
       "language": "pt-BR",
       "contentRating": "mature",
-      "sha256": "574b40fc32f9d73a73873ebad350c48c74e211fad9eee7d1f03ecf0c05cb5cc7",
+      "sha256": "cf3d89c9ecc434477d4131fea527786d67be4379379fb39a5cbc8c06cf9c45b2",
       "settingsSchema": [
         {
           "type": "select",
@@ -5661,7 +5661,7 @@
       ],
       "language": "pt-BR",
       "contentRating": "mature",
-      "sha256": "cfe8cd78cfd45bf74f3e7a748515a4a7b8954e84baaea9266a6a85d9650d7f4c",
+      "sha256": "affedecb693b02846230d019bc72860a2cdbe73495d2a76ed5ea448a478cb2bc",
       "settingsSchema": [
         {
           "type": "select",
@@ -5703,7 +5703,7 @@
       ],
       "language": "pt-BR",
       "contentRating": "safe",
-      "sha256": "2ff7b162a1277c42569d6a7d600445fb40116d126ad2963869dd334bf41dd87c",
+      "sha256": "7bdaee2f0d57f5a6847433f5f8cfe20601a82bc6572e1e5afda26515d2722ba3",
       "status": "broken",
       "statusNote": "The reader site shows a \"Coming Soon\" page on every address.",
       "settingsSchema": [
@@ -5751,7 +5751,7 @@
       ],
       "language": "pt-BR",
       "contentRating": "mature",
-      "sha256": "59fd41ccd881e3344628afc670a3cf302f2e480883c296a02f5cfaba634ccf72",
+      "sha256": "21826a2f7d09c4dbbcdaca9a4a727c4e56452146ae0b3904bacc0e9dd6108756",
       "settingsSchema": [
         {
           "type": "select",
@@ -5797,7 +5797,7 @@
       ],
       "language": "pt-BR",
       "contentRating": "adult",
-      "sha256": "c10be08d8cbee4ca7c1456170b835f5c226c03dafafd610addee5b708ac73820",
+      "sha256": "0651c27224d1edeaa0b2c507536890ce598a824b49fe2d2166d781ecb9da6e6d",
       "settingsSchema": [
         {
           "type": "select",
@@ -5843,7 +5843,7 @@
       ],
       "language": "tr",
       "contentRating": "safe",
-      "sha256": "d3e36dc511c3e4bca749463a47462552127f463ca85f49ce6ceaf8c9e06b239c",
+      "sha256": "3590ac5080591b670c563e7a03b348942e307006bdfca2d0851cc9773afe93f7",
       "settingsSchema": [
         {
           "type": "select",
@@ -5885,7 +5885,7 @@
       ],
       "language": "tr",
       "contentRating": "adult",
-      "sha256": "4c058931fd5373e27e16f47085733601ab9c8b83242f74ec428e35bfe137288f",
+      "sha256": "5bfcddd0a9bcb8b7d670cab454ddf250ef0803f1e72d637204a616ba73cb65e3",
       "settingsSchema": [
         {
           "type": "select",
@@ -5931,7 +5931,7 @@
       ],
       "language": "tr",
       "contentRating": "safe",
-      "sha256": "043ec245eae29bf8538f7c915cbdc7b19c872ef4903c2f9caae2baeafa5edb7c"
+      "sha256": "e05d1cf120c641bf36b31d02794c55626eca8c243f4a09d0e436a8887883eb14"
     },
     {
       "id": "mangawow",
@@ -5955,7 +5955,7 @@
       ],
       "language": "tr",
       "contentRating": "mature",
-      "sha256": "1260320575f9239263ece5802a3a8aa3dba2b266ba0e49d98085a44ac07f2492",
+      "sha256": "30c16f7ee6bc8992bb2cd1a5724bc1e5791163e1d9d877439ea11e951b576b77",
       "settingsSchema": [
         {
           "type": "select",
@@ -5997,7 +5997,7 @@
       ],
       "language": "tr",
       "contentRating": "safe",
-      "sha256": "bef3fc5d3dc568c33c690feaa1110b7ba32bad55a11930d5357dda0ffbd76655",
+      "sha256": "f3da085657d46d6147533a76cb48260a002a32292415dc0300622f8728a056ae",
       "settingsSchema": [
         {
           "type": "select",
@@ -6039,7 +6039,7 @@
       ],
       "language": "tr",
       "contentRating": "adult",
-      "sha256": "f385165e229b3f0409bac3627e6ea37b34038c3f4c1d43b14791fab01ce22333"
+      "sha256": "4c5d87542b9d587f958971cac96727e810d04a64ccbe124eb613b03b087ff04e"
     },
     {
       "id": "tortugaceviri",
@@ -6063,7 +6063,7 @@
       ],
       "language": "tr",
       "contentRating": "safe",
-      "sha256": "bb48ff6f78b4c37006052627d95588aac3ac4c2c963e9da0f18bad27d6952f9a",
+      "sha256": "433c0d663db378ad612d8f318132f062d34a9487f2446f0e0e38b5e57107bd34",
       "settingsSchema": [
         {
           "type": "select",
@@ -6109,7 +6109,7 @@
       ],
       "language": "tr",
       "contentRating": "safe",
-      "sha256": "1cb3acf2ab4f86de9a6fdb1b807683a86c4abd99474c631d9d39e61fe5f8da9b",
+      "sha256": "d7b2d29952a5b8df200f4f45c31d0de0289e7061b3b3c22d63a3a68fa06cbb06",
       "settingsSchema": [
         {
           "type": "select",
@@ -6154,7 +6154,7 @@
       ],
       "language": "th",
       "contentRating": "safe",
-      "sha256": "c6011b08432accf0dbadd778a0c7071df62250b522a176b5504e9642395734d7"
+      "sha256": "7a7c743ad09db61c194f174d8f089e6388e107f6acaba3da9a85d8ff15fe540f"
     },
     {
       "id": "inumanga",
@@ -6178,7 +6178,7 @@
       ],
       "language": "th",
       "contentRating": "mature",
-      "sha256": "a655c893585c9d88b95a952b1b68b7f0018bdf21b41d8ea80f8048e9d4104de4"
+      "sha256": "ce25b93ba84239e89e212c1a647ac66ab351e927a3e7049dfd63f8ec8c44b02b"
     },
     {
       "id": "truyentuoitho",
@@ -6202,7 +6202,7 @@
       ],
       "language": "vi",
       "contentRating": "safe",
-      "sha256": "594df641ba058ec2d1f35fee7f138b16038c82191a31f534dfa1bfd9e54cbaf2",
+      "sha256": "e952ac721db8250a66d16b0cb88d3ad3fecadde101d9b09fa7b0751acfba5809",
       "settingsSchema": [
         {
           "type": "select",
@@ -6248,7 +6248,7 @@
       ],
       "language": "it",
       "contentRating": "safe",
-      "sha256": "7edd19c22367a60c850cbe2ca574f0094c64d6c0f093e9d1526efa08cbe251e2",
+      "sha256": "49e787fa1c59b10cbc10eb0d3b64b3ffb445ecd5bc4518e58c741ab9077def6a",
       "settingsSchema": [
         {
           "type": "select",
@@ -6294,7 +6294,7 @@
       ],
       "language": "id",
       "contentRating": "safe",
-      "sha256": "e13af8c74f5be5170ab1f2c4d2e5b28be5195bc01710c24efe0e07678b7e9a9b",
+      "sha256": "ffd878b95b28e58b2f80bf111f2f4c3c05869a4b516de30d8723191b6f6f0fca",
       "settingsSchema": [
         {
           "type": "select",
@@ -6340,7 +6340,7 @@
       ],
       "language": "ar",
       "contentRating": "safe",
-      "sha256": "557381b93105bd4305026b17d69f28c32bc8b6165df463412793b51a785dc93e",
+      "sha256": "6b0afade1279f85cb1ba348f6b5f1086a46af1f493527a85cb6516ee3df5770b",
       "settingsSchema": [
         {
           "type": "select",
@@ -6382,7 +6382,7 @@
       ],
       "language": "it",
       "contentRating": "mature",
-      "sha256": "60b9e2adfb90d895e167000b4c3ef5206bee69b5e7ce9917be8515c51ca268c7",
+      "sha256": "7fa662ac5a26213883e11a846f79738ef5f11f4a0d3020efcae5fecf31b47607",
       "settingsSchema": [
         {
           "type": "select",
@@ -6428,7 +6428,7 @@
       ],
       "language": "it",
       "contentRating": "safe",
-      "sha256": "b0145507e52b791b1455cbc0da160ab186f48d295e96bcd7a1fa348dad7ee16a",
+      "sha256": "154dff12b19c88f65509fe7596c2a4db4dc02462e7b100d0c29ba0faab826af8",
       "settingsSchema": [
         {
           "type": "select",
@@ -6474,7 +6474,7 @@
       ],
       "language": "fr",
       "contentRating": "safe",
-      "sha256": "0c98a58915e573659af8abc1a5b25aaa0c9e7ca6c9e2db51a3dd9f8f8529dd9a",
+      "sha256": "75b5ee19bf487e1592929d03d7b7865f787c1994dc7ea9abb339f5029a1a598a",
       "settingsSchema": [
         {
           "type": "select",
@@ -6520,7 +6520,7 @@
       ],
       "language": "fr",
       "contentRating": "safe",
-      "sha256": "4c54a602b30c7f298a4c416c5f0d94664b372be23a63466e20b194d1047efbec",
+      "sha256": "349531f5dd683b5ba104efbafafac15d463c986a3f4543ac14a45faa9b53e308",
       "settingsSchema": [
         {
           "type": "select",
@@ -6566,7 +6566,7 @@
       ],
       "language": "fr",
       "contentRating": "safe",
-      "sha256": "d7a0ebc16429acd9054740edcf72e4cdbf584781f9903ee901fa35eec5a7ec47",
+      "sha256": "bba41dc9f91fdb00aadad57aea7459c3539fe2f84249e9ade1fdd3bd69970ae5",
       "settingsSchema": [
         {
           "type": "select",
@@ -6612,7 +6612,7 @@
       ],
       "language": "it",
       "contentRating": "mature",
-      "sha256": "eb6c96f52a098cdaf6a239b48f66a08a7a70cf47e18d8e2d284be9bd2e3ff9f2",
+      "sha256": "754862a91371c71a59a53bdefe3518fc49f1d6d621832cc8a4043c6426f5dc7d",
       "settingsSchema": [
         {
           "type": "select",
@@ -6658,7 +6658,7 @@
       ],
       "language": "it",
       "contentRating": "mature",
-      "sha256": "26d981843113f347ffe723b7dced77e3ba802a33d47644105194538c7964a555",
+      "sha256": "723a7b27187119989ce45f222b0537b359854d15a31a76cac11065b11e17f89a",
       "settingsSchema": [
         {
           "type": "select",
@@ -6704,7 +6704,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "f11af344887f6a55ff516f6c398e0cd137ccaee9604f232a2de88cc9d9cacb96",
+      "sha256": "c0cd4cf0abcafc7aab95001fa52c42bdac1d1752b08c057c90613fcbe1480211",
       "settingsSchema": [
         {
           "type": "select",
@@ -6750,7 +6750,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "5501931ff747747147128631281708014c34d033d6d3eb28355ad247ae18d773",
+      "sha256": "0d1863bc4f7df2be7b3713979c92c7b41d6e1aad8b73fb9097c747425d5be531",
       "settingsSchema": [
         {
           "type": "select",
@@ -6796,7 +6796,7 @@
       ],
       "language": "id",
       "contentRating": "safe",
-      "sha256": "e7eafb58923186b233547fb8070d782642cba2a7d0f1e71571f1ff276f373825"
+      "sha256": "fcb51b6d7d9e453d87e8149a19a010df02751999f5c5f96b19675fe207de6495"
     },
     {
       "id": "kumanga",
@@ -6821,7 +6821,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "005bc4dc3c16ebe5f503a19d7cf116824231887e8cbb98741ec0178a9699b496",
+      "sha256": "f78f12d01b3febe4f0e33e642a6fdc79094a6c89b42c892c31df4e2febee876e",
       "status": "broken",
       "statusNote": "Chapters cannot be opened: the site now needs a token its own script builds. Latest, details and chapter lists still load."
     },
@@ -6849,7 +6849,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "f8bd3951b75bfd75476d7ed15985b16f0dcee5f2713d1b85f45d07cf948cb1b5"
+      "sha256": "8c194629c3f47d94c9680148f27613dbe3464b6f8323ceb74c6493fc8c08d7c9"
     },
     {
       "id": "abertoverse",
@@ -6873,7 +6873,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "00b689479f8679f150e092be6c3b33c7ac0f21e86adb86189a6d607487b05640",
+      "sha256": "02bf4ae05f756f388a282e26492af4b686b822abb3d5602cd6d88026cf7562bc",
       "settingsSchema": [
         {
           "type": "select",
@@ -6919,7 +6919,7 @@
       ],
       "language": "ar",
       "contentRating": "mature",
-      "sha256": "c1bbe86be751d2069c8e938aebfccd0c5a44dd299672efca93a18b7da1449141",
+      "sha256": "84eb6b4c0aac6054abc65dc893db6200d6d3a275a15e5fea75a10803171bd761",
       "settingsSchema": [
         {
           "type": "select",
@@ -6965,7 +6965,7 @@
       ],
       "language": "tr",
       "contentRating": "safe",
-      "sha256": "f67b2dc0128a817f92ea0c9ffd98910d152bd8e1c0c1e5ab757c73a47ca9fcc0"
+      "sha256": "7b38651d76370ea627999ab6bac771bb501152863644cb5beb958d76a266b031"
     },
     {
       "id": "borutoexplorer",
@@ -6989,7 +6989,7 @@
       ],
       "language": "pt-BR",
       "contentRating": "safe",
-      "sha256": "0b8e0d0bd5ec7af4d081c0042fee1aa01ef8d12ca4502e14f3f569e69d4f508b",
+      "sha256": "8033a4c99baab8d9aa1ec5e8fe30f31dc018a862c610acc96aad053a21e4fbed",
       "settingsSchema": [
         {
           "type": "select",
@@ -7035,7 +7035,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "ed3162e06237de010e7f5ecbae9499e993229da6c6256ce91b8421cc76b55711"
+      "sha256": "be4da8ed11fd5cdf3abb1a3df6fe0d8c9bf70b561ed94913a41185c5b000e3ce"
     },
     {
       "id": "jinmangas",
@@ -7059,7 +7059,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "58abd68cb0c08021a31cc75c2fa0bac0658180a2ffccf1358dd2c748d868b13f",
+      "sha256": "3b71fd7af9aae94dbdb3555d1a9c19dce7deea13b22ff06bd2f726eb36bf2392",
       "settingsSchema": [
         {
           "type": "select",
@@ -7105,7 +7105,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "253cfeb50e421b9e6a706b3beb2bf9afca04c4ad62e51272faee6ba536c388f3",
+      "sha256": "2fabb10a4154fed22dbd0d9c094323e6fa9a900113b220c87e9cf8fe756c1005",
       "settingsSchema": [
         {
           "type": "select",
@@ -7147,7 +7147,7 @@
       ],
       "language": "id",
       "contentRating": "mature",
-      "sha256": "22a04b0d8d5dfe40eea993ecda1e6fc8160acd49b24e12df809fc3a53eec0aa0"
+      "sha256": "a5126cb46a53b6a58c30579f048454f058eafd3001cf819ebe4d71f835d10974"
     },
     {
       "id": "mangaisekaithai",
@@ -7171,7 +7171,7 @@
       ],
       "language": "th",
       "contentRating": "safe",
-      "sha256": "b3b21b2cee153bf17adeb7d728ce4bd97ab80c967613c0ac26ead34f30d8a0cf",
+      "sha256": "c1a5c0d50807c9b1027145994e6109d2f6da0fdc62e8ba91c63f401aab192b9a",
       "settingsSchema": [
         {
           "type": "select",
@@ -7213,7 +7213,7 @@
       ],
       "language": "pt-BR",
       "contentRating": "mature",
-      "sha256": "c898751b7819e4893ffa6a95733b22f62d7037e42caf744dceb2a4b5fb13e3aa",
+      "sha256": "65779eb5bbc6d7f120d9e93ae31062d40c0391c529425b85d9cb0e4e9a93e8ad",
       "settingsSchema": [
         {
           "type": "select",
@@ -7259,7 +7259,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "22f7fbf9fcfac6e0c091166dbcd2f23c4af2222805397b88b3ca2e0c5fbc4881",
+      "sha256": "539fd3937f9b3943a586ff02157c72943a6caf86bb02d9fcb21ab264947716d9",
       "status": "broken",
       "statusNote": "The site's domain has expired (checked on 2026-12-08)."
     },
@@ -7285,7 +7285,7 @@
       ],
       "language": "pt-BR",
       "contentRating": "safe",
-      "sha256": "c0461d4309d3d22683a328f3100b9d28aacddd7bc9d4e06fc3e875d4bfb6ac5f",
+      "sha256": "9a78f5b384ea0832121cfbee0b274ede51f1780a671f809fd7e9f93102f35f67",
       "settingsSchema": [
         {
           "type": "select",
@@ -7331,7 +7331,7 @@
       ],
       "language": "pt",
       "contentRating": "mature",
-      "sha256": "4cfc1525c73a3569ba681108d326a32c7c03a93c8cc39b47ab39469afb126d3e"
+      "sha256": "ed6089feb42b5bd646c236784581fb5bce9820ea65e029897fd4f0d3dc9f8614"
     },
     {
       "id": "rahpchanhdy",
@@ -7355,7 +7355,7 @@
       ],
       "language": "vi",
       "contentRating": "adult",
-      "sha256": "7d9c00c9d2f47ad46a022c9cdd4252beaaf6ccb9af3eb6f9c41fc71cf1291d34",
+      "sha256": "b36fe3643040ea9a24e620a7589927122eea2a5d190cc88fded81d96c9cbc594",
       "settingsSchema": [
         {
           "type": "select",
@@ -7401,7 +7401,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "551accf0627a41269a7587021e0369c10dba2b4650ed82a9dc12d36e9415d879",
+      "sha256": "713d3608e5dca092100085d6ac0f7a0e38f6e215cce282b4b0e95c93365199c1",
       "status": "broken",
       "statusNote": "The site's server answers HTTP 500 on every page (checked on 2026-11-18 and 2026-11-19).",
       "settingsSchema": [
@@ -7448,7 +7448,7 @@
       ],
       "language": "th",
       "contentRating": "mature",
-      "sha256": "4c47fd6d73d0591decaec535ef54668416a90c2d9ebf1ea9ce2f301c6482e5ff",
+      "sha256": "d349bfc313cb073eaec2d3ba182bd60ccb094e31c8173a80d6aa23953091fff9",
       "iconUrl": "https://inkstone.web.app/slowmanga/icon.png",
       "settingsSchema": [
         {
@@ -7491,7 +7491,7 @@
       ],
       "language": "th",
       "contentRating": "mature",
-      "sha256": "e22b597155344ca72816043db8fc0be58e6d8a900605227bcc7924b6c9b216d7"
+      "sha256": "4597784a8b3def5c62e02bdad72327e1a58cf8c7c017b12e9c28fe929d0dbc21"
     },
     {
       "id": "tanukimanga",
@@ -7515,7 +7515,7 @@
       ],
       "language": "th",
       "contentRating": "mature",
-      "sha256": "62512cf0ef529be567d687a8948decd02536b6029de383e21486702d24b4b9a2",
+      "sha256": "d7b06fbf4e5b51f432f559e2c26ab6aa29007e9505b241d068a6aacb60179e06",
       "settingsSchema": [
         {
           "type": "select",
@@ -7561,7 +7561,7 @@
       ],
       "language": "tr",
       "contentRating": "safe",
-      "sha256": "8ca108c556b6a71a25f8aa5a9fa6bd9ff64ecd53fac7e410fb04a339f98ff7bf",
+      "sha256": "514edca002b6f6da78729413394f45bdddbba138f8bb848887132e22795eb607",
       "settingsSchema": [
         {
           "type": "select",
@@ -7607,7 +7607,7 @@
       ],
       "language": "pt-BR",
       "contentRating": "safe",
-      "sha256": "d68398904cdee4b017cd4788dfbcf0a5006133734d8954ad6a289ac0fbcef9b7",
+      "sha256": "eed082cd1bb4225a9bbeb154fb1204a559d1f3ac2e2774a76f890e709c726742",
       "settingsSchema": [
         {
           "type": "select",
@@ -7653,7 +7653,7 @@
       ],
       "language": "tr",
       "contentRating": "safe",
-      "sha256": "f0fd7c1e644677fb601e5e4275028c0c7d02692572efb2e43233f2f15e6cff2d"
+      "sha256": "99aa170ce72406a5f7228e270a456753439e447dbfa8643c61e82233a92d7706"
     },
     {
       "id": "monoschinos",
@@ -7748,7 +7748,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "552346bb9c78993fe66bb8a9d026d99ac0b66c8963945a55d1e74d120ce98702"
+      "sha256": "7d21733725f73aa462c2208491ef25781d4ed77906e466bdacd082fdfa003337"
     },
     {
       "id": "doodmanga",
@@ -7772,7 +7772,7 @@
       ],
       "language": "th",
       "contentRating": "safe",
-      "sha256": "c7f361141ce048ba915db38b2f1d1ca27577d04ec91394082660988412b7c5d0",
+      "sha256": "3198484f82cdf54515a8afcc88040d8640cecd59fab030b42809166ce5be19a4",
       "settingsSchema": [
         {
           "type": "select",
@@ -7818,7 +7818,7 @@
       ],
       "language": "ar",
       "contentRating": "safe",
-      "sha256": "08e47d7faaceca3b500c54f0b23fa46a43ad7203cdd256adf2b566243ce7e612",
+      "sha256": "1b0158b3f887107a94e0ae7313b3b9e559f091cf4e3528d8c00f1427ef2ed5df",
       "settingsSchema": [
         {
           "type": "select",
@@ -7860,7 +7860,7 @@
       ],
       "language": "ja",
       "contentRating": "safe",
-      "sha256": "e79ce906328936c9fd3dc9cf3625dcd72a3db0d4645a524aa284d1530c82111c",
+      "sha256": "3f2617c61c268f2674f3e7062b31462b1f82fc97017cb4ac9d6ea3169f012980",
       "settingsSchema": [
         {
           "type": "select",
@@ -7901,7 +7901,7 @@
       ],
       "language": "th",
       "contentRating": "mature",
-      "sha256": "b6ebd75be3a80f52246a4268e0a23b0d647023cab6ba2cddba6fa14dc58c5959",
+      "sha256": "b2fa5f0f3b60b95720ed4b04590e5b984d0dfd67b6a6bfabc04bcf7c2d1e4e10",
       "settingsSchema": [
         {
           "type": "select",
@@ -7943,7 +7943,7 @@
       ],
       "language": "th",
       "contentRating": "safe",
-      "sha256": "cccef08bc10bede2e4584195511042b0212840a2e1af2827d8b9207e68227335",
+      "sha256": "75f75394fe65a93a562a7ef24da161005efe8c97616dfc793d4e77beef38f63d",
       "settingsSchema": [
         {
           "type": "select",
@@ -7989,7 +7989,7 @@
       ],
       "language": "th",
       "contentRating": "safe",
-      "sha256": "d4f999d0ab1f7dbace3bde3e1059c45af44ab0edcc1bc1736b00609f66513275",
+      "sha256": "3c1f4bd2d23f2da9efba887776b1fe087d0d319a13115e09fbbec5f0f5a02889",
       "settingsSchema": [
         {
           "type": "select",
@@ -8035,7 +8035,7 @@
       ],
       "language": "th",
       "contentRating": "safe",
-      "sha256": "dadcb42ea7e1276f9d681069882a5e89308e8e192f1afae9706f1a2b6a9d1867",
+      "sha256": "d7260c758cf91a51db927ee55ddcafa3fb87c79539df243a33c62b8afcb0d606",
       "settingsSchema": [
         {
           "type": "select",
@@ -8081,7 +8081,7 @@
       ],
       "language": "th",
       "contentRating": "safe",
-      "sha256": "a8fa6dfee5060c257f66be79d8e759807a9347e4b0fcdb854e319c65ee18e7fa"
+      "sha256": "884e0a891cd3cd7cdeff27f33358b3ac2092806b56853d47a1ba8301dd224d82"
     },
     {
       "id": "thaimanga",
@@ -8105,7 +8105,7 @@
       ],
       "language": "th",
       "contentRating": "mature",
-      "sha256": "1754cd6b86b0c664fd8a5691f26d175b53bad211e0a93f48e2074645da2a5068"
+      "sha256": "feefe395c52872d08bad38f0a56145c1f5ec0fb56ad791fcae3dcf76dbd910cc"
     },
     {
       "id": "amuy",
@@ -8129,7 +8129,7 @@
       ],
       "language": "pt-BR",
       "contentRating": "adult",
-      "sha256": "ffe96f81596552314126c0821f40a7609c929016383482f2e33df06c47336f69",
+      "sha256": "a9ba8d36b6b611172ae58486e7bd7b629e07ad77aa5a2f023d45870381bec6f9",
       "settingsSchema": [
         {
           "type": "select",
@@ -8175,7 +8175,7 @@
       ],
       "language": "th",
       "contentRating": "mature",
-      "sha256": "90b17e24b1dd4cbf8b1cc58dfa485efa43970be9adc613ffcc5052626cd31725"
+      "sha256": "3d7f67d854d099b9fa1ec5fd5dbc9eff033f040667bfca1c868a052abe234787"
     },
     {
       "id": "bokugentranslation",
@@ -8199,7 +8199,7 @@
       ],
       "language": "es",
       "contentRating": "mature",
-      "sha256": "8549321fa01fb239d477157ecec01d2088e4fa11d96f63ba9a61f40c98ee7f00"
+      "sha256": "8ecd8bdbbceea73a28231b6dce89cabe0eb93c313cfd9be077e9f6a391f09b49"
     },
     {
       "id": "begatranslation",
@@ -8223,7 +8223,7 @@
       ],
       "language": "es",
       "contentRating": "adult",
-      "sha256": "6e450d9ced8c418a4b0ab23bd5e20f6737057087b82f03e496bea7872dccf8df",
+      "sha256": "66b20254c02eba1885e116cd36c795ca31ea415cb014b6d316f0486fb8977c4a",
       "settingsSchema": [
         {
           "type": "select",
@@ -8269,7 +8269,7 @@
       ],
       "language": "tr",
       "contentRating": "safe",
-      "sha256": "c1b230ea41c4b76f01e4b82b4c21b34f1c11f635c8730a1cc8f8f7bb6753524a",
+      "sha256": "ec25cda56b31485b97e789bb17b8d163f552a08e6726383e59ce746fc4bd03df",
       "settingsSchema": [
         {
           "type": "select",
@@ -8315,7 +8315,7 @@
       ],
       "language": "tr",
       "contentRating": "mature",
-      "sha256": "095e263b0ec3d5d54111fb662e569a537b356a385dd053d17e5de6b5c42b1faf",
+      "sha256": "e460c779064a0f0202daf942d0ed7002902b295e4cfdf919c3b784c11df29a28",
       "settingsSchema": [
         {
           "type": "select",
@@ -8357,7 +8357,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "dddfae48945d934d083ba3b1e3d69e669f04c4cc02f1b3697cb3d2b9bd3c491c"
+      "sha256": "a616694439c7ae398ac142620b48b9431cf46cd36e4111849fce055d832f6167"
     },
     {
       "id": "animeheaven",
@@ -8381,7 +8381,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "eab48ed0ce3ed53d83c4fdb8ef11547b179d7a3693aa29131cfc55eae185103e"
+      "sha256": "0a77efa84da3bd78829f172679acfedc6ca6c157a6cabf4b4bea5bff7258b26b"
     },
     {
       "id": "aryplus",
@@ -8409,7 +8409,7 @@
       ],
       "language": "ur",
       "contentRating": "safe",
-      "sha256": "409e94628d2e4bcde818870b6044ecd9eb45d142aa1fa98b13343c34e08b399e"
+      "sha256": "0a316a042ed9add906073b5dfaed8bbadc3b72e9bf5f3956c10ef33a3ec4e303"
     },
     {
       "id": "anizone",
@@ -8434,7 +8434,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "1934592ebf0e92a598ed7512748d36f69ed31e6c2f91d282a9793dd5e7fa1eb7"
+      "sha256": "68e098badd8ab98fdcdb6601c7fff39156734bd0d63c570bd809c9d7e558a07c"
     },
     {
       "id": "kickassanime",
@@ -8458,7 +8458,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "3ab22c59713cc115fdc6551daafc59ae73d70e0f7c52e311a361b243cd7774e6",
+      "sha256": "330f072cf0cfb09690e26d54cb517e06d3ab17ea26c64ac510e9262cb42b12c3",
       "settingsSchema": [
         {
           "type": "select",
@@ -8563,7 +8563,7 @@
           ]
         }
       ],
-      "sha256": "975b74087a62f6f65ebada433e12d615b67fbad1c0e5efd79fa5e04faa983b36"
+      "sha256": "d06e791c973371e5aa32180c1477226336a2924ccce4fc87d576595ab19a2497"
     },
     {
       "id": "animexin",
@@ -8602,7 +8602,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "d03b1c735f022916a74b84c8ee5359ce2db1119742162518979429573786b188"
+      "sha256": "eae765e1c15b794c60a742d708b0f759944ba5bed1be160214871b5fa9f20750"
     },
     {
       "id": "animekhor",
@@ -8641,7 +8641,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "64e5730cd2124fd9b151e8161bbeb1d1ec88fd354b863437bbf2e4e0195b39ec",
+      "sha256": "9a2850417e2521f0af347cfe0c7ee6e8bd655384efa33fc72271ab531f0c4729",
       "settingsSchema": [
         {
           "type": "select",
@@ -8702,7 +8702,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "01740ea0766f05c29af6ef544953a95d52dca2b21a2891fe4b60f1729f4b7d25"
+      "sha256": "690d8915f73317240157f7134e1f3352abb8385f2675c28b10f20a78938fe5ef"
     },
     {
       "id": "donghua4k",
@@ -8741,7 +8741,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "9753215c224d41968d9fc4429c3e0f1c0c138486c02ac79ac667a10f8a22e04e",
+      "sha256": "b271e1aa9590dbb4fcd19a9097ea18320d0a37e757c20b85f3ec6ab016ba0433",
       "settingsSchema": [
         {
           "type": "select",
@@ -8798,7 +8798,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "5ec5e2301ba5b318d410cff1e2b1cf2619acb733eab31fd17a07724c91237f17"
+      "sha256": "7e2d6805caaf6386386b929833967c4356dbb7379ce323c6523b2232e54b511d"
     },
     {
       "id": "anime4i",
@@ -8837,7 +8837,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "ce25d0fda0945da6a932d637c5d5a658899537ddbdfd278b2394869f6c842f51",
+      "sha256": "51c179b483f59d8919de13076722f3e14751aabf93af5a512913e75bef5cc178",
       "settingsSchema": [
         {
           "type": "select",
@@ -8880,7 +8880,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "163300c6d95f88fc867b602460f88f23e6a5094f4103b595ee8e45eb2411b0e2",
+      "sha256": "c094cb2780eea79aaf25590afa6632bdfe82c75535e896b8498850ba7dad783b",
       "settingsSchema": [
         {
           "type": "select",
@@ -8948,7 +8948,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "ad6ee531fe0b3762119410f2437c3891cbfa2d5f7241cb4b28af3b54c24c383a",
+      "sha256": "bc7c03210d5acd6812db65c93d9154770b5eb30ff0287e7136dcc71ec6456394",
       "settingsSchema": [
         {
           "type": "select",
@@ -9009,7 +9009,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "5a2af87ad6ebe8f42d9fc9112b0662250d459d24747ca53efc7dc4c6f852656e",
+      "sha256": "cbe1c70e9b4ac24e28497cf0c815178153e0f18345d45309e3a306588ee911cd",
       "settingsSchema": [
         {
           "type": "select",
@@ -9063,7 +9063,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "8b71e166192e34ee91561d979304fd0d05430dc9b5df2382dd055c7f6ec282f0",
+      "sha256": "bdb2cd45c2ad8bba04142041826d3e5aa37d48aeeca79052e58f97e732e14f6b",
       "settingsSchema": [
         {
           "type": "select",
@@ -9117,7 +9117,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "1100cfb1c7984939a57126ca4ea7f333e3167ef055671fabcacf45621e382e40"
+      "sha256": "2c035ebcc205d49e27b6c3b47b81eef4bf47e87faa6882665d162b6c91ab75c2"
     },
     {
       "id": "animeav1",
@@ -9139,7 +9139,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "ad2b2a0a1b4e8d1aa74ba4f2a7f7112682586601670320ee2155b45b777f2bc1"
+      "sha256": "57bc214dd3fd592ac95f33404207bfaeb220cf44b219a1818b4d64e6a6b6a194"
     },
     {
       "id": "animejl",
@@ -9267,7 +9267,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "c7135b0bb91d5bd595643fc7926120423c26d58c1fa70bd97b6c4b8f866c5500"
+      "sha256": "a90c4a485dfc8b0f5f6db0e2a83213368626bd4e4f8f4d577618c1b605fd5ad4"
     },
     {
       "id": "animelatinohd",
@@ -9385,7 +9385,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "4c32586c7efe5cabb2ae238dbb65fe4af7c8d87b96082bfa59dbe1295be5065b",
+      "sha256": "96341655296eb4d52014e02d263350843bbb040f56bad5fb12001c2167a06c74",
       "settingsSchema": [
         {
           "type": "select",
@@ -9432,14 +9432,14 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "3c74d1e1b12cccab08d3acc7539c8ccdba2524fb693f72e61a7109a8a2e5bc13"
+      "sha256": "613db8773ea959c006ea8d769d760091a125fa9d4ada514db85805b074a291af"
     },
     {
       "id": "animeonlineninja",
       "name": "AnimeOnline.Ninja",
-      "version": "1.0.9",
+      "version": "1.0.11",
       "medium": "anime",
-      "website": "https://ww4.animeonline.ninja",
+      "website": "https://veranime.ninja",
       "iconUrl": "https://inkstone.web.app/animeonlineninja/icon.png",
       "hosts": [
         "ver2.animeonline.ninja",
@@ -9515,7 +9515,32 @@
         "playmogo.com",
         "*.playmogo.com",
         "ww4.animeonline.ninja",
-        "*.ww4.animeonline.ninja"
+        "*.ww4.animeonline.ninja",
+        "veranime.ninja",
+        "*.veranime.ninja",
+        "darkanimes.com",
+        "*.darkanimes.com",
+        "loritrainingstate.com",
+        "*.loritrainingstate.com",
+        "caseyseemavoid.com",
+        "*.caseyseemavoid.com",
+        "filelions.top",
+        "vibuxer.com",
+        "savefiles.com",
+        "filemoon0.top",
+        "filemooon.link",
+        "dood.la",
+        "dood.so",
+        "mxdrop.sx",
+        "mixdrop.top",
+        "www.yourupload.com",
+        "yourupload.com",
+        "*.yourupload.com",
+        "vidcache.net",
+        "*.vidcache.net",
+        "player.zilla-networks.com",
+        "*.zilla-networks.com",
+        "*.mp4upload.com"
       ],
       "description": "Anime・Movies・Live Action\n\nRestrictions:\n・Cloudflare Checks\n・Rate Limit",
       "capabilities": [
@@ -9530,7 +9555,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "de6875c679bcae951dd37f0d37aa24e9156b8c9a5ed250f288c689af744a4744"
+      "sha256": "5457574bf931d09870a41d54fa5df27e4996c6c624bb4c896d1e088ac239ce1d"
     },
     {
       "id": "asialiveaction",
@@ -9552,7 +9577,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "50ec42a9b3b48667358af5f99e28b04b470a445f49ba740683187857eee49ac1"
+      "sha256": "d04fd84b952cdf1e49026b321498315d992726111ca90d0761ef7bb80e6014c1"
     },
     {
       "id": "beatzanime",
@@ -9578,7 +9603,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "bee96704f10924ac4e520ec7ab036f450539a8b51a8b7f45647733397da59708"
+      "sha256": "89b5699366a6a69cf17b7915570268d01f0f39115c86422539f3fc8aa26bffcc"
     },
     {
       "id": "cinecalidad",
@@ -9600,7 +9625,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "d57c7bd9d891133bfe392706e5136e2f8a7a308a294282fd05038283ba942d08"
+      "sha256": "95c2073d98004b58e229423bfcfad6f3c73e0b15fb35ebe0038f4b3f415ef69d"
     },
     {
       "id": "cineplus123",
@@ -9622,7 +9647,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "3b4b314d5fabf45b2b1858c10976695bd0ab1d76681b9ff06ee580db0c3dd1a3",
+      "sha256": "613e75c507d56ec5c1abd7176832ae08024d0d51db2bba297d044a6846454987",
       "settingsSchema": [
         {
           "type": "select",
@@ -9666,7 +9691,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "9097c00386588329ce609025a0bee24eda5a3885143134a92629f94ba9339ce9",
+      "sha256": "98d4749f4d2e21158ce9cf429078dce5fa685bf224224971d1c78f1f9a5b1f60",
       "settingsSchema": [
         {
           "type": "select",
@@ -9710,7 +9735,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "0a48bd2c8cde0b81ccc2c499dc7180bfe7f28b236c746dab17e1810f402e854b",
+      "sha256": "b85b3d63ead65e782f7d6de96f3625a3ae909f2841860e563d59befc1ec9578c",
       "settingsSchema": [
         {
           "type": "select",
@@ -9754,7 +9779,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "59ab23a604e5b5725413a82edac88f95cb431154b8ac49936e2f778e2970d24f"
+      "sha256": "d372ed51158108b7cb0b48c8badf5b7decdc3aed63c86060be67200d393051f2"
     },
     {
       "id": "dragontranslation",
@@ -9779,7 +9804,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "d5ca3e18bff0fe14918c0812743699b0b8bc1f7142545e5aa012730487811ab6",
+      "sha256": "281628b138bb727d9826b45df8e0f8cce5ec3e0d55e25207847a1c406e0fd3ea",
       "settingsSchema": [
         {
           "type": "select",
@@ -9822,7 +9847,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "d3d0101a37a4126dc9b732a63361356ad2615d04d76d383190fa373cbf3cdfc0"
+      "sha256": "461148fb28f22948b1f7a68fb300a499d2bdf6116d5519ad2464119f979f1e5c"
     },
     {
       "id": "gnula",
@@ -9844,7 +9869,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "c01bded6f097bf39ae4baf0297144aeaeee08727dc6781c17eadbc1f742c07e0",
+      "sha256": "830001ae4b8fbdd9db4263baf78d4d10805894de7e46fbed3ab87f14d351fee7",
       "settingsSchema": [
         {
           "type": "select",
@@ -9887,7 +9912,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "528d3b93105ae024290ac7dd7dcb0066ebfb718f45282f2b7b38960bf00e6d73"
+      "sha256": "a644228b4afaf9c6eda012140cb3d1cdbb8ac108c84f2509577bc048bfd3a341"
     },
     {
       "id": "katanime",
@@ -9981,7 +10006,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "752da165f07f269cb2a5c77bc0ed308a31d758b643a50f798937dcb720bce825"
+      "sha256": "a122ad0b5cc9cee5faf585ef494f2c611a8023dee0cb43942f4ceda208fd7d64"
     },
     {
       "id": "latanime",
@@ -10003,7 +10028,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "22052495cc54c1b19bfe1ebad79c424b5cb75773b7dbe10ebc84dd5ff5a2b611"
+      "sha256": "bf80054af66d18538332dfd6d87c5f30395e18005b1a98981bbe6418ee22f637"
     },
     {
       "id": "leercapitulo",
@@ -10028,7 +10053,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "d2839cf6a3802455adcc3ea4fe513e713ef60853bb73315a1a011376b506bdde"
+      "sha256": "0e270e483ea0a7bc3585dec43ecc07378752ff344940c1942d38fa6d62347074"
     },
     {
       "id": "leermanhwas",
@@ -10053,7 +10078,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "a823a3259d79003c3950060c34490335c5e582e05b6a0cef687026f0d9aeafe1"
+      "sha256": "778cc972def3820f61d1e091480cabb0a3a2536ecdd3b7f2bf82da6431d9c37c"
     },
     {
       "id": "mangasin",
@@ -10077,7 +10102,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "540bc472d1c184cad4ddf75a5af3032ce49a35877499764e215bd50eff6314f2"
+      "sha256": "40931313955396bf47b4a723b49059b18fa0e6846940b33db78e6fd97c8e39d5"
     },
     {
       "id": "mangatv",
@@ -10102,7 +10127,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "a6e951096c0db3c4495de5e9785b3a5b1771917054b28db7e619b7f257ff669d"
+      "sha256": "78cb84a8df5ebc627475bf485fec2c3e930fc66d0c467866bc58029f7b702808"
     },
     {
       "id": "manhwalatino",
@@ -10126,7 +10151,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "2b365116880c81e32c9501ca0a95e3063b2317739bb6c9a926a8618bfa6792e7"
+      "sha256": "32535e7edf9789021c6f326855236ebbfef437e14a12ab8d5c29ad7267f56ed8"
     },
     {
       "id": "manhwaweb",
@@ -10151,7 +10176,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "d2149952aac1956414d2300d7c56bee54894adba445d35a22b4a56fbbc5c9426"
+      "sha256": "49e27bfb066d5c947b2499c64189025fb32bbf0e2393d3872f7b6e128da74156"
     },
     {
       "id": "marmota",
@@ -10177,7 +10202,7 @@
       "contentRating": "safe",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "3e8bef0e286d86fd696a04a68ca3852549c3980346267b7e604b37695a5f7a64",
+      "sha256": "d4c255de0efb9c7e5ab2da0dd649f5c0eabc666a369c1bc283c7e74b8b6887e4",
       "settingsSchema": [
         {
           "type": "select",
@@ -10217,7 +10242,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "2e2bdca4f162351484f6f00350ca00bd50086b5bab225d96966fe377d82f9a6d"
+      "sha256": "3b32e92d1744774189958dea79ec0ef855e1feb467c087209733f7bd91e574b0"
     },
     {
       "id": "novelaenespanol",
@@ -10242,7 +10267,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "74b6fd10697c3c6305fa8cc9478c147878a1ae0f47d4a60fac3359c0d45fff76"
+      "sha256": "98b3222ba541aca49f60a76bd373911fddd323389481907d6ad4290a61e5359a"
     },
     {
       "id": "novelasligeras",
@@ -10267,7 +10292,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "0b5b5bd6797023cfe42d7850bc876f07b25bf339eb26c330e3333ba5ed7cd203"
+      "sha256": "bc0a8f85154bd3367cea4b9230130263d101710c5e03045fd18d7c71774bd0ab"
     },
     {
       "id": "pelisforte",
@@ -10301,7 +10326,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "5f6f4b8009d13a7fadd889d1e81db5d45d00d847018dcd2eabe936ad2433d3bb"
+      "sha256": "495a8293961e8805de42875b56527952a7d2b19ce44eb93f8e5c84ad04a0934e"
     },
     {
       "id": "poseidonhd",
@@ -10323,7 +10348,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "75e8a14af394083e39e771f3449e99d8943406ed401abe439e2aa74ece28dc71",
+      "sha256": "b945d83fb7297ef51899ff7512fbacf64764a4c6469763cc77c19b64c9f92a4d",
       "settingsSchema": [
         {
           "type": "select",
@@ -10370,7 +10395,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "2d0e8c9108fcb953aff4d7a601b6706496bb19ca43ff0273bb7779c09802e863"
+      "sha256": "96f858e3528495b4b4ef0c42eb6366115c67095461a998df79d02d93bbd52eaa"
     },
     {
       "id": "tioanime",
@@ -10392,7 +10417,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "58576ef1061d23dc6179bd70822ca74f2a15e0a13da6b3df079af4a214801cc1"
+      "sha256": "5ba9a61b669b058d97aa4f0fa93b48bf67fe00739276e4206811cb65b40918d5"
     },
     {
       "id": "traduccionesisekai",
@@ -10417,7 +10442,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "3ac9b7d0d53766f8b5f9c86e23fac5cca4d55db76546ded1ddd0deeaab01b6d6",
+      "sha256": "4894293656a1334248a39300cc90441c1cc7be57336384fe292a5e354f18a821",
       "settingsSchema": [
         {
           "type": "select",
@@ -10457,7 +10482,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "1d31072cb4a9778ece430a79d7abc975c8a87e7470937b7b34b0856c34618cfd",
+      "sha256": "a9cc2da50facd1a74a5b33e013b9a133bc9f4064475f3c52f8bc9b39a2a19e5d",
       "settingsSchema": [
         {
           "type": "select",
@@ -10573,7 +10598,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "78c7c4411f20390a99d5c44bcf8f2e14cbbd5dbca903b502c011bcacebebf84d"
+      "sha256": "fbeae68e92e864e8228995e4ac0b7a37ecb78a31f775257dc553f4184840abd6"
     },
     {
       "id": "wikisourcees",
@@ -10599,7 +10624,7 @@
       "contentRating": "safe",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "1350f9bf5ebb18e9ff525aaf106ea23dbe608478b2ac19717dd3e42b6d5e0059"
+      "sha256": "d47e260c69c2dac16dc3b8064a8970bae8f79341a0cc1ab3c6ded86a036ecd34"
     },
     {
       "id": "hentaila",
@@ -10625,7 +10650,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "09daeec37ca4ff9127dc44364c23d199138d952209ede29d8e9c825a52ca1a16"
+      "sha256": "7f2d01f55c07f26275627682f7c882141d185bd426b12581f964525e55bd9972"
     },
     {
       "id": "ikigaimangas",
@@ -10647,12 +10672,12 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "916faeac4d43379193a214f15a611c0815e2c921981100814189392b3d8d7a27"
+      "sha256": "02a1d55653465f0d089f43268bb91b83e0a96bc34b1354ec3d796e4d10c8c31a"
     },
     {
       "id": "mangolibreria",
       "name": "MangoLibreria",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://lectorfenix.com",
       "iconUrl": "https://inkstone.web.app/mangolibreria/icon.png",
@@ -10672,7 +10697,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "e59142b5952ecc55325df71fb7a09024428b142110b42043a1b85dadbfa7d9e9"
+      "sha256": "3e4df1122d58d4948ca968f9afffb590c3b67ca18dc50962856768adb0a0abea"
     },
     {
       "id": "lectulandia",
@@ -10701,7 +10726,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "d10b980682b06b184adfb6590225013a4a7f1b0f09c1bce1ceb3d7e4e8ac65d5",
+      "sha256": "2e20e0eed8f4f03230f9a58c3d87a3ce041507d138ca64676603b95484a5a0d4",
       "settingsSchema": [
         {
           "type": "select",
@@ -10749,7 +10774,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "277ef3f3ef0301252199a08681d60c5592cd5cde27c706f2546eff494b832b17",
+      "sha256": "71ff8366b0d68fcd082b4a0cf0a731d2072a2afa22878122906e99b4c20b8537",
       "settingsSchema": [
         {
           "type": "select",
@@ -10817,7 +10842,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "28a4396b2ffa9441befe9322e694f6cee26f8d0dd9d31366f7e010ae4bf7313e"
+      "sha256": "7a7728f28254585a822d7c9410aa114a987ec3f488c3f9ed1f12c0bbd4fe97f9"
     },
     {
       "id": "onlyflix",
@@ -10837,7 +10862,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "3900cab0ad09b9ac12b2f39d63edaab5f270074482b610b3498febbaa871258a",
+      "sha256": "e12b4d5792f72f1ad3ca1253ada6a70e0b27b546c1f02aa5ff4be93b260f997f",
       "settingsSchema": [
         {
           "type": "select",
@@ -10888,7 +10913,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "0e13bde9e759672af1833ca1022c35c2b3a770fd14efb441a8a93b85ef1452da"
+      "sha256": "b2ec86319f876c692b002704ac2e5618f80e28c7fdd40d0a873ec478528071e6"
     },
     {
       "id": "animeparadise",
@@ -10920,7 +10945,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "a1b76efc4b0ca1eb71bb83790db8cd06e86c35f0fe238e30a7121dd328e7de45",
+      "sha256": "170aabaa4499edaa4e3823f1684bb8f1bfabaeb0ccb3041f2b21146681aaacb4",
       "settingsSchema": [
         {
           "type": "select",
@@ -10977,7 +11002,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "bbab9db55f448fb7cbc4c4d91d59831946cdbf60e9904d938626a56c4e8717ff"
+      "sha256": "24f5ec69c6d55ce734aab3e07a49e16bf52c882dbbb2219b2647255cb5ef6411"
     },
     {
       "id": "just4anime",
@@ -11007,7 +11032,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "5da8d7157504c1ffab40f839091739e0470bf3262e846ca4f8c871d1ddfad639",
+      "sha256": "cf63050072208e0f4562707c183b8b05cbdb2666aa5f3400199ab4a24a47fc9c",
       "settingsSchema": [
         {
           "type": "select",
@@ -11069,7 +11094,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "f46debc7c04056434b1b609c140059e1a8b4323b2bf14c8e44a35927cd6781a7",
+      "sha256": "7dc648f915517f1939e0d42aca947336bb69bbc3b1ecbe01ed5608b76d5e7d52",
       "settingsSchema": [
         {
           "type": "select",
@@ -11112,7 +11137,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "d21bb3e844733f7f2e38d1cbad81057b216330f15b38486b5b3b26b436c7c510",
+      "sha256": "d9be1d25a8b84cd15057e068a909800a88daf3d38332014798b76bd92fbd1cbd",
       "settingsSchema": [
         {
           "type": "select",
@@ -11155,7 +11180,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "32ca72d75ad89470c9bfc83c478595359f399ceabafaba6e655df64fca03404f",
+      "sha256": "ee93539712184b01387dcd1b83ff8721788bbe85e3d73298a1ffd11478c4549f",
       "settingsSchema": [
         {
           "type": "select",
@@ -11198,7 +11223,7 @@
       ],
       "language": "hi",
       "contentRating": "mature",
-      "sha256": "45cd22fbdbbef0597c17a41f4795a63c0d3e280bb1bc4b637f6ec07d8d434222",
+      "sha256": "c4da944f6afd3fcc36e0d2e30c76b128489512f12941f17ad03ceb8b8cae3dd4",
       "settingsSchema": [
         {
           "type": "select",
@@ -11245,7 +11270,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "a116aa159ead5a8399d2b6af0bd504cda5bf31953e6bc9deb576d6e37d195c5f"
+      "sha256": "a3529755f23b29ac68b7dc96f48ffabd43e0bb48f774b630bf3cd5f392025d21"
     },
     {
       "id": "lnmtl",
@@ -11265,7 +11290,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "7370b96f3c879289ab43922cc87fcae2cb33912737cbca9b27eec20c8ffccd30"
+      "sha256": "23b33004b0bbfe825de60f390e536061c7183a13e247440451d6164db1f7208a"
     },
     {
       "id": "mangadot",
@@ -11288,7 +11313,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "6bc4db4c75d16149415a5891fd9e45e6c63f5e8f184c1765199b72c541c147f0",
+      "sha256": "9fe4796e5c4967a1ae65282fd2208e2d27599368c341b1d2b8dbfc91b5b34a1f",
       "settingsSchema": [
         {
           "type": "select",
@@ -11330,7 +11355,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "d3b425ed419fb13f1ea038d622143fed444c281ca63fdab613c33b9193c763a9",
+      "sha256": "ab102f7315456f5c99f35e54b6f5a53dd94374434d7ed3b55efb520500996336",
       "settingsSchema": [
         {
           "type": "select",
@@ -11499,7 +11524,7 @@
           ]
         }
       ],
-      "sha256": "2a48169a1482c16728b1ad46e66be2bfb70ce6e36dff3811df0b70734b7f73dd"
+      "sha256": "fd7184c33639141660326ecabb3bcd6fe0a0f518244c6d4b2cb06646247ebec0"
     },
     {
       "id": "xnovel",
@@ -11522,7 +11547,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "a06bbe7b039e696d2a5c08e449dfa0c664936d80946649e7c8483bdfa9c8290c"
+      "sha256": "e1d3a6648848bceae7866b0e2ea23624dfe6bc23352a2c427d213d5fe8f16f04"
     },
     {
       "id": "mangamikan",
@@ -11542,7 +11567,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "05edec6803308406aff18e1d645737084f3b6e9cfb5b558361c66072f5928ba0"
+      "sha256": "ebcc9e7151bcff17a1609afc9f30ea6338e72ddc4a6e5c1ddb7848825a624dfc"
     },
     {
       "id": "aquamanga",
@@ -11562,7 +11587,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "601705d2b718f0f55f7a9b18461df31873bec5ccad14db1f880b479d6973209d",
+      "sha256": "48bb4cb0654599aaf243692d4af324681d951ea560e62020b3254348a5c27661",
       "settingsSchema": [
         {
           "type": "select",
@@ -11600,7 +11625,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "ef56149252b415d5b2f3c90d358b494277bc6cac8d34560ee2eca5c8315ee71e",
+      "sha256": "04df972c350cca1e9b7dd2908280dc563de9c634f89b289c76c0d267b033a947",
       "settingsSchema": [
         {
           "type": "select",
@@ -11642,7 +11667,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "de1c8391b571407c0b94b9e048d48c5f09c137829c863714337f718666ca3db7"
+      "sha256": "8269aa333938055b5e74594eeefb908cd9b45cda1e0c962884f910cd6f2ebfbd"
     },
     {
       "id": "fropi",
@@ -11668,7 +11693,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "b25c951d2c2438a5baab4d74ba3c22202b83047b29255e0f15ba99ed7ede3bbb"
+      "sha256": "a0e39836b9eadf1e4ea65d587d1d42703acdf7d97886f9754031db3f15e4f54a"
     },
     {
       "id": "danke",
@@ -11687,7 +11712,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "452bed78ff436635350897433c46cf7fe2a57dfff4cf572de397c0680f421944"
+      "sha256": "be84efbb920dd13703308c8f43db0269b28efd746a134c19cff69bad5b498641"
     },
     {
       "id": "hachirumi",
@@ -11706,7 +11731,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "e729a815e25edc09032400799e6aba587fb1bf16c9f7b1f172813aa089e8538f"
+      "sha256": "dcf90b1606c0557156679eaf14f5a3bd0c573c78ee48cac17c0db6d27af3d164"
     },
     {
       "id": "manhuabuddy",
@@ -11730,7 +11755,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "69ca3aeecd260515fb55a79138e722acdd0524654d1d001eb837253855898b49"
+      "sha256": "5247e22beaf5c453f326d962a672431dcd653168e01e29eea9fbdcf860c51c6f"
     },
     {
       "id": "readmangacc",
@@ -11754,7 +11779,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "317b1b013ea47ae0c1931688fe77f9f3228715e8a8582c3b5ceda17015da6c73"
+      "sha256": "248a6cf8032ec6259a1c22169e94f9ebb1db9f273d91736549073b5664b2d5ab"
     },
     {
       "id": "lightnovelto",
@@ -11774,7 +11799,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "13b20ab846dced51bdf90ae37a6d8e2fb5e307b27b613c37e0f72517291c2f96",
+      "sha256": "47e0f7ada761da9044a6b2e3d7415da815bd8e64c61b39d1a2e426fc3419515d",
       "settingsSchema": [
         {
           "type": "select",
@@ -11812,7 +11837,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "d56a3ca238a462aa5f012c4e86475989b2f126972d4512413050ec95cc445745"
+      "sha256": "ec22ff5d4386019b080d3e4e385d1517139326b4a76cfc09e54797443487b2f9"
     },
     {
       "id": "woopread",
@@ -11835,7 +11860,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "7a4550d75d387d5238006f516709b7a6925d752ad7ea7b30c3c1751e8983bb3c",
+      "sha256": "b0a6131c18bd1e966b5c7b274ea5802ba8f1f1e8026548392b3dc1a577143c47",
       "settingsSchema": [
         {
           "type": "select",
@@ -11881,7 +11906,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "da30b981671b206ada0cc0ed5b6e9dd9d8f629dbec2577258efbef07533ebaaf"
+      "sha256": "271d25032eed196cb655960645b59b2f382ec91215075bdb604984f539fae788"
     },
     {
       "id": "mmani",
@@ -11910,7 +11935,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "be9d34eeeb3e2c7b0e54080bf46d064a3822e9d87d0b529f12771b5db9d5222f",
+      "sha256": "03d16a0e99a614e74e9262405e4d222d3029249136e18ca92e8926aefe011ef1",
       "settingsSchema": [
         {
           "type": "select",
@@ -11963,7 +11988,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "fd6ebf87318f6aa33be2fda6de80763ff55d46c5cbbc4428fd43449340b54481"
+      "sha256": "ce0b32dc06a1a3785b63673584b455de629ca396a9ba586f17ce243fe4820032"
     },
     {
       "id": "wowtopix",
@@ -11994,7 +12019,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "81686b199ae5f642a942972a74ad6ac57c44b0c7bd820c6adf0588af6b0afd52",
+      "sha256": "b6c409c59496e4eb2b4e88bf73ffbdade78adaa5aaeb9e101fbdbd6e39cd2f20",
       "settingsSchema": [
         {
           "type": "select",
@@ -12043,7 +12068,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "d7bdf1041490b550dc46b3a4f39fb0ba6feacc5b65608ad592960040c09752bb",
+      "sha256": "6df10e19d8eb2870b09e7eae4fcf2361bb72f35de446b3140a58990cce73cd9b",
       "settingsSchema": [
         {
           "type": "select",
@@ -12086,7 +12111,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "0eddf7d74cb82012e7a2fdeb0b072645c195767fd7713f856cf519f80e361fe8",
+      "sha256": "d9866f209fb0693535249c608051d3023a89cadcf6196f9766813f7a6bf3bd85",
       "settingsSchema": [
         {
           "type": "select",
@@ -12136,7 +12161,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "e6641e2f8766be7eeab64d8232113fd9a248c5cdb6903e054c4c4df0c8f77bc4",
+      "sha256": "be3daf7b005723e6aeb7f8e5f65c5e45210572e5a8d396bb7c794f1f214f6df6",
       "settingsSchema": [
         {
           "type": "select",
@@ -12178,7 +12203,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "4bf1c1e6298b2bc95ce2fb83b3ba0d4b1d1f1bc3ba07f48e4288804c6cd4806d"
+      "sha256": "e9e32a3193ab58ed1018a4705d05e520fd1723d202cb669cb884244165d9ff51"
     },
     {
       "id": "wuxiaclick",
@@ -12202,7 +12227,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "9720c211f1159ffb426bc68b73f9e180f79916a0a72195eb856914edc7e3d8eb"
+      "sha256": "dcff0d635cc9b9c05d040acdd1c226394482127b4c928bd9539d2e2e80c41f79"
     },
     {
       "id": "komix",
@@ -12225,7 +12250,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "1f51729e5ac7bd0d2ee09fa62114faea432c4401fdcd8ded055c82765a7e2322",
+      "sha256": "cc1763f48594c6a93f1e5a0064905a09ca1de1b0dd4d6dfa0c3af5982de37dad",
       "settingsSchema": [
         {
           "type": "select",
@@ -12271,7 +12296,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "2fc2002f30d50e3ccee1d630c049c2fb2b084f0497a614885166735fd28a1515"
+      "sha256": "9fb57484e27bc0da85b739ce2347c22476e4dbf7cd9d935da32c87759101c7e2"
     },
     {
       "id": "projectsuki",
@@ -12294,7 +12319,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "eba57414d538dfa3fda714cbc77a7dbb7fa539c54c7dd2308d596e0562cc9c71",
+      "sha256": "a3d45f22b1df46d540210e8aabe9800da774b02e0ba6b65c9e1e3f14ee6a70b9",
       "settingsSchema": [
         {
           "type": "select",
@@ -12340,7 +12365,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "ca10de5892d8388325b5a656709d209de6c92497a2897f11a676ea5e6a306731"
+      "sha256": "9981f8360084ee828878217266c5ac398c84fe310319fe9f693453563f3194df"
     },
     {
       "id": "anidap",
@@ -12360,7 +12385,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "d1e1679f37258d81a5d85bc5fb4d035a674777eacac4220b5ec6556ef35bd46b",
+      "sha256": "71e54ca1728a918d91a6ab8526bc9a6f374483f827e5ea3530e569d2c483de37",
       "settingsSchema": [
         {
           "type": "select",
@@ -12403,7 +12428,7 @@
       "language": "en",
       "contentRating": "mature",
       "hostsNote": "hosts left OUT on purpose (empty means no limit): the stream hosts rotate and differ per server (gzip.rousav.tech, stream.vidbolt.xyz, proxy.vidbolt.xyz, dash-hls-bridge.johndoesdmc.workers.dev, v.vidozen.xyz, sandyowl17.boats). The code itself requests only kissbae.com, vidozen.xyz and vidbolt.pro. The test script warns 'no hosts list'.",
-      "sha256": "94a88601d741c446ee2203bf372b4463e02be3d0694abbbe8255b90b028cf9f0"
+      "sha256": "34e3359e1349cc1010e2f1760b9d5dcffb02edd56377300ccdcc46ec463174da"
     },
     {
       "id": "justanime",
@@ -12423,7 +12448,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "baeb2f331f6e6d6d7de3c056260a7bb9ff8b9dbe1826ad336ab9d681d177f4c2",
+      "sha256": "e17adb5c9908dc9c74c8037bfbff72a56ab67e0c5ec1ae121495741f19cdaa86",
       "settingsSchema": [
         {
           "type": "select",
@@ -12466,7 +12491,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "57cbb47a087b6ed74721e035a877653aa33ca2a16710938737f0ec10164afd2e",
+      "sha256": "dc1d24c8111372910ccf8097276a0b04cd7792e2b8ba40e803883108fc70b164",
       "settingsSchema": [
         {
           "type": "select",
@@ -12515,7 +12540,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "ebe98fe131da5695026c1cdb328eb9c6c374ad99a8481d766ccc4bdc0b5c60f8",
+      "sha256": "7cc0b7de67f315183e58ec49b930509beb7882c7b5b0ee5afe53c303a43af682",
       "settingsSchema": [
         {
           "type": "select",
@@ -12559,7 +12584,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "792049f28f1d88b96aa16bb2f6566bedc932a5462047f89850f95ce5b957db7c",
+      "sha256": "7e1ab3f094ad7969eafe80efee9c1aee1b973c218f73aae6c23c9ef80d6314a6",
       "settingsSchema": [
         {
           "type": "select",
@@ -12604,7 +12629,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "811a133dd43733700f778757719842f32e7b31f36847f7702819d8b8db9cf729",
+      "sha256": "8622e209670fa4d79db27e16c36c393817977dbb16a7aac544b983898728dab6",
       "settingsSchema": [
         {
           "type": "select",
@@ -12646,7 +12671,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "0cb6461a192115122a0a6769ad54c5bf86bc9cecf712ab9e0155e8b3ff2411f4",
+      "sha256": "f5765902050cb9ffe3fec972d9d9867086bfb565081c80882f3c5bcb9c05fa97",
       "settingsSchema": [
         {
           "type": "select",
@@ -12689,7 +12714,7 @@
       "language": "en",
       "contentRating": "mature",
       "hostsNote": "no hosts list on purpose. The extension itself requests only graphql.animex.one and api.anistream.one, but the stream and subtitle hosts it hands to the player belong to several providers and change (fetch.nexabloom.top, *.mysubsplay.com, s-NN.megavid.se, hls.dramahot.top, hls.krussdomi.com, subst.krussdomi.com, spr-cdn.echovideo.to); if the orchestrator knows the apps only check hosts on the extension's own requests, [\"graphql.animex.one\", \"api.anistream.one\"] is the complete list. The guide test only warns when it is empty.",
-      "sha256": "eef8942a8adb396bd80f7cbccb9fb895843be35abd7445a65bb638a73f12548e",
+      "sha256": "289ae6ee71c63c45a63dbb812ea94bb4c84d5c124b50b770f97b054c94628a95",
       "settingsSchema": [
         {
           "type": "select",
@@ -12735,7 +12760,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "327ea626c7d1cd8b43dc9969f5f7537b717fdce6899063d47e91f35dae7d4501"
+      "sha256": "320eaa877a609aabb012b9a51bc778083a548342f5cf11eb6ca4844ceb71e44b"
     },
     {
       "id": "novelping",
@@ -12759,7 +12784,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "434c2332f90528077359ceb89c8ec383c76fb57345a0f0c840767b0787dc8685",
+      "sha256": "3609a21929811e8cc03388026a492b554f3f9d7a03c0078b755f91e2a468965f",
       "settingsSchema": [
         {
           "type": "select",
@@ -12801,7 +12826,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "5b5c8ffbadab4ffbd426d795a62bc1997743149afa10d568dff320bb58f06a96"
+      "sha256": "21189f28b4a4d2ca0682dc40762382c18c84a9574821c41ee16d05a2546cf529"
     },
     {
       "id": "hianimesse",
@@ -12828,7 +12853,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "df39edf166bdc4b7d2e46801369133d3055d6a3ba511e01320fdcf53dace4875"
+      "sha256": "44f66384029b9d5544bd3d6870e4ed76e3dedec188cb7d416077404a42f29941"
     },
     {
       "id": "dramahood",
@@ -12871,7 +12896,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "deda545f89e98ac554e47a553dfd40cceb9d196ec14f4ce260c00b2d52072433"
+      "sha256": "1788865f951ec67091558bf6242bc152fef56139e4d0147e5481670b96475ed1"
     },
     {
       "id": "itasha",
@@ -12891,7 +12916,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "6b64884c952968c89df08150690425ce469fda72d0e1cfa03338e659da208d93",
+      "sha256": "921ae1787f90a92626d262526062cc3d24d291b399e5e9e514538a563c4c51b5",
       "settingsSchema": [
         {
           "type": "select",
@@ -12934,7 +12959,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "7eeb5b32de0193f6966e2d62c7934568f4cbdc0e81bd4fb24d43f6a17daeb4f4",
+      "sha256": "544baee241d9c2bfa6b1b2943e1eecd60db015dd67899b234cd1d1a80b7de5db",
       "settingsSchema": [
         {
           "type": "select",
@@ -12980,7 +13005,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "94f3275169f2d2df6b8250895e5d1d26891f5aff106fd54aaf552551cb1cac5a"
+      "sha256": "87c373bc33d97ddc0463ae45ea0febb9461d4363cfc0671251fdf0cb1952daa7"
     },
     {
       "id": "scrollerspub",
@@ -13003,7 +13028,7 @@
       "hosts": [
         "www.scrollerspub.com"
       ],
-      "sha256": "13cd4c0eb66c1df0ee9656909ca3042f17b2a68e8f10cac48c83621971fab1e4"
+      "sha256": "203df181d0efdb378186fb81850ebb4001ad9cafbd73e6727d6d5c1c7e9c6caf"
     },
     {
       "id": "donghuastream",
@@ -13042,7 +13067,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "155d6b7b04150b6fb9daf18a58de0cbd98961e2905d5a2ceb864d3d93dceb028",
+      "sha256": "cb07b55a4bf0509bc39484f6fc95977bfc43d15e4a3229199d97b6ec3451f4ef",
       "settingsSchema": [
         {
           "type": "select",
@@ -13080,7 +13105,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "eb805b4312ea6a1eb35c081d3b94a5b23bdd90fc1bd52e95acd9f6796cccfc64"
+      "sha256": "feaaa98151db88bbd27b58ca423d2f9e0ea5e861613a2067a86d7b650c3f9cdd"
     },
     {
       "id": "anicine",
@@ -13100,7 +13125,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "52fd84cf78d2f419bcaf1e0d14bac6b0c49d85103af7d016e60e8c1dcc75241e",
+      "sha256": "749c66fabc916646f18b24e5ecb3e2849f49ea517456ad0cf765e35560af1847",
       "settingsSchema": [
         {
           "type": "select",
@@ -13142,7 +13167,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "f7ed97dbd2387cd024105fbc5ad3904d2a7de5c1ab8ae2a1922e551b6af5916e"
+      "sha256": "433852bd2d57d0d6c8ca0242571bcd4ccd2e48f4c0f4d57d201353027f982dc3"
     },
     {
       "id": "anixo",
@@ -13169,7 +13194,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "e563da8cf6d355e9b3fc05deaf90c35d221c6dfbcad56637497daa00bb692fee",
+      "sha256": "4c638acc46318cd42daee8fb3fbc0bf2b13688ac92a075d6fe0e7b8eaf2eb237",
       "settingsSchema": [
         {
           "type": "select",
@@ -13211,7 +13236,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "67720e9b02da4ab32c0c5483b2337f472c13ec9fb6661489374dc8441e80a68b",
+      "sha256": "4f9ac0d735afaab88d194cad42f471efad7550f5a6a8825146717d0cae72e76b",
       "settingsSchema": [
         {
           "type": "select",
@@ -13258,7 +13283,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "b686d9037d88feb490ae3cf8894563915e503b42309d853e43dfed52ca3914f3",
+      "sha256": "83f3a347d1f2455c92f7aac5974235928a2e9b3abc46386f7fba009e60bcce93",
       "settingsSchema": [
         {
           "type": "select",
@@ -13309,7 +13334,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "9335b993e5a518dd3273ecac88773fa57f7b0516318b103268185ce4a1397472"
+      "sha256": "9bf97bcdf36ac566b974fc49c55a163b98193780a53b9ce6d1b713dce776e389"
     },
     {
       "id": "arc018",
@@ -13329,7 +13354,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "0147283f82419b4e412c66a70554a593dc2e39d681baf66c37d3b3015f4d777f"
+      "sha256": "74ad3818424d501ca91d98a6ed4868d5f7dc542ce904fb8a6f3583fbca2dfd3d"
     },
     {
       "id": "internetarchive",
@@ -13353,7 +13378,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "7370ca78c019caef96716adedfb0db0b434d518b3f6d69ed34c245949f83c80b"
+      "sha256": "59258dfb7c764d049a6d3da2f870708f6142db99e1ca7bf6f923f4741f9ba329"
     },
     {
       "id": "ghostflix",
@@ -13373,7 +13398,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "38fb10f00672edc6cec311756981c632696d0afc98cf7190403029763ac34820",
+      "sha256": "295cbe2633a342064aa89a299e3a00e70d434f3c2e5a160152b9c02148119940",
       "settingsSchema": [
         {
           "type": "select",
@@ -13415,7 +13440,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "ab2358f70ef117bc58212eb7e8b689b2c79535f206790611cbb88ab8a1cec78a",
+      "sha256": "fe933fc42bf5c51cbba87749e06f4b25ee174cd9de4f0f3b4a5cbda8efe57e1c",
       "settingsSchema": [
         {
           "type": "select",
@@ -13457,7 +13482,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "1fb948104037f99618129a2d60d522708d8b837997f6f9da55f25bec9a3932ac",
+      "sha256": "b9c4f16ecc4a87433dd10a4b8cbefbe2c466da05159d1998b1df8b07e4b4bfcb",
       "settingsSchema": [
         {
           "type": "select",
@@ -13499,7 +13524,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "16d597fdf7740ae9d73413c8d8a3843bc933b1fe4d079a80bcd013010b3dbf89",
+      "sha256": "563ca412c58a3d94a36897378a6eba51e4c2eb48f8527e047a6b0037cdc0e28f",
       "settingsSchema": [
         {
           "type": "select",
@@ -13541,7 +13566,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "460b8151b6496e72a208a6b10fb58dcebb4777a9bba14573635dc22374eb5dd4",
+      "sha256": "9982852aa3d674634ae7586fba0f8b5eb0e74c0bd1729114b6b09a57f3292fda",
       "settingsSchema": [
         {
           "type": "select",
@@ -13583,7 +13608,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "3f111824cb66ff017de64bab1647c538e539220abcdfedf0861456ad18e8b5da",
+      "sha256": "e243df97b8aaf4db10c6e746ced6a87683a63a41f9628214e1a625128b991c63",
       "settingsSchema": [
         {
           "type": "select",
@@ -13625,7 +13650,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "32a40f267426a84b78c79e44d6017fac50dfeace39ca2e9b99617e8eb288db99",
+      "sha256": "2362f4ac0941d1993a92e9d3021f14dae5170a19f4bb6257b87979ef292ddaa7",
       "settingsSchema": [
         {
           "type": "select",
@@ -13667,7 +13692,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "8613a6482aad080dc392af42465290de940ed3a452abbd25b7734e2de4eaede7",
+      "sha256": "c9b233a1ec47c54994c27236cebfdd6ddb47df9ebd427c54d508a454200727ef",
       "settingsSchema": [
         {
           "type": "select",
@@ -13719,7 +13744,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "ecd3d224c40743b6dd63b44f513865df702061b78e05efe846301f8ca5560ed6"
+      "sha256": "99884e2554c5cb44393c12768ad3dffd4561e94e951978c89f501f9732301635"
     },
     {
       "id": "meowtv",
@@ -13749,7 +13774,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "001978147bebcb29e4a94678754d3e176e628cb808aa1c083a218bd670947019",
+      "sha256": "a597f344465d6d140fd3424ffd137b310e238db5bcd6e677f45d366fb1d44c51",
       "settingsSchema": [
         {
           "type": "select",
@@ -13800,7 +13825,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "ba5fd534dd8b1aa7f5f68489c583c42256d3e0005f1930291c28b18d84970e33",
+      "sha256": "5815255f11d805c936d868462e46a814eae33067ca8b21ab5e76a7f621c16129",
       "settingsSchema": [
         {
           "type": "select",
@@ -13851,7 +13876,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "5b426c9d5dcbf01843f90ec9c1733bb3d3bc3946aba71647e7626bbb4d769900",
+      "sha256": "bdc634010bafa7ddf59ed493dbc9d9a377c6441891497208cdc85a989b7e4bf6",
       "settingsSchema": [
         {
           "type": "select",
@@ -13902,7 +13927,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "d96a768e48bde54c71b96b12cc127acdcf7497c0dce3f1a17b99d99f63169806",
+      "sha256": "64ca6d1968320c29368c122055200816bb8a4e53efc6b9dcb38027ed172d8639",
       "settingsSchema": [
         {
           "type": "select",
@@ -13956,7 +13981,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "552554bcd90baa2280bbc1ad1aa63410c237fde722d0216d7d07704813ca957a",
+      "sha256": "eae844a2c6a3c518541d05454b2d43de9ae18a13f78407f2ad5b508be44574eb",
       "settingsSchema": [
         {
           "type": "select",
@@ -14009,7 +14034,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "3e9f14b7bdf91d57143d465a3e3a35bcc344c24af980299e2b71f2652b8711b3",
+      "sha256": "b2843d6c324a74ed025e10bda2f4bb2b03b0735d58727406b2197d7aea7a4e4b",
       "settingsSchema": [
         {
           "type": "select",
@@ -14068,7 +14093,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "91a8d2d3a8d077b700d7b7e40e3c4495b2e13b33507a41f9930e82cb9b04b894",
+      "sha256": "95e6f5d48903a7fb537f71b1366f18c8d7e9a10598f1ba001419be34a8681997",
       "settingsSchema": [
         {
           "type": "select",
@@ -14106,7 +14131,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "5062808f619ba161de4a0c57d65f9e0ac8eace20056ae90e3e281086d0163233",
+      "sha256": "357c52440fd736eb741016674377a029069068655753614d0fc025eaa99d9a6f",
       "settingsSchema": [
         {
           "type": "select",
@@ -14148,7 +14173,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "53907dbb5a2f80716c6feafc03b36bf297ea0c5855b9f77526144bed5cb9ded5",
+      "sha256": "22011a203a253113e1a47a615ae4f3fa195c7fadb719c667ff42b3fdb90412fb",
       "settingsSchema": [
         {
           "type": "select",
@@ -14209,7 +14234,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "b2f7b0a6612565b42647a36eeda56daf81487b0710614ad670c94f3dbc4d5ca5",
+      "sha256": "d3a469120ddb7f5047f4fcef67cdcb021fed2652e4943959acf90dcca3209728",
       "settingsSchema": [
         {
           "type": "select",
@@ -14255,7 +14280,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "75cdc09b52ccdf99be7b8c306cf9ca498d3a5368507ce3fccc7322d54ae60005",
+      "sha256": "d66581da81d99d88a46c83a3867d2b9898b2b8547134e5045ea286f3bd1abb33",
       "settingsSchema": [
         {
           "type": "select",
@@ -14300,7 +14325,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "cea7e534d51903765e51dda260b582669e1ade6bb55f062a6c0a4f010a1b1765",
+      "sha256": "97107718c426f9b9e8cc1ec2fcdb9e310ed21a5c0032fb947615d25aa23631ad",
       "settingsSchema": [
         {
           "type": "select",
@@ -14346,7 +14371,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "e4d78d693c23ec1bad34a5b1b2ee1ae8cbd19c7c5407110c47bef05c2fe616dc",
+      "sha256": "7adbf59be4156b082ba1a86db922b3291d13ce1ed885275b78aabfb51fe445e4",
       "settingsSchema": [
         {
           "type": "select",
@@ -14392,7 +14417,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "d8b9dbd4bae7380c71cde931be6b5c84f92aaf9ace3b2982a534e8261d4ba5ff",
+      "sha256": "d64fcd5e4b03c091080f84b2fe5403354136f67968c45fc7bd23fab3d310f200",
       "settingsSchema": [
         {
           "type": "select",
@@ -14441,7 +14466,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "39d2569758740f50fcd6ec277db3e40576276da8fc8f7ba7ddea32c647626e70",
+      "sha256": "e59d9f388c5d80246eb10610d44de08c60c131d282d147db4bd0fdf6e23dd76b",
       "settingsSchema": [
         {
           "type": "select",
@@ -14486,7 +14511,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "2f7196011ad5d281507a86c1455bbdde2bd005149414768d732c4e0a249f676d",
+      "sha256": "bfc7f24dfcf288220263a71f6cfd6b4c8f3cffaca272f4a00d7a1e4e3bc2fdcd",
       "settingsSchema": [
         {
           "type": "select",
@@ -14535,7 +14560,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "8b484b4097663b4ebe83c6b6894fad3206dda2d4f802fc59c0f555557fd874d5",
+      "sha256": "d08d9675a5aeea725a11be9dd1cfe57628e373e1d1d74166b9d8e992dd59a0fc",
       "settingsSchema": [
         {
           "type": "select",
@@ -14580,7 +14605,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "7b73fe7e69cb579e1bba23028dc944f5b668f876b93a97eed593ac46a8e222e6",
+      "sha256": "51f34cbd478e3f6bda79e48eab877aec6ecb6c658593f26dcdc51c0c08e4b0ac",
       "settingsSchema": [
         {
           "type": "select",
@@ -14628,7 +14653,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "fe40f72d43ed6aabd4d66473d60407eeaf171890ddde0092fa46f3bb44f051b2",
+      "sha256": "ecacc7e2de1a6642de99786e110d0017507ba4428cf341caf937175982b8509d",
       "settingsSchema": [
         {
           "type": "select",
@@ -14678,7 +14703,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "957a7961aba3c46dc1117237277b3a7ea5edc5bc3ea71032cb5feb06b44cf9d3"
+      "sha256": "f6f7013da26e63ee198c86da3b9720913c6ffd047dfd97853b108cc6f96e12e3"
     },
     {
       "id": "traduccionesmoonlight",
@@ -14710,7 +14735,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "bfc3d2f44760535669bde649b3f9d21a4e02c301c3fec5649bb71ccec3c57c7b"
+      "sha256": "2ee7d60fd459204435400fcc1dbc2f1b5239eeb97826d3be705d2c05087e5224"
     },
     {
       "id": "traduccionesmoonlightnovelas",
@@ -14740,7 +14765,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "15577185b5b6429fe220a49769265ee24f3a11153bffec15c968a258eef4c827"
+      "sha256": "dff4b98c95736988556502f2a86331db41abebf076b763f78b4b2777556a2e80"
     },
     {
       "id": "lectorasteria",
@@ -14767,7 +14792,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "1d27594237499dcfd60876fe113815f24b0f956afa05a54972926639240c6a3f"
+      "sha256": "2b2edaaacc6ebf70d626ed943c181994872a83f1bdd00f46fa5f0400a8af7c40"
     },
     {
       "id": "spnmanga",
@@ -14794,7 +14819,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "80cbb47d78b2b77881ce027e1188960c8a4d087dd71e0bff2de26736a3adb0c4"
+      "sha256": "cbfc4a74987031ff567ebec1ce9c25dbbda783ee7334a01ad1312d0122c56f04"
     },
     {
       "id": "seinagi",
@@ -14818,7 +14843,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "da9bc8f5734b34660878c77432afddfa37c99fa80c8b8a79e57ab58762ec1c55"
+      "sha256": "ff9113c0b83f3bf05ce18a182e076f6869b64b4ef2f86b2dd3c9877e241b1886"
     },
     {
       "id": "pzykosis666hfansub",
@@ -14846,7 +14871,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "17565fe849627a6ce338becf571fa6a8a8d61ce5b4241be36db28297cae84078"
+      "sha256": "3c92750b5ab5b4d9a0c155d47fbb7c159f6574e8bbb749bece00f28ce2179a7b"
     },
     {
       "id": "tmomanhwa",
@@ -14875,7 +14900,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "348bcfcdc61616122fd090f2baa76c34a3b11c59becd9040350157b2d579f367"
+      "sha256": "b33a92add06aae270abe708b2290a763abf1644ad6f99e416823746a96a89d93"
     },
     {
       "id": "dynasty",
@@ -14901,7 +14926,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "ee81b35e860028518629dffc2f52033b3bc0b8d73f632701590106278fb7770b"
+      "sha256": "dff771b4a28e7bab9ece6ebbdef51afa09bb786cf0b299ba668999dfc0fd37b1"
     },
     {
       "id": "platinumlilyscan",
@@ -14927,7 +14952,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "3a4402901c33b836e70bd139ae3c175d944b57295d6ef6b90d4aa042b76448e5"
+      "sha256": "88523e6e31720df82dc05c13c7b597ce80e8f87b2e23d7949e9b4667df4846e4"
     },
     {
       "id": "menudofansub",
@@ -14951,7 +14976,7 @@
       "contentRating": "safe",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "ec0842c4dcaf7983f7b5e1e1a61326268dbf52797704851ee8cb0bdb4fde76a4",
+      "sha256": "b6f6de177d49621f870ef98b801fb42f56693e892a33597be7faa7289b473222",
       "settingsSchema": [
         {
           "type": "select",
@@ -14994,7 +15019,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "44992eef40d8013a26e26ca8eef67a225aefe0bbb4666fdff71049c3c6a5d0f5"
+      "sha256": "aaddf76952d8b0b6ba4766b5f2100b96387694702c072adfda4e70d778b4a97a"
     },
     {
       "id": "bloomscans",
@@ -15019,7 +15044,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "c10363334130da50e6746ee1f47390932fa5a1349a09b021b47f8a1f0e56ae85",
+      "sha256": "f832c06ac16867a7f20b622d61d6a9501d509b9742a73a2865cdd76c0899cc7d",
       "status": "broken",
       "statusNote": "The site refuses every visit with HTTP 403 (checked on 2026-12-08)."
     },
@@ -15047,7 +15072,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "f9d33d7eba0be3e86717797605ddf98b741cb8a144d9151e7a361970153630ea"
+      "sha256": "31350bc7af6574dec45e6a157786ff5e3e45258211c387d471c79aac34589ef1"
     },
     {
       "id": "ranoa",
@@ -15071,7 +15096,7 @@
       "contentRating": "safe",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "7d13e8bf92c6fce6e4d92f9c0724692ee015c005ae7ecfc60d62bf9d30702957"
+      "sha256": "820ff3a7a9b8754ae9c8d6a20378826c6c91e6a47514938c522c288e1777a1ff"
     },
     {
       "id": "gcomics",
@@ -15095,7 +15120,7 @@
       "contentRating": "safe",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "39824e6fa611077cefc76d10e067eae3dea6eb4308fd546a77adce24b955c315"
+      "sha256": "5f8296ef5dfe1e71ead42164702074dce2e537604fe62beb5ff49d169c326145"
     },
     {
       "id": "mangaoni",
@@ -15120,7 +15145,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "370080eef062ee8768d3208dd007410a6beaa0c8c8d318ee578885c96f52fb70"
+      "sha256": "f8add5161a42c5d42d85e597f15c0b5f025b908d144087ef13e2631f816be496"
     },
     {
       "id": "mangamukai",
@@ -15145,7 +15170,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "1883b7a5707e21155d1e2aae4631fd12d0b3822737d4fab28f746744167cbcd1"
+      "sha256": "9e2d1eb2ad77d094ddab807ecebbad646938e086a1b22df660ff9f8ec6d2ce32"
     },
     {
       "id": "skymangas",
@@ -15171,7 +15196,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "f82a203744a5148814868bd7e43f8409856a72050d401a4143e53a7ced37d88d"
+      "sha256": "837e56959c213a0115ccbe95619cfb4a05e3cd0c67487cc43f22f42ab536fe26"
     },
     {
       "id": "seraphicdeviltry",
@@ -15200,7 +15225,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "900e7920534beb245f3f772a0392a96b69fa1edb3f705bf831a14bea12e93cca",
+      "sha256": "844bc862742f4b96e6b603b64afee372607b9982099c9370ff31c67aef6864ad",
       "settingsSchema": [
         {
           "type": "select",
@@ -15247,7 +15272,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "5fe69d03884f852c99f3c34f2a21e9c464bc1bc2bb113fb58abadd6ffc581d40"
+      "sha256": "4b364d255b149e08874053fe2a266899f8ed943c7b3838ad6a5a04f2364551cc"
     },
     {
       "id": "swordmangas",
@@ -15272,7 +15297,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "4b0eb7bdad79e60c3c8e2b99553aabff1b5f628cfba90691299719aa2f85b005"
+      "sha256": "d116a732e251b56a0b06df10309a476716566065d09bf4165e3c794c6ce006ba"
     },
     {
       "id": "doujinhentai",
@@ -15303,7 +15328,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "06815c6b09f2cf878995597980b303735ade0f52b77e2f2864c00d663ef004e4"
+      "sha256": "3b2f28e819b2fb7f3d2a4b026c7d5e6ad8bcc7ec12e1a3a4e83f000a4a3fd2f0"
     },
     {
       "id": "namicomi",
@@ -15330,7 +15355,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "7944ee80e3e1d5ad8f545b1802adfe9805b01d8cfe0e8819e690fa8ba50de7bd",
+      "sha256": "86bf2b6742489f751ed7c2d4301a714d52b6f54293cc27e35815bd2f03d3964f",
       "settingsSchema": [
         {
           "type": "select",
@@ -15379,12 +15404,12 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "0c68b736054c4675c2b480a5ab448c65650c733ff680cb8eae85a0a3ef69f20b"
+      "sha256": "4dc17e0fabecb446011fccadc71df2bfedf3fc204613828aa4ffe67001c11b07"
     },
     {
       "id": "heavenmanga",
       "name": "HeavenManga",
-      "version": "1.0.0",
+      "version": "1.0.5",
       "medium": "comics",
       "website": "https://heavenmanga.com",
       "iconUrl": "https://inkstone.web.app/heavenmanga/icon.png",
@@ -15395,7 +15420,9 @@
         "i.ibb.co",
         "*.googleusercontent.com",
         "images2.imgbox.com",
-        "image.issuu.com"
+        "image.issuu.com",
+        "img1.heavenmanga.com",
+        "*.heavenmanga.com"
       ],
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
@@ -15410,7 +15437,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "c9bfff9c73f0f3e5e2d56cce9fd16f97ab3f9a858923ed831b631265852f718e"
+      "sha256": "7ff9f748f048c655386a2f16377a667abdfc8c74bef805dd3f295db3e5fa585d"
     },
     {
       "id": "leermangaesp",
@@ -15436,7 +15463,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "ff58010b334c65adf92fb99d63a454bb1bcd848a22f8c2a807e51bc3a5e5cb3a"
+      "sha256": "a2f776345763341133692fb534d8faa96aaf59414f396f0e92257bdeda23c310"
     },
     {
       "id": "luscious",
@@ -15464,7 +15491,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "442aaca94b11772ba413408030dab3219d02e97774421438089bf6a2181e5b83",
+      "sha256": "c70f73cae05d0f199e14e740a6b790750c1fcc387bde3e1cfeb29a3138f36f9c",
       "settingsSchema": [
         {
           "type": "select",
@@ -15507,7 +15534,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "6e3fdf9909a23e4931be42268bb2a510ecba31573cf5f7eb771b968f5bbb64fe"
+      "sha256": "0177640100834bc960c7264099cc1c32b996f04cc681d055cef5ed62f4b427c4"
     },
     {
       "id": "komiwa",
@@ -15527,7 +15554,7 @@
       ],
       "language": "es",
       "contentRating": "mature",
-      "sha256": "52bc688ad7bf91af6d34312065eb113c3f4d740d6a4f098232264098c6095829",
+      "sha256": "07c8e771ff0f9fa5f5b61e2416c7ba84de060e62ea9f2da29c694940c0b6b1df",
       "settingsSchema": [
         {
           "type": "select",
@@ -15571,7 +15598,7 @@
       ],
       "language": "es",
       "contentRating": "mature",
-      "sha256": "e971890e4c7ca360f0e1c20bfcdc89ac74de3c71a4abea458fadf20023f154be"
+      "sha256": "8117adaa408c813e573db2cffa95d526f303fd96dd06cd040b20f21376b2daa5"
     },
     {
       "id": "readanybook",
@@ -15596,7 +15623,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "37dd89cae19ea80df4edfe46076b777aabc079d45b8859232bce80ad8829558e",
+      "sha256": "767bcc7304c22a805a4ad10a4da7794b149204e7993202f4ba26f109c76fb8fb",
       "settingsSchema": [
         {
           "type": "select",
@@ -15639,7 +15666,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "479d371da2cc28482032f5e218481228eb45b8c636735f4f46dc592852612dfa",
+      "sha256": "488533ca0d687457b7883c82bcb832ebd6b5ccff572739529e3868e4d2cd2b6e",
       "settingsSchema": [
         {
           "type": "select",
@@ -15680,7 +15707,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "fdbee1544c45c1fc26efec62bf702431119af161ec3c01355d97c5f129cb5235"
+      "sha256": "807c88a50ac2ba7b0ab42e7b616451627cbfc8f882f3a1b731e15c5cc1555620"
     },
     {
       "id": "megabanana",
@@ -15705,7 +15732,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "d24dad62d7b9d6ddbdfca6847e263aad8e8599d2245f8892cbc0f8c9fbccfd63"
+      "sha256": "dba8041d4c9584a26b8f5f1d38c54549f9c162b69166de7d8210bec7dfa9106a"
     },
     {
       "id": "animacerieslatino",
@@ -15725,7 +15752,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "97fcc77088bb54488cdbc1b89c71eda4636354fb03615c7f1e33dc251d64e267",
+      "sha256": "063ca7765e9317e0126bb811122dd6c131612816e5586bb62f56507d4c5aa7f0",
       "settingsSchema": [
         {
           "type": "select",
@@ -15766,7 +15793,7 @@
       ],
       "language": "ja",
       "contentRating": "mature",
-      "sha256": "b84bfec98fa0eaa654a5747b6a634efe9d2f353c8310a90350d600dd5e2b44e2"
+      "sha256": "3f25cdaacb56ae9d27a09cb0808478dd02789e5ec0e94274d7fafd4f6a49afac"
     },
     {
       "id": "novelupdates",
@@ -15790,7 +15817,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "62edd023ce5113180f78d26c9aed076ed75f6c4ffae214ca4377a2c20e0f8980"
+      "sha256": "5ac18f6f7f55bd0eb8a6dfa9005135731435375898d764b46bc60ab7951ebd39"
     },
     {
       "id": "nfb",
@@ -15838,7 +15865,7 @@
           ]
         }
       ],
-      "sha256": "674f3891d229d84065c0e1baa05d113e2ebb2f6e4474b394f8a7006901bd9a2e"
+      "sha256": "47e95aae43c3d3f874e981e1f43e3cdc90d1de529d897c398817a7eff5a6e1ea"
     },
     {
       "id": "arte",
@@ -15863,7 +15890,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "932a0586ed3a53cf4dccc7e3bc4603291f8ff0bb6b13dea38790d8524fd8873a"
+      "sha256": "c2ccd450d8536de2f3eb60b05aedef8e69c39399e352333f24202652e1446dbc"
     },
     {
       "id": "dramahq",
@@ -15914,7 +15941,7 @@
           ]
         }
       ],
-      "sha256": "85c7a4e98856a16558f4ad6cb321ea0a9c9013a3bac4376ca284478c5067feb9"
+      "sha256": "7acef27144864fb020858fc4e4aa391d6ece92ef3cc45ceb9a78b626aeb386ea"
     },
     {
       "id": "megacartoons",
@@ -15957,7 +15984,7 @@
           ]
         }
       ],
-      "sha256": "2320d89d8e4c0ca84f3115d05ea57081e77ee6d9ecc81b8eb9a757c27c780a0e"
+      "sha256": "799c2c4318c261303746f2b89f7b0e2efbb81daf136701fe3c67bc4e198922d8"
     },
     {
       "id": "toontales",
@@ -15999,7 +16026,7 @@
           ]
         }
       ],
-      "sha256": "49ff6f81ee08f018e4589222f3b155c047bcf2bf0064ff86f94c8ee05656b1d6"
+      "sha256": "d11e67e428c213b7145b3d5f1f2c8779553ba228b46fb3d9da5d9bd6820cc0d0"
     },
     {
       "id": "jpclassics",
@@ -16023,7 +16050,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "7357cf3c4df916a14bf4a514d6d475a3aafc8c5e9564844122b3330c98e8a96a"
+      "sha256": "bd9cb9a001e916f9ca5fd62464297cdc62d90131ba7c85549d055fdee96e1fd6"
     },
     {
       "id": "retroflix",
@@ -16048,7 +16075,798 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "c3f33cd61a729a800228bf660644fe76bde3f02f1b6064e281ba7a56a02bf735"
+      "sha256": "034b103f8529f06af8dba259feeedd40dfdbeae961ae25a339982c13dafd3d21"
+    },
+    {
+      "id": "datgarscanlation",
+      "name": "DatGarScanlation",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://datgarscanlation.blogspot.com",
+      "iconUrl": "https://inkstone.web.app/datgarscanlation/icon.png",
+      "hosts": [
+        "datgarscanlation.blogspot.com",
+        "blogger.googleusercontent.com",
+        "*.googleusercontent.com",
+        "*.bp.blogspot.com"
+      ],
+      "description": "Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "f5f75cd04d28d6245ef54fbdb6d1bae3a96a10b4db6b6aff9661b085ae6fa9a3"
+    },
+    {
+      "id": "darkroomfansub",
+      "name": "DarkRoom Fansub",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://lector-darkroomfansub.blogspot.com",
+      "iconUrl": "https://inkstone.web.app/darkroomfansub/icon.png",
+      "hosts": [
+        "lector-darkroomfansub.blogspot.com",
+        "blogger.googleusercontent.com",
+        "*.googleusercontent.com",
+        "*.bp.blogspot.com"
+      ],
+      "description": "Manga・Yaoi",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "0a7096d576dde7e3ce6106d650360862bfa8448672a835cad723e507a533b7c5"
+    },
+    {
+      "id": "jentranslation",
+      "name": "JenTranslation",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://jentranslation11.blogspot.com",
+      "iconUrl": "https://inkstone.web.app/jentranslation/icon.png",
+      "hosts": [
+        "jentranslation11.blogspot.com",
+        "blogger.googleusercontent.com",
+        "*.googleusercontent.com",
+        "*.bp.blogspot.com"
+      ],
+      "description": "Manga・BL",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "be3640148edad4f722fd334d9e4581c27d071a8bff56bddb5e9282872ecdd7cb"
+    },
+    {
+      "id": "kokkokuteiscankt",
+      "name": "Kokkokutei Scan KT",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://kokkokuteisukyankt.blogspot.com",
+      "iconUrl": "https://inkstone.web.app/kokkokuteiscankt/icon.png",
+      "hosts": [
+        "kokkokuteisukyankt.blogspot.com",
+        "blogger.googleusercontent.com",
+        "*.googleusercontent.com",
+        "*.bp.blogspot.com"
+      ],
+      "description": "Manga・Yuri",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "1f09f14f770be1545780753f43e0245063c20f717bcd4b3e310f574e3e561da2"
+    },
+    {
+      "id": "hmanga",
+      "name": "HManga",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://hmanga.asia",
+      "iconUrl": "https://inkstone.web.app/hmanga/icon.png",
+      "hosts": [
+        "hmanga.asia"
+      ],
+      "description": "Manga・Doujinshi・Hentai\n\nCatalog・7000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "adult",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "011d54c1eed97fa2912c6e46fe49c17f1c18c2872e3fb3087eb6af0fda7e56e3",
+      "tags": [
+        "hentai",
+        "sumizuri-exclusive"
+      ]
+    },
+    {
+      "id": "topcomicporno",
+      "name": "TopComicPorno",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://topcomicporno.com",
+      "iconUrl": "https://inkstone.web.app/topcomicporno/icon.png",
+      "hosts": [
+        "topcomicporno.com"
+      ],
+      "description": "Comics・Doujinshi\n\nCatalog・1000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "adult",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "e06e210ff4bddb16a80191562a5f9d5220238220e7487c8a0901922494f276f5",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ],
+      "tags": [
+        "hentai",
+        "sumizuri-exclusive"
+      ]
+    },
+    {
+      "id": "lectortmovip",
+      "name": "LectorTMO.vip",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://lectortmo.vip",
+      "iconUrl": "https://inkstone.web.app/lectortmovip/icon.png",
+      "hosts": [
+        "lectortmo.vip"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・500+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "22522b2322c7cb634d4a382bf8b9b8713ce4799a18c96860828cfc44a7361da3"
+    },
+    {
+      "id": "comics18",
+      "name": "Comics18",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://comics18.org",
+      "iconUrl": "https://inkstone.web.app/comics18/icon.png",
+      "hosts": [
+        "comics18.org"
+      ],
+      "description": "Comics・3D・Parodies\n\nCatalog・8000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "adult",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "313f100bc2ac9e77e4212d643c459e4eed0bfc652be11781189992c8bcbbe433",
+      "tags": [
+        "hentai",
+        "sumizuri-exclusive"
+      ]
+    },
+    {
+      "id": "lectorjpg",
+      "name": "LectorJPG",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://visorjpg.lat",
+      "iconUrl": "https://inkstone.web.app/lectorjpg/icon.png",
+      "hosts": [
+        "visorjpg.lat",
+        "api.visorjpg.lat"
+      ],
+      "description": "Manhwa・Manga・Manhua",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "59509c64a0f0aeacc38795293990d5170812f23689b272cc62353b5b1a152c4a"
+    },
+    {
+      "id": "omniscientscan",
+      "name": "OmniscientScan",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://omniscan.site",
+      "iconUrl": "https://inkstone.web.app/omniscientscan/icon.png",
+      "hosts": [
+        "omniscan.site"
+      ],
+      "description": "Manhwa・Manhua\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader",
+        "locked"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "f36a334b538d9dca72900c0500a28b94a43719b681c64b985b6c9de0856fedc0"
+    },
+    {
+      "id": "elvosque",
+      "name": "El Vosque",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://elvosque.es",
+      "iconUrl": "https://inkstone.web.app/elvosque/icon.png",
+      "hosts": [
+        "elvosque.es"
+      ],
+      "description": "Webcomic",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "375ad50a5c8c9e31e5fedcac29017c758a61cde8d7da722fef67bb51ffeaada7"
+    },
+    {
+      "id": "enchiladascan",
+      "name": "EnchiladaScan",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://enchiladascan.github.io/enchiladaweb",
+      "iconUrl": "https://inkstone.web.app/enchiladascan/icon.png",
+      "hosts": [
+        "enchiladascan.github.io"
+      ],
+      "description": "Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "7f4dc73e720951ec128763e3eb6c73e76908c1a9db2505fd4fdaf7f33e7706b4"
+    },
+    {
+      "id": "fokascans",
+      "name": "FokaScans",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://fokascans.pages.dev",
+      "iconUrl": "https://inkstone.web.app/fokascans/icon.png",
+      "hosts": [
+        "fokascans-api.themadrefoka.workers.dev"
+      ],
+      "description": "Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "ab1a14da5f43018f5f420ffd98648430e8d1349df3172c0d960d936622fca26e"
+    },
+    {
+      "id": "shonensemanal",
+      "name": "Shonen Semanal",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangas.shonensemanal.cc",
+      "iconUrl": "https://inkstone.web.app/shonensemanal/icon.png",
+      "hosts": [
+        "mangas.shonensemanal.cc"
+      ],
+      "description": "Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "be7b6c4dd794d6d0c7b722cd7e23c83993763b7756279d31b62a82fb4885b48d"
+    },
+    {
+      "id": "jabrascan",
+      "name": "JabraScan",
+      "version": "1.0.0",
+      "medium": "novel",
+      "website": "https://jabrascan.net",
+      "iconUrl": "https://inkstone.web.app/jabrascan/icon.png",
+      "hosts": [
+        "jabrascan.net",
+        "books.jabrascan.net"
+      ],
+      "description": "Web Novels・Light Novels\n\nChapters are PDF files",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "223027457cc6ad3764cf0fe51f91049378f7acedc0481a25dcbaaa1a4ab88bb7"
+    },
+    {
+      "id": "celestialmoon",
+      "name": "Celestial Moon",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://lecturacelestialmoon.site",
+      "iconUrl": "https://inkstone.web.app/celestialmoon/icon.png",
+      "hosts": [
+        "lecturacelestialmoon.site"
+      ],
+      "description": "Manhwa",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "0bd2f91ed065515a84aed7e4a9529d7448003a05b6eee408fd64579dcc55b960"
+    },
+    {
+      "id": "noranofansub",
+      "name": "Nora no Fansub",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://www.noranofansub.com",
+      "iconUrl": "https://inkstone.web.app/noranofansub/icon.png",
+      "hosts": [
+        "www.noranofansub.com"
+      ],
+      "description": "Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "b0e2ab3e191acb3a9c95643aca011ae53ae11bdd0572e7c86920c290577eec5a"
+    },
+    {
+      "id": "leagueoflegendses",
+      "name": "League of Legends (ES)",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://universe.leagueoflegends.com/es_mx/comic/",
+      "iconUrl": "https://inkstone.web.app/leagueoflegendses/icon.png",
+      "hosts": [
+        "universe-meeps.leagueoflegends.com",
+        "universe-comics.leagueoflegends.com"
+      ],
+      "description": "Official comics・Latin American Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "b9a190388d5e5e29fcf74fb567fd7dfec7074372b11bfd480cafce2fb3b06031"
+    },
+    {
+      "id": "xkcdes",
+      "name": "xkcd (ES)",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://es.xkcd.com",
+      "iconUrl": "https://inkstone.web.app/xkcdes/icon.png",
+      "hosts": [
+        "es.xkcd.com"
+      ],
+      "description": "Webcomic",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "d5a19bbef1a9488c6138660365bc327a0ec9e400666278b69fd4c91b70f2a873"
+    },
+    {
+      "id": "d9comicses",
+      "name": "D9 Comics (ES)",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://d9comics.com",
+      "iconUrl": "https://inkstone.web.app/d9comicses/icon.png",
+      "hosts": [
+        "d9comics.com"
+      ],
+      "description": "Comics\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader",
+        "locked"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "8cf796d8eb4221f0edee1619d4b30c7f12de113ef8272e628156b198fe6f129d"
+    },
+    {
+      "id": "saycomices",
+      "name": "SayComic (ES)",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://saycomic.com/es",
+      "iconUrl": "https://inkstone.web.app/saycomices/icon.png",
+      "hosts": [
+        "saycomic.com"
+      ],
+      "description": "Manhwa・Manhua\n\nRestrictions:\n・Locked Chapters\n・Rate Limit",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader",
+        "locked"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "a17da69dbdc4c53ead63633d09a03341a4b151b068afebcd7592ba6cd7328d1b"
+    },
+    {
+      "id": "nanaseproject",
+      "name": "NanaseProject (LMTO)",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://nanaseproject.com",
+      "iconUrl": "https://inkstone.web.app/nanaseproject/icon.png",
+      "hosts": [
+        "nanaseproject.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・900+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "ac1db557874e4dd2c7fb695fb27c27f3db3206c7b17afa158a1e627f9d3c4ba2"
+    },
+    {
+      "id": "novelaschafas",
+      "name": "Novelas Chafas",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://novelasmaschafas.blogspot.com",
+      "iconUrl": "https://inkstone.web.app/novelaschafas/icon.png",
+      "hosts": [
+        "novelasmaschafas.blogspot.com"
+      ],
+      "description": "Manhwa・Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "b94f5e3e423e3fdd0846bc9d00c4bdffb8d3a50b3021db62446e55cb364f1073"
+    },
+    {
+      "id": "lacartoons",
+      "name": "LACartoons",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://www.lacartoons.com",
+      "iconUrl": "https://inkstone.web.app/lacartoons/icon.png",
+      "hosts": [
+        "www.lacartoons.com",
+        "ok.ru"
+      ],
+      "description": "Western・Cartoons in Latin Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "795a0387986f439b0941a576c1f7f4b443e1c4cae6bf32d5431b7693f9465df8"
+    },
+    {
+      "id": "flixlatam",
+      "name": "FlixLatam",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://flixlatam.com",
+      "iconUrl": "https://inkstone.web.app/flixlatam/icon.png",
+      "hosts": [
+        "flixlatam.com",
+        "embed69.org"
+      ],
+      "description": "Western・Movies・Series・Anime in Latin Spanish\n\nCatalog・3000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "298bace182a541f6e714bba7d06fec02c7e91dd39684c8deb74a9d7c78a71c3b"
+    },
+    {
+      "id": "serieskao",
+      "name": "SeriesKao",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://serieskao.top",
+      "iconUrl": "https://inkstone.web.app/serieskao/icon.png",
+      "hosts": [
+        "serieskao.top",
+        "embed69.org"
+      ],
+      "description": "Western・Series・Movies・Anime in Latin Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "3a96e6e4336f5a6c0d22c01ccbb92ca042dbe2ee4dbfbe0d2cf6559151d46c0f"
+    },
+    {
+      "id": "animenix",
+      "name": "Animenix",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://animenix.com",
+      "iconUrl": "https://inkstone.web.app/animenix/icon.png",
+      "hosts": [],
+      "description": "Anime・Subtitled in Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "e219a494ea84a9729547edf84c0ac06674bcd3c9293c5c3f4f173875e7a5f101"
+    },
+    {
+      "id": "seriesmetro",
+      "name": "SeriesMetro",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://www3.seriesmetro.net",
+      "iconUrl": "https://inkstone.web.app/seriesmetro/icon.png",
+      "hosts": [],
+      "description": "Western・Series・Movies in Latin Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "6c13002cf44ae4320dcfd5e7718db4d0e45ae4be8acb8a6619ce7520ba4b6245"
+    },
+    {
+      "id": "locopelis",
+      "name": "LocoPelis",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://www.locopelis.com",
+      "iconUrl": "https://inkstone.web.app/locopelis/icon.png",
+      "hosts": [
+        "www.locopelis.com"
+      ],
+      "description": "Western・Movies in Latin Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "dcfdb35d4461371d523fbd738ff62972310ca9966c24873bb9b1e62cdec75967"
+    },
+    {
+      "id": "lhentai",
+      "name": "lHentai",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://lhentai.com",
+      "iconUrl": "https://inkstone.web.app/lhentai/icon.png",
+      "hosts": [
+        "lhentai.com"
+      ],
+      "description": "Doujinshi・Hentai\n\nCatalog・100,000+\n\nRestrictions:\n・Rate Limit",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "adult",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "tags": [
+        "hentai",
+        "sumizuri-exclusive"
+      ],
+      "sha256": "7a00823703fade328e1618ef348efcd9f5a7834e23e0aa1aae2f643cddf15144"
     }
   ]
 }
