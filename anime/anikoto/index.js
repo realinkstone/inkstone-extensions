@@ -172,10 +172,16 @@ function attachCdnToken(fileUrl) {
   return text + sep + 'token=' + encodeURIComponent(token);
 }
 
-function replaceHost(urlStr, newHost) {
-  const cleanHost = String(newHost || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
-  if (!cleanHost) return urlStr;
-  return String(urlStr || '').replace(/^(https?:\/\/)[^/?#]+/i, '$1' + cleanHost);
+function bareHost(value) {
+  return String(value || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/[/?#].*$/, '').replace(/\.$/, '');
+}
+
+function replaceHost(urlStr, health) {
+  const url = String(urlStr || '');
+  const host = bareHost(url);
+  const fallback = bareHost(health && health.fallback);
+  if (!host || !fallback || host === fallback || !health.failed.some((entry) => bareHost(entry) === host)) return url;
+  return url.replace(/^(https?:\/\/)[^/?#]+/i, '$1' + fallback);
 }
 
 function languageCodeOf(label, fileUrl) {
@@ -483,8 +489,8 @@ class Source {
     this.requests = App.createRequestManager({});
     this.watchCache = new Map();
     this.episodeCache = new Map();
-    this.fallbackHostPromise = null;
-    this.fallbackHostTime = 0;
+    this.cdnHealthPromise = null;
+    this.cdnHealthTime = 0;
   }
 
   getSourceFeeds() {
@@ -682,83 +688,89 @@ class Source {
     $('.type').each((_, typeEl) => {
       const type = String($(typeEl).attr('data-type') || 'sub').trim();
       let picked = null;
+      let backup = null;
       $(typeEl)
         .find('li[data-link-id]')
         .each((__, li) => {
           const name = $(li).text().trim();
           const linkId = $(li).attr('data-link-id');
           if (!linkId) return;
+          if (/^vidplay/i.test(name)) backup = backup || linkId;
           if (!picked || /vidstream-2/i.test(name)) {
             picked = { type, name, linkId };
           }
         });
-      if (picked) groups.push(picked);
+      if (picked) groups.push(Object.assign(picked, { links: backup && backup !== picked.linkId ? [picked.linkId, backup] : [picked.linkId] }));
     });
 
     if (!groups.length) {
       throw new Error('Anikoto: this episode lists no streaming servers yet');
     }
 
-    const fallbackHost = await this.getFallbackHost();
+    const cdnHealth = await this.getCdnHealth();
     const videos = [];
     let challenge = null;
 
     for (const group of groups) {
-      try {
-        const srv = await this.json(`${SITE}/ajax/server?get=${encodeURIComponent(group.linkId)}`, {
-          Referer: `${SITE}/watch/${mangaId}/ep-${ep.id}`,
-          'X-Requested-With': 'XMLHttpRequest',
-        });
-        const rawEmbedUrl = srv && srv.result && srv.result.url ? String(srv.result.url) : '';
-        if (!rawEmbedUrl) continue;
+      for (const linkId of group.links) {
+        try {
+          const srv = await this.json(`${SITE}/ajax/server?get=${encodeURIComponent(linkId)}`, {
+            Referer: `${SITE}/watch/${mangaId}/ep-${ep.id}`,
+            'X-Requested-With': 'XMLHttpRequest',
+          });
+          const rawEmbedUrl = srv && srv.result && srv.result.url ? String(srv.result.url) : '';
+          if (!rawEmbedUrl) continue;
 
-        const embedUrl = rawEmbedUrl.replace('/videojs/stream/', '/stream/').split('?')[0];
-        const embedHtml = await this.text(embedUrl, { Referer: `${SITE}/` });
-        const $p = cheerio.load(embedHtml);
-        const playerId = $p('#megaplay-player').attr('data-id');
-        if (!playerId) continue;
+          const embedUrl = rawEmbedUrl.replace('/videojs/stream/', '/stream/').split('?')[0];
+          const origin = (/^https:\/\/(?:www\.)?(?:megaplay\.buzz|vidtube\.site)/i.exec(embedUrl) || [PLAYER_ORIGIN])[0];
+          const embedHtml = await this.text(embedUrl, { Referer: `${SITE}/` });
+          const $p = cheerio.load(embedHtml);
+          const playerId = $p('#megaplay-player').attr('data-id');
+          if (!playerId) continue;
 
-        const gs = await this.json(`${PLAYER_ORIGIN}/stream/getSources?id=${encodeURIComponent(playerId)}`, {
-          Referer: embedUrl,
-          'X-Requested-With': 'XMLHttpRequest',
-        });
-        const sourceObj = gs && gs.enc ? decryptSourcesEnc(gs.enc) : gs && gs.sources;
-        const rawFile = typeof sourceObj === 'string' ? sourceObj : sourceObj && sourceObj.file;
-        if (!rawFile) continue;
+          const gs = await this.json(`${origin}/stream/getSources?id=${encodeURIComponent(playerId)}`, {
+            Referer: embedUrl,
+            'X-Requested-With': 'XMLHttpRequest',
+          });
+          const sourceObj = gs && gs.enc ? decryptSourcesEnc(gs.enc) : gs && gs.sources;
+          const rawFile = typeof sourceObj === 'string' ? sourceObj : sourceObj && sourceObj.file;
+          if (!rawFile) continue;
 
-        const streamUrl = attachCdnToken(replaceHost(rawFile, fallbackHost));
-        const rawTracks = Array.isArray(gs.tracks) ? gs.tracks : [];
-        const subtitles = rawTracks
-          .filter((t) => t && t.file && t.kind !== 'thumbnails')
-          .map((t) => {
-            const subUrl = replaceHost(String(t.file), fallbackHost);
-            const label = String(t.label || 'Subtitles').trim();
-            return {
-              url: subUrl,
-              label,
-              language: languageCodeOf(label, subUrl),
-            };
-          })
-          .filter((t) => /^https?:\/\//i.test(t.url));
+          const streamUrl = attachCdnToken(replaceHost(rawFile, cdnHealth));
+          const rawTracks = Array.isArray(gs.tracks) ? gs.tracks : [];
+          const subtitles = rawTracks
+            .filter((t) => t && t.file && t.kind !== 'thumbnails')
+            .map((t) => {
+              const subUrl = replaceHost(String(t.file), cdnHealth);
+              const label = String(t.label || 'Subtitles').trim();
+              return {
+                url: subUrl,
+                label,
+                language: languageCodeOf(label, subUrl),
+              };
+            })
+            .filter((t) => /^https?:\/\//i.test(t.url));
 
-        const skipData = (srv && srv.result && srv.result.skip_data) || {};
-        const intro = skipRange(gs.intro, skipData.intro);
-        const outro = skipRange(gs.outro, skipData.outro);
+          const skipData = (srv && srv.result && srv.result.skip_data) || {};
+          const intro = skipRange(gs.intro, skipData.intro);
+          const outro = skipRange(gs.outro, skipData.outro);
 
-        videos.push({
-          url: streamUrl,
-          quality: qualityLabelOf(group.type),
-          server: 'Anikoto',
-          headers: {
-            Referer: `${PLAYER_ORIGIN}/`,
-            Origin: PLAYER_ORIGIN,
-          },
-          subtitles,
-          intro,
-          outro,
-        });
-      } catch (e) {
-        if (e && e.kind === 'challenge') challenge = e;
+          videos.push({
+            url: streamUrl,
+            quality: qualityLabelOf(group.type),
+            server: 'Anikoto',
+            headers: {
+              Referer: `${origin}/`,
+              Origin: origin,
+            },
+            subtitles,
+            intro,
+            outro,
+          });
+          break;
+        } catch (e) {
+          if (e && e.kind === 'challenge') challenge = e;
+        }
       }
     }
 
@@ -841,17 +853,17 @@ class Source {
     return promise;
   }
 
-  async getFallbackHost() {
-    if (this.fallbackHostPromise && Date.now() - this.fallbackHostTime < CACHE_TTL_MS) {
-      return this.fallbackHostPromise;
+  async getCdnHealth() {
+    if (this.cdnHealthPromise && Date.now() - this.cdnHealthTime < CACHE_TTL_MS) {
+      return this.cdnHealthPromise;
     }
-    this.fallbackHostTime = Date.now();
-    this.fallbackHostPromise = this.json(`${PLAYER_ORIGIN}/lib/check_domain.json?cache_burst=${Date.now()}`, {
+    this.cdnHealthTime = Date.now();
+    this.cdnHealthPromise = this.json(`${PLAYER_ORIGIN}/lib/check_domain.json?cache_burst=${Date.now()}`, {
       Referer: `${PLAYER_ORIGIN}/`,
     })
-      .then((d) => (d && typeof d.fallback === 'string' ? d.fallback.trim() : ''))
-      .catch(() => '');
-    return this.fallbackHostPromise;
+      .then((d) => ({ fallback: d && typeof d.fallback === 'string' ? d.fallback : '', failed: d && Array.isArray(d.failed) ? d.failed : [] }))
+      .catch(() => ({ fallback: '', failed: [] }));
+    return this.cdnHealthPromise;
   }
 
   async text(url, extraHeaders) {

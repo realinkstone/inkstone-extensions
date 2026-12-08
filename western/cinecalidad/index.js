@@ -166,6 +166,16 @@ function toResult(post) {
   return { mangaId: idOf(post), title: post.title, image: poster(post.images), medium: 'anime' };
 }
 
+function streamtapeAddress(html) {
+  const pattern = /getElementById\('robotlink'\)\.innerHTML\s*=\s*(['"])([^'"]*)\1\s*\+\s*(?:''\s*\+\s*)?\(\s*(['"])([^'"]+)\3\s*\)((?:\.substring\(\d+\))+)/g;
+  let tape = null;
+  let found;
+  while ((found = pattern.exec(html))) tape = found;
+  if (!tape) return '';
+  const cut = (tape[5].match(/\d+/g) || []).reduce((sum, n) => sum + Number(n), 0);
+  return (tape[2] + tape[4].slice(cut)).replace(/^\/\//, 'https://');
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({ rateLimit: { requestsPerSecond: 4 } });
@@ -285,21 +295,72 @@ class Source {
     const postId = kind === 'movies' ? id : String(chapterId);
     const data = await this.json(`${API}/player?postId=${encodeURIComponent(postId)}&demo=0`);
     const embeds = (data && data.data && data.data.embeds) || [];
-    const usable = embeds.filter((embed) => embed && embed.url && (VOE.test(embed.url) || VIMEOS.test(embed.url)));
+    const usable = embeds.filter((embed) => embed && embed.url && /^https?:\/\//.test(embed.url));
     const players = usable.filter((embed) => VOE.test(embed.url)).concat(usable.filter((embed) => !VOE.test(embed.url)));
     const tmdb = tmdbOf(embeds);
     const [found, listed] = await Promise.all([
-      Promise.all(players.map((embed) => (VOE.test(embed.url) ? this.extractVoe(embed) : this.extract(embed)).catch(() => null))),
+      Promise.all(players.map((embed) => (VOE.test(embed.url) ? this.extractVoe(embed) : this.extractAny(embed)).catch(() => null))),
       tmdb ? this.subtitlesOf(tmdb.kind, tmdb.id, tmdb.season, tmdb.episode).catch(() => []) : [],
     ]);
     const videos = found.flat().filter((video) => video && /^https?:\/\//.test(video.url));
-    if (!videos.length) throw new Error(`CineCalidad: none of the ${embeds.length} servers gave a playable video`);
+    const fallbackEmbeds = !videos.length
+      ? players
+          .filter((embed) => !/videoapp\.zip/i.test(embed.url))
+          .map((embed) => ({
+            url: embed.url,
+            type: 'embed',
+            quality: [embed.lang, embed.quality].filter(Boolean).join(' ') || 'Online',
+            server: embed.server || 'Embed',
+          }))
+      : [];
+    const all = videos.length ? videos : fallbackEmbeds;
+    if (!all.length) throw new Error(`CineCalidad: none of the ${embeds.length} servers gave a playable video`);
     const isEnglish = (track) => /^en/i.test(String(track.language));
-    return videos.map((video) => {
+    return all.map((video) => {
       const own = video.subtitles || [];
       const extra = own.length ? (own.some(isEnglish) ? [] : listed.filter(isEnglish)) : listed;
       return extra.length ? Object.assign({}, video, { subtitles: own.concat(extra) }) : video;
     });
+  }
+
+  async extractAny(embed) {
+    if (VIMEOS.test(embed.url)) return this.extract(embed);
+    const cleanUrl = embed.url.replace(/^http:/, 'https:');
+    const host = ((/^https?:\/\/([^/]+)/.exec(cleanUrl) || [])[1] || '').toLowerCase();
+    const origin = `https://${host}/`;
+    const quality = [embed.lang, embed.quality].filter(Boolean).join(' ') || 'Online';
+    if (/vidara|vabiou/.test(host)) {
+      const fc = /\/(?:e|v|d)\/([A-Za-z0-9_-]+)/.exec(cleanUrl);
+      if (!fc) return null;
+      const res = await this.requests.schedule(
+        App.createRequest({
+          url: `https://${host}/api/stream`,
+          method: 'POST',
+          body: JSON.stringify({ filecode: fc[1], device: 'desktop' }),
+          headers: { ...BROWSER, 'Content-Type': 'application/json', Origin: `https://${host}`, Referer: cleanUrl },
+        })
+      );
+      const parsed = JSON.parse(String(res.data || '{}'));
+      return parsed && /^https?:\/\//.test(parsed.streaming_url)
+        ? [{ url: parsed.streaming_url, quality, server: 'Vidara', headers: { ...VIDEO_HEADERS, Referer: origin } }]
+        : null;
+    }
+    if (/videoapp\.zip/.test(host)) return null;
+    const html = await this.get(cleanUrl, 'text/html');
+    const code = unpack(html) || html;
+    const hls =
+      /"hls4"\s*:\s*"([^"]+)"/.exec(code) ||
+      /"hls2"\s*:\s*"(https?:[^"]+)"/.exec(code) ||
+      /"hls3"\s*:\s*"(https?:[^"]+)"/.exec(code) ||
+      /file\s*:\s*"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"/.exec(code) ||
+      /sources\s*:\s*\[\s*(?:\{\s*file\s*:\s*)?"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"/.exec(code);
+    if (hls) {
+      const stream = hls[1].replace(/\\\//g, '/');
+      return [{ url: stream.startsWith('/') ? `https://${host}${stream}` : stream, quality, server: embed.server || host, headers: { ...VIDEO_HEADERS, Referer: origin } }];
+    }
+    const tape = streamtapeAddress(html);
+    if (tape) return [{ url: tape, type: 'mp4', quality, server: 'StreamTape', headers: { ...VIDEO_HEADERS, Referer: origin } }];
+    return null;
   }
 
   async extract(embed) {

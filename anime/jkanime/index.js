@@ -447,7 +447,8 @@ class Source {
       return { url: wurl[1].replace(/^\/\//, 'https://'), server: 'MixDrop', language, headers: { Referer: `https://${host}/` } };
     }
     if (/(^|\.)mp4upload\.com$/.test(host)) {
-      const src = /src:\s*"([^"]+\.mp4)"/.exec(await this.get(url));
+      const html = await this.get(url);
+      const src = /src:\s*"([^"]+\.mp4)"/.exec(html) || /<video[^>]*\ssrc="(https?:[^"]+\.mp4[^"]*)"/.exec(html);
       return { url: src[1], server: 'Mp4Upload', language, headers: { Referer: 'https://www.mp4upload.com/' } };
     }
     return null;

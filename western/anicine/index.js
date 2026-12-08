@@ -153,6 +153,20 @@ function plainError(message) {
   return new Error(message);
 }
 
+async function playerPages(source, kind, tmdb, season, episode) {
+  let date = '';
+  try {
+    const d = await source.tmdb(kind === 'movie' ? `/movie/${tmdb}` : `/tv/${tmdb}/season/${season}`);
+    if (kind === 'movie') date = (d && d.release_date) || '';
+    else date = ((d && d.episodes) || []).filter((x) => String(x.episode_number) === String(episode)).map((x) => x.air_date)[0] || '';
+  } catch (e) {
+    if (e && e.kind === 'challenge') throw e;
+  }
+  if (!date || String(date) > new Date().toISOString().slice(0, 10)) return [];
+  const path = kind === 'movie' ? `movie/${tmdb}` : `tv/${tmdb}/${season}/${episode}`;
+  return [['VidFast', 'https://vidfast.vc'], ['VidCore', 'https://vidcore.io']].map(([server, origin]) => ({ url: `${origin}/${path}`, type: 'embed', quality: server, server }));
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
@@ -523,6 +537,9 @@ class Source {
     const out = [].concat(...lists);
     if (!out.length) {
       if (failure && failure.kind === 'challenge') throw failure;
+      const ep = kind === 'tv' ? /^s(\d+)e(\d+)$/.exec(String(chapterId)) : null;
+      const pages = await playerPages(this, kind, num, ep ? ep[1] : 0, ep ? ep[2] : 0);
+      if (pages.length) return pages;
       if (failure && !/no stream/i.test(failure.message || '')) throw failure;
       if (names.length) throw plainError('VidBolt has no stream in English or in the title\'s own language for this episode (only hardsubbed copies in other languages, or masters that do not answer)');
       throw plainError('VidBolt has no stream for this title yet');

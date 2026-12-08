@@ -48,6 +48,16 @@ function text(html) {
   return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
 }
 
+function streamtapeAddress(html) {
+  const pattern = /getElementById\('robotlink'\)\.innerHTML\s*=\s*(['"])([^'"]*)\1\s*\+\s*(?:''\s*\+\s*)?\(\s*(['"])([^'"]+)\3\s*\)((?:\.substring\(\d+\))+)/g;
+  let tape = null;
+  let found;
+  while ((found = pattern.exec(html))) tape = found;
+  if (!tape) return '';
+  const cut = (tape[5].match(/\d+/g) || []).reduce((sum, n) => sum + Number(n), 0);
+  return (tape[2] + tape[4].slice(cut)).replace(/^\/\//, 'https://');
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
@@ -150,6 +160,87 @@ class Source {
       const base = String(await this.get(`${origin}pass_md5/${pass[1]}`, { Referer: origin })).trim();
       if (!/^https?:\/\//.test(base)) return null;
       return { url: `${base}1234567890?token=${token}&expiry=${Date.now()}`, server: 'DoodStream', quality: 'DoodStream, Latino', headers: { Referer: origin } };
+    }
+    return this.extractExtra(url);
+  }
+
+  async extractExtra(rawUrl, suffix = '') {
+    const cleanUrl = String(rawUrl || '').replace(/^http:/, 'https:');
+    const host = ((/^https?:\/\/([^/]+)/.exec(cleanUrl) || [])[1] || '').toLowerCase();
+    if (!host) return null;
+    const origin = `https://${host}/`;
+    const tag = (name) => (suffix ? `${name} ${suffix}` : name);
+    const extra = suffix ? { lang: suffix } : {};
+    if (/vidara|vabiou/.test(host)) {
+      const fc = /\/(?:e|v|d)\/([A-Za-z0-9_-]+)/.exec(cleanUrl);
+      if (!fc) return null;
+      const res = await this.requests.schedule(
+        App.createRequest({
+          url: `https://${host}/api/stream`,
+          method: 'POST',
+          body: JSON.stringify({ filecode: fc[1], device: 'desktop' }),
+          headers: { ...(typeof BROWSER === 'object' ? BROWSER : {}), 'Content-Type': 'application/json', Origin: `https://${host}`, Referer: cleanUrl },
+        })
+      );
+      const data = JSON.parse(String(res.data || '{}'));
+      return data && /^https?:\/\//.test(data.streaming_url)
+        ? { url: data.streaming_url, quality: tag('Vidara'), server: 'Vidara', ...extra, headers: { Referer: origin } }
+        : null;
+    }
+    const isHlsHost = /(^|\.)(vidhide\w*\.com|filelions\.|earnvids\.|mivalyo\.|dingtezuni\.|movearnpre\.|smoothpre\.|dhtpre\.|peytonepre\.|ryderjet\.|morencius\.|minochinos\.|vibuxer\.|savefiles\.|streamwish\.|strwish\.|wishembed\.|filemoon\w*\.|filemooon\.|moonplayer\.)/.test(host);
+    const isTape = /(^|\.)(streamtape\.|stp\.|stape\.|shavetape\.)/.test(host);
+    const isUqload = /(^|\.)uqload\./.test(host);
+    const isMp4 = /(^|\.)mp4upload\.com$/.test(host);
+    const isMixDrop = /(^|\.)mi?xdrop\./.test(host);
+    const isDood = /(^|\.)(dood\w*\.|ds2play\.|ds2video\.|d000\w*\.|playmogo\.)/.test(host);
+    const isVidoza = /(^|\.)vidoza\./.test(host);
+    const isGood = /(^|\.)goodstream\./.test(host);
+    if (!(isHlsHost || isTape || isUqload || isMp4 || isMixDrop || isDood || isVidoza || isGood)) return null;
+    const html = await this.get(cleanUrl);
+    if (isHlsHost) {
+      const code = (typeof unpack === 'function' ? unpack(html) : '') || html;
+      const hls =
+        /"hls4"\s*:\s*"([^"]+)"/.exec(code) ||
+        /"hls2"\s*:\s*"(https?:[^"]+)"/.exec(code) ||
+        /"hls3"\s*:\s*"(https?:[^"]+)"/.exec(code) ||
+        /file\s*:\s*"(https?:[^"]+\.m3u8[^"]*)"/.exec(code);
+      if (!hls) return null;
+      const stream = hls[1].replace(/\\\//g, '/');
+      const label = /filelions/.test(host) ? 'FileLions' : /filemoon|filemooon/.test(host) ? 'Filemoon' : /wish/.test(host) ? 'StreamWish' : 'VidHide';
+      return { url: stream.startsWith('/') ? `https://${host}${stream}` : stream, quality: tag(label), server: label, ...extra, headers: { Referer: origin } };
+    }
+    if (isTape) {
+      const part = streamtapeAddress(html);
+      return part ? { url: part, type: 'mp4', quality: tag('StreamTape'), server: 'StreamTape', ...extra, headers: { Referer: origin } } : null;
+    }
+    if (isUqload) {
+      const code = (typeof unpack === 'function' ? unpack(html) : '') || html;
+      const src = /file\s*:\s*"(https?:[^"]+\.m3u8[^"]*)"/.exec(code) || /sources\s*:\s*\[\s*(?:\{\s*file\s*:\s*)?"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"/.exec(code);
+      return src ? { url: src[1], quality: tag('Uqload'), server: 'Uqload', ...extra, headers: { Referer: origin } } : null;
+    }
+    if (isMp4) {
+      const src = /src\s*:\s*"([^"]+\.mp4[^"]*)"/.exec(html) || /<video[^>]*\ssrc="(https?:[^"]+\.mp4[^"]*)"/.exec(html);
+      return src ? { url: src[1], quality: tag('Mp4Upload'), server: 'Mp4Upload', ...extra, headers: { Referer: origin } } : null;
+    }
+    if (isMixDrop) {
+      const code = (typeof unpack === 'function' ? unpack(html) : '') || html;
+      const wurl = /MDCore\.wurl\s*=\s*"([^"]+)"/.exec(code);
+      return wurl ? { url: wurl[1].replace(/^\/\//, 'https://'), quality: tag('MixDrop'), server: 'MixDrop', ...extra, headers: { ...BROWSER, Referer: origin } } : null;
+    }
+    if (isDood) {
+      const pass = /\/pass_md5\/([^']+)'/.exec(html);
+      if (!pass) return null;
+      const token = pass[1].split('/').pop();
+      const base = String(await this.get(`${origin}pass_md5/${pass[1]}`)).trim();
+      return /^https?:\/\//.test(base) ? { url: `${base}1234567890?token=${token}&expiry=${Date.now()}`, quality: tag('DoodStream'), server: 'DoodStream', ...extra, headers: { Referer: origin } } : null;
+    }
+    if (isVidoza) {
+      const src = /sourcesCode\s*:\s*\[\s*\{\s*src\s*:\s*"(https?:[^"]+\.mp4[^"]*)"/.exec(html) || /<source[^>]+src="(https?:[^"]+\.mp4[^"]*)"/.exec(html);
+      return src ? { url: src[1], quality: tag('Vidoza'), server: 'Vidoza', ...extra, headers: { Referer: origin } } : null;
+    }
+    if (isGood) {
+      const src = /file\s*:\s*"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"/.exec(html);
+      return src ? { url: src[1], quality: tag('GoodStream'), server: 'GoodStream', ...extra, headers: { Referer: origin } } : null;
     }
     return null;
   }

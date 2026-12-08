@@ -1,4 +1,4 @@
-const SITE = 'https://hydrahd.gd';
+const SITE = 'https://hydrahd.app';
 const VIX = 'https://vixsrc.to';
 const SPARK = 'https://vidspark.to';
 const SPARK_KEY = '3a67e8866ae1d2bb9e81fe7f73315a56eb3bdf5e3e755c7554c8be6910aa6b13';
@@ -294,6 +294,8 @@ class Source {
     if (!videos.length) {
       const challenged = answers.find((a) => a.error && a.error.kind === 'challenge');
       if (challenged) throw challenged.error;
+      const fast = links.find((link) => /^https:\/\/vidfast\.vc\/(movie|tv)\//.test(link));
+      if (fast) return [{ url: fast.split('?')[0], type: 'embed', quality: 'VidFast', server: 'VidFast' }];
       const problems = answers.map((a) => (a.error && a.error.message ? a.error.message : String(a.error)));
       throw new Error(problems.length ? `HydraHD: ${problems.join('; ')}` : 'HydraHD lists no server this app can play for this title (it reads only the VixSrc and VidSpark servers)');
     }
@@ -359,12 +361,20 @@ class Source {
 
   async send(request) {
     let last = null;
-    for (let attempt = 0; attempt < 2; attempt++) {
+    let resets = 0;
+    for (let slowed = 0; ; ) {
       try {
-        return await this.requests.schedule(App.createRequest(request));
+        const response = await this.requests.schedule(App.createRequest(request));
+        if (response.status === 429 && slowed < 3) {
+          slowed++;
+          await new Promise((resolve) => setTimeout(resolve, 2000 * slowed));
+          continue;
+        }
+        return response;
       } catch (e) {
         if (e && e.kind === 'challenge') throw e;
         last = e;
+        if (++resets >= 2) break;
       }
     }
     throw last;

@@ -10,7 +10,22 @@ const GENRES = [
   ['fantasia', 'Fantasía'], ['misterio', 'Misterio'], ['romance', 'Romance'], ['suspense', 'Suspenso'], ['terror', 'Terror'],
 ];
 
-const SERVERS = [['vidhide', 'VidHide'], ['voe', 'VOE']];
+const PAGE_ONLY = /^(streamwish|dood)/;
+
+const SERVERS = [
+  ['vidara', 'Vidara'],
+  ['vidhide', 'VidHide'],
+  ['voe', 'VOE'],
+  ['streamwish', 'StreamWish'],
+  ['filelions', 'FileLions'],
+  ['filemoon', 'Filemoon'],
+  ['streamtape', 'StreamTape'],
+  ['uqload', 'Uqload'],
+  ['dood', 'DoodStream'],
+  ['mixdrop', 'MixDrop'],
+  ['goodstream', 'GoodStream'],
+  ['vidoza', 'Vidoza'],
+];
 
 const VOE_MARKERS = ['@$', '^^', '~@', '%?', '*~', '!!', '#&'];
 
@@ -133,6 +148,16 @@ function pageOf(mangaId) {
   return { kind, url: `${SITE}/${kind === 'serie' ? 'ver-serie' : 'ver-pelicula'}/${encodeURIComponent(slug)}` };
 }
 
+function streamtapeAddress(html) {
+  const pattern = /getElementById\('robotlink'\)\.innerHTML\s*=\s*(['"])([^'"]*)\1\s*\+\s*(?:''\s*\+\s*)?\(\s*(['"])([^'"]+)\3\s*\)((?:\.substring\(\d+\))+)/g;
+  let tape = null;
+  let found;
+  while ((found = pattern.exec(html))) tape = found;
+  if (!tape) return '';
+  const cut = (tape[5].match(/\d+/g) || []).reduce((sum, n) => sum + Number(n), 0);
+  return (tape[2] + tape[4].slice(cut)).replace(/^\/\//, 'https://');
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({ rateLimit: { requestsPerSecond: 4 } });
@@ -219,7 +244,7 @@ class Source {
       .filter((player) => (player.cyberlocker || '').toLowerCase().startsWith(server) && player.result)
       .map((player) => ({ server, url: player.result, quality: `${name} ${label} (${audio})` }))));
     const [found, subtitles] = await Promise.all([
-      Promise.all(players.map((player) => this.extract(player).catch(() => null))),
+      Promise.all(players.map((player) => (PAGE_ONLY.test(player.server) ? null : this.extract(player).catch(() => null)))),
       this.subtitlesOf(kind === 'pelicula' ? 'movie' : 'tv', tmdb, season, episode).catch(() => []),
     ]);
     const videos = found.filter((video) => video && /^https?:\/\//.test(video.url)).map((video) => withSubtitles({ ...video, headers: BROWSER }, subtitles));
@@ -232,16 +257,73 @@ class Source {
 
   async extract(player) {
     const embed = /var url = '([^']+)'/.exec(await this.get(player.url));
-    let html = await this.get(embed[1]);
-    if (player.server === 'vidhide') {
-      const code = unpack(html);
-      const hls = /"hls2"\s*:\s*"(https:[^"]+)"/.exec(code) || /"hls3"\s*:\s*"(https:[^"]+)"/.exec(code);
-      return { url: hls[1], quality: player.quality };
+    if (!embed) return null;
+    const cleanUrl = embed[1].replace(/^http:/, 'https:');
+    const host = ((/^https?:\/\/([^/]+)/.exec(cleanUrl) || [])[1] || '').toLowerCase();
+    if (!host) return null;
+    const origin = `https://${host}/`;
+    const hint = `${host} ${player.server}`.toLowerCase();
+    if (/vidara|vabiou/.test(hint)) {
+      const fc = /\/(?:e|v|d)\/([A-Za-z0-9_-]+)/.exec(cleanUrl);
+      if (!fc) return null;
+      const raw = await this.post(
+        `https://${host}/api/stream`,
+        JSON.stringify({ filecode: fc[1], device: 'desktop' }),
+        { 'Content-Type': 'application/json', Origin: `https://${host}`, Referer: cleanUrl }
+      );
+      const data = JSON.parse(raw);
+      return data && /^https?:\/\//.test(data.streaming_url) ? { url: data.streaming_url, quality: player.quality, server: 'Vidara', headers: { ...BROWSER, Referer: origin } } : null;
+    }
+    let html = await this.get(cleanUrl);
+    if (/vidhide|filelions|earnvids|mivalyo|dingtezuni|movearnpre|smoothpre|dhtpre|peytonepre|ryderjet|morencius|minochinos|vibuxer|savefiles|streamwish|strwish|wishembed|hglink|streamhg|filemoon|filemooon|moonplayer/.test(hint)) {
+      const code = unpack(html) || html;
+      const hls =
+        /"hls4"\s*:\s*"([^"]+)"/.exec(code) ||
+        /"hls2"\s*:\s*"(https?:[^"]+)"/.exec(code) ||
+        /"hls3"\s*:\s*"(https?:[^"]+)"/.exec(code) ||
+        /file\s*:\s*"(https?:[^"]+\.m3u8[^"]*)"/.exec(code);
+      if (!hls) return null;
+      const stream = hls[1].replace(/\\\//g, '/');
+      return { url: stream.startsWith('/') ? `https://${host}${stream}` : stream, quality: player.quality, headers: { ...BROWSER, Referer: origin } };
+    }
+    if (/streamtape|stp|stape|shavetape/.test(hint)) {
+      const part = streamtapeAddress(html);
+      return part ? { url: part, type: 'mp4', quality: player.quality, server: 'StreamTape', headers: { ...BROWSER, Referer: origin } } : null;
+    }
+    if (/uqload/.test(hint)) {
+      const code = unpack(html) || html;
+      const src = /sources\s*:\s*\[\s*(?:\{\s*file\s*:\s*)?"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"/.exec(code);
+      return src ? { url: src[1], quality: player.quality, server: 'Uqload', headers: { ...BROWSER, Referer: origin } } : null;
+    }
+    if (/mixdrop|mxdrop/.test(hint)) {
+      const wurl = /MDCore\.wurl\s*=\s*"([^"]+)"/.exec(unpack(html) || html);
+      return wurl ? { url: wurl[1].replace(/^\/\//, 'https://'), quality: player.quality, server: 'MixDrop', headers: { ...BROWSER, Referer: origin } } : null;
+    }
+    if (/dood|ds2play|ds2video|d000|playmogo/.test(hint)) {
+      const pass = /\/pass_md5\/([^']+)'/.exec(html);
+      if (!pass) return null;
+      const token = pass[1].split('/').pop();
+      const base = String(await this.get(`${origin}pass_md5/${pass[1]}`)).trim();
+      return /^https?:\/\//.test(base) ? { url: `${base}1234567890?token=${token}&expiry=${Date.now()}`, quality: player.quality, server: 'DoodStream', headers: { ...BROWSER, Referer: origin } } : null;
+    }
+    if (/vidoza/.test(hint)) {
+      const src = /sourcesCode\s*:\s*\[\s*\{\s*src\s*:\s*"(https?:[^"]+\.mp4[^"]*)"/.exec(html) || /<source[^>]+src="(https?:[^"]+\.mp4[^"]*)"/.exec(html);
+      return src ? { url: src[1], quality: player.quality, server: 'Vidoza', headers: { ...BROWSER, Referer: origin } } : null;
+    }
+    if (/goodstream/.test(hint)) {
+      const src = /file\s*:\s*"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"/.exec(html);
+      return src ? { url: src[1], quality: player.quality, server: 'GoodStream', headers: { ...BROWSER, Referer: origin } } : null;
     }
     const redirect = /window\.location\.href\s*=\s*'([^']+)'/.exec(html);
     if (redirect) html = await this.get(redirect[1]);
     const json = /<script type="application\/json">([\s\S]*?)<\/script>/.exec(html);
-    return { url: voeSource(JSON.parse(json[1])[0]), quality: player.quality };
+    return json ? { url: voeSource(JSON.parse(json[1])[0]), quality: player.quality, server: 'VOE' } : null;
+  }
+
+  async post(url, body, headers = {}) {
+    const response = await this.requests.schedule(App.createRequest({ url, method: 'POST', body, headers: { ...BROWSER, ...headers } }));
+    if (response.status < 200 || response.status >= 300) throw new Error(`HTTP ${response.status} from ${url}`);
+    return String(response.data);
   }
 
   async imdbOf(kind, tmdb) {

@@ -199,10 +199,16 @@ function decryptSourcesEnc(enc) {
   return JSON.parse(decrypted.toString(CryptoJS.enc.Utf8));
 }
 
-function replaceHost(urlStr, newHost) {
-  const cleanHost = String(newHost || '').trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
-  if (!cleanHost) return urlStr;
-  return String(urlStr || '').replace(/^(https?:\/\/)[^/?#]+/i, '$1' + cleanHost);
+function bareHost(value) {
+  return String(value || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/[/?#].*$/, '').replace(/\.$/, '');
+}
+
+function replaceHost(urlStr, health) {
+  const url = String(urlStr || '');
+  const host = bareHost(url);
+  const fallback = bareHost(health && health.fallback);
+  if (!host || !fallback || host === fallback || !health.failed.some((entry) => bareHost(entry) === host)) return url;
+  return url.replace(/^(https?:\/\/)[^/?#]+/i, '$1' + fallback);
 }
 
 function languageCodeOf(label, fileUrl) {
@@ -511,8 +517,8 @@ class Source {
     this.requests = App.createRequestManager({});
     this.pageCache = new Map();
     this.episodeCache = new Map();
-    this.fallbackHostPromise = null;
-    this.fallbackHostTime = 0;
+    this.cdnHealthPromise = null;
+    this.cdnHealthTime = 0;
     this.genrePromise = null;
     this.ratingState = null;
   }
@@ -818,7 +824,7 @@ class Source {
       throw new Error('AnimeSuge: this episode lists no streaming servers yet');
     }
 
-    const fallbackHost = await this.getFallbackHost();
+    const cdnHealth = await this.getCdnHealth();
     let challenge = null;
     const found = await Promise.all(
       groups.map(async (group) => {
@@ -830,7 +836,7 @@ class Source {
             });
             const rawEmbedUrl = srv && srv.result && srv.result.url ? String(srv.result.url) : '';
             if (!rawEmbedUrl || rawEmbedUrl.indexOf(PLAYER_ORIGIN + '/') !== 0) continue;
-            const video = await this.megaplayStream(rawEmbedUrl, group.type, srv.result.skip_data || {}, fallbackHost);
+            const video = await this.megaplayStream(rawEmbedUrl, group.type, srv.result.skip_data || {}, cdnHealth);
             if (video) return video;
           } catch (e) {
             if (e && e.kind === 'challenge') challenge = e;
@@ -847,7 +853,7 @@ class Source {
     return videos;
   }
 
-  async megaplayStream(rawEmbedUrl, type, skipData, fallbackHost) {
+  async megaplayStream(rawEmbedUrl, type, skipData, cdnHealth) {
     const embedUrl = rawEmbedUrl.replace('/videojs/stream/', '/stream/').split('?')[0];
     const embedHtml = await this.text(embedUrl, { Referer: `${SITE}/` });
     const $p = cheerio.load(embedHtml);
@@ -862,12 +868,12 @@ class Source {
     const rawFile = typeof sourceObj === 'string' ? sourceObj : sourceObj && sourceObj.file;
     if (!rawFile) return null;
 
-    const streamUrl = replaceHost(rawFile, fallbackHost);
+    const streamUrl = replaceHost(rawFile, cdnHealth);
     const rawTracks = Array.isArray(gs.tracks) ? gs.tracks : [];
     const subtitles = rawTracks
       .filter((t) => t && t.file && t.kind !== 'thumbnails')
       .map((t) => {
-        const subUrl = replaceHost(String(t.file), fallbackHost);
+        const subUrl = replaceHost(String(t.file), cdnHealth);
         const label = String(t.label || 'Subtitles').trim();
         return { url: subUrl, label, language: languageCodeOf(label, subUrl) };
       })
@@ -955,17 +961,17 @@ class Source {
     return promise;
   }
 
-  async getFallbackHost() {
-    if (this.fallbackHostPromise && Date.now() - this.fallbackHostTime < CACHE_TTL_MS) {
-      return this.fallbackHostPromise;
+  async getCdnHealth() {
+    if (this.cdnHealthPromise && Date.now() - this.cdnHealthTime < CACHE_TTL_MS) {
+      return this.cdnHealthPromise;
     }
-    this.fallbackHostTime = Date.now();
-    this.fallbackHostPromise = this.json(`${PLAYER_ORIGIN}/lib/check_domain.json?cache_burst=${Date.now()}`, {
+    this.cdnHealthTime = Date.now();
+    this.cdnHealthPromise = this.json(`${PLAYER_ORIGIN}/lib/check_domain.json?cache_burst=${Date.now()}`, {
       Referer: `${PLAYER_ORIGIN}/`,
     })
-      .then((d) => (d && typeof d.fallback === 'string' ? d.fallback.trim() : ''))
-      .catch(() => '');
-    return this.fallbackHostPromise;
+      .then((d) => ({ fallback: d && typeof d.fallback === 'string' ? d.fallback : '', failed: d && Array.isArray(d.failed) ? d.failed : [] }))
+      .catch(() => ({ fallback: '', failed: [] }));
+    return this.cdnHealthPromise;
   }
 
   async text(url, extraHeaders) {

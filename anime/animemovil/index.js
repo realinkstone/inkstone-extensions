@@ -489,7 +489,8 @@ class Source {
       return { url: voeSource(JSON.parse(json[1])[0]), server: 'VOE', language };
     }
     if (/(^|\.)mp4upload\.com$/.test(host)) {
-      const src = /src:\s*"([^"]+\.mp4)"/.exec(await this.get(url));
+      const html = await this.get(url);
+      const src = /src:\s*"([^"]+\.mp4)"/.exec(html) || /<video[^>]*\ssrc="(https?:[^"]+\.mp4[^"]*)"/.exec(html);
       return { url: src[1], server: 'MP4Upload', language, headers: { Referer: 'https://www.mp4upload.com/' } };
     }
     return null;

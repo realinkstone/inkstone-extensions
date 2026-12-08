@@ -405,45 +405,45 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [9ime](anime/nineime/index.js) | 9ime.live | English | Mature | 1.1.0 |
 | [Anidap](anime/anidap/index.js) | anidap.lol | English | Mature | 1.1.0 |
 | [AniHQ](anime/anihq/index.js) | anihq.cc | English | Mature | 1.0.1 |
-| [Anikoto](anime/anikoto/index.js) | anikototv.bz | English | Mature | 1.0.11 |
+| [Anikoto](anime/anikoto/index.js) | anikototv.bz | English | Mature | 1.0.12 |
 | [AniLight](anime/anilight/index.js) | anilight.live | English | Mature | 1.1.0 |
-| [AnimeAV1](anime/animeav1/index.js) | animeav1.com | Spanish | Mature | 1.1.0 |
+| [AnimeAV1](anime/animeav1/index.js) | animeav1.com | Spanish | Mature | 1.1.1 |
 | [AnimeDUB](anime/animedub/index.js) | animedub.app | English | Mature | 1.1.0 |
 | [AnimeGG](anime/animegg/index.js) | animegg.org | English | Mature | 1.0.8 |
 | [AnimeHeaven](anime/animeheaven/index.js) | animeheaven.me | English | Mature | 1.0.8 |
-| [AnimeJL](anime/animejl/index.js) | anime-jl.net | Spanish | Adult | 1.0.17 |
-| [AnimeLatinoHD](anime/animelatinohd/index.js) | animelatinohd.com | Spanish | Mature | 1.1.0 |
-| [AnimeMovil](anime/animemovil/index.js) | tvanime.tv | Spanish | Adult | 1.0.5 |
+| [AnimeJL](anime/animejl/index.js) | anime-jl.net | Spanish | Adult | 1.0.18 |
+| [AnimeLatinoHD](anime/animelatinohd/index.js) | animelatinohd.com | Spanish | Mature | 1.1.1 |
+| [AnimeMovil](anime/animemovil/index.js) | tvanime.tv | Spanish | Adult | 1.0.6 |
 | [AnimeOnline.Ninja](anime/animeonlineninja/index.js) | ww4.animeonline.ninja | Spanish | Mature | 1.0.9 |
 | [AnimeParadise](anime/animeparadise/index.js) | animeparadise.moe | English | Mature | 1.1.0 |
-| [AnimeSuge](anime/animesuge/index.js) | animesuge.cz | English | Mature | 1.0.0 |
+| [AnimeSuge](anime/animesuge/index.js) | animesuge.cz | English | Mature | 1.0.1 |
 | [animeTVplus](anime/animetvplus/index.js) | animetvplus.xyz | English | Mature | 1.1.0 |
 | [Anistream](anime/anistream/index.js) | anistream.one | English | Mature | 1.1.0 |
 | [AniWorld](anime/aniworld/index.js) | aniworld.to | German | Mature | 2.0.0 |
 | [AniXo](anime/anixo/index.js) | anixo.live | English | Mature | 1.2.0 |
 | [AniZone](anime/anizone/index.js) | anizone.to | English | Mature | 1.1.1 |
 | [Beatz Anime](anime/beatzanime/index.js) | beatz-anime.net | Spanish | Mature | 1.0.3 |
-| [HentaiLA](anime/hentaila/index.js) | hentaila.com | Spanish | Adult | 1.0.9 |
+| [HentaiLA](anime/hentaila/index.js) | hentaila.com | Spanish | Adult | 1.0.10 |
 | [HiAnimes](anime/hianimesse/index.js) | hianimes.se | English | Mature | 1.0.0 |
 | [Itasha](anime/itasha/index.js) | itasha.live | English | Mature | 1.1.0 |
-| [JKAnime](anime/jkanime/index.js) | jkanime.net | Spanish | Mature | 1.0.7 |
+| [JKAnime](anime/jkanime/index.js) | jkanime.net | Spanish | Mature | 1.0.8 |
 | [Just4Anime](anime/just4anime/index.js) | just4anime.live | English | Mature | 1.1.0 |
 | [JustAnime](anime/justanime/index.js) | justanime.to | English | Mature | 1.1.0 |
-| [Katanime](anime/katanime/index.js) | katanime.net | Spanish | Mature | 1.0.10 |
+| [Katanime](anime/katanime/index.js) | katanime.net | Spanish | Mature | 1.0.11 |
 | [Kawaii Anime](anime/kawaiianime/index.js) | kawaiianime.cc | English | Mature | 1.1.0 |
 | [KickAssAnime](anime/kickassanime/index.js) | kaa.lt | English | Mature | 1.2.0 |
 | [Kuroko](anime/kuroko/index.js) | kuroko.cc | English | Mature | 1.1.0 |
-| [Latanime](anime/latanime/index.js) | latanime.org | Spanish | Mature | 1.1.0 |
+| [Latanime](anime/latanime/index.js) | latanime.org | Spanish | Mature | 1.1.1 |
 | [Miruro](anime/miruro/index.js) | miruro.cx | English | Mature | 1.1.0 |
 | [MKissa](anime/mkissa/index.js) | mkissa.to | English | Mature | 1.2.0 |
 | [MMani](anime/mmani/index.js) | mmani.com | English | Mature | 1.1.0 |
-| [MonosChinos](anime/monoschinos/index.js) | monoschinos.st | Spanish | Mature | 1.0.9 |
+| [MonosChinos](anime/monoschinos/index.js) | monoschinos.st | Spanish | Mature | 1.0.10 |
 | [Nekomiru](anime/nekomiru/index.js) | nekomiru.com | English | Mature | 1.0.3 |
 | [SerienStream](anime/serienstream/index.js) | serienstream.to | German | Mature | 1.0.4 |
-| [TioAnime](anime/tioanime/index.js) | tioanime.com | Spanish | Mature | 1.0.10 |
+| [TioAnime](anime/tioanime/index.js) | tioanime.com | Spanish | Mature | 1.0.11 |
 | [UniqueStream](anime/uniquestream/index.js) | anime.uniquestream.net | English | Mature | 1.4.0 |
-| [VerAnime](anime/veranime/index.js) | verani.me | Spanish | Mature | 1.1.0 |
-| [VerAnimes](anime/veranimes/index.js) | wwv.veranimes.net | Spanish | Mature | 1.0.13 |
+| [VerAnime](anime/veranime/index.js) | verani.me | Spanish | Mature | 1.1.1 |
+| [VerAnimes](anime/veranimes/index.js) | wwv.veranimes.net | Spanish | Mature | 1.0.14 |
 | [Watch Anime World](anime/watchanimeworld/index.js) | watchanimeworld.one | Hindi | Mature | 1.2.0 |
 | [Xanime](anime/xanime/index.js) | xanime.me | English | Mature | 1.1.0 |
 | [Zenkai](anime/zenkai/index.js) | zenkai.to | English | Mature | 1.0.1 |
@@ -462,7 +462,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [DonghuaWorld](donghua/donghuaworld/index.js) | donghuaworld.com | English | Safe | 1.0.2 |
 | [LMAnime](donghua/lmanime/index.js) | lmanime.com | English | Safe | 1.1.0 |
 | [LuciferDonghua](donghua/luciferdonghua/index.js) | luciferdonghua.org | English | Safe | 1.0.12 |
-| [MundoDonghua](donghua/mundodonghua/index.js) | mundodonghua.com | Spanish | Mature | 1.0.12 |
+| [MundoDonghua](donghua/mundodonghua/index.js) | mundodonghua.com | Spanish | Mature | 1.0.13 |
 | [MyDonghua](donghua/mydonghua/index.js) | mydonghua.com | English | Safe | 1.1.0 |
 | [NarulDonghua](donghua/naruldonghua/index.js) | naruldonghua.com | English | Safe | 1.0.12 |
 | [WowTopix](donghua/wowtopix/index.js) | wowtopix.com | English | Safe | 1.1.0 |
@@ -474,9 +474,9 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | Extension | Site | Language | Rating | Version |
 | --- | --- | --- | --- | --- |
 | [ARY Plus](drama/aryplus/index.js) | aryplus.tv | Urdu | Safe | 1.2.0 |
-| [AsiaLiveAction](drama/asialiveaction/index.js) | asialiveaction.com | Spanish | Mature | 1.0.11 |
-| [DoramasFlix](drama/doramasflix/index.js) | doramasflix.in | Spanish | Mature | 1.2.0 |
-| [DoramasYT](drama/doramasyt/index.js) | doramasyt.com | Spanish | Mature | 1.0.10 |
+| [AsiaLiveAction](drama/asialiveaction/index.js) | asialiveaction.com | Spanish | Mature | 1.0.13 |
+| [DoramasFlix](drama/doramasflix/index.js) | doramasflix.in | Spanish | Mature | 1.2.1 |
+| [DoramasYT](drama/doramasyt/index.js) | doramasyt.com | Spanish | Mature | 1.0.11 |
 | [Dramahood](drama/dramahood/index.js) | dramahood.mom | English | Mature | 1.0.1 |
 | [Kat Drama](drama/katdrama/index.js) | k-drama.in | English | Mature | 1.2.0 |
 | [KissAsian](drama/kissasian/index.js) | kissasian.com.gr | English | Mature | 1.0.7 |
@@ -492,32 +492,32 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | --- | --- | --- | --- | --- |
 | [1Flex](western/1flex/index.js) | 1flex.org | English | Mature | 1.1.0 |
 | [7Movies](western/7movies/index.js) | 7movies.ac | English | Mature | 1.1.0 |
-| [AniCine](western/anicine/index.js) | anicine.live | English | Mature | 1.1.0 |
-| [Animaceries Latino](western/animacerieslatino/index.js) | veramericandadlatino.blogspot.com | Spanish | Mature | 1.1.0 |
+| [AniCine](western/anicine/index.js) | anicine.live | English | Mature | 1.1.1 |
+| [Animaceries Latino](western/animacerieslatino/index.js) | veramericandadlatino.blogspot.com | Spanish | Mature | 1.1.1 |
 | [arc018](western/arc018/index.js) | arc018.stream | English | Mature | 1.0.0 |
 | [ArrowTV](western/arrowtv/index.js) | arrowtv.net | English | Mature | 1.1.0 |
 | [Atlantic](western/atlantic/index.js) | atlantic.bz | English | Mature | 1.1.0 |
 | [Best Series](western/bestseries/index.js) | bstsrs.in | English | Mature | 1.1.0 |
 | [Bingr](western/bingr/index.js) | bingr.one | English | Mature | 1.1.0 |
 | [Chillflix](western/chillflix/index.js) | chillflix.lol | English | Mature | 1.1.0 |
-| [CineCalidad](western/cinecalidad/index.js) | cinecalidad.org | Spanish | Mature | 1.0.3 |
-| [CinePlus123](western/cineplus123/index.js) | cineplus123.org | Spanish | Mature | 1.1.0 |
+| [CineCalidad](western/cinecalidad/index.js) | cinecalidad.org | Spanish | Mature | 1.0.4 |
+| [CinePlus123](western/cineplus123/index.js) | cineplus123.org | Spanish | Mature | 1.1.1 |
 | [Cno.to](western/cno/index.js) | cno.to | English | Mature | 1.1.0 |
 | [CorsFlix](western/corsflix/index.js) | watch.corsflix.net | English | Mature | 1.1.0 |
-| [Cuevana](western/cuevana/index.js) | cuevana3.eu | Spanish | Mature | 1.1.0 |
+| [Cuevana](western/cuevana/index.js) | cuevana3.eu | Spanish | Mature | 1.1.1 |
 | [Danish Silent Film](western/danishsilentfilm/index.js) | stumfilm.dk | English | Mature | 1.1.0 |
-| [Ghostflix](western/ghostflix/index.js) | ghostflix.st | English | Mature | 1.1.0 |
-| [Gnula](western/gnula/index.js) | gnula.life | Spanish | Mature | 1.1.0 |
-| [HydraHD](western/hydrahd/index.js) | hydrahd.gd | English | Mature | 1.1.0 |
+| [Ghostflix](western/ghostflix/index.js) | ghostflix.st | English | Mature | 1.1.1 |
+| [Gnula](western/gnula/index.js) | gnula.life | Spanish | Mature | 1.1.1 |
+| [HydraHD](western/hydrahd/index.js) | hydrahd.app | English | Mature | 1.1.1 |
 | [Internet Archive Films](western/internetarchive/index.js) | archive.org | English | Mature | 1.0.1 |
 | [MeowTV](western/meowtv/index.js) | meowtv.ru | English | Mature | 1.1.0 |
 | [moanatv](western/moanatv/index.js) | lfmx.app | English | Mature | 1.1.0 |
 | [NEPU](western/nepu/index.js) | nepu.us | English | Mature | 1.1.0 |
 | [OnlyFlix](western/onlyflix/index.js) | onlyflix.to | English | Mature | 1.1.0 |
-| [PelisForte](western/pelisforte/index.js) | www2.pelisforte.se | Spanish | Mature | 1.0.0 |
-| [PoseidonHD](western/poseidonhd/index.js) | poseidonhd2.co | Spanish | Mature | 1.1.0 |
+| [PelisForte](western/pelisforte/index.js) | www2.pelisforte.se | Spanish | Mature | 1.0.1 |
+| [PoseidonHD](western/poseidonhd/index.js) | poseidonhd2.co | Spanish | Mature | 1.1.1 |
 | [PressPlayZ](western/pressplayz/index.js) | pressplayz.top | English | Mature | 1.1.0 |
-| [Primeshows](western/primeshows/index.js) | primeshows.org | English | Mature | 1.1.0 |
+| [Primeshows](western/primeshows/index.js) | primeshows.org | English | Mature | 1.1.1 |
 | [Q62](western/q62flix/index.js) | q62flix.ws | English | Mature | 1.1.0 |
 | [Reelix](western/reelix/index.js) | reelix.ac | English | Mature | 1.1.0 |
 | [ShuttleTV](western/shuttletv/index.js) | shuttletv.pk | English | Mature | 1.1.0 |
@@ -531,8 +531,10 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 
 These extensions are known to be broken right now:
 
+- **BloomScans** (`bloomscans`): The site refuses every visit with HTTP 403 (checked on 2026-12-08).
 - **Kami Sama Explorer** (`kamisamaexplorer`): The reader site shows a "Coming Soon" page on every address.
 - **KuManga** (`kumanga`): Chapters cannot be opened: the site now needs a token its own script builds. Latest, details and chapter lists still load.
+- **NekoScans** (`nekoscans`): The site's domain has expired (checked on 2026-12-08).
 - **NirvanaManga** (`nirvanamanga`): The site's server answers HTTP 521 (down) on every address (checked on 2026-11-18 and 2026-11-19).
 - **RichtoScan** (`richtoscan`): The site's server answers HTTP 500 on every page (checked on 2026-11-18 and 2026-11-19).
 

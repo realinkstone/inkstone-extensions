@@ -287,6 +287,20 @@ function withSubtitles(entries, tracks, skip) {
   return entries;
 }
 
+async function playerPages(source, kind, tmdb, season, episode) {
+  let date = '';
+  try {
+    const d = await source.tmdb(kind === 'movie' ? `/movie/${tmdb}` : `/tv/${tmdb}/season/${season}`);
+    if (kind === 'movie') date = (d && d.release_date) || '';
+    else date = ((d && d.episodes) || []).filter((x) => String(x.episode_number) === String(episode)).map((x) => x.air_date)[0] || '';
+  } catch (e) {
+    if (e && e.kind === 'challenge') throw e;
+  }
+  if (!date || String(date) > new Date().toISOString().slice(0, 10)) return [];
+  const path = kind === 'movie' ? `movie/${tmdb}` : `tv/${tmdb}/${season}/${episode}`;
+  return [['VidFast', 'https://vidfast.vc'], ['VidCore', 'https://vidcore.io']].map(([server, origin]) => ({ url: `${origin}/${path}`, type: 'embed', quality: server, server }));
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
@@ -614,6 +628,12 @@ class Source {
     if (!videos.length) {
       const challenged = answers.find((a) => a.error && a.error.kind === 'challenge');
       if (challenged) throw challenged.error;
+      const pages = await playerPages(this, kind, tmdb, epMatch ? epMatch[1] : 0, epMatch ? epMatch[2] : 0);
+      if (pages.length) {
+        const tracks = await subtitleTracks;
+        if (tracks.length) pages.forEach((p) => (p.subtitles = tracks.map((s) => Object.assign({}, s))));
+        return pages;
+      }
       if (kind === 'tv') throw new Error('Primeshows has no stream for this episode. A brand new episode can take a few hours to appear, so try again later.');
       throw new Error('Primeshows has no stream for this title yet');
     }
