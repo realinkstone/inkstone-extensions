@@ -16196,6 +16196,31 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "e8bb1be0e57ca2fc0f618031204946f55709fd5676e007a74a3dec2e0abe74dd"
+    },
+    {
+      "id": "celestialmoon",
+      "name": "Celestial Moon",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://lecturacelestialmoon.site",
+      "iconUrl": "https://inkstone.web.app/celestialmoon/icon.png",
+      "hosts": [
+        "lecturacelestialmoon.site"
+      ],
+      "description": "Manhwa",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "01e4b89eb4bf144da78d7d0f5234de96065e77e6b6f97bd0b7b82f6711b9afc5"
     }
   ]
 }
