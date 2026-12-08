@@ -15946,6 +15946,31 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "0790a725b3b5d5eefa5c7a71709318b57795fc3e16786216923e49c9d09ab770"
+    },
+    {
+      "id": "lectortmovip",
+      "name": "LectorTMO.vip",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://lectortmo.vip",
+      "iconUrl": "https://inkstone.web.app/lectortmovip/icon.png",
+      "hosts": [
+        "lectortmo.vip"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・1000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "c6fa7baeb2fc039cfc4c5ce906237adb39f4f019a7ee00a0cf558e74ab91148d"
     }
   ]
 }
