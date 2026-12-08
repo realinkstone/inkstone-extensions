@@ -15838,6 +15838,114 @@
           ]
         }
       ]
+    },
+    {
+      "id": "datgarscanlation",
+      "name": "DatGarScanlation",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://datgarscanlation.blogspot.com",
+      "iconUrl": "https://inkstone.web.app/datgarscanlation/icon.png",
+      "hosts": [
+        "datgarscanlation.blogspot.com",
+        "blogger.googleusercontent.com",
+        "*.googleusercontent.com",
+        "*.bp.blogspot.com"
+      ],
+      "description": "Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "da3634b551ee6c91adc271c1c03f4d630321bd1d861eca40218c00b74b80f988"
+    },
+    {
+      "id": "darkroomfansub",
+      "name": "DarkRoom Fansub",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://lector-darkroomfansub.blogspot.com",
+      "iconUrl": "https://inkstone.web.app/darkroomfansub/icon.png",
+      "hosts": [
+        "lector-darkroomfansub.blogspot.com",
+        "blogger.googleusercontent.com",
+        "*.googleusercontent.com",
+        "*.bp.blogspot.com"
+      ],
+      "description": "Manga・Yaoi",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "02f7ff5a475700f894c337d68f53aca931ec051b82bc0c59a9390a12180e0cb4"
+    },
+    {
+      "id": "jentranslation",
+      "name": "JenTranslation",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://jentranslation11.blogspot.com",
+      "iconUrl": "https://inkstone.web.app/jentranslation/icon.png",
+      "hosts": [
+        "jentranslation11.blogspot.com",
+        "blogger.googleusercontent.com",
+        "*.googleusercontent.com",
+        "*.bp.blogspot.com"
+      ],
+      "description": "Manga・BL",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "a10d2f3bd7bfe54f432e2af520439c313dfbad844f25224e71aa79422b2e1578"
+    },
+    {
+      "id": "kokkokuteiscankt",
+      "name": "Kokkokutei Scan KT",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://kokkokuteisukyankt.blogspot.com",
+      "iconUrl": "https://inkstone.web.app/kokkokuteiscankt/icon.png",
+      "hosts": [
+        "kokkokuteisukyankt.blogspot.com",
+        "blogger.googleusercontent.com",
+        "*.googleusercontent.com",
+        "*.bp.blogspot.com"
+      ],
+      "description": "Manga・Yuri",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "0790a725b3b5d5eefa5c7a71709318b57795fc3e16786216923e49c9d09ab770"
     }
   ]
 }
