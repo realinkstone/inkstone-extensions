@@ -16073,6 +16073,30 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "be91c01a59331270015fd5d240c760f8ca8fff7ecd2896fdd7cf21e5df27afef"
+    },
+    {
+      "id": "elvosque",
+      "name": "El Vosque",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://elvosque.es",
+      "iconUrl": "https://inkstone.web.app/elvosque/icon.png",
+      "hosts": [
+        "elvosque.es"
+      ],
+      "description": "Webcomic",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "4e33738f354c491eb5881d5a0bb6c768a378de723d204a0531a2cdbac95d27f8"
     }
   ]
 }
