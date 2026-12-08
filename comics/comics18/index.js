@@ -1,7 +1,8 @@
 const SITE = 'https://comics18.org';
 const API = `${SITE}/wp-json/wp/v2`;
 const PAGE_SIZE = 24;
-const LIST = { _fields: 'slug,title,content,_links,_embedded', _embed: 'wp:featuredmedia' };
+const HIDDEN_TAGS = ['vip', 'lolicon', 'shotacon'];
+const LIST = { _fields: 'slug,title,content,tags,_links,_embedded', _embed: 'wp:featuredmedia' };
 
 function qs(params) {
   return Object.keys(params)
@@ -50,7 +51,7 @@ class Source {
   constructor() {
     this.requests = App.createRequestManager({});
     this.tags = null;
-    this.vip = undefined;
+    this.hidden = undefined;
   }
 
   getSourceFeeds() {
@@ -60,24 +61,24 @@ class Source {
   async getSearchTags() {
     if (!this.tags) {
       const list = JSON.parse((await this.request(`${API}/tags?${qs({ per_page: 60, orderby: 'count', order: 'desc', _fields: 'id,name,slug' })}`)).data);
-      this.tags = list.filter((t) => t.slug !== 'vip').map((t) => ({ id: String(t.id), label: unescape(t.name) }));
+      this.tags = list.filter((t) => HIDDEN_TAGS.indexOf(t.slug) < 0).map((t) => ({ id: String(t.id), label: unescape(t.name) }));
     }
     return this.tags;
   }
 
-  async vipTag() {
-    if (this.vip === undefined) {
-      const found = JSON.parse((await this.request(`${API}/tags?${qs({ slug: 'vip', _fields: 'id' })}`)).data);
-      this.vip = found.length ? String(found[0].id) : '';
+  async hiddenTags() {
+    if (this.hidden === undefined) {
+      const found = JSON.parse((await this.request(`${API}/tags?${qs({ slug: HIDDEN_TAGS.join(','), _fields: 'id' })}`)).data);
+      this.hidden = found.map((t) => t.id);
     }
-    return this.vip;
+    return this.hidden;
   }
 
   async getSearchResults(request, metadata) {
     const page = (metadata && metadata.page) || 1;
     const query = ((request && request.title) || '').trim();
     const chosen = (request && request.includedTags) || [];
-    const params = Object.assign({ page, per_page: PAGE_SIZE, tags_exclude: await this.vipTag() }, LIST);
+    const params = Object.assign({ page, per_page: PAGE_SIZE, tags_exclude: (await this.hiddenTags()).join(',') }, LIST);
     if (query) Object.assign(params, { search: query, orderby: 'relevance' });
     if (chosen.length) {
       const known = await this.getSearchTags();
@@ -93,12 +94,16 @@ class Source {
     if (response.status < 200 || response.status >= 300) throw new Error(`Comics18: HTTP ${response.status}`);
     const last = Number(response.headers['x-wp-totalpages'] || response.headers['X-WP-TotalPages'] || 0);
     const posts = JSON.parse(response.data);
-    return { results: posts.map(toManga), metadata: page < last ? { page: page + 1 } : undefined };
+    const hidden = await this.hiddenTags();
+    const shown = posts.filter((p) => !(p.tags || []).some((t) => hidden.indexOf(t) >= 0));
+    return { results: shown.map(toManga), metadata: page < last ? { page: page + 1 } : undefined };
   }
 
   async post(slug, fields, embed) {
-    const posts = JSON.parse((await this.request(`${API}/posts?${qs({ slug, _fields: fields, _embed: embed })}`)).data);
+    const posts = JSON.parse((await this.request(`${API}/posts?${qs({ slug, _fields: `${fields},tags`, _embed: embed })}`)).data);
     if (!posts.length) throw new Error('Comics18: this comic is no longer on the site');
+    const hidden = await this.hiddenTags();
+    if ((posts[0].tags || []).some((t) => hidden.indexOf(t) >= 0)) throw new Error('Comics18: this comic is not available');
     return posts[0];
   }
 

@@ -13,7 +13,6 @@ const GENRES = [
   { id: 'sole-male', label: 'Sole Male' },
   { id: 'milf', label: 'MILF' },
   { id: 'stockings', label: 'Stockings' },
-  { id: 'schoolgirl-uniform', label: 'Schoolgirl Uniform' },
   { id: 'group', label: 'Group' },
   { id: 'nakadashi', label: 'Nakadashi' },
   { id: 'blowjob', label: 'Blowjob' },
@@ -28,6 +27,16 @@ const GENRES = [
   { id: 'elf', label: 'Elf' },
   { id: 'uncensored', label: 'Uncensored' },
 ];
+
+const HIDDEN_TAGS = ['lolicon', 'shotacon', 'loli', 'shota', 'toddlercon'];
+
+function checkAllowed($) {
+  const hidden = $('a[href^="/tag/"]')
+    .map((_, el) => String($(el).attr('href') || '').replace('/tag/', '').toLowerCase())
+    .get()
+    .some((slug) => HIDDEN_TAGS.indexOf(slug) >= 0);
+  if (hidden) throw new Error('lHentai: this gallery is not available');
+}
 
 function cleanText(text) {
   return String(text || '').replace(/\s+/g, ' ').trim();
@@ -111,6 +120,7 @@ class Source {
     const url = `${SITE_BASE}/g/${encodeURIComponent(mangaId)}`;
     const res = await this.fetchHTML(url);
     const $ = cheerio.load(res.data);
+    checkAllowed($);
     const title = cleanText($('h1').first().text()) || `Galería ${mangaId}`;
     const coverImg = $('img[src*="/api/media/"][src*="cover"]').first();
     const image = absolute(coverImg.attr('src') || $('img[src*="/api/media/"]').first().attr('src'));
@@ -156,6 +166,7 @@ class Source {
     const url = `${SITE_BASE}/g/${encodeURIComponent(mangaId)}`;
     const res = await this.fetchHTML(url, false, SITE_BASE + '/');
     const $ = cheerio.load(res.data);
+    checkAllowed($);
     const pages = [];
     const seen = new Set();
 
