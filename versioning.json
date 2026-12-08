@@ -15996,6 +15996,31 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "c6fa7baeb2fc039cfc4c5ce906237adb39f4f019a7ee00a0cf558e74ab91148d"
+    },
+    {
+      "id": "comics18",
+      "name": "Comics18",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://comics18.org",
+      "iconUrl": "https://inkstone.web.app/comics18/icon.png",
+      "hosts": [
+        "comics18.org"
+      ],
+      "description": "Comics・3D・Parodies\n\nCatalog・8000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "adult",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "22de3ec8bcc304fc31d3749f650d7e25182bf51fd83a3ddf22a8a8827b9af25b"
     }
   ]
 }
