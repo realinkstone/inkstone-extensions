@@ -1,0 +1,273 @@
+const SITE = 'https://www.toontales.net';
+const UPLOADS = SITE + '/wp-content/uploads/';
+
+const SERIES = [
+  ['looney-tunes', 'Looney Tunes', 'Wild-and-Woolly-Hare-330x496.jpg', 'Warner Bros. shorts: Bugs Bunny, Daffy Duck, Porky Pig, Sylvester, Road Runner and the rest.'],
+  ['merrie-melodies', 'Merrie Melodies', 'Whats-Opera-Doc-330x496.jpg', 'The second Warner Bros. shorts series, from the early musical cartoons to the late classics.'],
+  ['tom-and-jerry', 'Tom and Jerry', 'The-Cat-Concerto-330x496.jpg', 'The cat and mouse theatrical shorts.'],
+  ['the-pink-panther-show', 'The Pink Panther Show', 'The-Pink-Phink-330x496.jpg', 'The Pink Panther shorts by DePatie and Freleng.'],
+  ['disney', 'Disney Shorts', 'Steamboat-Willie-330x496.jpg', 'Mickey Mouse, Donald Duck, Goofy, Pluto and the Silly Symphonies.'],
+  ['popeye-the-sailor', 'Popeye the Sailor', 'Spinach-Packin-Popeye-330x496.jpg', 'Popeye, Olive Oyl and Bluto.'],
+];
+
+const CHARACTERS = [
+  ['bugs-bunny', 'Bugs Bunny'], ['daffy-duck', 'Daffy Duck'], ['porky-pig', 'Porky Pig'], ['elmer-fudd', 'Elmer Fudd'], ['sylvester', 'Sylvester'], ['tweety', 'Tweety'],
+  ['foghorn-leghorn', 'Foghorn Leghorn'], ['road-runner', 'Road Runner'], ['wile-e-coyote', 'Wile E. Coyote'], ['speedy-gonzales', 'Speedy Gonzales'], ['yosemite-sam', 'Yosemite Sam'],
+  ['pepe-le-pew', 'Pepe Le Pew'], ['marvin-the-martian', 'Marvin the Martian'], ['mickey-mouse', 'Mickey Mouse'], ['minnie-mouse', 'Minnie Mouse'], ['donald-duck', 'Donald Duck'],
+  ['goofy', 'Goofy'], ['pluto', 'Pluto'], ['tom', 'Tom'], ['jerry', 'Jerry'], ['pink-panther', 'Pink Panther'], ['popeye', 'Popeye'],
+];
+
+const DATED = ['coal-black-and-de-sebben-dwarfs', 'angel-puss', 'tokio-jokio', 'bugs-bunny-nips-the-nips', 'all-this-and-rabbit-stew', 'tin-pan-alley-cats', 'mickeys-mellerdrammer'];
+const DATED_NOTE = 'Content note: this short is built on racist caricatures of its time.';
+
+const FEEDS = [{ id: 'series', name: 'Series' }].concat(SERIES.map((s) => ({ id: s[0], name: s[1] })));
+
+function clean(text) {
+  return String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+}
+
+function idOf(mangaId) {
+  const m = /^(series|short):([a-z0-9%_-]+)$/i.exec(String(mangaId || '').trim());
+  if (!m) throw new Error('ToonTales: unknown title id ' + mangaId);
+  return { kind: m[1], slug: m[2] };
+}
+
+function simple(text) {
+  return String(text || '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+class Source {
+  constructor() {
+    this.requests = App.createRequestManager({ rateLimit: { requestsPerSecond: 8 } });
+    this.pages = new Map();
+  }
+
+  getSourceFeeds() {
+    return FEEDS.map((f) => ({ id: f.id, name: f.name }));
+  }
+
+  async getSearchTags() {
+    return CHARACTERS.map((c) => ({ id: `character:${c[0]}`, label: c[1] }));
+  }
+
+  async html(url) {
+    const hit = this.pages.get(url);
+    if (hit && Date.now() - hit.at < 600000) return hit.html;
+    let response = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        response = await this.requests.schedule(App.createRequest({ url, method: 'GET', headers: { Accept: 'text/html' } }));
+      } catch (e) {
+        if (e && (e.kind === 'challenge' || e.kind === 'blocked')) throw e;
+        if (attempt) throw e;
+        continue;
+      }
+      if (response.status < 500 && response.status !== 429) break;
+    }
+    if (response.status === 404) return '';
+    if (response.status < 200 || response.status >= 300) throw new Error(`ToonTales: HTTP ${response.status}`);
+    const html = String(response.data || '');
+    this.pages.set(url, { at: Date.now(), html });
+    if (this.pages.size > 40) this.pages.delete(this.pages.keys().next().value);
+    return html;
+  }
+
+  cards(html) {
+    const $ = cheerio.load(html);
+    const out = [];
+    $('article.video').each((_, el) => {
+      const item = $(el);
+      const m = /\/short\/([a-z0-9%_-]+)\/?$/i.exec(String(item.find('a[href*="/short/"]').first().attr('href') || ''));
+      if (!m) return;
+      const title = clean(item.find('h3').first().text()) || clean(item.find('img').first().attr('alt'));
+      const series = /videos_categories-([a-z0-9-]+)/.exec(String(item.attr('class') || ''));
+      out.push({ slug: m[1], title, image: String(item.find('img').first().attr('src') || ''), series: series ? series[1] : '' });
+    });
+    return out;
+  }
+
+  lastPage(html) {
+    let last = 1;
+    const re = /(?:\/page\/|[?&;]paged=)(\d+)/g;
+    let m = re.exec(html);
+    while (m) {
+      last = Math.max(last, parseInt(m[1], 10));
+      m = re.exec(html);
+    }
+    return last;
+  }
+
+  short(c) {
+    const row = SERIES.find((s) => s[0] === c.series);
+    return { mangaId: `short:${c.slug}`, title: c.title, image: c.image, summary: row ? row[1] : 'Cartoon short', ageRating: DATED.indexOf(c.slug) >= 0 ? 16 : 0, medium: 'anime' };
+  }
+
+  seriesCard(row) {
+    return { mangaId: `series:${row[0]}`, title: row[1], image: UPLOADS + row[2], summary: 'Cartoon series', ageRating: 0, medium: 'anime' };
+  }
+
+  async getSearchResults(request, metadata) {
+    const title = clean(request && request.title);
+    const page = Math.max(1, (metadata && metadata.page) || 1);
+    const picked = ((request && request.includedTags) || []).map((t) => String((t && t.id) || ''));
+    const character = picked.map((id) => /^character:([a-z0-9-]+)$/.exec(id)).find(Boolean);
+    const feed = SERIES.find((s) => s[0] === (request && request.feed));
+    let url;
+    if (title) url = `${SITE}/?s=${encodeURIComponent(title)}&paged=${page}`;
+    else if (character) url = `${SITE}/characters/${character[1]}/${page > 1 ? `page/${page}/` : ''}`;
+    else if (feed) url = `${SITE}/series/${feed[0]}/${page > 1 ? `page/${page}/` : ''}`;
+    else return { results: SERIES.map((row) => this.seriesCard(row)) };
+
+    const results = [];
+    if (title && page === 1) {
+      const words = simple(title).split(' ').filter(Boolean);
+      for (const row of SERIES) {
+        const name = simple(row[1]);
+        if (words.length && words.every((w) => name.indexOf(w) >= 0)) results.push(this.seriesCard(row));
+      }
+    }
+    const html = await this.html(url);
+    const cards = this.cards(html);
+    for (const c of cards) results.push(this.short(c));
+    return { results, metadata: cards.length && page < this.lastPage(html) ? { page: page + 1 } : undefined };
+  }
+
+  async shortsOf(slug) {
+    const base = `${SITE}/series/${slug}/`;
+    const first = await this.html(base);
+    const pages = Math.min(40, this.lastPage(first));
+    const urls = [];
+    for (let p = 2; p <= pages; p++) urls.push(`${base}page/${p}/`);
+    const rest = await Promise.all(urls.map((u) => this.html(u)));
+    const seen = new Set();
+    const all = [];
+    for (const html of [first].concat(rest)) {
+      for (const c of this.cards(html)) {
+        if (seen.has(c.slug)) continue;
+        seen.add(c.slug);
+        all.push(c);
+      }
+    }
+    if (!all.length) throw new Error('ToonTales: this series has no shorts');
+    return all.sort((a, b) => {
+      const x = simple(a.title);
+      const y = simple(b.title);
+      return x < y ? -1 : x > y ? 1 : 0;
+    });
+  }
+
+  async shortPage(slug) {
+    const html = await this.html(`${SITE}/short/${slug}/`);
+    if (!html) throw new Error('ToonTales: this short is gone (HTTP 404)');
+    return html;
+  }
+
+  async getMangaDetails(mangaId) {
+    const { kind, slug } = idOf(mangaId);
+    if (kind === 'series') {
+      const row = SERIES.find((s) => s[0] === slug);
+      if (!row) throw new Error('ToonTales: unknown series');
+      return {
+        mangaInfo: {
+          title: row[1],
+          image: UPLOADS + row[2],
+          desc: row[3],
+          status: 'COMPLETED',
+          completed: true,
+          tags: ['Cartoon'],
+          webURL: `${SITE}/series/${slug}/`,
+          medium: 'anime',
+          ageRating: 0,
+        },
+      };
+    }
+    const $ = cheerio.load(await this.shortPage(slug));
+    const title = clean($('h1.video-title').first().text()) || clean($('h1').first().text());
+    if (!title) throw new Error('ToonTales: this page is not a short');
+    const tags = ['Cartoon'];
+    $('a[href*="/characters/"], a[href*="/series/"]').each((_, el) => {
+      const name = clean($(el).text());
+      const own = $(el).closest('.menu, header, footer, nav').length === 0;
+      if (own && name && tags.indexOf(name) < 0) tags.push(name);
+    });
+    const dated = DATED.indexOf(slug) >= 0;
+    const desc = clean($('meta[property="og:description"]').attr('content'));
+    return {
+      mangaInfo: {
+        title,
+        image: String($('meta[property="og:image"]').attr('content') || ''),
+        desc: [dated ? DATED_NOTE : '', desc].filter(Boolean).join('\n\n') || undefined,
+        status: 'COMPLETED',
+        completed: true,
+        tags,
+        webURL: `${SITE}/short/${slug}/`,
+        medium: 'anime',
+        ageRating: dated ? 16 : 0,
+      },
+    };
+  }
+
+  async getChapters(mangaId) {
+    const { kind, slug } = idOf(mangaId);
+    if (kind === 'short') return [{ id: slug, chapterId: slug, name: 'Cartoon', number: 1 }];
+    const all = await this.shortsOf(slug);
+    return all
+      .map((c, i) => ({ id: c.slug, chapterId: c.slug, name: c.title || `Short ${i + 1}`, number: i + 1, thumbnail: c.image || undefined }))
+      .reverse();
+  }
+
+  async getVideos(mangaId, chapterId) {
+    const slug = String(chapterId || '').trim();
+    if (!/^[a-z0-9%_-]+$/i.test(slug)) throw new Error('ToonTales: unknown episode id ' + chapterId);
+    const html = await this.shortPage(slug);
+    const m = /https:\/\/ww\.toontales\.net\/[^"'<>\\]+?\.mp4/.exec(html);
+    if (!m) throw new Error('ToonTales: this short has no video file');
+    return [{ url: m[0].replace(/ /g, '%20'), type: 'mp4', quality: 'Auto', server: 'ToonTales' }];
+  }
+
+  async getChapterDetails(mangaId, chapterId) {
+    return { id: chapterId, mangaId, pages: [] };
+  }
+}
+
+module.exports = { Source };
+
+(() => {
+  const RULES = [
+    {
+      hosts: ['www.toontales.net'],
+      match: (u) => /-\d{2,4}x\d{2,4}\.(jpe?g|png|webp)(\?.*)?$/i.test(u),
+      high: (u) => u.replace(/-\d{2,4}x\d{2,4}(\.(jpe?g|png|webp))(\?.*)?$/i, '$1$3'),
+    },
+  ];
+  const hostOf = (u) => (/^https?:\/\/([^/?#]+)/i.exec(u) || [])[1];
+  const made = new Set();
+  const swap = (url, level, kind) => {
+    if (typeof url !== 'string' || made.has(level + url)) return url;
+    let out = url;
+    for (const rule of RULES) {
+      if (rule[level] && (!rule.hosts || rule.hosts.includes(hostOf(out))) && rule.match(out)) out = rule[level](out, kind);
+    }
+    if (out !== url) made.add(level + out);
+    return out;
+  };
+  const resize = (item, level) => {
+    if (!item) return item;
+    const copy = Object.assign({}, item);
+    if (copy.image) copy.image = swap(copy.image, level, 'image');
+    if (copy.backdrop) copy.backdrop = swap(copy.backdrop, level, 'backdrop');
+    return copy;
+  };
+  const wrap = (name, apply) => {
+    const original = Source.prototype[name];
+    Source.prototype[name] = async function (...args) {
+      const result = await original.apply(this, args);
+      const level = App.getSourceSetting('coverQuality');
+      return result && (level === 'low' || level === 'high') ? apply(result, level) : result;
+    };
+  };
+  wrap('getSearchResults', (result, level) =>
+    Array.isArray(result.results) ? Object.assign({}, result, { results: result.results.map((item) => resize(item, level)) }) : result);
+  wrap('getMangaDetails', (result, level) =>
+    result.mangaInfo ? Object.assign({}, result, { mangaInfo: resize(result.mangaInfo, level) }) : result);
+})();

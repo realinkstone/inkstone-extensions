@@ -55,7 +55,7 @@ Prefer to review a written plan before any code is written? This repo works with
 
 ## Extensions
 
-424 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
+431 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
 
 Each extension lives in the folder for what it offers: `comics`, `novels`, `mixed` for those that do both, or `anime`. The site still serves every one at `inkstone.web.app/<id>/index.js`, so the folders change nothing in the apps.
 
@@ -426,6 +426,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [HentaiLA](anime/hentaila/index.js) | hentaila.com | Spanish | Adult | 1.0.10 |
 | [HiAnimes](anime/hianimesse/index.js) | hianimes.se | English | Mature | 1.0.0 |
 | [Itasha](anime/itasha/index.js) | itasha.live | English | Mature | 1.1.0 |
+| [Japanese Animated Film Classics](anime/jpclassics/index.js) | animation.filmarchives.jp | English | Safe | 1.0.0 |
 | [JKAnime](anime/jkanime/index.js) | jkanime.net | Spanish | Mature | 1.0.8 |
 | [Just4Anime](anime/just4anime/index.js) | just4anime.live | English | Mature | 1.1.0 |
 | [JustAnime](anime/justanime/index.js) | justanime.to | English | Mature | 1.1.0 |
@@ -478,6 +479,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [DoramasFlix](drama/doramasflix/index.js) | doramasflix.in | Spanish | Mature | 1.2.1 |
 | [DoramasYT](drama/doramasyt/index.js) | doramasyt.com | Spanish | Mature | 1.0.11 |
 | [Dramahood](drama/dramahood/index.js) | dramahood.mom | English | Mature | 1.0.1 |
+| [DramaHQ](drama/dramahq/index.js) | dramahq.tv | English | Mature | 1.0.0 |
 | [Kat Drama](drama/katdrama/index.js) | k-drama.in | English | Mature | 1.2.0 |
 | [KissAsian](drama/kissasian/index.js) | kissasian.com.gr | English | Mature | 1.0.7 |
 | [KissAsian (kissasia.cam)](drama/kissasiacam/index.js) | kissasia.cam | English | Mature | 1.1.0 |
@@ -496,6 +498,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [Animaceries Latino](western/animacerieslatino/index.js) | veramericandadlatino.blogspot.com | Spanish | Mature | 1.1.1 |
 | [arc018](western/arc018/index.js) | arc018.stream | English | Mature | 1.0.0 |
 | [ArrowTV](western/arrowtv/index.js) | arrowtv.net | English | Mature | 1.1.0 |
+| [ARTE](western/arte/index.js) | arte.tv | English | Mature | 1.0.0 |
 | [Atlantic](western/atlantic/index.js) | atlantic.bz | English | Mature | 1.1.0 |
 | [Best Series](western/bestseries/index.js) | bstsrs.in | English | Mature | 1.1.0 |
 | [Bingr](western/bingr/index.js) | bingr.one | English | Mature | 1.1.0 |
@@ -510,9 +513,11 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [Gnula](western/gnula/index.js) | gnula.life | Spanish | Mature | 1.1.1 |
 | [HydraHD](western/hydrahd/index.js) | hydrahd.app | English | Mature | 1.1.1 |
 | [Internet Archive Films](western/internetarchive/index.js) | archive.org | English | Mature | 1.0.1 |
+| [MegaCartoons](western/megacartoons/index.js) | megacartoons.net | English | Safe | 1.0.0 |
 | [MeowTV](western/meowtv/index.js) | meowtv.ru | English | Mature | 1.1.0 |
 | [moanatv](western/moanatv/index.js) | lfmx.app | English | Mature | 1.1.0 |
 | [NEPU](western/nepu/index.js) | nepu.us | English | Mature | 1.1.0 |
+| [NFB](western/nfb/index.js) | nfb.ca | English | Safe | 1.0.0 |
 | [OnlyFlix](western/onlyflix/index.js) | onlyflix.to | English | Mature | 1.1.0 |
 | [PelisForte](western/pelisforte/index.js) | www2.pelisforte.se | Spanish | Mature | 1.0.1 |
 | [PoseidonHD](western/poseidonhd/index.js) | poseidonhd2.co | Spanish | Mature | 1.1.1 |
@@ -520,9 +525,11 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [Primeshows](western/primeshows/index.js) | primeshows.org | English | Mature | 1.1.1 |
 | [Q62](western/q62flix/index.js) | q62flix.ws | English | Mature | 1.1.0 |
 | [Reelix](western/reelix/index.js) | reelix.ac | English | Mature | 1.1.0 |
+| [RetroFlix](western/retroflix/index.js) | retroflix.org | English | Mature | 1.0.0 |
 | [ShuttleTV](western/shuttletv/index.js) | shuttletv.pk | English | Mature | 1.1.0 |
 | [Spacedom](western/spacedom/index.js) | spacedom.live | English | Mature | 1.1.0 |
 | [SweetFox](western/sweetfox/index.js) | sweetfox.app | English | Mature | 1.1.0 |
+| [ToonTales](western/toontales/index.js) | toontales.net | English | Safe | 1.0.0 |
 | [Way2Movies](western/way2movies/index.js) | beta.way2movies.live | English | Mature | 1.1.0 |
 | [WCO](western/wco/index.js) | wco.tv | English | Mature | 1.1.0 |
 | [ZetMoon](western/zetmoon/index.js) | zetmoon.live | English | Mature | 1.1.0 |

@@ -15791,6 +15791,264 @@
       "language": "en",
       "contentRating": "mature",
       "sha256": "62edd023ce5113180f78d26c9aed076ed75f6c4ffae214ca4377a2c20e0f8980"
+    },
+    {
+      "id": "nfb",
+      "name": "NFB",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://www.nfb.ca",
+      "iconUrl": "https://inkstone.web.app/nfb/icon.png",
+      "hosts": [
+        "www.nfb.ca",
+        "publicapi.nfb.ca",
+        "assets.nfbcdn.ca",
+        "*.cloudfront.net"
+      ],
+      "description": "Western・Movies・Documentaries・Animation\n\nCatalog・4,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "en",
+      "contentRating": "safe",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ],
+      "sha256": "674f3891d229d84065c0e1baa05d113e2ebb2f6e4474b394f8a7006901bd9a2e"
+    },
+    {
+      "id": "arte",
+      "name": "ARTE",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://www.arte.tv/en/",
+      "iconUrl": "https://inkstone.web.app/arte/icon.png",
+      "hosts": [
+        "www.arte.tv",
+        "api.arte.tv",
+        "api-cdn.arte.tv",
+        "*.akamaized.net"
+      ],
+      "description": "Western・Documentaries・Movies・Series\n\nRestrictions:\n・Rate Limit",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "932a0586ed3a53cf4dccc7e3bc4603291f8ff0bb6b13dea38790d8524fd8873a"
+    },
+    {
+      "id": "dramahq",
+      "name": "DramaHQ",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://dramahq.tv",
+      "iconUrl": "https://inkstone.web.app/dramahq/icon.png",
+      "hosts": [
+        "dramahq.tv",
+        "image.tmdb.org",
+        "*.cdnvideo11.shop",
+        "*.streamingcdn5.site",
+        "*.cloudfront.net",
+        "*.hakunaymatata.com",
+        "*.r2.cloudflarestorage.com"
+      ],
+      "description": "Drama・Series・Movies",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ],
+      "sha256": "85c7a4e98856a16558f4ad6cb321ea0a9c9013a3bac4376ca284478c5067feb9"
+    },
+    {
+      "id": "megacartoons",
+      "name": "MegaCartoons",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://www.megacartoons.net",
+      "iconUrl": "https://inkstone.web.app/megacartoons/icon.png",
+      "hosts": [
+        "www.megacartoons.net",
+        "ww.megacartoons.net",
+        "www.funniermoments.net",
+        "ww.funniermoments.net"
+      ],
+      "description": "Western・Cartoons\n\nCatalog・2,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "en",
+      "contentRating": "safe",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ],
+      "sha256": "2320d89d8e4c0ca84f3115d05ea57081e77ee6d9ecc81b8eb9a757c27c780a0e"
+    },
+    {
+      "id": "toontales",
+      "name": "ToonTales",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://www.toontales.net",
+      "iconUrl": "https://inkstone.web.app/toontales/icon.png",
+      "hosts": [
+        "www.toontales.net",
+        "ww.toontales.net"
+      ],
+      "description": "Western・Cartoons・Classic Shorts\n\nCatalog・1,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "en",
+      "contentRating": "safe",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ],
+      "sha256": "49ff6f81ee08f018e4589222f3b155c047bcf2bf0064ff86f94c8ee05656b1d6"
+    },
+    {
+      "id": "jpclassics",
+      "name": "Japanese Animated Film Classics",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://animation.filmarchives.jp/en/",
+      "iconUrl": "https://inkstone.web.app/jpclassics/icon.png",
+      "hosts": [
+        "animation.filmarchives.jp",
+        "h10.cs.nii.ac.jp"
+      ],
+      "description": "Anime・Classic Films・1917 to 1944\n\nCatalog・60+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "en",
+      "contentRating": "safe",
+      "sha256": "7357cf3c4df916a14bf4a514d6d475a3aafc8c5e9564844122b3330c98e8a96a"
+    },
+    {
+      "id": "retroflix",
+      "name": "RetroFlix",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://retroflix.org",
+      "iconUrl": "https://inkstone.web.app/retroflix/icon.png",
+      "hosts": [
+        "retroflix.org",
+        "archive.org",
+        "*.archive.org"
+      ],
+      "description": "Western・Movies・Cartoons・Classics\n\nCatalog・3,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "c3f33cd61a729a800228bf660644fe76bde3f02f1b6064e281ba7a56a02bf735"
     }
   ]
 }
