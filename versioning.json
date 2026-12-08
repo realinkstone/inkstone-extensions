@@ -16097,6 +16097,31 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "4e33738f354c491eb5881d5a0bb6c768a378de723d204a0531a2cdbac95d27f8"
+    },
+    {
+      "id": "enchiladascan",
+      "name": "EnchiladaScan",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://enchiladascan.github.io/enchiladaweb",
+      "iconUrl": "https://inkstone.web.app/enchiladascan/icon.png",
+      "hosts": [
+        "enchiladascan.github.io"
+      ],
+      "description": "Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "85df970dd3ff1352b63e0c0a94577e07f1c8fc1c580874390cddd288224ab343"
     }
   ]
 }
