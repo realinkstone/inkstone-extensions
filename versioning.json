@@ -16394,6 +16394,30 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "1b3e4dba5264f2142c156959dea8e9932cd8aec1d9a8355d1bce7f1d4e12b83d"
+    },
+    {
+      "id": "gutenbergeses",
+      "name": "Project Gutenberg (ES)",
+      "version": "1.0.0",
+      "medium": "novel",
+      "website": "https://www.gutenberg.org",
+      "iconUrl": "https://inkstone.web.app/gutenbergeses/icon.png",
+      "hosts": [
+        "www.gutenberg.org"
+      ],
+      "description": "Public domain books in Spanish\n\nCatalog・900+",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "5cf440d837cbde2ee3385b4e965594d4e19359491ef807e05b986999db808927"
     }
   ]
 }
