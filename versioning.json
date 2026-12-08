@@ -16343,6 +16343,32 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "3f97b21a213a8d69cc3ae8e957ef0ea76086ecd611c470e261d3bf3cbf812df1"
+    },
+    {
+      "id": "saycomices",
+      "name": "SayComic (ES)",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://saycomic.com/es",
+      "iconUrl": "https://inkstone.web.app/saycomices/icon.png",
+      "hosts": [
+        "saycomic.com"
+      ],
+      "description": "Manhwa・Manhua\n\nRestrictions:\n・Locked Chapters\n・Rate Limit",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader",
+        "locked"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "f34b8205421ddef5c685b9c42237434c4244616a7bc738b9f974a6e970f7c1a8"
     }
   ]
 }
