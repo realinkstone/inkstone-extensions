@@ -16171,6 +16171,31 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "03d1088fe64d9d62b64d4e077457bac82dd767d7ec82f4aa8f69117e6718fab2"
+    },
+    {
+      "id": "jabrascan",
+      "name": "JabraScan",
+      "version": "1.0.0",
+      "medium": "novel",
+      "website": "https://jabrascan.net",
+      "iconUrl": "https://inkstone.web.app/jabrascan/icon.png",
+      "hosts": [
+        "jabrascan.net",
+        "books.jabrascan.net"
+      ],
+      "description": "Web Novels・Light Novels\n\nChapters are PDF files",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "e8bb1be0e57ca2fc0f618031204946f55709fd5676e007a74a3dec2e0abe74dd"
     }
   ]
 }
