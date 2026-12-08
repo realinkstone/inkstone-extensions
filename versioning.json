@@ -16542,6 +16542,28 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "604d8db953ec3f54c6c13b8d989e68a8607051b9b42d8cccc9836d22e476ce54"
+    },
+    {
+      "id": "seriesmetro",
+      "name": "SeriesMetro",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://www3.seriesmetro.net",
+      "iconUrl": "https://inkstone.web.app/seriesmetro/icon.png",
+      "hosts": [],
+      "description": "Western・Series・Movies in Latin Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "1d3914e847d2a4aa0af33b78ab306af206a1ca85476ecdd7630447aac16831e4"
     }
   ]
 }
