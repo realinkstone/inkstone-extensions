@@ -16520,6 +16520,28 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "77206520a808f0e63cbd9146e4b9f02cd13617c508824c37fbfe40c3e46b8cd7"
+    },
+    {
+      "id": "animenix",
+      "name": "Animenix",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://animenix.com",
+      "iconUrl": "https://inkstone.web.app/animenix/icon.png",
+      "hosts": [],
+      "description": "Anime・Subtitled in Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "604d8db953ec3f54c6c13b8d989e68a8607051b9b42d8cccc9836d22e476ce54"
     }
   ]
 }
