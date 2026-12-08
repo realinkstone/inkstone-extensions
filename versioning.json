@@ -16564,6 +16564,31 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "1d3914e847d2a4aa0af33b78ab306af206a1ca85476ecdd7630447aac16831e4"
+    },
+    {
+      "id": "locopelis",
+      "name": "LocoPelis",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://www.locopelis.com",
+      "iconUrl": "https://inkstone.web.app/locopelis/icon.png",
+      "hosts": [
+        "www.locopelis.com"
+      ],
+      "description": "Western・Movies in Latin Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "7a984b0ab689a7e33545c4f4c914161989645a74891666611d22618612978669"
     }
   ]
 }
