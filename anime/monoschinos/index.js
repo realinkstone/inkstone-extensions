@@ -460,35 +460,104 @@ class Source {
   }
 
   async extract(url) {
-    const host = (/^https?:\/\/([^/]+)/.exec(url) || [])[1] || '';
+    const cleanUrl = String(url || '').replace(/^http:/, 'https:');
+    const host = ((/^https?:\/\/([^/]+)/.exec(cleanUrl) || [])[1] || '').toLowerCase();
+    if (!host) return null;
     const origin = `https://${host}/`;
-    if (!/(^|\.)(voe\.sx|lulu|mi?xdrop\.|ok\.ru|yourupload\.com)/.test(host)) return null;
-    let html = await this.get(url.replace(/^http:/, 'https:'));
-    if (/(^|\.)voe\.sx$/.test(host)) {
+    if (/vidara|vabiou/.test(host)) {
+      const fc = /\/(?:e|v|d)\/([A-Za-z0-9_-]+)/.exec(cleanUrl);
+      if (!fc) return null;
+      const res = await this.requests.schedule(
+        App.createRequest({
+          url: `https://${host}/api/stream`,
+          method: 'POST',
+          body: JSON.stringify({ filecode: fc[1], device: 'desktop' }),
+          headers: { ...BROWSER, 'Content-Type': 'application/json', Origin: `https://${host}`, Referer: cleanUrl },
+        })
+      );
+      const data = JSON.parse(String(res.data || '{}'));
+      return data && /^https?:\/\//.test(data.streaming_url)
+        ? { url: data.streaming_url, quality: 'Vidara', server: 'Vidara', headers: { Referer: origin } }
+        : null;
+    }
+    const isVoe = /(^|\.)voe\.sx$/.test(host);
+    const isHlsHost = /(^|\.)(vidhide\w*\.com|filelions\.|earnvids\.|mivalyo\.|dingtezuni\.|movearnpre\.|smoothpre\.|dhtpre\.|peytonepre\.|ryderjet\.|morencius\.|minochinos\.|vibuxer\.|savefiles\.|streamwish\.|strwish\.|wishembed\.|filemoon\w*\.|filemooon\.|moonplayer\.)/.test(host);
+    const isTape = /(^|\.)(streamtape\.|stp\.|stape\.|shavetape\.)/.test(host);
+    const isUqload = /(^|\.)uqload\./.test(host);
+    const isMp4 = /(^|\.)mp4upload\.com$/.test(host);
+    const isMixDrop = /(^|\.)mi?xdrop\./.test(host);
+    const isOk = /(^|\.)ok\.ru$/.test(host);
+    const isYour = /(^|\.)yourupload\.com$/.test(host);
+    const isDood = /(^|\.)(dood\w*\.|ds2play\.|ds2video\.|d000\w*\.|playmogo\.)/.test(host);
+    const isVidoza = /(^|\.)vidoza\./.test(host);
+    const isGood = /(^|\.)goodstream\./.test(host);
+    if (!(isVoe || isHlsHost || isTape || isUqload || isMp4 || isMixDrop || isOk || isYour || isDood || isVidoza || isGood)) return null;
+    let html = await this.get(cleanUrl);
+    if (isVoe) {
       const redirect = /window\.location\.href\s*=\s*'([^']+)'/.exec(html);
       if (redirect) html = await this.get(redirect[1]);
       const json = /<script type="application\/json">([\s\S]*?)<\/script>/.exec(html);
-      return { url: voeSource(JSON.parse(json[1])[0]), quality: 'VOE', server: 'VOE' };
+      return json ? { url: voeSource(JSON.parse(json[1])[0]), quality: 'VOE', server: 'VOE' } : null;
     }
-    if (/(^|\.)lulu/.test(host)) {
-      const file = /file:\s*"([^"]+)"/.exec(html) || /file:\s*"([^"]+)"/.exec(unpack(html));
-      return { url: file[1], quality: 'Lulu', server: 'Lulu', headers: { Referer: origin } };
+    if (isHlsHost) {
+      const code = unpack(html) || html;
+      const hls =
+        /"hls4"\s*:\s*"([^"]+)"/.exec(code) ||
+        /"hls2"\s*:\s*"(https?:[^"]+)"/.exec(code) ||
+        /"hls3"\s*:\s*"(https?:[^"]+)"/.exec(code) ||
+        /file\s*:\s*"(https?:[^"]+\.m3u8[^"]*)"/.exec(code);
+      if (!hls) return null;
+      const stream = hls[1].replace(/\\\//g, '/');
+      const label = /filelions/.test(host) ? 'FileLions' : /filemoon|filemooon/.test(host) ? 'Filemoon' : /wish/.test(host) ? 'StreamWish' : 'VidHide';
+      return { url: stream.startsWith('/') ? `https://${host}${stream}` : stream, quality: label, server: label, headers: { Referer: origin } };
     }
-    if (/(^|\.)mi?xdrop\./.test(host)) {
-      const wurl = /MDCore\.wurl\s*=\s*"([^"]+)"/.exec(unpack(html));
-      return { url: wurl[1].replace(/^\/\//, 'https://'), quality: 'MixDrop', server: 'MixDrop', headers: { Referer: origin } };
+    if (isTape) {
+      const part = /document\.getElementById\('(?:norobot|robot)link'\)\.innerHTML\s*=\s*'([^']+)'\s*\+\s*\('([^']+)'\)\.substring\((\d+)\)/.exec(html);
+      if (part) return { url: `https:${part[1]}${part[2].substring(+part[3])}`, type: 'mp4', quality: 'StreamTape', server: 'StreamTape', headers: { Referer: origin } };
+      const link = /getElementById\('(?:no)?robotlink'\)\.innerHTML\s*=\s*'[^']*'\s*\+\s*\('([^']+)'\)/.exec(html);
+      const query = link && link[1].split('?')[1];
+      return query ? { url: `https://${host}/get_video?${query}&stream=1`, type: 'mp4', quality: 'StreamTape', server: 'StreamTape', headers: { Referer: origin } } : null;
     }
-    if (/(^|\.)ok\.ru$/.test(host)) {
+    if (isUqload) {
+      const code = unpack(html) || html;
+      const src = /file\s*:\s*"(https?:[^"]+\.m3u8[^"]*)"/.exec(code) || /sources\s*:\s*\[\s*(?:\{\s*file\s*:\s*)?"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"/.exec(code);
+      return src ? { url: src[1], quality: 'Uqload', server: 'Uqload', headers: { Referer: origin } } : null;
+    }
+    if (isMp4) {
+      const src = /src\s*:\s*"([^"]+\.mp4[^"]*)"/.exec(html);
+      return src ? { url: src[1], quality: 'Mp4Upload', server: 'Mp4Upload', headers: { Referer: origin } } : null;
+    }
+    if (isMixDrop) {
+      const wurl = /MDCore\.wurl\s*=\s*"([^"]+)"/.exec(unpack(html) || html);
+      return wurl ? { url: wurl[1].replace(/^\/\//, 'https://'), quality: 'MixDrop', server: 'MixDrop', headers: { Referer: origin } } : null;
+    }
+    if (isOk) {
       const $ = cheerio.load(html);
       const options = JSON.parse($('[data-options]').first().attr('data-options'));
       const raw = options.flashvars.metadata;
       const metadata = typeof raw === 'string' ? JSON.parse(raw) : raw;
-      return { url: metadata.hlsManifestUrl, quality: 'OK.ru', server: 'OK.ru' };
+      return metadata && metadata.hlsManifestUrl ? { url: metadata.hlsManifestUrl, quality: 'OK.ru', server: 'OK.ru' } : null;
     }
-    if (/(^|\.)yourupload\.com$/.test(host)) {
-      const file = /file:\s*'([^']+\.mp4)'/.exec(html);
-      return { url: file[1], quality: 'YourUpload', server: 'YourUpload', headers: { Referer: origin } };
+    if (isYour) {
+      const file = /file\s*:\s*'([^']+\.mp4[^']*)'/.exec(html);
+      return file ? { url: file[1], quality: 'YourUpload', server: 'YourUpload', headers: { Referer: origin } } : null;
     }
+    if (isDood) {
+      const pass = /\/pass_md5\/([^']+)'/.exec(html);
+      if (!pass) return null;
+      const token = pass[1].split('/').pop();
+      const base = String(await this.get(`${origin}pass_md5/${pass[1]}`)).trim();
+      return /^https?:\/\//.test(base) ? { url: `${base}1234567890?token=${token}&expiry=${Date.now()}`, quality: 'DoodStream', server: 'DoodStream', headers: { Referer: origin } } : null;
+    }
+    if (isVidoza) {
+      const src = /sourcesCode\s*:\s*\[\s*\{\s*src\s*:\s*"(https?:[^"]+\.mp4[^"]*)"/.exec(html) || /<source[^>]+src="(https?:[^"]+\.mp4[^"]*)"/.exec(html);
+      return src ? { url: src[1], quality: 'Vidoza', server: 'Vidoza', headers: { Referer: origin } } : null;
+    }
+    if (isGood) {
+      const src = /file\s*:\s*"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"/.exec(html);
+      return src ? { url: src[1], quality: 'GoodStream', server: 'GoodStream', headers: { Referer: origin } } : null;
+    }
+    return null;
   }
 
   async getChapterDetails(mangaId, chapterId) {
