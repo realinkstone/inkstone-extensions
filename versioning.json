@@ -16442,6 +16442,32 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "5ce96d7a9593f88de23acad68e7c7cbef21dce49ab627d190d9f2d83bb170a19"
+    },
+    {
+      "id": "lacartoons",
+      "name": "LACartoons",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://www.lacartoons.com",
+      "iconUrl": "https://inkstone.web.app/lacartoons/icon.png",
+      "hosts": [
+        "www.lacartoons.com",
+        "ok.ru"
+      ],
+      "description": "Western・Cartoons in Latin Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "70945b0309d581dd79a65993046521313902208bc2b4ca21a5b5aa9384d8cbc0"
     }
   ]
 }
