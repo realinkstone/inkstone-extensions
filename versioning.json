@@ -16021,6 +16021,32 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "22de3ec8bcc304fc31d3749f650d7e25182bf51fd83a3ddf22a8a8827b9af25b"
+    },
+    {
+      "id": "lectorjpg",
+      "name": "LectorJPG",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://visorjpg.lat",
+      "iconUrl": "https://inkstone.web.app/lectorjpg/icon.png",
+      "hosts": [
+        "visorjpg.lat",
+        "api.visorjpg.lat"
+      ],
+      "description": "Manhwa・Manga・Manhua",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "0264c4855c20a19ee9f96d0ec962b414f2b0ec13bdb7e1c4a639dbca565b774f"
     }
   ]
 }
