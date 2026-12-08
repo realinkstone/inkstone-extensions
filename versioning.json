@@ -16369,6 +16369,31 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "f34b8205421ddef5c685b9c42237434c4244616a7bc738b9f974a6e970f7c1a8"
+    },
+    {
+      "id": "nanaseproject",
+      "name": "NanaseProject (LMTO)",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://nanaseproject.com",
+      "iconUrl": "https://inkstone.web.app/nanaseproject/icon.png",
+      "hosts": [
+        "nanaseproject.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・900+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "1b3e4dba5264f2142c156959dea8e9932cd8aec1d9a8355d1bce7f1d4e12b83d"
     }
   ]
 }
