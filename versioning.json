@@ -16245,6 +16245,31 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "04502300490a448e7644bd5aa0395d24b79fcbfc81412425987b3e8a663217fe"
+    },
+    {
+      "id": "leagueoflegendses",
+      "name": "League of Legends (ES)",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://universe.leagueoflegends.com/es_mx/comic/",
+      "iconUrl": "https://inkstone.web.app/leagueoflegendses/icon.png",
+      "hosts": [
+        "universe-meeps.leagueoflegends.com",
+        "universe-comics.leagueoflegends.com"
+      ],
+      "description": "Official comics・Latin American Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "3dab461f47517ebd99ee17d138afaaf1fa5eeb92183651dfa44ac8b065253aa0"
     }
   ]
 }
