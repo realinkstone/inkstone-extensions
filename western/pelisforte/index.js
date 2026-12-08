@@ -190,35 +190,66 @@ class Source {
         const key = src.split('/?h=')[1];
         const info = $(`a[href="#${id}"] .server`).text().replace(/\s+/g, ' ').trim();
         const serverName = (info.split('-')[0] || 'Server').trim();
-        if (!key || /^(byse|dood)/i.test(serverName)) return null;
+        if (!key) return null;
         return {
           key,
           src,
           server: serverName,
           quality: `${serverName} ${audioLabel(info)}`,
+          skipDirect: /^(byse|dood)/i.test(serverName),
         };
       })
       .get()
       .filter(Boolean);
-    if (!options.length) throw new Error('PelisForte: this title only has servers that require interactive captcha verification');
-    const found = await Promise.all(options.map((opt) => this.extract(opt).catch(() => null)));
+    if (!options.length) throw new Error('PelisForte: no streaming servers found for this title');
+    const directOptions = options.filter((o) => !o.skipDirect);
+    const found = await Promise.all(directOptions.map((opt) => this.extract(opt).catch(() => null)));
     const videos = found.filter((video) => video && /^https?:\/\//.test(video.url));
-    if (!videos.length) throw new Error(`PelisForte: none of the ${options.length} servers gave a playable video`);
-    return videos;
+    if (videos.length) return videos;
+    const embeds = options
+      .filter((o) => /^https?:\/\//.test(o.src))
+      .map((o) => ({ url: o.src, type: 'embed', quality: o.quality, server: o.server }));
+    if (embeds.length) return embeds;
+    throw new Error(`PelisForte: none of the ${options.length} servers gave a playable video`);
   }
 
   async extract(option) {
     let html = await this.get(`https://mp4.nu/r.php?h=${option.key}`, option.src);
     const redirect = /window\.location\.href\s*=\s*'([^']+)'/.exec(html);
+    const targetUrl = redirect ? redirect[1] : '';
+    if (targetUrl && /vidara|vabiou/i.test(targetUrl)) {
+      const host = ((/^https?:\/\/([^/]+)/.exec(targetUrl) || [])[1] || '').toLowerCase();
+      const fc = /\/(?:e|v|d)\/([A-Za-z0-9_-]+)/.exec(targetUrl);
+      if (host && fc) {
+        const res = await this.requests.schedule(
+          App.createRequest({
+            url: `https://${host}/api/stream`,
+            method: 'POST',
+            body: JSON.stringify({ filecode: fc[1], device: 'desktop' }),
+            headers: { ...BROWSER, 'Content-Type': 'application/json', Origin: `https://${host}`, Referer: targetUrl },
+          })
+        );
+        const parsed = JSON.parse(String(res.data || '{}'));
+        if (parsed && /^https?:\/\//.test(parsed.streaming_url)) {
+          return { url: parsed.streaming_url, quality: option.quality, server: 'Vidara', headers: { ...BROWSER, Referer: `https://${host}/` } };
+        }
+      }
+    }
     if (redirect) html = await this.get(redirect[1], option.src);
     const voeJson = /<script type="application\/json">([\s\S]*?)<\/script>/.exec(html);
     if (voeJson && /voe/i.test(option.server)) {
-      return { url: voeSource(JSON.parse(voeJson[1])[0]), quality: option.quality, headers: BROWSER };
+      return { url: voeSource(JSON.parse(voeJson[1])[0]), quality: option.quality, server: 'VOE', headers: BROWSER };
+    }
+    const tape = /document\.getElementById\('(?:norobot|robot)link'\)\.innerHTML\s*=\s*'([^']+)'\s*\+\s*\('([^']+)'\)\.substring\((\d+)\)/.exec(html);
+    if (tape) {
+      return { url: `https:${tape[1]}${tape[2].substring(+tape[3])}`, quality: option.quality, server: 'StreamTape', headers: BROWSER };
     }
     const code = unpack(html) || html;
-    const file = /file\s*:\s*["'](https?:[^"']+\.m3u8[^"']*)["']/.exec(code)
+    const file = /"hls4"\s*:\s*"(https?:[^"]+)"/.exec(code)
+      || /file\s*:\s*["'](https?:[^"']+\.(?:m3u8|mp4)[^"']*)["']/.exec(code)
       || /"hls2"\s*:\s*"(https?:[^"]+)"/.exec(code)
-      || /"hls3"\s*:\s*"(https?:[^"]+)"/.exec(code);
+      || /"hls3"\s*:\s*"(https?:[^"]+)"/.exec(code)
+      || /sources\s*:\s*\[\s*(?:\{\s*file\s*:\s*)?"(https?:[^"]+\.(?:m3u8|mp4)[^"]*)"/.exec(code);
     if (!file) return null;
     const host = (/^https?:\/\/([^/]+)/.exec(file[1]) || [])[1] || '';
     const rootDomain = host.split('.').slice(-2).join('.');
