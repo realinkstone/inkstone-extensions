@@ -16494,6 +16494,32 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "4b4e524fd61bb9ee96868d1861897aaf67225b4d77ca29fa1e76ef2371b32ea6"
+    },
+    {
+      "id": "serieskao",
+      "name": "SeriesKao",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://serieskao.top",
+      "iconUrl": "https://inkstone.web.app/serieskao/icon.png",
+      "hosts": [
+        "serieskao.top",
+        "embed69.org"
+      ],
+      "description": "Western・Series・Movies・Anime in Latin Spanish",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "77206520a808f0e63cbd9146e4b9f02cd13617c508824c37fbfe40c3e46b8cd7"
     }
   ]
 }
