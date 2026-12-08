@@ -16221,6 +16221,30 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "01e4b89eb4bf144da78d7d0f5234de96065e77e6b6f97bd0b7b82f6711b9afc5"
+    },
+    {
+      "id": "noranofansub",
+      "name": "Nora no Fansub",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://www.noranofansub.com",
+      "iconUrl": "https://inkstone.web.app/noranofansub/icon.png",
+      "hosts": [
+        "www.noranofansub.com"
+      ],
+      "description": "Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "04502300490a448e7644bd5aa0395d24b79fcbfc81412425987b3e8a663217fe"
     }
   ]
 }
