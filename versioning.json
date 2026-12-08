@@ -16418,6 +16418,30 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "5cf440d837cbde2ee3385b4e965594d4e19359491ef807e05b986999db808927"
+    },
+    {
+      "id": "novelaschafas",
+      "name": "Novelas Chafas",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://novelasmaschafas.blogspot.com",
+      "iconUrl": "https://inkstone.web.app/novelaschafas/icon.png",
+      "hosts": [
+        "novelasmaschafas.blogspot.com"
+      ],
+      "description": "Manhwa・Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "mature",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "5ce96d7a9593f88de23acad68e7c7cbef21dce49ab627d190d9f2d83bb170a19"
     }
   ]
 }
