@@ -16318,6 +16318,31 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "937900aad49863c70c6d47ec2bc5f4e8df291b9076dd9d73816aab038577651e"
+    },
+    {
+      "id": "d9comicses",
+      "name": "D9 Comics (ES)",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://d9comics.com",
+      "iconUrl": "https://inkstone.web.app/d9comicses/icon.png",
+      "hosts": [
+        "d9comics.com"
+      ],
+      "description": "Comics\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader",
+        "locked"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "3f97b21a213a8d69cc3ae8e957ef0ea76086ecd611c470e261d3bf3cbf812df1"
     }
   ]
 }
