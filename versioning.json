@@ -9084,7 +9084,7 @@
     {
       "id": "animejl",
       "name": "AnimeJL",
-      "version": "1.0.17",
+      "version": "1.0.20",
       "medium": "anime",
       "website": "https://www.anime-jl.net",
       "iconUrl": "https://inkstone.web.app/animejl/icon.png",
@@ -9160,7 +9160,28 @@
         "sendvid.com",
         "*.sendvid.com",
         "caseyseemavoid.com",
-        "uqload.net"
+        "uqload.net",
+        "loritrainingstate.com",
+        "*.loritrainingstate.com",
+        "*.caseyseemavoid.com",
+        "vidara.to",
+        "vabiou.com",
+        "filelions.to",
+        "filelions.top",
+        "filelions.online",
+        "vibuxer.com",
+        "savefiles.com",
+        "filemoon.sx",
+        "filemoon0.top",
+        "filemooon.link",
+        "doodstream.com",
+        "playmogo.com",
+        "dood.la",
+        "dood.so",
+        "dood.wf",
+        "d000d.com",
+        "vidoza.net",
+        "goodstream.one"
       ],
       "description": "Anime・Donghua・Hentai\n\nCatalog・2,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
@@ -9179,12 +9200,12 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "da169a7080039b8f46d758b6b1341c9b3ed1053f15da34d8546baaca5ad2d0f6"
+      "sha256": "b31139148e2ab80ab338567255dc72941440db19fe9ede2a36cb7596fdd10f82"
     },
     {
       "id": "animelatinohd",
       "name": "AnimeLatinoHD",
-      "version": "1.1.0",
+      "version": "1.0.9",
       "medium": "anime",
       "website": "https://www.animelatinohd.com",
       "iconUrl": "https://inkstone.web.app/animelatinohd/icon.png",
@@ -9247,7 +9268,34 @@
         "od.lk",
         "*.od.lk",
         "cldup.com",
-        "*.cldup.com"
+        "*.cldup.com",
+        "loritrainingstate.com",
+        "*.loritrainingstate.com",
+        "caseyseemavoid.com",
+        "*.caseyseemavoid.com",
+        "vidara.to",
+        "vabiou.com",
+        "vidhidevip.com",
+        "filelions.top",
+        "filelions.online",
+        "vibuxer.com",
+        "savefiles.com",
+        "minochinos.com",
+        "filemoon0.top",
+        "filemooon.link",
+        "uqload.net",
+        "uqload.is",
+        "uqload.vc",
+        "uqload.to",
+        "uqload.cx",
+        "uqload.ws",
+        "uqload.io",
+        "uqload.co",
+        "uqload.com",
+        "dood.la",
+        "dood.so",
+        "vidoza.net",
+        "goodstream.one"
       ],
       "description": "Anime\n\nRestrictions:\n・Cloudflare Checks\n・Rate Limit",
       "capabilities": [
@@ -9262,7 +9310,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "1d572d8ac09dab96f76e6f90b45b69632a14d1fe6204ac289e01839fc469b730",
+      "sha256": "28b52a65dce208c00c93a2b96bbee93dc7f9a1a8bb9ff08f1acf2f86ca97f2ea",
       "settingsSchema": [
         {
           "type": "select",
@@ -9412,7 +9460,7 @@
     {
       "id": "asialiveaction",
       "name": "AsiaLiveAction",
-      "version": "1.0.11",
+      "version": "1.0.7",
       "medium": "anime",
       "website": "https://asialiveaction.com",
       "iconUrl": "https://inkstone.web.app/asialiveaction/icon.png",
@@ -9429,7 +9477,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "cb0a02204c9803d2d43e95da81f4006a7e92a852c90012ba3baa4b41840760c8"
+      "sha256": "3f7915db90eb7ba770fbafdae1a05ae8f7eef3c203f8b72937bc235333a07431"
     },
     {
       "id": "beatzanime",
@@ -9482,7 +9530,7 @@
     {
       "id": "cineplus123",
       "name": "CinePlus123",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "anime",
       "website": "https://cineplus123.org",
       "iconUrl": "https://inkstone.web.app/cineplus123/icon.png",
@@ -9499,7 +9547,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "83407c47d9433d663a7591177bed397dc1a996886dfe27dd04b122539200c87a",
+      "sha256": "febb471251ce3cc60aaa3a585c3f48b94be89e2e4d62f69aace2d221bfa4b29e",
       "settingsSchema": [
         {
           "type": "select",
@@ -9570,7 +9618,7 @@
     {
       "id": "doramasflix",
       "name": "DoramasFlix",
-      "version": "1.2.0",
+      "version": "1.1.1",
       "medium": "anime",
       "website": "https://doramasflix.in",
       "iconUrl": "https://inkstone.web.app/doramasflix/icon.png",
@@ -9587,7 +9635,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "c2a3c338fa84b1458966a981ec9ce3ed417ac43e825cfed095de37b941497082",
+      "sha256": "6c80d1a0123bef95654bbc2f2a37d2e3fd18161c0cccc27b1e4ef291ee2997d7",
       "settingsSchema": [
         {
           "type": "select",
@@ -9614,7 +9662,7 @@
     {
       "id": "doramasyt",
       "name": "DoramasYT",
-      "version": "1.0.10",
+      "version": "1.0.9",
       "medium": "anime",
       "website": "https://www.doramasyt.com",
       "iconUrl": "https://inkstone.web.app/doramasyt/icon.png",
@@ -9631,7 +9679,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "854a119b7151f525df1d3af97d820fb0e34f3fc7218481620ae7fc7f71a6fa54"
+      "sha256": "72b9c5d0e3483b0061bc1c45fc9d5ffdc70525e5efb66238280bbaaa6954f1ac"
     },
     {
       "id": "dragontranslation",
@@ -10032,7 +10080,7 @@
     {
       "id": "mundodonghua",
       "name": "MundoDonghua",
-      "version": "1.0.12",
+      "version": "1.0.15",
       "medium": "anime",
       "website": "https://www.mundodonghua.com",
       "iconUrl": "https://inkstone.web.app/mundodonghua/icon.png",
@@ -10049,7 +10097,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "07d87d572214b5fde56dd729afe08f372b32f05940617d9e04c5b92ec2297d05"
+      "sha256": "2e4ffec92d68942b1318eb216c35ee76afe9a91695007e3beb4ae94ccebb6779"
     },
     {
       "id": "novelaenespanol",
@@ -10265,7 +10313,7 @@
     {
       "id": "veranime",
       "name": "VerAnime",
-      "version": "1.1.0",
+      "version": "1.0.15",
       "medium": "anime",
       "website": "https://verani.me",
       "iconUrl": "https://inkstone.web.app/veranime/icon.png",
@@ -10282,7 +10330,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "cd40d5eecf6a03c89781894dd5190de8f9eb5fe683b006a9e2bb6058b60003be",
+      "sha256": "a9bcd2cac4653fec0fecc9cd47b3acb4f30f66d899886cba9591c046af1d4c39",
       "settingsSchema": [
         {
           "type": "select",
@@ -10309,7 +10357,7 @@
     {
       "id": "veranimes",
       "name": "VerAnimes",
-      "version": "1.0.13",
+      "version": "1.0.15",
       "medium": "anime",
       "website": "https://wwv.veranimes.net",
       "iconUrl": "https://inkstone.web.app/veranimes/icon.png",
@@ -10339,7 +10387,40 @@
         "ashleyhardat.com",
         "arianathankspecial.com",
         "caseyseemavoid.com",
-        "*.caseyseemavoid.com"
+        "*.caseyseemavoid.com",
+        "loritrainingstate.com",
+        "*.loritrainingstate.com",
+        "vidara.to",
+        "vabiou.com",
+        "vidhide.com",
+        "vidhidepro.com",
+        "vidhidevip.com",
+        "vidhidepre.com",
+        "filelions.online",
+        "earnvids.com",
+        "vibuxer.com",
+        "savefiles.com",
+        "morencius.com",
+        "minochinos.com",
+        "streamwish.to",
+        "filemoon.sx",
+        "filemoon0.top",
+        "filemooon.link",
+        "streamtape.com",
+        "uqload.net",
+        "uqload.cx",
+        "uqload.ws",
+        "uqload.io",
+        "uqload.co",
+        "uqload.com",
+        "doodstream.com",
+        "playmogo.com",
+        "dood.la",
+        "dood.so",
+        "dood.wf",
+        "d000d.com",
+        "vidoza.net",
+        "goodstream.one"
       ],
       "description": "Anime\n\nCatalog・6,000+",
       "capabilities": [
@@ -10354,7 +10435,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "836eac48c081303fabeed919600159f75f02d0be3626e011cf54c9cc1e91b76e"
+      "sha256": "28ef799d0770a728aa3a7db3f851c9175b228e45e1a493fc8c5cb9214a703cef"
     },
     {
       "id": "wikisourcees",
@@ -10385,7 +10466,7 @@
     {
       "id": "hentaila",
       "name": "HentaiLA",
-      "version": "1.0.9",
+      "version": "1.0.8",
       "medium": "anime",
       "website": "https://hentaila.com",
       "iconUrl": "https://inkstone.web.app/hentaila/icon.png",
@@ -10406,7 +10487,7 @@
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "c38851c46a0e5fa3d68c2ce1845813a08efe17a22b0f9089f5bd31487421571a"
+      "sha256": "6b723e13e1c825bc29dbe30b6d17bce1b44e3fd76dede7c3684de31170ecb0c2"
     },
     {
       "id": "ikigaimangas",
@@ -15489,7 +15570,7 @@
     {
       "id": "animacerieslatino",
       "name": "Animaceries Latino",
-      "version": "1.1.0",
+      "version": "1.1.2",
       "medium": "anime",
       "website": "https://veramericandadlatino.blogspot.com",
       "description": "Western・Cartoons\n\nCatalog・4\n\nRestrictions:\n・Cloudflare Checks",
@@ -15504,7 +15585,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "5902092313bf0f1ec3e9bae77218b63c0e3d47c2852cda121b34de12d295dcf2",
+      "sha256": "c12ced08165c918fa57c6aabf8b0bbeba78d47ae8f856798176e90dfcf6e1d57",
       "settingsSchema": [
         {
           "type": "select",
