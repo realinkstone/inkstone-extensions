@@ -1,19 +1,39 @@
-const SITE = 'https://ww4.animeonline.ninja';
+const SITE = 'https://veranime.ninja';
 
 const BROWSER = { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0', 'Accept-Language': 'es' };
 
-const SERVERS = ['VidHide', 'StreamWish', 'Filemoon', 'VOE', 'MixDrop', 'Uqload', 'WolfStream', 'Mp4Upload', 'StreamTape', 'DoodStream'];
+const SERVERS = ['VidHide', 'StreamWish', 'Filemoon', 'VOE', 'Zilla', 'YourUpload', 'MixDrop', 'Uqload', 'WolfStream', 'Mp4Upload', 'StreamTape', 'DoodStream'];
 
 const VOE_MARKERS = ['@$', '^^', '~@', '%?', '*~', '!!', '#&'];
 
 const GENRES = [
-  ['sin-censura', 'Sin Censura'],
-  ['en-emision-1', 'En emisión'],
-  ['blu-ray-dvd-2', 'Blu-Ray / DVD'],
-  ['proximamente', 'Próximamente'],
-  ['live-action', 'Live Action'],
-  ['audio-latino', 'Audio Latino'],
-  ['anime-castellano', 'Audio Castellano'],
+  ['accion', 'Acción'],
+  ['aventura', 'Aventura'],
+  ['ciencia-ficcion', 'Ciencia Ficción'],
+  ['comedia', 'Comedia'],
+  ['deportes', 'Deportes'],
+  ['drama', 'Drama'],
+  ['ecchi', 'Ecchi'],
+  ['escolares', 'Escolares'],
+  ['fantasia', 'Fantasía'],
+  ['gore', 'Gore'],
+  ['harem', 'Harem'],
+  ['historico', 'Histórico'],
+  ['isekai', 'Isekai'],
+  ['josei', 'Josei'],
+  ['mecha', 'Mecha'],
+  ['misterio', 'Misterio'],
+  ['musica', 'Música'],
+  ['psicologico', 'Psicológico'],
+  ['romance', 'Romance'],
+  ['seinen', 'Seinen'],
+  ['shoujo', 'Shoujo'],
+  ['shounen', 'Shounen'],
+  ['slice-of-life', 'Slice of Life'],
+  ['sobrenatural', 'Sobrenatural'],
+  ['suspenso', 'Suspenso'],
+  ['terror', 'Terror'],
+  ['vampiros', 'Vampiros'],
   ['pelicula', 'Películas'],
 ];
 
@@ -56,6 +76,23 @@ function rot13(text) {
     const base = ch <= 'Z' ? 65 : 97;
     return String.fromCharCode(((ch.charCodeAt(0) - base + 13) % 26) + base);
   });
+}
+
+function binaryFromBase64(text) {
+  const abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  const clean = String(text).replace(/[^A-Za-z0-9+/]/g, '');
+  let out = '';
+  let bits = 0;
+  let value = 0;
+  for (const ch of clean) {
+    value = (value << 6) | abc.indexOf(ch);
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      out += String.fromCharCode((value >> bits) & 255);
+    }
+  }
+  return out;
 }
 
 function voeSource(payload) {
@@ -356,7 +393,7 @@ class Source {
       const base = tagId === 'pelicula' ? '/pelicula' : `/genero/${encodeURIComponent(tagId)}`;
       url = page > 1 ? `${SITE}${base}/page/${page}/` : `${SITE}${base}/`;
     } else if (request && request.feed === 'latest') {
-      url = page > 1 ? `${SITE}/genero/en-emision-1/page/${page}/` : `${SITE}/genero/en-emision-1/`;
+      url = page > 1 ? `${SITE}/anime/page/${page}/` : `${SITE}/anime/`;
     } else {
       url = page > 1 ? `${SITE}/tendencias/page/${page}/` : `${SITE}/tendencias/`;
     }
@@ -492,12 +529,20 @@ class Source {
         };
       })
       .get()
-      .filter((opt) => opt.id && opt.num);
+      .filter((opt) => opt.id && opt.num && opt.num !== 'trailer');
     const resolved = await Promise.all(
       options.map(async (opt) => {
         try {
-          const body = await this.get(`${SITE}/wp-json/dooplayer/v1/post/${encodeURIComponent(opt.id)}?type=${encodeURIComponent(opt.type)}&source=${encodeURIComponent(opt.num)}`);
-          const match = /"embed_url"\s*:\s*"([^"]+)"/.exec(body);
+          let body = await this.post(
+            `${SITE}/wp-admin/admin-ajax.php`,
+            `action=doo_player_ajax&post=${encodeURIComponent(opt.id)}&nume=${encodeURIComponent(opt.num)}&type=${encodeURIComponent(opt.type)}`,
+            { Referer: `${SITE}/${cleanChapter}/` }
+          ).catch(() => '');
+          let match = /"embed_url"\s*:\s*"([^"]+)"/.exec(body);
+          if (!match) {
+            body = await this.get(`${SITE}/wp-json/dooplayer/v1/post/${encodeURIComponent(opt.id)}?type=${encodeURIComponent(opt.type)}&source=${encodeURIComponent(opt.num)}`);
+            match = /"embed_url"\s*:\s*"([^"]+)"/.exec(body);
+          }
           if (!match) return [];
           const embedUrl = match[1].replace(/\\/g, '');
           return await this.extractVideos(embedUrl, opt.name);
@@ -522,19 +567,45 @@ class Source {
   async extractVideos(url, lang) {
     const cleanUrl = url.replace(/^http:/, 'https:');
     const lower = `${cleanUrl} ${lang}`.toLowerCase();
-    if (/saidochesto|multiserver/.test(lower)) {
+    if (/saidochesto|multiserver|darkanimes/.test(lower)) {
       const $ = cheerio.load(await this.get(cleanUrl));
-      const items = $('div.ODDIV div > li')
-        .map((i, el) => {
-          const li = $(el);
-          const onclick = li.attr('onclick') || '';
-          const hosterUrl = (/\('([^']+)'\)/.exec(onclick) || [])[1];
-          const parentClass = li.parent().attr('class') || '';
-          const subLang = (/OD_([^\s]+)/.exec(parentClass) || [])[1] || lang;
-          return hosterUrl ? { url: hosterUrl, lang: subLang } : null;
-        })
-        .get()
-        .filter(Boolean);
+      const mspRaw = $('#msp-data').text().trim();
+      let items = [];
+      if (mspRaw) {
+        try {
+          const msp = JSON.parse(mspRaw);
+          const pk = String(msp.pk || '');
+          const decode = (u) => {
+            if (!u) return '';
+            if (/^https?:\/\//i.test(u)) return u;
+            if (!pk) return '';
+            const bin = binaryFromBase64(u);
+            let out = '';
+            for (let i = 0; i < bin.length; i++) out += String.fromCharCode(bin.charCodeAt(i) ^ pk.charCodeAt(i % pk.length));
+            return out;
+          };
+          for (const l of msp.langs || []) {
+            const subLang = l.code || l.name || lang;
+            for (const it of l.items || []) {
+              const hosterUrl = decode(it.url);
+              if (/^https?:\/\//i.test(hosterUrl)) items.push({ url: hosterUrl, lang: subLang });
+            }
+          }
+        } catch (_) {}
+      }
+      if (!items.length) {
+        items = $('div.ODDIV div > li')
+          .map((i, el) => {
+            const li = $(el);
+            const onclick = li.attr('onclick') || '';
+            const hosterUrl = (/\('([^']+)'\)/.exec(onclick) || [])[1];
+            const parentClass = li.parent().attr('class') || '';
+            const subLang = (/OD_([^\s]+)/.exec(parentClass) || [])[1] || lang;
+            return hosterUrl ? { url: hosterUrl, lang: subLang } : null;
+          })
+          .get()
+          .filter(Boolean);
+      }
       const nested = await Promise.all(items.map((item) => this.extractSingle(item.url, item.lang).catch(() => null)));
       return nested.filter(Boolean);
     }
@@ -547,9 +618,19 @@ class Source {
     const host = (/^https?:\/\/([^/]+)/.exec(cleanUrl) || [])[1] || '';
     const lower = `${host} ${lang}`.toLowerCase();
     const origin = `https://${host}/`;
-    const isVidHide = /ahvsh|streamhide|guccihide|streamvid|vidhide|kinoger|smoothpre|dhtpre|peytonepre|earnvids|ryderjet|morencius|minochinos/.test(lower);
+    const isVidHide = /ahvsh|streamhide|guccihide|streamvid|vidhide|kinoger|smoothpre|dhtpre|peytonepre|earnvids|ryderjet|morencius|minochinos|filelions|vibuxer|savefiles/.test(lower);
     const isStreamWish = /wishembed|streamwish|strwish|wish|kswplayer|swhoi|multimovies|uqloads|neko-stream|swdyu|iplayerhls|streamgg/.test(lower);
-    const isFilemoon = /filemoon|moonplayer|moviesm4u|files\.im/.test(lower);
+    const isFilemoon = /filemoon|filemooon|moonplayer|moviesm4u|files\.im/.test(lower);
+    const isVoe = /voe\.sx/.test(lower);
+    const isMixDrop = /mixdrop|mxdrop/.test(lower);
+    const isUqload = /uqload/.test(lower);
+    const isWolf = /wolfstream/.test(lower);
+    const isMp4 = /mp4upload/.test(lower);
+    const isTape = /streamtape|stp|stape|shavetape/.test(lower);
+    const isDood = /dood|ds2play|ds2video|d000|playmogo/.test(lower);
+    if (/zilla-networks/.test(host)) return { url: cleanUrl, server: 'Zilla', lang, type: 'hls', headers: { Referer: `${SITE}/` } };
+    const isYourUpload = /yourupload/.test(lower);
+    if (!(isYourUpload || isVidHide || isStreamWish || isFilemoon || isVoe || isMixDrop || isUqload || isWolf || isMp4 || isTape || isDood)) return null;
     let html = await this.get(cleanUrl, { Referer: `${SITE}/` });
     if (isVidHide || isStreamWish) {
       const code = unpack(html) || html;
@@ -581,8 +662,12 @@ class Source {
       const file = /\{file\s*:\s*"(https?:[^"]+)"/.exec(html);
       return { url: file[1], server: 'WolfStream', lang, headers: { Referer: origin } };
     }
+    if (isYourUpload) {
+      const file = /file\s*:\s*'(https?:[^']+\.mp4[^']*)'/.exec(html);
+      return { url: file[1], server: 'YourUpload', lang, headers: { Referer: origin } };
+    }
     if (/mp4upload/.test(lower)) {
-      const src = /src:\s*"([^"]+\.mp4)"/.exec(html);
+      const src = /src:\s*"([^"]+\.mp4)"/.exec(html) || /<video[^>]*\ssrc="(https?:[^"]+\.mp4[^"]*)"/.exec(html);
       return { url: src[1], server: 'Mp4Upload', lang, headers: { Referer: origin } };
     }
     if (/streamtape|stp|stape|shavetape/.test(lower)) {
@@ -614,6 +699,19 @@ class Source {
 
   async get(url, headers = {}) {
     const response = await this.requests.schedule(App.createRequest({ url, method: 'GET', headers: { Accept: 'text/html', Referer: `${SITE}/`, ...BROWSER, ...headers } }));
+    if (response.status < 200 || response.status >= 300) throw new Error(`AnimeOnline.Ninja: HTTP ${response.status} from ${url}`);
+    return String(response.data);
+  }
+
+  async post(url, body, headers = {}) {
+    const response = await this.requests.schedule(
+      App.createRequest({
+        url,
+        method: 'POST',
+        body,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json, text/plain, */*', Referer: `${SITE}/`, ...BROWSER, ...headers },
+      })
+    );
     if (response.status < 200 || response.status >= 300) throw new Error(`AnimeOnline.Ninja: HTTP ${response.status} from ${url}`);
     return String(response.data);
   }
