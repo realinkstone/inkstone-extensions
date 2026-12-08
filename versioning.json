@@ -15791,6 +15791,53 @@
       "language": "en",
       "contentRating": "mature",
       "sha256": "62edd023ce5113180f78d26c9aed076ed75f6c4ffae214ca4377a2c20e0f8980"
+    },
+    {
+      "id": "topcomicporno",
+      "name": "TopComicPorno",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://topcomicporno.com",
+      "iconUrl": "https://inkstone.web.app/topcomicporno/icon.png",
+      "hosts": [
+        "topcomicporno.com"
+      ],
+      "description": "Comics・Doujinshi\n\nCatalog・1000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "adult",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "b3bfe519d40e6b8f41b2299ccc413f494d3166099e6182ba6ff294babdd7b0ab",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
