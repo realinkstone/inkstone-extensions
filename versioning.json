@@ -16146,6 +16146,31 @@
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
       "sha256": "daaf40147c97b9945d52d5e0f68d6842cd65aa162047854c9ae6e317a0bdbaf8"
+    },
+    {
+      "id": "shonensemanal",
+      "name": "Shonen Semanal",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangas.shonensemanal.cc",
+      "iconUrl": "https://inkstone.web.app/shonensemanal/icon.png",
+      "hosts": [
+        "mangas.shonensemanal.cc"
+      ],
+      "description": "Manga",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "es",
+      "contentRating": "safe",
+      "author": "matsukiender-star",
+      "authorUrl": "https://github.com/matsukiender-star",
+      "sha256": "03d1088fe64d9d62b64d4e077457bac82dd767d7ec82f4aa8f69117e6718fab2"
     }
   ]
 }
