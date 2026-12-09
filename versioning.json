@@ -16867,6 +16867,986 @@
         "sumizuri-exclusive"
       ],
       "sha256": "7a00823703fade328e1618ef348efcd9f5a7834e23e0aa1aae2f643cddf15144"
+    },
+    {
+      "id": "mangaberri",
+      "name": "MangaBerri",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangaberri.com",
+      "iconUrl": "https://inkstone.web.app/mangaberri/icon.png",
+      "hosts": [
+        "mangaberri.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・400+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "a937407b2beebf7fee518e8d6b441dde26bf45bd5dbd26384b5d7073ddf2c6ca"
+    },
+    {
+      "id": "topmanhua",
+      "name": "TopManhua",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://manhuatop.org/",
+      "iconUrl": "https://inkstone.web.app/topmanhua/icon.png",
+      "hosts": [
+        "manhuatop.org",
+        "*.manhuatop.org"
+      ],
+      "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・9,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "2047d4e23dc9d65abb9da161568f740d99935943209ec7419d28bb4fe9544be9"
+    },
+    {
+      "id": "kissmangain",
+      "name": "Kissmanga.in",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://kissmanga.in",
+      "iconUrl": "https://inkstone.web.app/kissmangain/icon.png",
+      "hosts": [
+        "kissmanga.in",
+        "*.kissmanga.in",
+        "imgcdn.co",
+        "*.imgcdn.co"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "b6748bf559b95ddf3ab963cd15485f664637f96236ae937c9fcc86f340bc14d2"
+    },
+    {
+      "id": "mangahot",
+      "name": "MangaHot",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangahot.org",
+      "iconUrl": "https://inkstone.web.app/mangahot/icon.png",
+      "hosts": [
+        "mangahot.org",
+        "*.mangahot.org"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・600+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "adult",
+      "sha256": "0f0f20b51b70cae0911a005920ed4e25e2ca6b5062544c0aed9742975fc717be"
+    },
+    {
+      "id": "webtoonscan",
+      "name": "WebtoonScan",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://webtoonscan.org",
+      "iconUrl": "https://inkstone.web.app/webtoonscan/icon.png",
+      "hosts": [
+        "webtoonscan.org",
+        "*.webtoonscan.org"
+      ],
+      "description": "Manhwa・Manhua・Webtoons\n\nCatalog・3,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "adult",
+      "sha256": "cb26a88a68acf292277650f340951b90bd42948a4045a6ac42a9c5aa80f715b9"
+    },
+    {
+      "id": "manhwahub",
+      "name": "ManhwaHub.to",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://manhwahub.to",
+      "iconUrl": "https://inkstone.web.app/manhwahub/icon.png",
+      "hosts": [
+        "manhwahub.to",
+        "*.manhwahub.to"
+      ],
+      "description": "Manhwa・Manhua・Webtoons\n\nCatalog・3,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "adult",
+      "sha256": "655a98cebd277e0f981d4fe74f1ac8b406a90f48cb384b611e07306de538da5b"
+    },
+    {
+      "id": "webtoonclub",
+      "name": "WebtoonClub",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://webtoonclub.com",
+      "iconUrl": "https://inkstone.web.app/webtoonclub/icon.png",
+      "hosts": [
+        "webtoonclub.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・20,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "a562ae466574a5aa4cefd65849efac9a3dee445002328de4b3b7647de54636ee"
+    },
+    {
+      "id": "divascans",
+      "name": "DivaScans",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://divascans.org",
+      "iconUrl": "https://inkstone.web.app/divascans/icon.png",
+      "hosts": [
+        "divascans.org",
+        "media.divascans.org"
+      ],
+      "description": "Manhwa\n\nCatalog・1,000+\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "adult",
+      "sha256": "d73fbce08849b44aafda1b2e9480c769253301e0292f79d464343b7bde914cee"
+    },
+    {
+      "id": "kuramanga",
+      "name": "KuraManga",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://kuramanga.com",
+      "iconUrl": "https://inkstone.web.app/kuramanga/icon.png",
+      "hosts": [
+        "kuramanga.com",
+        "shadowabyss.com"
+      ],
+      "description": "Manga・Manhwa\n\nCatalog・4,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "adult",
+      "sha256": "82a29914ac9946dc2c5136ff78677da285f0bb8a7ddf32b9b2d66407c6cd097c"
+    },
+    {
+      "id": "xcomic",
+      "name": "XComic",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://xcomic.me",
+      "iconUrl": "https://inkstone.web.app/xcomic/icon.png",
+      "hosts": [
+        "xcomic.me",
+        "cdn.mangabaka.dev",
+        "*.img00.org",
+        "*.img01.org",
+        "*.img02.org"
+      ],
+      "description": "Manga・Manhwa・Manhua・Comics\n\nCatalog・20,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "11b5d44ff70765b128b660fc26a6d7949c02e648ccc0ded361bd48427293cf0b"
+    },
+    {
+      "id": "toontop",
+      "name": "TOONTOP",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://toontop.io",
+      "iconUrl": "https://inkstone.web.app/toontop/icon.png",
+      "hosts": [
+        "toontop.io",
+        "api.toontop.io",
+        "rx.toontop.io"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・8,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "ac5a444e690a90ec8195474ea0d7d1fbc17df8e82116f645c4cdc2b70fd6fc36"
+    },
+    {
+      "id": "mangadna",
+      "name": "MangaDNA",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangadna.com/",
+      "iconUrl": "https://inkstone.web.app/mangadna/icon.png",
+      "hosts": [
+        "mangadna.com",
+        "*.mangadna.com"
+      ],
+      "description": "Manhwa・Manhua・Webtoons\n\nCatalog・6,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "b1915b3ef07f3471b458c38d68399d6cb25d2173d765044a8eac90d4819e0b3e"
+    },
+    {
+      "id": "manhwato",
+      "name": "Manhwato",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://manhwato.com/",
+      "iconUrl": "https://inkstone.web.app/manhwato/icon.png",
+      "hosts": [
+        "manhwato.com",
+        "stmedia.manhwato.com",
+        "stcdn.manhwato.com",
+        "media.manhwato.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "16df9ce660f3e3734f7024fe2aa748fdb45b318358969aa193750ddb3dfa1760"
+    },
+    {
+      "id": "xtoonhub",
+      "name": "XToonHub",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://xtoonhub1.com/",
+      "iconUrl": "https://inkstone.web.app/xtoonhub/icon.png",
+      "hosts": [
+        "xtoonhub1.com",
+        "*.xtoonhub1.com"
+      ],
+      "description": "Manhwa\n\nCatalog・3,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "1a2df72c0d931f7b7d89141f888270a7e626314170001e63f4442f4cbc247efe"
+    },
+    {
+      "id": "toonverse",
+      "name": "ToonVerse",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://toonverse.net",
+      "iconUrl": "https://inkstone.web.app/toonverse/icon.png",
+      "hosts": [
+        "toonverse.net",
+        "*.toonverse.net"
+      ],
+      "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・7,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "fd6947f7a937c6469928f1f51fc49e4443938b696b92c5eaddb8b5830b54a64b"
+    },
+    {
+      "id": "mangayi",
+      "name": "MangaYi",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangayi.com",
+      "iconUrl": "https://inkstone.web.app/mangayi/icon.png",
+      "hosts": [
+        "mangayi.com",
+        "*.mangayi.com",
+        "scp.keterfoundation.com",
+        "*.keterfoundation.com"
+      ],
+      "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・20,000+\n\nRestrictions:\n・Rate Limit",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "38f3ebed44b0970c2bcc52a9baceec4ffbe9e55e10a9d796279fcbd0e4c8c7e6"
+    },
+    {
+      "id": "silentquill",
+      "name": "SilentQuill",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://silentquill.net",
+      "iconUrl": "https://inkstone.web.app/silentquill/icon.png",
+      "hosts": [
+        "silentquill.net",
+        "*.silentquill.net"
+      ],
+      "description": "Manga\n\nCatalog・100+\n\nRestrictions:\n・Rate Limit",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "f6babe23725bda32f6996938230a091ff8925116d54a0889467ccca643a9dc56"
+    },
+    {
+      "id": "mistscans",
+      "name": "Mist Scans",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mistscans.to",
+      "iconUrl": "https://inkstone.web.app/mistscans/icon.png",
+      "hosts": [
+        "mistscans.to",
+        "*.mistscans.to",
+        "cdn.meowing.org",
+        "wsrv.nl"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・200+\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader",
+        "locked"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "66b2ada5a547f03702a1ce65c8171ec2b12d49c87bf5a5e69bb3c808cc64e15a"
+    },
+    {
+      "id": "elftoon",
+      "name": "Elf Toon",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://elftoon.net",
+      "iconUrl": "https://inkstone.web.app/elftoon/icon.png",
+      "hosts": [
+        "elftoon.net",
+        "*.elftoon.net"
+      ],
+      "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・100+\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader",
+        "locked"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "fa097c7f37698a3bcc2c019f1dadc09c6c77a36537af7579872ece78382664f5"
+    },
+    {
+      "id": "mangakakalotfun",
+      "name": "Mangakakalot.fun",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangakakalot.fun",
+      "iconUrl": "https://inkstone.web.app/mangakakalotfun/icon.png",
+      "hosts": [
+        "mangakakalot.fun",
+        "*.mangakakalot.fun",
+        "mghcdn.com",
+        "*.mghcdn.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・40,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "37e5b987686dd0c63156fa64f99ba4d92b0c5c9aa7d78c6c2a064b9c3d8b493a"
+    },
+    {
+      "id": "manganel",
+      "name": "MangaNel",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://manganel.me",
+      "iconUrl": "https://inkstone.web.app/manganel/icon.png",
+      "hosts": [
+        "manganel.me",
+        "*.manganel.me",
+        "mghcdn.com",
+        "*.mghcdn.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・30,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "1c0e4b04bfb3d418b4e71fdff28dc72b7ddf74193f1d51e579a969839001e87b"
+    },
+    {
+      "id": "mangaonlinefun",
+      "name": "MangaOnline.fun",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangaonline.fun",
+      "iconUrl": "https://inkstone.web.app/mangaonlinefun/icon.png",
+      "hosts": [
+        "mangaonline.fun",
+        "*.mangaonline.fun",
+        "mghcdn.com",
+        "*.mghcdn.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・60,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "0fa3dedbe291a3bcfce1f2c02fbc85ed317da714681c03bed4f82d85687d867f"
+    },
+    {
+      "id": "mangapandaonl",
+      "name": "MangaPanda.onl",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangapanda.onl",
+      "iconUrl": "https://inkstone.web.app/mangapandaonl/icon.png",
+      "hosts": [
+        "mangapanda.onl",
+        "*.mangapanda.onl",
+        "mghcdn.com",
+        "*.mghcdn.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "b46433642417f864b5fd9b2fabb7986998385107a4e048a822c2e24ae5d3524a"
+    },
+    {
+      "id": "mangafoxfun",
+      "name": "MangaFox.fun",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangafox.fun",
+      "iconUrl": "https://inkstone.web.app/mangafoxfun/icon.png",
+      "hosts": [
+        "mangafox.fun",
+        "*.mangafox.fun",
+        "mghcdn.com",
+        "*.mghcdn.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・20,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "2cccbde7586e1f52666a6532792fa2b7bfbbfea93aefc69562e37514001c4f0a"
+    },
+    {
+      "id": "timelesstoons",
+      "name": "Timeless Toons",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://timelesstoons.net",
+      "iconUrl": "https://inkstone.web.app/timelesstoons/icon.png",
+      "hosts": [
+        "timelesstoons.net",
+        "*.timelesstoons.net",
+        "cdn.meowing.org",
+        "wsrv.nl"
+      ],
+      "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・200+\n\nRestrictions:\n・Rate Limit\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader",
+        "locked"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "a3caf3b070c266c0dae5259d587e9008e6bd3ba202f2165ca22c8acbe6918056"
+    },
+    {
+      "id": "webtooni",
+      "name": "Webtooni",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://webtooni.net/",
+      "iconUrl": "https://inkstone.web.app/webtooni/icon.png",
+      "hosts": [
+        "webtooni.net",
+        "*.webtooni.net",
+        "hcgcontent.com",
+        "*.hcgcontent.com"
+      ],
+      "description": "Manga・Manhwa\n\nCatalog・500+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "adult",
+      "sha256": "2f8c45e67f8ac559eb419aaca2d07a3cd538583d56159f2ab5e3f98e0ea7cdd7"
+    },
+    {
+      "id": "mangadass",
+      "name": "Manga Dass",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangadass.com",
+      "iconUrl": "https://inkstone.web.app/mangadass/icon.png",
+      "hosts": [
+        "mangadass.com",
+        "*.mangadass.com"
+      ],
+      "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・2,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "9d604b2a3597f549d74704ab2342561b90e4d4f554e1e53d053a40d2098f7a5f"
+    },
+    {
+      "id": "onemangaco",
+      "name": "1Manga.co",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://1manga.co",
+      "iconUrl": "https://inkstone.web.app/onemangaco/icon.png",
+      "hosts": [
+        "1manga.co",
+        "*.1manga.co",
+        "mghcdn.com",
+        "*.mghcdn.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・40,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "e1f9587a44751f7bc1cd1087a8b5f8c80c5687770bcf49fe4e08520770db7cca"
+    },
+    {
+      "id": "onemangainfo",
+      "name": "OneManga.info",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://onemanga.info",
+      "iconUrl": "https://inkstone.web.app/onemangainfo/icon.png",
+      "hosts": [
+        "onemanga.info",
+        "*.onemanga.info",
+        "mghcdn.com",
+        "*.mghcdn.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・30,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "16756d0d5d51428380bd8a1cd48a4afeff9c7dcea7eb40814422338223fee478"
+    },
+    {
+      "id": "mangatoday",
+      "name": "MangaToday",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangatoday.fun",
+      "iconUrl": "https://inkstone.web.app/mangatoday/icon.png",
+      "hosts": [
+        "mangatoday.fun",
+        "*.mangatoday.fun",
+        "mghcdn.com",
+        "*.mghcdn.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・60,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "b0a5f485b5a2400ffbfcc982c6b8042cf6e0732fbbcf85296d28ab817183f274"
+    },
+    {
+      "id": "mangareadersite",
+      "name": "MangaReader.site",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangareader.site",
+      "iconUrl": "https://inkstone.web.app/mangareadersite/icon.png",
+      "hosts": [
+        "mangareader.site",
+        "*.mangareader.site",
+        "mghcdn.com",
+        "*.mghcdn.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "6edceb3430b5fc58786e7903201ff5720eae6cf1da716516118d88fe23d0242e"
+    },
+    {
+      "id": "mangahereonl",
+      "name": "MangaHere.onl",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://mangahere.onl",
+      "iconUrl": "https://inkstone.web.app/mangahereonl/icon.png",
+      "hosts": [
+        "mangahere.onl",
+        "*.mangahere.onl",
+        "mghcdn.com",
+        "*.mghcdn.com"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
+      "capabilities": [
+        "browse",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "9b5ee291f12fb8e8975ca7960c532843d00e0912dcf8ef278a8ed0fb209d229a"
+    },
+    {
+      "id": "comicomoe",
+      "name": "comico.moe",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://comico.moe/",
+      "iconUrl": "https://inkstone.web.app/comicomoe/icon.png",
+      "hosts": [
+        "comico.moe",
+        "*.comico.moe"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・70,000+\n\nRestrictions:\n・Rate Limit",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "edf7679d1ed6691ee4d7679a13e11ce5f0abadf2123a518b098003f47fd01797"
+    },
+    {
+      "id": "rinkocomics",
+      "name": "Rinko Comics",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://rinkocomics.com",
+      "iconUrl": "https://inkstone.web.app/rinkocomics/icon.png",
+      "hosts": [
+        "rinkocomics.com",
+        "*.rinkocomics.com",
+        "cdn.rinkocomics.com",
+        "*.cdn.rinkocomics.com"
+      ],
+      "description": "Manga・Manhwa・Webtoons\n\nCatalog・400+\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "330f9e3672f97bd7d9ad851bf88a63bb0c0cc6d658210ac4eaa5800d4327895e"
+    },
+    {
+      "id": "arventoons",
+      "name": "Arven Toons",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://arventoons.com",
+      "iconUrl": "https://inkstone.web.app/arventoons/icon.png",
+      "hosts": [
+        "arventoons.com",
+        "*.arventoons.com",
+        "api.arventoons.com",
+        "*.api.arventoons.com"
+      ],
+      "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・100+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "8f530d8fa3e73fa753e5a63e55e9fd696fe7c25a867fc3d8de60d1c5372a7146"
+    },
+    {
+      "id": "valirscans",
+      "name": "Valir Scans",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://valirscans.org/",
+      "iconUrl": "https://inkstone.web.app/valirscans/icon.png",
+      "hosts": [
+        "valirscans.org",
+        "*.valirscans.org",
+        "media.valirscans.org",
+        "*.media.valirscans.org"
+      ],
+      "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・600+\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "d712ab2affc6157038cd58bb36768d9efa273038c844cfaa5d325dd46388f782"
+    },
+    {
+      "id": "kaynscans",
+      "name": "Kayn Scans",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://kaynscans.com/",
+      "iconUrl": "https://inkstone.web.app/kaynscans/icon.png",
+      "hosts": [
+        "kaynscans.com",
+        "*.kaynscans.com"
+      ],
+      "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・400+\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "edd92262ac1361f2d1c6c4aa6acc40b746ea8e195ff485af0bb1dbb52bacb798"
+    },
+    {
+      "id": "drakescans",
+      "name": "Drake Scans",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://drakecomic.net/",
+      "iconUrl": "https://inkstone.web.app/drakescans/icon.png",
+      "hosts": [
+        "drakecomic.net",
+        "*.drakecomic.net"
+      ],
+      "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・100+\n\nRestrictions:\n・Locked Chapters",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "f400660b308007bf79f781f3738534f5fa4c5cfaf8bc268a7a6636b22c8a9837"
+    },
+    {
+      "id": "godacomic",
+      "name": "GodaComic",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://manhuascans.org",
+      "iconUrl": "https://inkstone.web.app/godacomic/icon.png",
+      "hosts": [
+        "manhuascans.org",
+        "*.manhuascans.org",
+        "all1.chapt.top",
+        "*.chapt.top"
+      ],
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・9,000+\n\nRestrictions:\n・Cloudflare Checks",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "dadc04e7afaf754d87c8f277501f256413b7782aa7792f11bbad7e3f40ec8f20"
     }
   ]
 }
