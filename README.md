@@ -256,7 +256,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [ManhuaVN](comics/manhuavn/index.js) | manhuavn.top | Vietnamese | Adult | 1.2.1 |
 | [Manhwa Latino](comics/manhwalatino/index.js) | manhwa-latino.com | Spanish | Adult | 1.0.0 |
 | [Manhwa Reads](comics/manhwareads/index.js) | manhwareads.com | English | Mature | 1.0.1 |
-| [Manhwa18](comics/manhwa18/index.js) | manhwa18.cc | English | Adult | 1.0.1 |
+| [Manhwa18](comics/manhwa18/index.js) | manhwa18.cc | English | Adult | 1.0.2 |
 | [ManhwaBreakup](comics/manhwabreakup/index.js) | manhwabreakup.com | Thai | Safe | 1.1.0 |
 | [ManhwaBuddy](comics/manhwabuddy/index.js) | manhwabuddy.com | English | Adult | 1.0.0 |
 | [ManhwaClan](comics/manhwaclan/index.js) | manhwaclan.com | English | Adult | 1.0.1 |
@@ -349,7 +349,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Thunder Scans](mixed/thunderscans/index.js) | en-thunderscans.com | English | Mature | 1.2.0 |
 | [Tilki Scans](comics/tilkiscans/index.js) | tilkiscans.com | Turkish | Mature | 1.2.0 |
 | [Timeless Toons](comics/timelesstoons/index.js) | timelesstoons.net | English | Mature | 1.0.0 |
-| [TmoManhwa](comics/tmomanhwa/index.js) | tmomanhwa.com | Spanish | Adult | 1.1.0 |
+| [TmoManhwa](comics/tmomanhwa/index.js) | tmomanhwa.com | Spanish | Adult | 1.1.1 |
 | [TonizuToon](comics/tonizutoon/index.js) | tonizu.top | Turkish | Safe | 1.1.0 |
 | [ToonGod](comics/toongod/index.js) | toongod.org | English | Adult | 1.2.0 |
 | [ToonGrab](comics/toongrab/index.js) | toongrab.com | English | Safe | 1.1.0 |
@@ -390,7 +390,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [YakshaComics](comics/yakshacomics/index.js) | yakshacomics.com | English | Safe | 1.2.0 |
 | [Yuri on Air](comics/yurionair/index.js) | yurionair.top | Brazilian Portuguese | Safe | 1.1.0 |
 | [Yuri-Online](comics/yurionline/index.js) | yuri-online.com | Spanish | Safe | 1.1.0 |
-| [Yurimanga](comics/yurimanga/index.js) | yurimanga.net | English | Adult | 1.1.0 |
+| [Yurimanga](comics/yurimanga/index.js) | yurimanga.net | English | Adult | 1.1.1 |
 | [Zenith Scans](comics/zenithscans/index.js) | zenithscans.com | Turkish | Safe | 1.0.0 |
 | [Zinmanga](comics/zinmanga/index.js) | zinmanga.net | English | Safe | 1.0.1 |
 | [ZonaTMO.org](comics/zonatmoorg/index.js) | zonatmo.org | Spanish | Adult | 1.0.1 |
@@ -560,7 +560,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [7Movies](western/7movies/index.js) | 7movies.ac | English | Mature | 1.1.0 |
 | [AniCine](western/anicine/index.js) | anicine.live | English | Mature | 1.1.1 |
 | [Animaceries Latino](western/animacerieslatino/index.js) | veramericandadlatino.blogspot.com | Spanish | Mature | 1.1.1 |
-| [arc018](western/arc018/index.js) | arc018.stream | English | Mature | 1.0.0 |
+| [arc018](western/arc018/index.js) | arc018.stream | English | Mature | 1.0.2 |
 | [ArrowTV](western/arrowtv/index.js) | arrowtv.net | English | Mature | 1.1.0 |
 | [ARTE](western/arte/index.js) | arte.tv | English | Mature | 1.0.0 |
 | [Atlantic](western/atlantic/index.js) | atlantic.bz | English | Mature | 1.1.0 |

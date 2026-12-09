@@ -1148,7 +1148,7 @@
     {
       "id": "manhwa18",
       "name": "Manhwa18",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "medium": "comics",
       "website": "https://manhwa18.cc",
       "iconUrl": "https://inkstone.web.app/manhwa18/icon.png",
@@ -1163,7 +1163,10 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "272fa2a23a0f5ee6bea2009120a054d7d6836dba3d0e643635cd341416c4162b"
+      "sha256": "272fa2a23a0f5ee6bea2009120a054d7d6836dba3d0e643635cd341416c4162b",
+      "tags": [
+        "sumizuri-exclusive"
+      ]
     },
     {
       "id": "mangahub",
@@ -1722,7 +1725,7 @@
     {
       "id": "yurimanga",
       "name": "Yurimanga",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://yurimanga.net",
       "iconUrl": "https://yurimanga.net/favicon.ico",
@@ -1737,7 +1740,10 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "831b24ee12242a2e0dd06fee25963ca4866d70196211cfd69e8cac5de922968e"
+      "sha256": "831b24ee12242a2e0dd06fee25963ca4866d70196211cfd69e8cac5de922968e",
+      "tags": [
+        "sumizuri-exclusive"
+      ]
     },
     {
       "id": "keikomik",
@@ -13339,7 +13345,7 @@
     {
       "id": "arc018",
       "name": "arc018",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "medium": "anime",
       "website": "https://arc018.stream",
       "iconUrl": "https://inkstone.web.app/arc018/icon.png",
@@ -14876,7 +14882,7 @@
     {
       "id": "tmomanhwa",
       "name": "TmoManhwa",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://tmomanhwa.com",
       "iconUrl": "https://inkstone.web.app/tmomanhwa/icon.png",
@@ -14896,7 +14902,8 @@
       "language": "es",
       "contentRating": "adult",
       "tags": [
-        "explicit"
+        "explicit",
+        "sumizuri-exclusive"
       ],
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",

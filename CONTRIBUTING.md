@@ -31,6 +31,7 @@ Bump its `version`, update its `sha256`, and say what broke in the pull request.
 - Pagination has to end on its own. No endless or repeating pages.
 - No placeholder or made up data.
 - `hosts` should list only the hosts your extension actually talks to.
+- A source that exists only for explicit content must also carry `sumizuri-exclusive` in its `tags`, next to `hentai` or `explicit` and with `contentRating: "adult"`, so the Boundless apps do not list it. Sources that mix regular and explicit titles are not tagged this way. See [Tags](docs/EXTENSIONS.md#tags-the-optional-tags-field).
 
 ## Something broken?
 

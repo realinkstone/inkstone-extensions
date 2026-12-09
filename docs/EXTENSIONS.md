@@ -419,8 +419,10 @@ that does not know a tag, or the field, ignores it, and a source without `tags` 
 - Set `hentai` or `explicit` only for what you saw on the site, and give the source `contentRating: "adult"`
   (`npm run hash` refuses `hentai` or `explicit` on any other rating). They label the source; a source
   that mixes regular and explicit titles still rates the explicit ones one by one with `ageRating`.
-- The two exclusive tags are the maintainers' call, because they decide which app lists a source. Leave
-  them off in a pull request. A source never carries both.
+- A source that exists only for explicit content (hentai or other explicit material is its whole purpose, not a catalog that mixes regular and explicit titles) must carry `sumizuri-exclusive` next to `hentai`
+  or `explicit`, so the Boundless apps do not list it.
+- Apart from that rule, the two exclusive tags are the maintainers' call, because they decide which app
+  lists a source. Leave them off in a pull request. A source never carries both.
 - `tags` is read from the manifest, so changing it needs a version bump like any other manifest change.
 
 ### Settings: the optional `settingsSchema` field
