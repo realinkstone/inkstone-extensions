@@ -216,11 +216,17 @@ just blank in the UI, which is much harder to debug than a crash.
   year: '2026',           // optional: shown with the first tag when the pointer is on a landscape card
   photos: [{ url: 'https://…', kind: 'still' | 'poster' }],   // optional, on mangaInfo: a Photos rail on the title's page
   related: [{ mangaId, title, image, year }],                  // optional, on mangaInfo: More Like This, titles of the same source
+  trailer: 'https://…/master.m3u8',                            // optional, on mangaInfo of a video source: a short clip of the title
 }
 ```
 
 `logo` and `backdrop` are https addresses that load with no header. Send both or neither: a card with
 only one stays a poster. (Boundless Player, 2026-11-12; other readers ignore them.)
+
+`trailer` is an https address of an HLS master (`.m3u8`) or an MP4 that opens with no header: the clip the site itself loops behind a
+title, which ARY Plus sends. The Boundless Player plays it silent in the Mac hero and hover card in place of the first episode, and
+falls back to the episode when there is none. Leave it out when the site has only a YouTube link or a Matroska file. (Boundless Player,
+2026-12-11, in the next build; other readers ignore it.)
 
 The app reads `mangaId`, `title`, `image`, `desc` or `summary`, `tags`, `chapters`, `completed`,
 `publisher`, `status`, `ageRating`, `medium`, `author`, `rating`, `volumesId`, and `referer` or

@@ -7,6 +7,13 @@ const PAGE_SIZE = 20;
 const CACHE_MS = 5 * 60 * 1000;
 const DIGITAL = 'https://arydigital.tv';
 const LONG_CACHE_MS = 6 * 60 * 60 * 1000;
+const CAST_WAIT_MS = 2000;
+const stopTimer = (timer) => {
+  if (typeof clearTimeout === 'function') clearTimeout(timer);
+};
+const HEDGE_AFTER_MS = 4000;
+const HEDGE_ATTEMPTS = 4;
+const CAST_LATER = {};
 
 const FEEDS = [
   { id: 'dramas', name: 'Dramas', category: 'dramas' },
@@ -48,6 +55,11 @@ function cinematic(s) {
   const logo = imageUrl(s && s.logo);
   const backdrop = imageUrl(s && s.imageCoverDesktop);
   return logo && backdrop ? { logo, backdrop } : null;
+}
+
+function trailerUrl(s) {
+  const t = String((s && s.trailer) || '').trim();
+  return /^https:\/\/[^\s]+\.m3u8(\?[^\s]*)?$/i.test(t) ? t : null;
 }
 
 function ageOf(text) {
@@ -162,7 +174,9 @@ class Source {
     this.ages = new Map();
     this.episodeCache = new Map();
     this.castCache = new Map();
+    this.castPending = new Map();
     this.digital = null;
+    this.digitalPending = null;
     this.catalogCache = null;
   }
 
@@ -205,7 +219,7 @@ class Source {
     if (/^cast(?:name)?:/.test(feedId) && !query) return this.castTitles(feedId);
 
     if (query) {
-      const data = await this.json(`${API}/api/v2/search`, { method: 'POST', body: { query } });
+      const data = await this.json(`${API}/api/v2/search`, { method: 'POST', body: { query }, repeatable: true });
       const list = Array.isArray(data && data.series) ? data.series : [];
       const results = [];
       const seen = new Set();
@@ -238,11 +252,22 @@ class Source {
 
   async digitalSlugs() {
     if (this.digital && Date.now() - this.digital.at < LONG_CACHE_MS) return this.digital.list;
-    const xml = await this.html(`${DIGITAL}/drama.xml`);
-    const list = [];
-    for (const m of String(xml).matchAll(/<loc>\s*https:\/\/arydigital\.tv\/drama\/([a-z0-9-]+)\/?\s*<\/loc>/g)) if (list.indexOf(m[1]) === -1) list.push(m[1]);
-    this.digital = { at: Date.now(), list };
-    return list;
+    if (!this.digitalPending) {
+      this.digitalPending = this.html(`${DIGITAL}/drama.xml`).then(
+        (xml) => {
+          const list = [];
+          for (const m of String(xml).matchAll(/<loc>\s*https:\/\/arydigital\.tv\/drama\/([a-z0-9-]+)\/?\s*<\/loc>/g)) if (list.indexOf(m[1]) === -1) list.push(m[1]);
+          this.digital = { at: Date.now(), list };
+          this.digitalPending = null;
+          return list;
+        },
+        (e) => {
+          this.digitalPending = null;
+          throw e;
+        }
+      );
+    }
+    return this.digitalPending;
   }
 
   async digitalCast(title) {
@@ -269,11 +294,36 @@ class Source {
   async castOf(mangaId, title, names) {
     const hit = this.castCache.get(mangaId);
     if (hit && Date.now() - hit.at < LONG_CACHE_MS) return hit.list;
+    let running = this.castPending.get(mangaId);
+    if (!running) {
+      const promise = this.buildCast(mangaId, title, names).catch(() => undefined);
+      running = { promise, at: Date.now() };
+      this.castPending.set(mangaId, running);
+      promise.then(() => this.castPending.delete(mangaId));
+    }
+    const pending = running.promise;
+    const left = CAST_WAIT_MS - (Date.now() - running.at);
+    let timer;
+    const waited = new Promise((resolve) => {
+      timer = setTimeout(() => resolve(CAST_LATER), Math.max(0, left));
+    });
+    const ready = await Promise.race([pending, waited]);
+    if (ready !== CAST_LATER) {
+      stopTimer(timer);
+      return ready;
+    }
+    const bare = names.slice(0, 30).map((name) => ({ name, feed: `castname:${name}` }));
+    return bare.length ? bare : undefined;
+  }
+
+  async buildCast(mangaId, title, names) {
     let cards = [];
+    let failed = false;
     try {
       cards = await this.digitalCast(title);
     } catch (e) {
       cards = [];
+      failed = true;
     }
     const used = new Set();
     const list = [];
@@ -293,7 +343,7 @@ class Source {
       if (!used.has(k)) list.push(entry(c, c.name));
     });
     const result = list.slice(0, 30);
-    this.castCache.set(mangaId, { at: Date.now(), list: result });
+    if (!failed) this.castCache.set(mangaId, { at: Date.now(), list: result });
     return result.length ? result : undefined;
   }
 
@@ -349,7 +399,7 @@ class Source {
     }
     if (name) {
       try {
-        const data = await this.json(`${API}/api/v2/search`, { method: 'POST', body: { query: name } });
+        const data = await this.json(`${API}/api/v2/search`, { method: 'POST', body: { query: name }, repeatable: true });
         for (const s of Array.isArray(data && data.series) ? data.series : []) {
           if (playable(s) && s.cast_match && !isClip(s) && !found.has(s._id)) found.set(s._id, s);
         }
@@ -375,6 +425,7 @@ class Source {
         image: (imageUrl(s.imagePoster) || imageUrl(s.imageCoverBig)),
         banner: imageUrl(s.imageCoverDesktop) || undefined,
         ...(cinematic(s) || {}),
+        trailer: trailerUrl(s) || undefined,
         author: cast.join(', ') || undefined,
         cast: await this.castOf(mangaId, s.title, cast),
         desc: String(s.description || '').trim() || undefined,
@@ -493,6 +544,48 @@ class Source {
     return { id: chapterId, mangaId, pages: [] };
   }
 
+  hedged(req) {
+    return new Promise((resolve, reject) => {
+      let started = 0;
+      let open = 0;
+      let done = false;
+      let failure = null;
+      let timer;
+      const end = (settle, value) => {
+        if (done) return;
+        done = true;
+        stopTimer(timer);
+        settle(value);
+      };
+      const retry = () => {
+        if (done) return;
+        if (started < HEDGE_ATTEMPTS) launch();
+        else if (open === 0) end(failure.error ? reject : resolve, failure.error || failure.response);
+      };
+      const launch = () => {
+        if (done || started >= HEDGE_ATTEMPTS) return;
+        started += 1;
+        open += 1;
+        stopTimer(timer);
+        if (started < HEDGE_ATTEMPTS) timer = setTimeout(launch, HEDGE_AFTER_MS);
+        this.requests.schedule(App.createRequest(req)).then(
+          (response) => {
+            open -= 1;
+            if (response.status < 500) return end(resolve, response);
+            failure = { response };
+            retry();
+          },
+          (error) => {
+            open -= 1;
+            failure = { error };
+            retry();
+          }
+        );
+      };
+      launch();
+    });
+  }
+
   async json(url, opts) {
     const headers = { 'User-Agent': UA, Accept: 'application/json', 'x-api-key': CLIENT_KEY };
     const req = { url, method: (opts && opts.method) || 'GET', headers };
@@ -500,7 +593,7 @@ class Source {
       headers['Content-Type'] = 'application/json';
       req.body = JSON.stringify(opts.body);
     }
-    const response = await this.requests.schedule(App.createRequest(req));
+    const response = req.method === 'GET' || (opts && opts.repeatable) ? await this.hedged(req) : await this.requests.schedule(App.createRequest(req));
     if (response.status === 404) throw new Error('ARY Plus: not found (HTTP 404)');
     if (response.status < 200 || response.status >= 300) throw new Error(`ARY Plus: HTTP ${response.status}`);
     try {

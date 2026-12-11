@@ -8392,7 +8392,7 @@
     {
       "id": "aryplus",
       "name": "ARY Plus",
-      "version": "1.2.0",
+      "version": "1.3.2",
       "medium": "anime",
       "website": "https://aryplus.tv",
       "iconUrl": "https://inkstone.web.app/aryplus/icon.png",
@@ -8415,7 +8415,7 @@
       ],
       "language": "ur",
       "contentRating": "safe",
-      "sha256": "0a316a042ed9add906073b5dfaed8bbadc3b72e9bf5f3956c10ef33a3ec4e303"
+      "sha256": "f79128ddee3a69d95b3f955c735f78a03c98e0ea2ad18d27597167e7a1bbd5cf"
     },
     {
       "id": "anizone",
