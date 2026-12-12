@@ -55,7 +55,7 @@ Prefer to review a written plan before any code is written? This repo works with
 
 ## Extensions
 
-500 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
+496 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
 
 Each extension lives in the folder for what it offers: `comics`, `novels`, `mixed` for those that do both, or `anime`. The site still serves every one at `inkstone.web.app/<id>/index.js`, so the folders change nothing in the apps.
 
@@ -84,7 +84,6 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Bega Translation](comics/begatranslation/index.js) | begatranslation.com | Spanish | Adult | 1.1.0 |
 | [BL village](comics/blvillage/index.js) | blvillage.com | Japanese | Adult | 1.2.0 |
 | [BloomScans](comics/bloomscans/index.js) | bloomscans.com | Spanish | Mature | 1.0.0 |
-| [Blue Solo](comics/bluesolo/index.js) | bluesolo.org | French | Safe | 1.1.0 |
 | [BokugenTranslation](comics/bokugentranslation/index.js) | bokugents.com | Spanish | Mature | 1.0.0 |
 | [Boruto Explorer](comics/borutoexplorer/index.js) | leitor.borutoexplorer.com.br | Brazilian Portuguese | Safe | 1.1.0 |
 | [Bun Manga](comics/bunmanga/index.js) | bunmanga.com | English | Safe | 1.1.0 |
@@ -148,7 +147,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [InManga](comics/inmanga/index.js) | inmanga.com | Spanish | Safe | 1.1.1 |
 | [Inu Manga](comics/inumanga/index.js) | inu-manga.net | Thai | Mature | 1.0.3 |
 | [Inventario Oculto](comics/inventariooculto/index.js) | inventariooculto.com | Spanish | Adult | 1.1.0 |
-| [JenTranslation](comics/jentranslation/index.js) | jentranslation11.blogspot.com | Spanish | Mature | 1.0.0 |
+| [JenTranslation](comics/jentranslation/index.js) | jentranslation11.blogspot.com | Spanish | Mature | 1.0.1 |
 | [Jinmangas](comics/jinmangas/index.js) | mangafree.info | English | Adult | 1.1.0 |
 | [JustManga](comics/justmanga/index.js) | justanime.to | English | Mature | 1.1.0 |
 | [Kagane](comics/kagane/index.js) | kagane.org | English | Safe | 1.3.4 |
@@ -162,7 +161,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Kissmanga.in](comics/kissmangain/index.js) | kissmanga.in | English | Mature | 1.0.0 |
 | [KlikManga](comics/klikmanga/index.js) | klikmanga.org | Indonesian | Safe | 1.2.0 |
 | [Kmansin09](comics/kmansin09/index.js) | kmansin09.top | Japanese | Safe | 1.1.0 |
-| [Kokkokutei Scan KT](comics/kokkokuteiscankt/index.js) | kokkokuteisukyankt.blogspot.com | Spanish | Mature | 1.0.0 |
+| [Kokkokutei Scan KT](comics/kokkokuteiscankt/index.js) | kokkokuteisukyankt.blogspot.com | Spanish | Mature | 1.0.1 |
 | [KokoMangas](comics/kokomangas/index.js) | kokomangas.com | English | Adult | 1.2.0 |
 | [Komikindo](comics/komikindo/index.js) | komikindo.ch | Indonesian | Adult | 1.1.0 |
 | [Komiku](comics/komiku/index.js) | komiku.org | Indonesian | Adult | 1.1.0 |
@@ -170,11 +169,11 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Komix](comics/komix/index.js) | komix.to | English | Mature | 1.1.0 |
 | [Koreli Scans](comics/koreliscans/index.js) | nabicix.com | Turkish | Safe | 1.0.3 |
 | [KSGroupScans](comics/ksgroupscans/index.js) | ksgroupscans.com | English | Mature | 1.1.0 |
-| [KuManga](comics/kumanga/index.js) | kumanga.com | Spanish | Adult | 1.0.1 |
+| [KuManga](comics/kumanga/index.js) | kumanga.com | Spanish | Adult | 1.1.0 |
 | [KunManga](comics/kunmanga/index.js) | kunmanga.com | English | Adult | 1.1.1 |
 | [KuraManga](comics/kuramanga/index.js) | kuramanga.com | English | Adult | 1.0.0 |
 | [Kuro Manga](comics/kuromanga/index.js) | kuromanga.id | Indonesian | Mature | 1.0.0 |
-| [Lagoon Scans](comics/lagoonscans/index.js) | lagoonscans.com | English | Safe | 1.1.0 |
+| [Lagoon Scans](comics/lagoonscans/index.js) | lagoonscans.net | English | Safe | 1.2.0 |
 | [League of Legends (ES)](comics/leagueoflegendses/index.js) | universe.leagueoflegends.com | Spanish | Safe | 1.0.0 |
 | [Lector Asteria](comics/lectorasteria/index.js) | visor.chifa-tong.online | Spanish | Adult | 1.0.0 |
 | [LectorJPG](comics/lectorjpg/index.js) | visorjpg.lat | Spanish | Mature | 1.0.0 |
@@ -190,13 +189,12 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [LupiTeam](comics/lupiteam/index.js) | lupiteam.net | Italian | Safe | 1.1.0 |
 | [Luscious](comics/luscious/index.js) | luscious.net | Spanish | Adult | 1.1.0 |
 | [Madara Scans](comics/madarascans/index.js) | madarascans.net | English | Mature | 1.1.0 |
-| [Magus Manga](comics/magusmanga/index.js) | magustoon.org | English | Safe | 1.0.0 |
+| [Magus Manga](comics/magusmanga/index.js) | magustoon.org | English | Safe | 2.0.0 |
 | [Manga Dass](comics/mangadass/index.js) | mangadass.com | English | Mature | 1.0.0 |
 | [Manga Demon](comics/mangademon/index.js) | demonicscans.org | English | Mature | 1.0.1 |
 | [Manga District](comics/mangadistrict/index.js) | mangadistrict.com | English | Adult | 1.0.0 |
 | [Manga Eclipse](comics/mangaeclipse/index.js) | mangaeclipse.com | English | Mature | 1.1.0 |
 | [Manga Livre.to](comics/mangalivreto/index.js) | mangalivre.to | Brazilian Portuguese | Mature | 1.1.0 |
-| [Manga Trend](comics/mangatrend/index.js) | mangatrend.org | English | Safe | 1.2.0 |
 | [Manga-Corporation](comics/mangacorporation/index.js) | manga-corporation.com | French | Safe | 1.1.0 |
 | [Manga-Scantrad](comics/mangascantrad/index.js) | manga-scantrad.io | French | Adult | 1.1.0 |
 | [Mangabat](comics/mangabats/index.js) | mangabats.com | English | Adult | 1.0.0 |
@@ -251,7 +249,6 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [ManhuaHot](comics/manhuahot/index.js) | manhuahot.com | English | Mature | 1.1.0 |
 | [Manhuanext](comics/manhuanext/index.js) | manhuanext.com | English | Safe | 1.1.0 |
 | [Manhuaplus](comics/manhuaplus/index.js) | manhuaplus.org | English | Safe | 1.0.0 |
-| [ManhuaThai](comics/manhuathai/index.js) | manhuathai.com | Thai | Safe | 1.1.0 |
 | [Manhuaus](comics/manhuaus/index.js) | manhuaus.club | English | Mature | 1.0.0 |
 | [ManhuaVN](comics/manhuavn/index.js) | manhuavn.top | Vietnamese | Adult | 1.2.1 |
 | [Manhwa Latino](comics/manhwalatino/index.js) | manhwa-latino.com | Spanish | Adult | 1.0.0 |
@@ -265,7 +262,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [ManhwaHQ](comics/manhwahq/index.js) | manhwahq.com | English | Adult | 1.2.0 |
 | [ManhwaHub.to](comics/manhwahub/index.js) | manhwahub.to | English | Adult | 1.0.0 |
 | [ManhwaOnline](comics/manhwaonline/index.js) | manhwaonline.org | English | Mature | 1.0.0 |
-| [ManhwaShot](comics/manhwashot/index.js) | manhwashot.lat | Spanish | Mature | 1.1.0 |
+| [ManhwaShot](comics/manhwashot/index.js) | manhwashot.lat | Spanish | Mature | 2.0.0 |
 | [Manhwato](comics/manhwato/index.js) | manhwato.com | English | Mature | 1.0.0 |
 | [ManhwaTop](comics/manhwatop/index.js) | manhwatop.com | English | Adult | 1.1.0 |
 | [ManhwaWeb](comics/manhwaweb/index.js) | manhwaweb.com | Spanish | Adult | 1.0.3 |
@@ -345,7 +342,6 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Tarot Scans](comics/tarotscans/index.js) | tarotscans.com | Turkish | Adult | 1.0.2 |
 | [TaurusFansub](comics/taurusfansub/index.js) | lectortaurus.com | Spanish | Mature | 1.1.0 |
 | [TCB Scans](comics/tcbscans/index.js) | tcbonepiecechapters.com | English | Safe | 1.0.0 |
-| [ThaiManga](comics/thaimanga/index.js) | thaimanga.net | Thai | Mature | 1.0.1 |
 | [Thunder Scans](mixed/thunderscans/index.js) | en-thunderscans.com | English | Mature | 1.2.0 |
 | [Tilki Scans](comics/tilkiscans/index.js) | tilkiscans.com | Turkish | Mature | 1.2.0 |
 | [Timeless Toons](comics/timelesstoons/index.js) | timelesstoons.net | English | Mature | 1.0.0 |
@@ -467,7 +463,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | --- | --- | --- | --- | --- |
 | [9ime](anime/nineime/index.js) | 9ime.live | English | Mature | 1.1.0 |
 | [Anidap](anime/anidap/index.js) | anidap.lol | English | Mature | 1.1.0 |
-| [AniHQ](anime/anihq/index.js) | anihq.cc | English | Mature | 1.0.1 |
+| [AniHQ](anime/anihq/index.js) | anihq.cc | English | Mature | 1.0.2 |
 | [Anikoto](anime/anikoto/index.js) | anikototv.bz | English | Mature | 1.0.12 |
 | [AniLight](anime/anilight/index.js) | anilight.live | English | Mature | 1.1.0 |
 | [AnimeAV1](anime/animeav1/index.js) | animeav1.com | Spanish | Mature | 1.1.1 |
@@ -486,7 +482,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [AniWorld](anime/aniworld/index.js) | aniworld.to | German | Mature | 2.0.0 |
 | [AniXo](anime/anixo/index.js) | anixo.live | English | Mature | 1.2.0 |
 | [AniZone](anime/anizone/index.js) | anizone.to | English | Mature | 1.1.1 |
-| [Beatz Anime](anime/beatzanime/index.js) | beatz-anime.net | Spanish | Mature | 1.0.3 |
+| [Beatz Anime](anime/beatzanime/index.js) | beatz-anime.net | Spanish | Mature | 1.0.4 |
 | [HentaiLA](anime/hentaila/index.js) | hentaila.com | Spanish | Adult | 1.0.10 |
 | [HiAnimes](anime/hianimesse/index.js) | hianimes.se | English | Mature | 1.0.0 |
 | [Itasha](anime/itasha/index.js) | itasha.live | English | Mature | 1.1.0 |
@@ -508,10 +504,10 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [TioAnime](anime/tioanime/index.js) | tioanime.com | Spanish | Mature | 1.0.11 |
 | [UniqueStream](anime/uniquestream/index.js) | anime.uniquestream.net | English | Mature | 1.4.0 |
 | [VerAnime](anime/veranime/index.js) | verani.me | Spanish | Mature | 1.1.1 |
-| [VerAnimes](anime/veranimes/index.js) | wwv.veranimes.net | Spanish | Mature | 1.0.14 |
+| [VerAnimes](anime/veranimes/index.js) | wwv.veranimes.net | Spanish | Mature | 1.0.15 |
 | [Watch Anime World](anime/watchanimeworld/index.js) | watchanimeworld.one | Hindi | Mature | 1.2.0 |
 | [Xanime](anime/xanime/index.js) | xanime.me | English | Mature | 1.1.0 |
-| [Zenkai](anime/zenkai/index.js) | zenkai.to | English | Mature | 1.0.1 |
+| [Zenkai](anime/zenkai/index.js) | zenkai.to | English | Mature | 1.0.2 |
 
 ### Donghua
 
@@ -544,7 +540,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [DoramasYT](drama/doramasyt/index.js) | doramasyt.com | Spanish | Mature | 1.0.11 |
 | [Dramahood](drama/dramahood/index.js) | dramahood.mom | English | Mature | 1.0.1 |
 | [DramaHQ](drama/dramahq/index.js) | dramahq.tv | English | Mature | 1.0.0 |
-| [Kat Drama](drama/katdrama/index.js) | k-drama.in | English | Mature | 1.2.0 |
+| [Kat Drama](drama/katdrama/index.js) | dramahq.tv | English | Mature | 1.3.0 |
 | [KissAsian](drama/kissasian/index.js) | kissasian.com.gr | English | Mature | 1.0.7 |
 | [KissAsian (kissasia.cam)](drama/kissasiacam/index.js) | kissasia.cam | English | Mature | 1.1.0 |
 | [KissBae](drama/kissbae/index.js) | kissbae.com | English | Mature | 1.0.0 |
@@ -569,18 +565,18 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [Chillflix](western/chillflix/index.js) | chillflix.lol | English | Mature | 1.1.0 |
 | [CineCalidad](western/cinecalidad/index.js) | cinecalidad.org | Spanish | Mature | 1.0.4 |
 | [CinePlus123](western/cineplus123/index.js) | cineplus123.org | Spanish | Mature | 1.1.1 |
-| [Cno.to](western/cno/index.js) | cno.to | English | Mature | 1.1.0 |
+| [Cno.to](western/cno/index.js) | cno.to | English | Mature | 1.1.1 |
 | [CorsFlix](western/corsflix/index.js) | watch.corsflix.net | English | Mature | 1.1.0 |
 | [Cuevana](western/cuevana/index.js) | cuevana3.eu | Spanish | Mature | 1.1.1 |
 | [Danish Silent Film](western/danishsilentfilm/index.js) | stumfilm.dk | English | Mature | 1.1.0 |
-| [FlixLatam](western/flixlatam/index.js) | flixlatam.com | Spanish | Mature | 1.0.0 |
+| [FlixLatam](western/flixlatam/index.js) | flixlatam.com | Spanish | Mature | 1.0.1 |
 | [Ghostflix](western/ghostflix/index.js) | ghostflix.st | English | Mature | 1.1.1 |
 | [Gnula](western/gnula/index.js) | gnula.life | Spanish | Mature | 1.1.1 |
 | [HydraHD](western/hydrahd/index.js) | hydrahd.app | English | Mature | 1.1.1 |
 | [Internet Archive Films](western/internetarchive/index.js) | archive.org | English | Mature | 1.0.1 |
 | [LACartoons](western/lacartoons/index.js) | lacartoons.com | Spanish | Safe | 1.0.0 |
 | [LocoPelis](western/locopelis/index.js) | locopelis.com | Spanish | Mature | 1.0.0 |
-| [MegaCartoons](western/megacartoons/index.js) | megacartoons.net | English | Safe | 1.0.0 |
+| [MegaCartoons](western/megacartoons/index.js) | megacartoons.net | English | Safe | 1.1.0 |
 | [MeowTV](western/meowtv/index.js) | meowtv.ru | English | Mature | 1.1.0 |
 | [moanatv](western/moanatv/index.js) | lfmx.app | English | Mature | 1.1.0 |
 | [NEPU](western/nepu/index.js) | nepu.us | English | Mature | 1.1.0 |
@@ -609,7 +605,6 @@ These extensions are known to be broken right now:
 
 - **BloomScans** (`bloomscans`): The site refuses every visit with HTTP 403 (checked on 2026-12-08).
 - **Kami Sama Explorer** (`kamisamaexplorer`): The reader site shows a "Coming Soon" page on every address.
-- **KuManga** (`kumanga`): Chapters cannot be opened: the site now needs a token its own script builds. Latest, details and chapter lists still load.
 - **NekoScans** (`nekoscans`): The site's domain has expired (checked on 2026-12-08).
 - **NirvanaManga** (`nirvanamanga`): The site's server answers HTTP 521 (down) on every address (checked on 2026-11-18 and 2026-11-19).
 - **RichtoScan** (`richtoscan`): The site's server answers HTTP 500 on every page (checked on 2026-11-18 and 2026-11-19).

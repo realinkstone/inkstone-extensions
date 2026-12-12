@@ -2,80 +2,186 @@ const SITE_BASE = 'https://manhwashot.lat';
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
-const FEEDS = [
-  { id: 'latest', name: 'Latest Updates', path: '/ultimas-actualizaciones/' },
-  { id: 'explore', name: 'Explore', path: '/explorar/' },
-  { id: 'ranking', name: 'Popular', path: '/ranking/' },
-];
+const SITE_PAGES_PER_CALL = 3;
+const CACHE_MS = 5 * 60 * 1000;
+const COVER_WIDTH = 480;
+const RATE_WORKERS = 6;
 
-const ADULT_GENRE = /^(adult|adulto|hentai|smut|erotica|erótico|erotico|nsfw|\+18|18\+|porn|sin censura|contenido sexual)$/i;
-const SUGGESTIVE_GENRE = /^(mature|maduro|ecchi|bl|yaoi)$/i;
+const FEEDS = [
+  { id: 'latest', name: 'Latest Updates' },
+  { id: 'explore', name: 'Explore' },
+  { id: 'ranking', name: 'Popular This Week' },
+  { id: 'ranking-month', name: 'Popular This Month' },
+  { id: 'ranking-all', name: 'Popular All Time' },
+];
+const RANKING_PERIOD = { ranking: 'week', 'ranking-month': 'month', 'ranking-all': 'all' };
+
+const TYPE_LABEL = { adult: '+18', bl: 'BL', shoujo: 'Shoujo', manga: 'Manga', novela: 'Novela' };
+
+const REFUSED_GENRE_SLUGS = ['lolicon', 'shotacon'];
+const CHILD_GENRE = /^(bebes?|adolescentes?|ninos?|ninas?|menores?|infantil)$/;
+
+const ALWAYS = /lolicon|lolikon|rorikon|shotacon|shotakon|toddlercon|toddlerkon|jailbait|child porn|pornografia infantil|boku no pico|kodomo no jikan|ロリコン|ショタコン|лоликон|шотакон|сётакон|萝莉控|蘿莉控|正太控|롤리콘|쇼타콘|لوليكون|شوتاكون/;
+const SPLIT = /\b(?:loli|shota|toddler) con\b/;
+const CHARACTER = /\blolis?\b|\bshotas?\b|ロリ|ショタ|萝莉|蘿莉|正太|로리|쇼타|лоли|шота|لولي|شوتا/;
+const NAMED = /\b(?:lolis?|lolita|shotas?)\b/;
+const PUPIL = /school ?girls?\b|school ?boys?\b|elementary school|middle school|junior high|high ?school (?:girl|boy|student)|primary school|colegial[a-z]*|escuela (?:primaria|secundaria)|de primaria|estudiantes? de (?:secundaria|preparatoria)|\bni[ñn][ao]s?\b|\bni[ñn]it[ao]s?\b|shou?gakusei|chuu?gakusei|\bj[kcs]\b|女子[小中高]|[小中]学生|초등학생|중학생|여고생/;
+const SHOWS = /\bben ?10\b|loud house|casa ruidosa|casa loud|gravity falls|phineas (?:and|y) ferb|powerpuff|chicas superpoderosas|dexter'?s lab|laboratorio de dexter|odd ?parents|padrinos magicos|steven universe|adventure time|hora de aventuras?|teen titans|jovenes titanes|kim possible|danny phantom|jimmy neutron|american dragon|amazing world of gumball|mundo de gumball|\brugrats\b|dora the explorer|dora la exploradora|lilo (?:and|y|&) stitch|the incredibles|los increibles|turning red|total drama|isla del drama|owl house|\bamphibia\b|star vs\.? (?:the )?(?:forces|las fuerzas)|miraculous|my hero academia|boku no hero|\bnaruto\b|pokemon|\bdigimon\b|doraemon|crayon shin|yotsuba|made in abyss|spy ?x ?family|ro ?kyu ?bu/;
+const BARE = new Set(['loli', 'lolis', 'lolita', 'shota', 'shotas', 'ロリ', 'ショタ', '萝莉', '蘿莉', '正太', '로리', '쇼타', 'лоли', 'шота', 'لولي', 'شوتا', 'underage', 'preteen', 'pre teen', 'pedophilia', 'paedophilia', 'pedofilia', 'child abuse', 'cub']);
+const EXPLICIT = new Set(['adult', 'adults', 'adulto', 'adultos', 'adulte', 'adultes', 'hentai', 'smut', 'erotic', 'erotica', 'erotico', 'erotique', 'erotik', 'pornographic', 'pornografico', 'pornografia', 'porn', 'porno', 'nsfw', '18+', '+18', '19+', '+19', 'r18', 'r 18', 'explicit', 'explicit sex', 'sexual content', 'sexual violence', 'uncensored', 'sin censura', 'dewasa', 'yetiskin', 'ผู้ใหญ่', '成人', 'エロ', '色情', '성인', 'بالغين', 'للبالغين']);
+
+function fold(value) {
+  let text = String(value === undefined || value === null ? '' : value).toLowerCase();
+  if (text.normalize) text = text.normalize('NFD').replace(/[̀-ͯ]/g, '').normalize('NFC');
+  return text.replace(/[_\-‐-―]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function bannedWord(word) {
+  return ALWAYS.test(word) || SPLIT.test(word) || CHARACTER.test(word) || BARE.has(word) || PUPIL.test(word);
+}
+
+function isRefused(info) {
+  const names = [info.title].concat(info.alts || []).map(fold);
+  const tags = (info.keys || [])
+    .map((k) => TYPE_LABEL[k] || k)
+    .concat(info.genres || [])
+    .map(fold);
+  const explicit = Number(info.age) >= 18 || tags.some((t) => EXPLICIT.has(t));
+  if (names.some((n) => ALWAYS.test(n) || (explicit && NAMED.test(n)))) return true;
+  if (Number(info.age) >= 18 && names.concat(tags).some((w) => SHOWS.test(w) || PUPIL.test(w))) return true;
+  return tags.some((t) => {
+    if (ALWAYS.test(t) || SPLIT.test(t)) return true;
+    if (BARE.has(t)) return explicit;
+    return CHARACTER.test(t);
+  });
+}
+
+const ADULT_LABELS = new Set([
+  'adult', 'adults', 'adulto', 'adultos', 'hentai', 'smut', 'erotic', 'erotica', 'erotico', 'nsfw', 'porn', 'porno',
+  'pornografia', 'sexo', 'contenido sexual', 'incest', 'incesto', 'rape', 'violacion', 'creampie', 'anal', 'felacion',
+  'mamada', 'garganta profunda', 'chupar tetas',
+]);
+const SUGGESTIVE_LABELS = new Set([
+  'mature', 'maduro', 'madura', 'maduras', 'ecchi', 'bl', 'boys love', 'boyslove', 'yaoi', 'desnudez', 'lenceria',
+]);
+
+function genreAge(names) {
+  let age = 0;
+  for (const raw of names) {
+    const label = fold(raw);
+    if (!label) continue;
+    if (ADULT_LABELS.has(label) || /\+ ?1[89]|1[89] ?\+|sin censura/.test(label)) return 18;
+    if (SUGGESTIVE_LABELS.has(label)) age = 16;
+  }
+  return age;
+}
+
+function typeAge(keys) {
+  if (keys.indexOf('adult') >= 0) return 18;
+  if (keys.indexOf('bl') >= 0) return 16;
+  return 0;
+}
+
+function typeKeys(tags) {
+  return (Array.isArray(tags) ? tags : []).map((t) => fold(t)).filter(Boolean);
+}
+
+function typeLabels(keys) {
+  return keys.filter((k) => TYPE_LABEL[k]).map((k) => TYPE_LABEL[k]);
+}
 
 function cleanText(text) {
-  return (text || '').replace(/\s+/g, ' ').trim();
+  return String(text === undefined || text === null ? '' : text).replace(/\s+/g, ' ').trim();
+}
+
+function cleanDescription(text) {
+  return String(text === undefined || text === null ? '' : text)
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((line) => line.replace(/[ \t]+/g, ' ').trim())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 }
 
 function absolute(url) {
-  const u = (url || '').trim();
+  const u = String(url || '').trim();
   if (!u) return '';
   if (/^https?:\/\//i.test(u)) return u;
   if (u.indexOf('//') === 0) return 'https:' + u;
   return SITE_BASE + (u.charAt(0) === '/' ? '' : '/') + u;
 }
 
-function mapStatus(text) {
-  const s = (text || '').toLowerCase();
-  if (s.includes('finaliz') || s.includes('complet') || s.includes('terminad')) return 'COMPLETED';
-  if (s.includes('pausa') || s.includes('hiatus')) return 'HIATUS';
-  if (s.includes('cancel') || s.includes('abandonad')) return 'CANCELLED';
-  if (s.includes('emisi') || s.includes('en curso') || s.includes('publicand') || s.includes('publicánd') || s.includes('ongoing')) return 'ONGOING';
+function sizedCover(url) {
+  const u = absolute(url);
+  if (!u || /[?&]w=/.test(u) || /\/img\/wp-manga\/data\//i.test(u)) return u;
+  if (!/^https?:\/\/[^/]+\/img\/[^?#]+\.(jpe?g|png|webp|gif)(\?[^#]*)?$/i.test(u)) return u;
+  return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'w=' + COVER_WIDTH + '&f=webp';
+}
+
+function slugPiece(value) {
+  const raw = String(value || '');
+  try {
+    return encodeURIComponent(decodeURIComponent(raw));
+  } catch (e) {
+    return encodeURIComponent(raw);
+  }
+}
+
+function mapStatus(code) {
+  const s = String(code || '').toLowerCase();
+  if (s === 'end' || s.indexOf('complet') >= 0 || s.indexOf('finaliz') >= 0) return 'COMPLETED';
+  if (s === 'on-going' || s === 'ongoing') return 'ONGOING';
+  if (s === 'on-hold' || s.indexOf('pausa') >= 0 || s.indexOf('hiatus') >= 0) return 'HIATUS';
+  if (s === 'canceled' || s === 'cancelled') return 'CANCELLED';
   return 'UNKNOWN';
 }
 
-function parseCards($) {
-  const results = [];
-  const seen = new Set();
-  $('a.s-card-imglink, a[href^="/manga/"]').each((_, el) => {
-    const a = $(el);
-    const href = (a.attr('href') || '').trim();
-    const m = /^\/manga\/([^/]+)\/?$/.exec(href);
-    if (!m) return;
-    const mangaId = m[1];
-    if (!mangaId || seen.has(mangaId)) return;
-    const img = a.find('img').first();
-    if (!img.length) return;
-    const rawAlt = cleanText(img.attr('alt'));
-    const title = rawAlt.replace(/\s+portada$/i, '').trim() || cleanText(a.attr('title')) || cleanText(a.closest('article, .s-card, li, div').find('h2, h3, .s-card-title').first().text());
-    if (!title) return;
-    const image = absolute(img.attr('src') || img.attr('data-src') || '');
-    if (!image || /^data:/.test(image)) return;
-    seen.add(mangaId);
-    results.push({
-      mangaId,
-      title,
-      image,
-      referer: SITE_BASE + '/',
-      webURL: `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}/`,
-      medium: 'comics',
-    });
-  });
-  return results;
+function initialData(html) {
+  const text = String(html || '');
+  const marker = text.indexOf('id="initial-data"');
+  if (marker < 0) return null;
+  const start = text.indexOf('>', marker) + 1;
+  const end = text.indexOf('</script>', start);
+  if (start <= 0 || end < 0) return null;
+  try {
+    return JSON.parse(text.slice(start, end));
+  } catch (e) {
+    return null;
+  }
 }
 
-function hasNextPage($, page) {
-  let found = false;
-  $('a[href*="page="]').each((_, el) => {
-    const href = $(el).attr('href') || '';
-    const m = /[?&]page=(\d+)/.exec(href);
-    if (m && parseInt(m[1], 10) > page) found = true;
-  });
-  return found;
+function chapterNumberText(num) {
+  return String(num);
+}
+
+function chapterUrl(slug, numText) {
+  return `${SITE_BASE}/manga/${slugPiece(slug)}/capitulo-${numText}${numText.indexOf('.') >= 0 ? '' : '/'}`;
+}
+
+function chapterNumberFromId(chapterId) {
+  const m = /(\d+(?:[._-]\d+)?)\s*$/.exec(String(chapterId || ''));
+  if (!m) return null;
+  const n = Number(m[1].replace(/[_-]/g, '.'));
+  return Number.isFinite(n) && n >= 0 ? chapterNumberText(n) : null;
+}
+
+function lockLabel(level) {
+  const l = String(level || '').toLowerCase();
+  if (l === 'login') return 'Login';
+  if (l === 'vip') return 'VIP';
+  return l ? l.charAt(0).toUpperCase() + l.slice(1) : 'Locked';
 }
 
 class Source {
   constructor() {
-    this.pageCache = new Map();
-    this.requests = App.createRequestManager({ rateLimit: { requestsPerSecond: 4 } });
+    this.requests = App.createRequestManager({});
+    this.seriesCache = new Map();
+    this.seriesPending = new Map();
+    this.rankingCache = null;
+    this.blocked = null;
+    this.known = new Map();
+    this.refusedNow = new Set();
   }
 
   getSourceFeeds() {
@@ -84,21 +190,21 @@ class Source {
 
   async getSearchTags() {
     try {
-      const html = await this.requestHTML(`${SITE_BASE}/genero/`);
-      const $ = cheerio.load(html);
+      const data = initialData(await this.fetchText(`${SITE_BASE}/explorar/`));
+      const list = (data && data.genreList) || [];
       const tags = [];
       const seen = new Set();
-      $('a[href^="/genero/"]').each((_, el) => {
-        const href = ($(el).attr('href') || '').trim();
-        const m = /^\/genero\/([^/]+)\/?$/.exec(href);
-        if (!m || seen.has(m[1])) return;
-        const label = cleanText($(el).text()).replace(/\s*\(\d+\)\s*$/, '').replace(/\s+\d+$/, '').trim();
-        if (!label) return;
-        seen.add(m[1]);
-        tags.push({ id: m[1], label });
-      });
+      for (const g of list) {
+        const slug = String((g && g.slug) || '').trim();
+        const label = cleanText(g && g.name);
+        if (!slug || !label || /%/.test(slug) || seen.has(slug)) continue;
+        if (bannedWord(fold(label)) || bannedWord(fold(slug)) || CHILD_GENRE.test(fold(label))) continue;
+        seen.add(slug);
+        tags.push({ id: slug, label });
+      }
       return tags;
     } catch (e) {
+      if (e && e.kind) throw e;
       console.error('ManhwaShot getSearchTags failed: ' + (e && e.message));
       return [];
     }
@@ -106,145 +212,309 @@ class Source {
 
   async getSearchResults(request, metadata) {
     if (request && request.medium && request.medium !== 'comics') return { results: [] };
-    const query = ((request && request.title) || '').trim();
+    const query = cleanText(request && request.title);
     const tags = ((request && request.includedTags) || []).filter((t) => t && t.id);
-    const page = (metadata && metadata.page) || 1;
+    const page = Math.max(1, Number(metadata && metadata.page) || 1);
+    if (ALWAYS.test(fold(query)) || tags.some((t) => bannedWord(fold(t.id)) || bannedWord(fold(t.label)))) return { results: [] };
+    const refused = this.loadRefused();
 
-    let url;
-    if (query) {
-      url = `${SITE_BASE}/explorar/?q=${encodeURIComponent(query)}&page=${page}`;
-    } else if (tags.length > 0) {
-      url = `${SITE_BASE}/genero/${encodeURIComponent(tags[0].id)}/?page=${page}`;
-    } else {
+    if (!query && tags.length === 0) {
       const feed = FEEDS.find((f) => f.id === (request && request.feed)) || FEEDS[0];
-      url = `${SITE_BASE}${feed.path}?page=${page}`;
+      if (RANKING_PERIOD[feed.id]) return this.rankingResults(RANKING_PERIOD[feed.id], await refused);
+      if (feed.id === 'latest') return this.latestResults(page, await refused);
+      return this.exploreResults('', '', true, page, await refused);
     }
-
-    let html;
-    try {
-      html = await this.requestHTML(url);
-    } catch (e) {
-      if (page > 1 || query) return { results: [], metadata: undefined };
-      throw e;
-    }
-    const $ = cheerio.load(html);
-    const results = parseCards($);
-    return { results, metadata: results.length > 0 && hasNextPage($, page) ? { page: page + 1 } : undefined };
+    return this.exploreResults(query, tags.length ? String(tags[0].id) : '', false, page, await refused);
   }
 
-  async titleHtml(mangaId) {
-    const kept = this.pageCache.get(mangaId);
-    if (kept && Date.now() - kept.at < 300000) return kept.html;
-    const html = await this.requestHTML(`${SITE_BASE}/manga/${encodeURIComponent(mangaId)}/`);
-    this.pageCache.set(mangaId, { at: Date.now(), html });
-    return html;
+  async latestResults(page, refused) {
+    const url = `${SITE_BASE}/ultimas-actualizaciones/${page > 1 ? `page/${page}/` : ''}`;
+    const data = initialData(await this.fetchText(url, page > 1));
+    if (!data || !Array.isArray(data.items)) {
+      if (page > 1) return { results: [], metadata: undefined };
+      throw new Error('ManhwaShot: the latest list has no data (the site changed again?)');
+    }
+    const results = await this.finish(data.items, refused, true);
+    const more = Number(data.n || page) < Number(data.pages || 0);
+    return { results, metadata: more ? { page: page + 1 } : undefined };
+  }
+
+  async exploreResults(query, genre, everything, page, refused) {
+    const first = (page - 1) * SITE_PAGES_PER_CALL + 1;
+    const parts = [];
+    if (query) parts.push(`q=${encodeURIComponent(query)}`);
+    if (genre) parts.push(`genero=${slugPiece(genre)}`);
+    if (everything) parts.push('ver=todos');
+    const qs = parts.length ? `?${parts.join('&')}` : '';
+    const wanted = [];
+    for (let i = 0; i < SITE_PAGES_PER_CALL; i++) wanted.push(first + i);
+    const datas = await Promise.all(
+      wanted.map(async (p) => {
+        const html = await this.fetchText(`${SITE_BASE}/explorar/${p > 1 ? `page/${p}/` : ''}${qs}`, p > 1);
+        return html === null ? null : initialData(html);
+      }),
+    );
+    if (!datas[0] || !Array.isArray(datas[0].items)) {
+      if (page > 1) return { results: [], metadata: undefined };
+      throw new Error('ManhwaShot: the explore list has no data (the site changed again?)');
+    }
+    let items = [];
+    datas.forEach((d) => {
+      if (d && Array.isArray(d.items)) items = items.concat(d.items);
+    });
+    const pages = Number(datas[0].pages || 0);
+    const last = first + SITE_PAGES_PER_CALL - 1;
+    return { results: await this.finish(items, refused, true), metadata: last < pages ? { page: page + 1 } : undefined };
+  }
+
+  async rankingResults(period, refused) {
+    const kept = this.rankingCache;
+    let data = kept && Date.now() - kept.at < CACHE_MS ? kept.data : null;
+    if (!data) {
+      data = initialData(await this.fetchText(`${SITE_BASE}/ranking/`));
+      if (!data || !Array.isArray(data[period])) throw new Error('ManhwaShot: the ranking has no data (the site changed again?)');
+      this.rankingCache = { at: Date.now(), data };
+    }
+    return { results: await this.finish(data[period] || [], refused, false), metadata: undefined };
+  }
+
+  async finish(items, refused, rate) {
+    const cards = [];
+    const seen = new Set();
+    for (const item of items) {
+      const slug = String((item && item.slug) || '').trim();
+      const title = cleanText(item && item.title);
+      if (!slug || !title || seen.has(slug)) continue;
+      seen.add(slug);
+      const keys = typeKeys(item.tags);
+      if (keys.indexOf('novela') >= 0) continue;
+      if ((refused && refused.has(slug)) || this.refusedNow.has(slug)) continue;
+      const genres = Array.isArray(item.genres) ? item.genres.map(cleanText).filter(Boolean) : [];
+      cards.push({ slug, title, keys, genres, item });
+    }
+    if (rate) await this.rateCards(cards);
+    const out = [];
+    for (const card of cards) {
+      const { slug, title, keys, item } = card;
+      if (this.refusedNow.has(slug)) continue;
+      const memory = this.known.get(slug);
+      const genres = card.genres.length ? card.genres : memory ? memory.genres : [];
+      const age = Math.max(typeAge(keys), genreAge(card.genres), memory ? memory.age : 0);
+      if (isRefused({ title, alts: memory ? memory.alts : [], keys, genres, age })) {
+        this.refusedNow.add(slug);
+        continue;
+      }
+      const image = sizedCover(item.cover);
+      if (!image) continue;
+      if (!memory) this.remember(slug, age, card.genres, null, card.genres.length > 0);
+      const labels = typeLabels(keys);
+      const tags = labels.concat(genres.filter((g) => labels.indexOf(g) < 0)).slice(0, 8);
+      const result = {
+        mangaId: slug,
+        title,
+        image,
+        referer: SITE_BASE + '/',
+        webURL: `${SITE_BASE}/manga/${slugPiece(slug)}/`,
+        medium: 'comics',
+      };
+      if (tags.length) result.tags = tags;
+      if (age) result.ageRating = age;
+      const count = Number(item.chapters);
+      if (Number.isFinite(count) && count > 0) result.chapters = count;
+      out.push(result);
+    }
+    return out;
+  }
+
+  async rateCards(cards) {
+    const todo = cards
+      .filter((c) => c.genres.length === 0 && !(this.known.get(c.slug) && this.known.get(c.slug).full))
+      .map((c) => c.slug);
+    if (todo.length === 0) return;
+    let next = 0;
+    const worker = async () => {
+      while (next < todo.length) {
+        const slug = todo[next++];
+        try {
+          await this.series(slug);
+        } catch (e) {
+        }
+      }
+    };
+    const pool = Promise.all(Array.from({ length: Math.min(RATE_WORKERS, todo.length) }, worker));
+    const late = new Promise((resolve) => {
+      setTimeout(resolve, 2500);
+    });
+    await Promise.race([pool, late]);
+  }
+
+  remember(slug, age, genres, alts, full) {
+    const old = this.known.get(slug);
+    if (this.known.size > 4000) this.known.clear();
+    this.known.set(slug, {
+      age: Math.max(age || 0, old ? old.age : 0),
+      genres: genres && genres.length ? genres : old ? old.genres : [],
+      alts: alts && alts.length ? alts : old ? old.alts : [],
+      full: !!full || !!(old && old.full),
+    });
+  }
+
+  loadRefused() {
+    if (!this.blocked) {
+      this.blocked = (async () => {
+        const slugs = new Set();
+        const read = async (genre, p) => {
+          const html = await this.fetchText(`${SITE_BASE}/explorar/${p > 1 ? `page/${p}/` : ''}?genero=${genre}&ver=todos`, true);
+          const data = html === null ? null : initialData(html);
+          if (data && Array.isArray(data.items)) data.items.forEach((i) => i && i.slug && slugs.add(String(i.slug)));
+          return data;
+        };
+        await Promise.all(
+          REFUSED_GENRE_SLUGS.map(async (genre) => {
+            const first = await read(genre, 1);
+            const pages = Math.min(Number((first && first.pages) || 1), 6);
+            const rest = [];
+            for (let p = 2; p <= pages; p++) rest.push(read(genre, p));
+            await Promise.all(rest);
+          }),
+        );
+        return slugs;
+      })().catch(() => {
+        this.blocked = null;
+        return new Set();
+      });
+    }
+    return this.blocked;
+  }
+
+  async series(mangaId) {
+    const slug = String(mangaId || '').trim();
+    if (this.refusedNow.has(slug)) throw new Error('ManhwaShot: this title is blocked by the content filter');
+    const kept = this.seriesCache.get(slug);
+    if (kept && Date.now() - kept.at < CACHE_MS) return kept.data;
+    let pending = this.seriesPending.get(slug);
+    if (!pending) {
+      pending = this.readSeries(slug);
+      this.seriesPending.set(slug, pending);
+      const done = () => this.seriesPending.delete(slug);
+      pending.then(done, done);
+    }
+    return pending;
+  }
+
+  async readSeries(slug) {
+    const html = await this.fetchText(`${SITE_BASE}/manga/${slugPiece(slug)}/`, true);
+    const data = html === null ? null : initialData(html);
+    if (!data || data.page !== 'series' || !data.m) throw new Error(`ManhwaShot: title not found (${slug})`);
+    const m = data.m;
+    const keys = typeKeys(m.tags);
+    const genres = (Array.isArray(m.genres) ? m.genres : []).map((g) => cleanText(g && g.name)).filter(Boolean);
+    const alts = String(m.altTitles || '')
+      .split(',')
+      .map(cleanText)
+      .filter(Boolean);
+    const age = Math.max(typeAge(keys), genreAge(genres));
+    if (keys.indexOf('novela') >= 0) throw new Error('ManhwaShot: novels are not read by this source');
+    if (isRefused({ title: cleanText(m.title), alts, keys, genres, age })) {
+      this.refusedNow.add(slug);
+      throw new Error('ManhwaShot: this title is blocked by the content filter');
+    }
+    this.remember(slug, age, genres, alts, true);
+    const slim = { page: data.page, m, chapters: data.chapters, chDates: data.chDates, chLevels: data.chLevels };
+    const parsed = { data: slim, keys, genres, alts, age };
+    if (this.seriesCache.size > 150) this.seriesCache.clear();
+    this.seriesCache.set(slug, { at: Date.now(), data: parsed });
+    return parsed;
   }
 
   async getMangaDetails(mangaId) {
-    const url = `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}/`;
-    const html = await this.titleHtml(mangaId);
-    const $ = cheerio.load(html);
-    const title = cleanText($('h1').first().text()) || mangaId;
-
-    let image = '';
-    $('img').each((_, el) => {
-      if (image) return;
-      const src = ($(el).attr('src') || '').trim();
-      const alt = ($(el).attr('alt') || '').toLowerCase();
-      if (src && !/^data:/.test(src) && src.indexOf('favicon') < 0 && src.indexOf('logo') < 0 && (alt.indexOf('portada') >= 0 || src.indexOf('/img/') >= 0)) {
-        image = absolute(src);
-      }
-    });
-    if (!image) image = absolute($('meta[property="og:image"]').attr('content') || '');
-
-    const metaDesc = cleanText($('meta[name="description"]').attr('content') || '');
-    let desc = '';
-    $('p').each((_, el) => {
-      const t = cleanText($(el).text());
-      if (t.length > desc.length && t.length > 40 && t.indexOf('cookies') < 0) desc = t;
-    });
-    if (!desc) desc = metaDesc;
-
-    const tags = [];
-    $('a[href^="/genero/"]').each((_, el) => {
-      const t = cleanText($(el).text());
-      if (t && tags.indexOf(t) < 0) tags.push(t);
-    });
-
-    const status = mapStatus(metaDesc + ' ' + cleanText($('body').text().slice(0, 1200)));
+    const { data, keys, genres, alts, age } = await this.series(mangaId);
+    const m = data.m;
+    const slug = String(mangaId);
+    const tags = typeLabels(keys).concat(genres).filter((t, i, all) => all.indexOf(t) === i);
+    const status = mapStatus(m.status);
     const info = {
-      title,
-      image,
+      title: cleanText(m.title) || slug,
+      image: sizedCover(m.cover),
       referer: SITE_BASE + '/',
-      desc,
+      desc: cleanDescription(m.description),
       status,
       completed: status === 'COMPLETED',
       tags,
-      webURL: url,
+      altTitles: alts.slice(0, 12),
+      webURL: `${SITE_BASE}/manga/${slugPiece(slug)}/`,
       medium: 'comics',
     };
-    if (tags.some((t) => ADULT_GENRE.test(t))) info.ageRating = 18;
-    else if (tags.some((t) => SUGGESTIVE_GENRE.test(t))) info.ageRating = 16;
+    const count = Number(m.chaptersCount);
+    if (Number.isFinite(count) && count > 0) info.chapters = count;
+    if (age) info.ageRating = age;
     return { mangaInfo: info };
   }
 
   async getChapters(mangaId) {
-    const html = await this.titleHtml(mangaId);
-    const $ = cheerio.load(html);
-    const prefix = `/manga/${mangaId}/`;
+    const { data } = await this.series(mangaId);
+    const dates = data.chDates || {};
+    const levels = data.chLevels || {};
     const rows = [];
     const seen = new Set();
-    $(`a[href^="${prefix}"]`).each((_, el) => {
-      const a = $(el);
-      const href = (a.attr('href') || '').trim();
-      const rest = href.slice(prefix.length).replace(/\/+$/, '');
-      if (!rest || rest.indexOf('/') >= 0 || /^(wiki|resenas|reseñas|comentarios)$/i.test(rest)) return;
-      const rawText = cleanText(a.text());
-      if (/^(leer desde el inicio|último capítulo|ultimo capitulo|reseñas|resenas)$/i.test(rawText)) return;
-      if (seen.has(rest)) return;
-      seen.add(rest);
-      const numM = /(?:capitulo|cap|chapter|ch)[-_ ]*(\d+(?:[._-]\d+)?)/i.exec(rest) || /(\d+(?:\.\d+)?)/.exec(rawText);
-      const num = numM ? parseFloat(numM[1].replace(/[_-]/g, '.')) : 0;
-      const name = numM ? `Capítulo ${numM[1].replace(/[_-]/g, '.')}` : `Capítulo ${rest}`;
-      rows.push({ id: rest, chapterId: rest, name, number: Number.isFinite(num) ? num : 0 });
+    (Array.isArray(data.chapters) ? data.chapters : []).forEach((raw) => {
+      const num = Number(raw);
+      if (!Number.isFinite(num) || num < 0) return;
+      const text = chapterNumberText(num);
+      if (seen.has(text)) return;
+      seen.add(text);
+      const level = levels[text];
+      const row = {
+        id: `capitulo-${text}`,
+        chapterId: `capitulo-${text}`,
+        name: `Capítulo ${text}${level ? ` (Locked, ${lockLabel(level)})` : ''}`,
+        number: num,
+      };
+      const when = Number(dates[text]);
+      if (Number.isFinite(when) && when > 0) row.time = when < 1e11 ? when * 1000 : when;
+      rows.push(row);
     });
     rows.sort((a, b) => a.number - b.number);
-    let last = -Infinity;
-    return rows.map((r) => {
-      let number = r.number;
-      if (number <= last) number = Math.round((last + 0.0001) * 10000) / 10000;
-      last = number;
-      return { id: r.id, chapterId: r.id, name: r.name, number };
-    });
+    return rows;
   }
 
   async getChapterDetails(mangaId, chapterId) {
-    const url = `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}/${encodeURIComponent(chapterId)}/`;
-    const html = await this.requestHTML(url);
-    const $ = cheerio.load(html);
-    const pages = [];
-    const seen = new Set();
-    $('img').each((_, el) => {
-      const img = $(el);
-      const src = (img.attr('src') || img.attr('data-src') || '').trim();
-      const alt = (img.attr('alt') || '').toLowerCase();
-      if (!src || /^data:/.test(src)) return;
-      if (alt.indexOf('página') >= 0 || alt.indexOf('pagina') >= 0 || src.indexOf('WP-manga/data') >= 0) {
-        const full = absolute(src);
-        if (!seen.has(full)) {
-          seen.add(full);
-          pages.push(full);
+    const numText = chapterNumberFromId(chapterId);
+    if (numText === null) throw new Error(`ManhwaShot: not a chapter id (${chapterId})`);
+    const [, html] = await Promise.all([this.series(mangaId), this.fetchText(chapterUrl(mangaId, numText), true)]);
+    if (html === null) throw new Error(`ManhwaShot: chapter ${numText} was not found on the site`);
+    const data = initialData(html);
+    if (!data || data.page !== 'chapter') throw new Error('ManhwaShot: the chapter page has no data (the site changed again?)');
+    const pages = (Array.isArray(data.images) ? data.images : [])
+      .map((u) => absolute(u))
+      .filter((u) => /^https?:\/\//i.test(u));
+    if (pages.length === 0) {
+      const level = data.lockNotice && data.lockNotice.level;
+      if (data.allowed === false || level) {
+        if (String(level).toLowerCase() === 'login') {
+          throw new Error('ManhwaShot: this chapter is for signed-in readers on the site (a free account), so it cannot be read here');
         }
+        throw new Error(`ManhwaShot: this chapter is locked on the site (${lockLabel(level)}), so it cannot be read here`);
       }
-    });
-    if (pages.length === 0) throw new Error('ManhwaShot returned no pages for this chapter');
+      if (Number(data.pgCount) > 0 || (Array.isArray(data.pgUrls) && data.pgUrls.length)) {
+        throw new Error("ManhwaShot: this chapter is served in the site's encrypted page mode, which this source does not read");
+      }
+      throw new Error('ManhwaShot: no pages for this chapter (not published yet?)');
+    }
     return { id: chapterId, mangaId, pages, referer: SITE_BASE + '/' };
   }
 
-  async requestHTML(url) {
-    const response = await this.requests.schedule(App.createRequest({ url, method: 'GET', headers: { 'User-Agent': UA } }));
-    if (response.status < 200 || response.status >= 300) throw new Error(`ManhwaShot HTTP ${response.status}`);
-    return response.data;
+  async fetchText(url, tolerate404) {
+    const response = await this.requests.schedule(
+      App.createRequest({ url, method: 'GET', headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml' } }),
+    );
+    const status = response.status;
+    if (status >= 200 && status < 300) return response.data;
+    if (status === 404 && tolerate404) return null;
+    if (status === 403 && /just a moment|challenge-platform|cf-chl/i.test(String(response.data || '').slice(0, 6000))) {
+      throw new Error("ManhwaShot: Cloudflare's check answered this request");
+    }
+    throw new Error(`ManhwaShot HTTP ${status}`);
   }
 }
 

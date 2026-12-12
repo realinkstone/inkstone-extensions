@@ -172,22 +172,35 @@ class Source {
     const label = await this.chapterLabel(mangaId, await this.entry(mangaId));
     const path = `${CONFIG.origin}/feeds/posts/summary/-/${encodeURIComponent(CONFIG.chapterLabel)}/${encodeURIComponent(label)}`;
     const size = 150;
-    const first = (await this.json(`${path}?${qs({ alt: 'json', 'max-results': size, 'start-index': 1 })}`)).feed;
-    const total = Number(first.openSearch$totalResults.$t) || 0;
-    const rest = [];
-    for (let start = size + 1; start <= total; start += size) {
-      rest.push(this.json(`${path}?${qs({ alt: 'json', 'max-results': size, 'start-index': start })}`).then((r) => r.feed.entry || []));
-    }
-    const entries = (first.entry || []).concat(...(await Promise.all(rest)));
-    if (entries.length < total) throw new Error(`${CONFIG.name}: got ${entries.length} of ${total} chapters`);
+    const entries = [];
     const seen = new Set();
-    return entries
-      .filter((entry) => {
+    let total = 0;
+    let start = 1;
+    let restarts = 1;
+    for (;;) {
+      const feed = (await this.json(`${path}?${qs({ alt: 'json', 'max-results': size, 'start-index': start })}`)).feed;
+      total = Number(feed.openSearch$totalResults.$t) || 0;
+      const page = feed.entry || [];
+      let added = 0;
+      for (const entry of page) {
         const id = postId(entry);
-        if (!id || seen.has(id) || id === String(mangaId)) return false;
-        seen.add(id);
-        return true;
-      })
+        if (id && !seen.has(id)) {
+          seen.add(id);
+          entries.push(entry);
+          added += 1;
+        }
+      }
+      start += page.length;
+      if (seen.size >= total) break;
+      if (added === 0) {
+        if (restarts === 0) break;
+        restarts -= 1;
+        start = 1;
+      }
+    }
+    if (seen.size < total) throw new Error(`${CONFIG.name}: got ${seen.size} of ${total} chapters`);
+    return entries
+      .filter((entry) => postId(entry) !== String(mangaId))
       .map((entry) => {
         const chapter = { id: postId(entry), name: entry.title.$t.trim() };
         const number = numberOf(chapter.name);

@@ -12,6 +12,16 @@ const TAGS = [
   ['estado:en emision', 'En emisión'],
 ];
 
+const SITE_FILTERS = { fuente: 'fuente', tipo: 'tipo-anime', estado: 'estado' };
+const SITE_VALUES = {
+  'fuente:bdrip': 'BDRip',
+  'fuente:webrip': 'WebRip',
+  'tipo:serie': 'Serie',
+  'tipo:pelicula': 'Pelicula',
+  'estado:finalizado': 'Finalizado',
+  'estado:en emision': 'En Emision',
+};
+
 const SPECIAL_RE = /\b(?:oad|ova|especiales|especial|peliculas?|películas?|ncopv|ncop|nced)\b/i;
 
 function clean(text) {
@@ -368,19 +378,27 @@ class Source {
       const next = $('ul.pagination > li.active + li:not(.disabled)').length > 0;
       return { results, metadata: results.length && next ? { page: page + 1 } : undefined };
     }
-    const $ = cheerio.load(await this.get(`${SITE}/lista-animes/`));
-    const all = $('div.anime-card')
+    const params = [];
+    if (query) params.push(`buscar=${encodeURIComponent(query)}`);
+    for (const tag of tags) {
+      const [key, val] = String(tag.id || '').split(':');
+      const name = SITE_FILTERS[key];
+      const value = name && SITE_VALUES[`${key}:${val}`];
+      if (value) params.push(`${name}=${encodeURIComponent(value)}`);
+    }
+    if (page > 1) params.push(`pagina=${page}`);
+    const $ = cheerio.load(await this.get(`${SITE}/lista-animes/${params.length ? `?${params.join('&')}` : ''}`));
+    const current = $('nav .catalog-page-links [aria-current="page"]').first();
+    const where = /(\d+)\D*?(?:de\s*(\d+))?\s*$/.exec(clean(current.text()).replace(/pagina\s*/, ''));
+    const shown = where ? parseInt(where[1], 10) : 1;
+    const total = where && where[2] ? parseInt(where[2], 10) : 1;
+    if (shown !== page) return { results: [] };
+    const results = $('div.anime-card')
       .map((i, el) => {
         const card = $(el);
-        const nameAttr = clean(card.attr('data-name'));
-        if (query && !nameAttr.includes(query)) return null;
-        for (const tag of tags) {
-          const [key, val] = String(tag.id || '').split(':');
-          if (key && val && clean(card.attr(`data-${key}`)) !== val) return null;
-        }
-        const anchor = card.find('a.anime-poster-link').first();
+        const anchor = card.find('a.anime-card-link').first();
         const mangaId = idOf(anchor.attr('href'));
-        const title = card.find('span.overlay-title-link').first().text().trim() || (anchor.attr('title') || '').trim();
+        const title = (card.find('.anime-card-title').first().attr('title') || card.find('.anime-card-title').first().text() || '').trim();
         if (!mangaId || !title) return null;
         return {
           mangaId,
@@ -391,8 +409,7 @@ class Source {
       })
       .get()
       .filter(Boolean);
-    const results = all.slice((page - 1) * 24, page * 24);
-    return { results, metadata: page * 24 < all.length ? { page: page + 1 } : undefined };
+    return { results, metadata: results.length && page < total ? { page: page + 1 } : undefined };
   }
 
   async getMangaDetails(mangaId) {

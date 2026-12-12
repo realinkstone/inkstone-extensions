@@ -312,7 +312,7 @@ class Source {
       }
       const probes = await pool(batch.items, 10, (it) => this.probe(it.type, it.id));
       batch.items.forEach((it, at) => {
-        if (!keepWithoutStream && probes[at].hls === false) return;
+        if (!keepWithoutStream && probes[at].hls === false && !probes[at].embed) return;
         const card = this.card(it, probes[at]);
         if (card && !results.some((r) => r.mangaId === card.mangaId)) results.push(card);
       });

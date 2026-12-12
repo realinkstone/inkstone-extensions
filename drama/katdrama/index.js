@@ -1,4 +1,5 @@
-const SITE = 'https://k-drama.in';
+const SITE = 'https://dramahq.tv';
+const CATALOG = `${SITE}/api/v1/catalog`;
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 const PLAYER = 'https://vidly.pro';
 const SEAL_KEY = 'vY7#qL2!mZ9@wK4$';
@@ -7,12 +8,12 @@ const FOREIGN_ORIGINAL = ['korean', 'chinese', 'mandarin', 'cantonese', 'japanes
 const SERVER_LIMIT_MS = 12000;
 
 const FEEDS = [
-  { id: 'kdrama', name: 'K-Dramas', type: 'kdrama', sort: 'popular' },
-  { id: 'kdrama-new', name: 'New K-Dramas', type: 'kdrama', sort: 'newest' },
-  { id: 'cdrama', name: 'C-Dramas', type: 'cdrama', sort: 'popular' },
-  { id: 'jdrama', name: 'J-Dramas', type: 'jdrama', sort: 'popular' },
-  { id: 'thai', name: 'Thai Dramas', type: 'thai', sort: 'popular' },
-  { id: 'movies', name: 'Movies', type: 'movie', sort: 'popular' },
+  { id: 'kdrama', name: 'K-Dramas', types: 'tv', countries: 'KR', sort: 'popularity', drama: true },
+  { id: 'kdrama-new', name: 'New K-Dramas', types: 'tv', countries: 'KR', sort: 'newest', drama: true },
+  { id: 'cdrama', name: 'C-Dramas', types: 'tv', countries: 'CN', sort: 'popularity', drama: true, leave: '16' },
+  { id: 'jdrama', name: 'J-Dramas', types: 'tv', countries: 'JP', sort: 'popularity', drama: true, leave: '16' },
+  { id: 'thai', name: 'Thai Dramas', types: 'tv', countries: 'TH', sort: 'popularity', drama: true },
+  { id: 'movies', name: 'Movies', types: 'movie', countries: 'KR,CN,JP,TH,TW,HK', sort: 'popularity' },
 ];
 
 const GENRES = [
@@ -246,6 +247,7 @@ function videoOf(st, server) {
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
+    this.cache = new Map();
   }
 
   getSourceFeeds() {
@@ -256,120 +258,145 @@ class Source {
     return GENRES.map((g) => ({ id: g[0], label: g[1] }));
   }
 
+  async catalog(path, keep) {
+    const hit = this.cache.get(path);
+    if (hit && Date.now() - hit.at < keep) return hit.value;
+    let response = null;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        response = await this.requests.schedule(App.createRequest({ url: `${CATALOG}${path}`, method: 'GET', headers: { 'User-Agent': UA, Accept: 'application/json', Referer: `${SITE}/` } }));
+      } catch (e) {
+        if (e && (e.kind === 'challenge' || e.kind === 'blocked')) throw e;
+        if (attempt) throw new Error('Kat Drama did not get an answer in time, try again');
+        continue;
+      }
+      if (response.status < 500 && response.status !== 429) break;
+    }
+    if (response.status === 429) throw new Error('Kat Drama: the catalog asks to slow down (HTTP 429), try again in a minute');
+    if (response.status === 404) throw new Error('Kat Drama: not found (HTTP 404)');
+    if (response.status < 200 || response.status >= 300) throw new Error(`Kat Drama: HTTP ${response.status}`);
+    let value;
+    try {
+      value = JSON.parse(String(response.data || ''));
+    } catch (e) {
+      throw new Error('Kat Drama: the catalog answered a page that is not data');
+    }
+    if (keep) {
+      this.cache.set(path, { at: Date.now(), value });
+      if (this.cache.size > 40) this.cache.delete(this.cache.keys().next().value);
+    }
+    return value;
+  }
+
   async getSearchResults(request, metadata) {
     const query = clean(request && request.title);
     const included = Array.isArray(request && request.includedTags) ? request.includedTags : [];
     const feed = FEEDS.find((f) => f.id === (request && request.feed)) || FEEDS[0];
-    const page = (metadata && metadata.page) || 1;
+    const page = Math.max(1, (metadata && metadata.page) || 1);
+    const genre = included.length && included[0] && /^\d+$/.test(String(included[0].id)) ? String(included[0].id) : '';
 
+    let path;
     if (query) {
-      const data = JSON.parse(await this.text(`${SITE}/api.php?action=search&q=${encodeURIComponent(query)}`, 'application/json'));
-      const results = [];
-      const seen = new Set();
-      for (const r of Array.isArray(data && data.results) ? data.results : []) {
-        if (!r || (r.media_type !== 'tv' && r.media_type !== 'movie') || !r.id) continue;
-        const title = clean(r.name || r.title);
-        const mangaId = `${r.media_type}~${r.id}`;
-        if (!title || seen.has(mangaId)) continue;
-        seen.add(mangaId);
-        const card = { mangaId, title, image: r.poster_path ? `https://image.tmdb.org/t/p/w342${r.poster_path}` : '', medium: 'anime' };
-        const year = String(r.first_air_date || r.release_date || '').slice(0, 4);
-        if (year) card.summary = year;
-        if (r.adult === true || r.softcore === true) card.ageRating = 18;
-        card.asian = ASIAN.indexOf(String(r.original_language)) >= 0;
-        results.push(card);
-      }
-      const ordered = results.filter((c) => c.asian).concat(results.filter((c) => !c.asian));
-      ordered.forEach((c) => delete c.asian);
-      return { results: ordered };
+      path = `/search?q=${encodeURIComponent(query)}&page=${page}`;
+    } else {
+      const parts = [`scope=global`, `types=${feed.types}`, `countries=${feed.countries}`, `sort=${feed.sort}`];
+      const include = genre || (feed.drama ? '18' : '');
+      if (include) parts.push(`includeGenres=${include}`);
+      if (feed.leave && include !== feed.leave) parts.push(`excludeGenres=${feed.leave}`);
+      path = `/discover?${parts.join('&')}&page=${page}`;
     }
-
-    let url = `${SITE}/explore?type=${feed.type}&sort=${feed.sort}&page=${page}`;
-    const genre = included.length && included[0] && included[0].id ? String(included[0].id) : '';
-    if (genre) url += `&genre=${encodeURIComponent(genre)}`;
-    const $ = cheerio.load(await this.text(url));
+    const data = await this.catalog(path, 300000);
+    const found = Array.isArray(data && data.results) ? data.results : [];
+    const asian = (r) => ASIAN.indexOf(String(r && r.originalLanguage)) >= 0;
+    const listed = query ? found.filter(asian).concat(found.filter((r) => !asian(r))) : found;
+    const today = new Date().toISOString().slice(0, 10);
     const results = [];
     const seen = new Set();
-    $('.cineapse-movie-card, a[href^="/detail/"]').each((i, el) => {
-      const card = $(el);
-      const m = /\/detail\/(tv|movie)\/(?:[a-z0-9-]*?-)?(\d+)/i.exec(card.attr('href') || card.attr('onclick') || '');
-      if (!m) return;
-      const mangaId = `${m[1].toLowerCase()}~${m[2]}`;
-      const img = card.find('img').first();
-      const title = clean(img.attr('alt'));
-      if (!title || seen.has(mangaId)) return;
+    for (const r of listed) {
+      const kind = r && r.mediaType === 'movie' ? 'movie' : r && r.mediaType === 'tv' ? 'tv' : '';
+      const title = clean(r && r.title);
+      if (!kind || !r.id || !title) continue;
+      if (!query && feed.sort === 'newest' && String(r.releaseDate || '') > today) continue;
+      const mangaId = `${kind}~${r.id}`;
+      if (seen.has(mangaId)) continue;
       seen.add(mangaId);
-      const out = { mangaId, title, image: thumb(img.attr('src')), medium: 'anime' };
-      const year = (/\b(19|20)\d{2}\b/.exec(card.text()) || [])[0];
-      if (year) out.summary = year;
-      results.push(out);
-    });
-    const pages = (/Page\s+(\d+)\s+of\s+(\d+)/i.exec($('body').text()) || []).slice(1).map(Number);
-    return { results, metadata: pages.length === 2 && pages[0] < pages[1] ? { page: page + 1 } : undefined };
+      const card = { mangaId, title, image: thumb(r.posterSm || r.poster), medium: 'anime' };
+      if (r.year) card.summary = String(r.year);
+      if (r.adult === true || r.softcore === true) card.ageRating = 18;
+      results.push(card);
+    }
+    const pages = Number(data && data.totalPages) || 0;
+    return { results, metadata: page < pages && found.length ? { page: page + 1 } : undefined };
   }
 
   async getMangaDetails(mangaId) {
     const { kind, tmdb } = parseId(mangaId);
-    const $ = cheerio.load(await this.text(`${SITE}/detail/${kind}/${tmdb}`));
-    const h1 = $('h1').first();
-    const title = clean(h1.text());
-    if (!title) throw new Error('Kat Drama: title not found');
-    const block = h1.parent();
-    const chips = block.find('span').map((i, e) => clean($(e).text())).get().filter(Boolean);
-    const year = chips.find((c) => /^(19|20)\d{2}$/.test(c));
-    const genres = chips.filter((c) => !/^(Drama Series|Movie|TV Series)$/i.test(c) && !/^(19|20)\d{2}$/.test(c) && !/^\d+(\.\d+)?$/.test(c) && c.length < 28);
-    const text = clean($('body').text());
+    const d = await this.catalog(`/detail/${kind}/${tmdb}`, 120000);
+    if (!d || !clean(d.title)) throw new Error('Kat Drama: title not found');
+    const names = (list) => (Array.isArray(list) ? list : []).map((p) => clean(p && p.name)).filter(Boolean);
+    const done = kind === 'movie' || /ended|canceled|cancelled/i.test(clean(d.status));
+    const lines = [clean(d.overview)];
+    if (clean(d.originalTitle) && clean(d.originalTitle) !== clean(d.title)) lines.push(`Original title: ${clean(d.originalTitle)}`);
     const info = {
-      title,
-      image: clean($('meta[property="og:image"]').attr('content')),
-      desc: clean(h1.nextAll('p').first().text()) || undefined,
-      author: year || undefined,
-      status: /Completed Series/i.test(text) ? 'COMPLETED' : /\b(Ongoing|Currently Airing)\b/i.test(text) ? 'ONGOING' : 'UNKNOWN',
-      tags: genres,
-      webURL: `${SITE}/detail/${kind}/${tmdb}`,
+      title: clean(d.title),
+      image: String(d.poster || ''),
+      desc: lines.filter(Boolean).join('\n\n') || undefined,
+      author: names(d.directors).concat(names(d.createdBy)).slice(0, 3).join(', ') || undefined,
+      status: done ? 'COMPLETED' : 'ONGOING',
+      completed: done,
+      tags: names(d.genres),
+      webURL: /^\//.test(String(d.detailUrl || '')) ? `${SITE}${d.detailUrl}` : SITE,
       medium: 'anime',
     };
+    if (d.year) info.year = String(d.year);
+    if (d.backdrop) info.banner = String(d.backdrop);
+    if (Number(d.rating) > 0) info.rating = Number(d.rating);
+    const cast = (Array.isArray(d.cast) ? d.cast : []).slice(0, 20).filter((p) => p && p.name).map((p) => {
+      const person = { name: clean(p.name) };
+      if (p.profile) person.image = String(p.profile);
+      if (p.character) person.role = clean(p.character);
+      return person;
+    });
+    if (cast.length) info.cast = cast;
     return { mangaInfo: info };
   }
 
   async getChapters(mangaId) {
     const { kind, tmdb } = parseId(mangaId);
-    if (kind === 'movie') return [{ id: '1:1', chapterId: '1:1', name: 'Full movie', number: 1 }];
-    const first = cheerio.load(await this.text(`${SITE}/detail/tv/${tmdb}`));
-    const seasons = [];
-    first('a[href*="?season="]').each((i, e) => {
-      const n = Number((/season=(\d+)/.exec(first(e).attr('href') || '') || [])[1]);
-      if (Number.isFinite(n) && n >= 0 && seasons.indexOf(n) < 0) seasons.push(n);
-    });
-    if (!seasons.length) seasons.push(1);
-    const rows = [];
-    for (const season of seasons) {
-      const $ = season === 1 && seasons.length === 1 ? first : cheerio.load(await this.text(`${SITE}/detail/tv/${tmdb}?season=${season}`));
-      const seen = new Set();
-      $('a[href*="download=1"]').each((i, a) => {
-        const n = (/-episode-(\d+(?:\.\d+)?)/.exec($(a).attr('href') || '') || [])[1];
-        if (n === undefined || seen.has(n)) return;
-        seen.add(n);
-        const card = $(a).closest('.ep-card');
-        let m;
-        if (card.length && card.find('.ep-card__date').length) {
-          m = [null, null, clean(card.find('.ep-card__title').first().text()), clean(card.find('.ep-card__date').first().text())];
-        } else {
-          let row = $(a).parent();
-          for (let up = 0; up < 3 && !/^EP\s*\d/i.test(clean(row.text())); up++) row = row.parent();
-          const text = clean(row.text()).replace(/\s*Download\s*$/i, '');
-          m = /^EP\s*(\d+(?:\.\d+)?)\s+(.*?)\s*(\d{4}-\d{2}-\d{2})?$/i.exec(text) || [];
-        }
-        const number = Number(n);
-        const title = clean(m[2]);
-        const row2 = { id: `${season}:${n}`, chapterId: `${season}:${n}`, name: title && !/^Episode\s+\d+$/i.test(title) ? `Episode ${number}: ${title}` : `Episode ${number}`, number, season };
-        if (title && !/^Episode\s+\d+$/i.test(title)) row2.title = title;
-        const t = Date.parse(m[3] || '');
-        if (Number.isFinite(t)) row2.time = t;
-        if (Number.isFinite(t) && t > Date.now() + 36 * 3600 * 1000) return;
-        rows.push(row2);
-      });
+    const d = await this.catalog(`/detail/${kind}/${tmdb}`, 120000);
+    if (kind === 'movie') {
+      const row = { id: '1:1', chapterId: '1:1', name: 'Full movie', number: 1 };
+      if (Number(d && d.runtimeMin) > 0) row.duration = Number(d.runtimeMin) * 60;
+      return [row];
     }
+    const seasons = [];
+    for (const x of Array.isArray(d && d.seasons) ? d.seasons : []) {
+      const n = Number(x && x.seasonNumber);
+      if (Number.isFinite(n) && n > 0 && seasons.indexOf(n) < 0) seasons.push(n);
+    }
+    if (!seasons.length) seasons.push(1);
+    const loaded = [];
+    for (let at = 0; at < seasons.length; at += 4) {
+      loaded.push(...(await Promise.all(seasons.slice(at, at + 4).map((n) => this.catalog(`/tv/${tmdb}/season/${n}`, 120000)))));
+    }
+    const rows = [];
+    loaded.forEach((data, index) => {
+      const season = seasons[index];
+      for (const e of Array.isArray(data && data.episodes) ? data.episodes : []) {
+        const number = Number(e && e.episodeNumber);
+        if (!Number.isFinite(number) || number <= 0 || e.isLocked || (e.releaseStatus && e.releaseStatus !== 'released')) continue;
+        const named = clean(e.name);
+        const title = named && !/^Episode\s+\d+$/i.test(named) ? named : '';
+        const row = { id: `${season}:${number}`, chapterId: `${season}:${number}`, name: title ? `Episode ${number}: ${title}` : `Episode ${number}`, number, season };
+        if (title) row.title = title;
+        const time = Date.parse(e.airDate || '');
+        if (Number.isFinite(time)) row.time = time;
+        if (Number(e.runtime) > 0) row.duration = Number(e.runtime) * 60;
+        if (e.still) row.thumbnail = String(e.still);
+        if (clean(e.overview)) row.summary = clean(e.overview);
+        rows.push(row);
+      }
+    });
     if (!rows.length) throw new Error('Kat Drama has no episodes for this title yet');
     rows.sort((a, b) => b.season - a.season || b.number - a.number);
     const many = new Set(rows.map((r) => r.season)).size > 1;
@@ -377,6 +404,9 @@ class Source {
       const out = { id: r.id, chapterId: r.chapterId, name: r.name, number: r.number };
       if (r.title) out.title = r.title;
       if (r.time !== undefined) out.time = r.time;
+      if (r.duration) out.duration = r.duration;
+      if (r.thumbnail) out.thumbnail = r.thumbnail;
+      if (r.summary) out.summary = r.summary;
       if (many) {
         out.season = String(r.season);
         out.seasonName = `Season ${r.season}`;
@@ -492,12 +522,6 @@ class Source {
     return { id: chapterId, mangaId, pages: [] };
   }
 
-  async text(url, accept) {
-    const response = await this.requests.schedule(App.createRequest({ url, method: 'GET', headers: { 'User-Agent': UA, Accept: accept || 'text/html,application/xhtml+xml' } }));
-    if (response.status === 404) throw new Error('Kat Drama: not found (HTTP 404)');
-    if (response.status < 200 || response.status >= 300) throw new Error(`Kat Drama: HTTP ${response.status}`);
-    return String(response.data || '');
-  }
 }
 
 module.exports = { Source };

@@ -97,6 +97,7 @@ class Source {
     if (/^\/pelicula\//.test(mangaId)) return [{ id: mangaId, name: 'Película', number: 1 }];
     const $ = await this.page(mangaId);
     const list = [];
+    const seenIds = new Set();
     $('[data-season]').each((i, panel) => {
       const season = Number($(panel).attr('data-season')) || i + 1;
       $(panel)
@@ -106,6 +107,8 @@ class Source {
           const where = /#s(\d+)-e(\d+)/.exec(link.attr('href') || '');
           const episode = where ? Number(where[2]) : j + 1;
           const id = `${mangaId}/temporada/${where ? where[1] : season}/capitulo/${episode}`;
+          if (seenIds.has(id)) return;
+          seenIds.add(id);
           const title = clean(link.text());
           list.push({ id, name: title && !/^episodio \d+$/i.test(title) ? `Episodio ${episode}: ${title}` : `Episodio ${episode}`, number: episode, season, seasonName: `Temporada ${season}` });
         });

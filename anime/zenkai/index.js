@@ -51,6 +51,7 @@ function ageOf(genres, badge) {
 
 function cardImage(src) {
   const s = clean(src);
+  if (!s) return `${SITE}/assets/images/placeholders/poster.jpg`;
   return s.replace('/anime/cover/large/', '/anime/cover/medium/');
 }
 

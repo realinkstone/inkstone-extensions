@@ -1,58 +1,22 @@
-const CONFIG = {
-  "name": "Magus Manga",
-  "origin": "https://magustoon.org",
-  "apiBase": "https://api.magustoon.org/api",
-  "comicTypes": "MANHWA,MANGA,MANHUA",
-  "referer": true,
-  "imageHeaders": false,
-  "feeds": [
-    {
-      "id": "latest_chapters",
-      "name": "Latest Chapters"
-    },
-    {
-      "id": "recently_updated",
-      "name": "Recently Updated"
-    },
-    {
-      "id": "popular",
-      "name": "Most Popular"
-    },
-    {
-      "id": "newest",
-      "name": "Newest Added"
-    },
-    {
-      "id": "oldest",
-      "name": "Oldest First"
-    },
-    {
-      "id": "alphabetical",
-      "name": "A-Z"
-    }
-  ]
-};
-const SITE_BASE = CONFIG.origin;
-const API_BASE = CONFIG.apiBase;
+const SITE = 'https://magustoon.org';
+const API = 'https://api.magustoon.org/api/v1';
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
 const PER_PAGE = 50;
+const CHAPTERS_PER_PAGE = 100;
+
+const FEEDS = [
+  { id: 'latest', name: 'Latest Updates' },
+  { id: 'popular', name: 'Most Popular' },
+  { id: 'newest', name: 'Newly Added' },
+  { id: 'alphabetical', name: 'A-Z' },
+];
 
 const BLOCKED_GENRES = new Set(['shotacon', 'shota', 'lolicon', 'loli']);
-const BLOCKED_IDS_TTL_MS = 10 * 60 * 1000;
 
 const ADULT_GENRE = /^(adult|hentai|smut|erotica|nsfw|18\+|mature romance|sexual content)$/i;
 const SUGGESTIVE_GENRE = /^(mature|ecchi|borderline h)$/i;
-
-const FEED_SORTS = {
-  latest_chapters: { orderBy: 'lastChapterAddedAt', orderDirection: 'desc' },
-  recently_updated: { orderBy: 'updatedAt', orderDirection: 'desc' },
-  popular: { orderBy: 'totalViews', orderDirection: 'desc' },
-  newest: { orderBy: 'createdAt', orderDirection: 'desc' },
-  oldest: { orderBy: 'createdAt', orderDirection: 'asc' },
-  alphabetical: { orderBy: 'postTitle', orderDirection: 'asc' },
-};
 
 function blockedKey(value) {
   return String(value === undefined || value === null ? '' : value)
@@ -69,16 +33,6 @@ function hasBlockedGenre(list) {
   return Array.isArray(list) && list.some(isBlockedGenre);
 }
 
-function isBlockedTag(tag, blockedIds) {
-  if (!tag) return false;
-  return (
-    blockedIds.has(String(tag.id)) ||
-    isBlockedGenre(String(tag.id)) ||
-    isBlockedGenre(tag.label) ||
-    isBlockedGenre(tag.name)
-  );
-}
-
 function cleanText(text) {
   return (text || '').replace(/\s+/g, ' ').trim();
 }
@@ -90,9 +44,9 @@ function creditName(value) {
 
 function descriptionText(raw) {
   if (!raw) return '';
-  const frag = cheerio.load(`<div id="ikn-root">${raw}</div>`);
+  const frag = cheerio.load(`<div id="mgs-root">${raw}</div>`);
   frag('br').replaceWith('\n');
-  const root = frag('#ikn-root');
+  const root = frag('#mgs-root');
   const paragraphs = root.find('> p');
   let text;
   if (paragraphs.length > 0) {
@@ -108,8 +62,8 @@ function descriptionText(raw) {
   return text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 }
 
-function mapStatus(seriesStatus) {
-  const s = (seriesStatus || '').toUpperCase();
+function mapStatus(status) {
+  const s = (status || '').toUpperCase();
   if (s === 'ONGOING') return 'ONGOING';
   if (s === 'COMPLETED') return 'COMPLETED';
   if (s === 'HIATUS') return 'HIATUS';
@@ -123,24 +77,6 @@ function ageRatingOf(tags) {
   return undefined;
 }
 
-function parsePost(p) {
-  const tags = (p.genres || []).map((g) => cleanText(g && g.name)).filter(Boolean);
-  const manga = {
-    mangaId: p.slug,
-    title: p.postTitle || p.slug,
-    image: p.featuredImage || '',
-    tags,
-    webURL: `${SITE_BASE}/series/${p.slug}`,
-    medium: 'comics',
-  };
-  if (typeof p.averageRating === 'number' && p.averageRating > 0) manga.rating = p.averageRating;
-  if (mapStatus(p.seriesStatus) === 'COMPLETED') manga.completed = true;
-  const age = ageRatingOf(tags);
-  if (age) manga.ageRating = age;
-  if (CONFIG.referer) manga.referer = SITE_BASE + '/';
-  return manga;
-}
-
 function countdown(ms) {
   if (ms <= 60000) return 'moments';
   const minutes = Math.floor(ms / 60000);
@@ -151,105 +87,132 @@ function countdown(ms) {
 }
 
 function chapterDisplayName(ch) {
-  const title = cleanText(ch.title);
-  const base = title || `Chapter ${ch.number}`;
-  if (!ch.isLocked) return base;
-  const unlock = ch.unlockAt ? Date.parse(ch.unlockAt) : NaN;
+  const base = cleanText(ch.title) || `Chapter ${ch.number}`;
+  if (!ch.requiresPurchase) return base;
+  const unlock = ch.becameFreeAt ? Date.parse(ch.becameFreeAt) : NaN;
   if (!Number.isNaN(unlock) && unlock > Date.now()) return `${base} (Locked, unlocks in ${countdown(unlock - Date.now())})`;
   if (typeof ch.price === 'number' && ch.price > 0) return `${base} (Locked, ${ch.price} coins)`;
   return `${base} (Locked)`;
 }
 
+function toManga(item) {
+  const manga = {
+    mangaId: item.slug,
+    title: cleanText(item.title) || item.slug,
+    image: item.cover || '',
+    webURL: `${SITE}/series/${item.slug}`,
+    medium: 'comics',
+    referer: SITE + '/',
+  };
+  if (typeof item.avgRating === 'number' && item.avgRating > 0) manga.rating = item.avgRating;
+  if (mapStatus(item.status) === 'COMPLETED') manga.completed = true;
+  return manga;
+}
+
 class Source {
+  constructor() {
+    this.requests = App.createRequestManager({});
+  }
+
   getSourceFeeds() {
-    return CONFIG.feeds.map((f) => ({ id: f.id, name: f.name }));
+    return FEEDS.map((f) => ({ id: f.id, name: f.name }));
   }
 
   async getSearchTags() {
     try {
-      const genres = await this.requestJSON(`${API_BASE}/genres`);
+      const genres = await this.json(`${API}/series/genres`);
       const seen = new Set();
       const tags = [];
       (Array.isArray(genres) ? genres : []).forEach((g) => {
-        if (!g || g.id === undefined || g.id === null) return;
-        if (isBlockedGenre(g)) return;
-        const id = String(g.id);
+        if (!g || !g.slug || isBlockedGenre(g)) return;
         const label = cleanText(g.name);
-        if (!label || seen.has(id)) return;
-        seen.add(id);
-        tags.push({ id, label });
+        if (!label || seen.has(g.slug)) return;
+        seen.add(g.slug);
+        tags.push({ id: g.slug, label });
       });
       return tags;
     } catch (e) {
-      console.error(CONFIG.name + ' getSearchTags failed: ' + (e && e.message));
+      console.error('Magus Manga getSearchTags failed: ' + (e && e.message));
       return [];
     }
   }
 
   async getSearchResults(request, metadata) {
     if (request && request.medium === 'novel') return { results: [] };
-    const blockedIds = await this.blockedGenreIds();
     const page = (metadata && metadata.page) || 1;
-    const params = [`page=${page}`, `perPage=${PER_PAGE}`, 'view=archive', `seriesType=${CONFIG.comicTypes}`];
-
     const query = ((request && request.title) || '').trim();
-    if (query) params.push(`searchTerm=${encodeURIComponent(query)}`);
+    const included = ((request && request.includedTags) || []).filter(Boolean);
+    if (included.some((t) => isBlockedGenre(String(t.id)) || isBlockedGenre(t.label) || isBlockedGenre(t.name))) {
+      return { results: [], metadata: undefined };
+    }
+    const params = [`page=${page}`, `perPage=${PER_PAGE}`];
+    const genres = included.map((t) => t.id).filter(Boolean);
+    if (genres.length > 0) params.push(`genres=${encodeURIComponent(genres.join(','))}`);
 
-    const included = (request && request.includedTags) || [];
-    if (included.some((t) => isBlockedTag(t, blockedIds))) return { results: [], metadata: undefined };
-    const genreIds = included.map((t) => t && t.id).filter(Boolean);
-    if (genreIds.length > 0) params.push(`genreIds=${encodeURIComponent(genreIds.join(','))}`);
+    let path;
+    if (query) {
+      if (query.length < 2) return { results: [], metadata: undefined };
+      params.push(`q=${encodeURIComponent(query)}`);
+      path = '/series/search';
+    } else {
+      const feedId = (request && request.feed) || FEEDS[0].id;
+      const feed = FEEDS.find((f) => f.id === feedId) || FEEDS[0];
+      params.push(`sort=${feed.id}`);
+      path = '/series';
+    }
 
-    const excluded = ((request && request.excludedTags) || []).map((t) => t && t.id).filter(Boolean).map(String);
-    blockedIds.forEach((id) => {
-      if (excluded.indexOf(id) === -1) excluded.push(id);
-    });
-    if (excluded.length > 0) params.push(`excludedGenreIds=${encodeURIComponent(excluded.join(','))}`);
-
-    const feedId = (request && request.feed) || CONFIG.feeds[0].id;
-    const sort = FEED_SORTS[feedId] || FEED_SORTS[CONFIG.feeds[0].id];
-    params.push(`orderBy=${sort.orderBy}`, `orderDirection=${sort.orderDirection}`);
-
-    const json = await this.requestJSON(`${API_BASE}/query?${params.join('&')}`);
-    const posts = (json && json.posts) || [];
-    const totalCount = (json && json.totalCount) || 0;
-    const results = posts.filter((p) => p && p.slug && !hasBlockedGenre(p.genres)).map(parsePost);
-    return { results, metadata: page * PER_PAGE < totalCount ? { page: page + 1 } : undefined };
+    const json = await this.json(`${API}${path}?${params.join('&')}`);
+    const rows = (json && json.data) || [];
+    const results = rows
+      .filter((item) => item && item.slug && item.type !== 'NOVEL' && !item.redirectUrl)
+      .map(toManga);
+    return { results, metadata: json && json.next ? { page: json.next } : undefined };
   }
 
   async getMangaDetails(mangaId) {
-    const post = await this.requestPost(mangaId);
+    const post = await this.series(mangaId);
     const tags = (post.genres || []).map((g) => cleanText(g && g.name)).filter(Boolean);
     const credits = [];
     [post.author, post.artist].forEach((value) => {
       const name = creditName(value);
       if (name && credits.indexOf(name) === -1) credits.push(name);
     });
-    const status = mapStatus(post.seriesStatus);
+    const status = mapStatus(post.status);
     const info = {
-      title: post.postTitle || mangaId,
-      image: post.featuredImage || '',
-      desc: descriptionText(post.postContent),
+      title: cleanText(post.title) || mangaId,
+      image: post.cover || '',
+      desc: descriptionText(post.description) || cleanText(post.alternativeTitles) || cleanText(post.title),
       status,
       tags,
-      webURL: `${SITE_BASE}/series/${encodeURIComponent(mangaId)}`,
+      webURL: `${SITE}/series/${encodeURIComponent(mangaId)}`,
       medium: 'comics',
+      referer: SITE + '/',
     };
     if (credits.length > 0) info.author = credits.join(' / ');
     if (status === 'COMPLETED') info.completed = true;
     const age = ageRatingOf(tags);
     if (age) info.ageRating = age;
-    if (CONFIG.referer) info.referer = SITE_BASE + '/';
     return { mangaInfo: info };
   }
 
   async getChapters(mangaId) {
-    const post = await this.requestPost(mangaId);
-    const data = await this.requestJSON(`${API_BASE}/chapters?postId=${encodeURIComponent(post.id)}&take=all`);
-    const raw = data && data.post && data.post.chapters;
-    if (!Array.isArray(raw)) throw new Error(`No chapter list in the response for ${mangaId}`);
-    const chapters = raw
-      .filter((ch) => ch && ch.slug)
+    const base = `${API}/series/${encodeURIComponent(mangaId)}/chapters?perPage=${CHAPTERS_PER_PAGE}`;
+    await this.series(mangaId);
+    const first = await this.json(`${base}&page=1`);
+    if (!first || !Array.isArray(first.data)) throw new Error(`No chapter list in the response for ${mangaId}`);
+    let rows = first.data.slice();
+    const pages = Math.min(first.totalPages || 1, 60);
+    for (let from = 2; from <= pages; from += 4) {
+      const batch = [];
+      for (let p = from; p < from + 4 && p <= pages; p++) batch.push(this.json(`${base}&page=${p}`));
+      (await Promise.all(batch)).forEach((json) => {
+        if (!json || !Array.isArray(json.data)) throw new Error(`A page of the chapter list for ${mangaId} did not load`);
+        rows = rows.concat(json.data);
+      });
+    }
+    const seen = new Set();
+    const chapters = rows
+      .filter((ch) => ch && ch.slug && !seen.has(ch.slug) && seen.add(ch.slug))
       .map((ch) => {
         const chapter = {
           id: ch.slug,
@@ -266,62 +229,37 @@ class Source {
   }
 
   async getChapterDetails(mangaId, chapterId) {
-    await this.requestPost(mangaId);
-    const html = await this.requestHTML(`${SITE_BASE}/series/${encodeURIComponent(mangaId)}/${encodeURIComponent(chapterId)}`);
-    const $ = cheerio.load(html);
-    const found = [];
-    $('img[data-reader-page-image]').each((_, el) => {
-      const $el = $(el);
-      const src = ($el.attr('src') || '').trim();
-      if (!/^https?:\/\//.test(src)) return;
-      const idxAttr = $el.attr('data-reader-index');
-      const idx = idxAttr !== undefined ? parseInt(idxAttr, 10) : found.length;
-      found.push({ idx: Number.isNaN(idx) ? found.length : idx, src });
-    });
-    found.sort((a, b) => a.idx - b.idx);
-    const pages = found.map((p) => p.src);
-    if (pages.length === 0) throw new Error(`${CONFIG.name}: no pages for this chapter (locked, or not published yet)`);
-    const details = { id: chapterId, mangaId, pages };
-    if (CONFIG.referer) details.referer = SITE_BASE + '/';
-    return details;
+    await this.series(mangaId);
+    const json = await this.json(`${API}/series/${encodeURIComponent(mangaId)}/chapters/${encodeURIComponent(chapterId)}`);
+    const images = ((json && json.images) || [])
+      .filter((img) => img && /^https?:\/\//.test(String(img.url || '')))
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    if (images.length === 0) {
+      if (json && json.requiresPurchase) {
+        const price = typeof json.price === 'number' && json.price > 0 ? ` (${json.price} coins)` : '';
+        throw new Error(`Magus Manga: this chapter needs coins on the site${price}, so it can only be read there`);
+      }
+      throw new Error('Magus Manga: no pages for this chapter (not published yet)');
+    }
+    return { id: chapterId, mangaId, pages: images.map((img) => img.url), referer: SITE + '/' };
   }
 
-  async requestPost(mangaId) {
-    const data = await this.requestJSON(`${API_BASE}/post?postSlug=${encodeURIComponent(mangaId)}`);
-    const post = data && data.post;
+  async series(mangaId) {
+    const post = await this.json(`${API}/series/${encodeURIComponent(mangaId)}`);
     if (!post || post.id === undefined || post.id === null) throw new Error(`Could not find series data for ${mangaId}`);
-    if (hasBlockedGenre(post.genres) || hasBlockedGenre(post.tags)) throw new Error('title not available');
+    if (hasBlockedGenre(post.genres)) throw new Error('title not available');
     return post;
   }
 
-  async blockedGenreIds() {
-    const now = Date.now();
-    if (this.blockedIds && now - this.blockedIdsAt < BLOCKED_IDS_TTL_MS) return this.blockedIds;
-    const genres = await this.requestJSON(`${API_BASE}/genres`);
-    if (!Array.isArray(genres)) throw new Error('Could not load the genre list');
-    const ids = new Set();
-    genres.forEach((g) => {
-      if (g && g.id !== undefined && g.id !== null && isBlockedGenre(g)) ids.add(String(g.id));
-    });
-    this.blockedIds = ids;
-    this.blockedIdsAt = now;
-    return ids;
-  }
-
-  async requestHTML(url) {
-    const manager = App.createRequestManager(CONFIG.rateLimit ? { rateLimit: CONFIG.rateLimit } : {});
+  async json(url) {
     const request = App.createRequest({
       url,
       method: 'GET',
-      headers: { 'User-Agent': UA, Origin: SITE_BASE, Referer: SITE_BASE + '/' },
+      headers: { 'User-Agent': UA, Accept: 'application/json', Origin: SITE, Referer: SITE + '/' },
     });
-    const response = await manager.schedule(request);
-    if (response.status < 200 || response.status >= 300) throw new Error(`${CONFIG.name} HTTP ${response.status} for ${url}`);
-    return response.data;
-  }
-
-  async requestJSON(url) {
-    return JSON.parse(await this.requestHTML(url));
+    const response = await this.requests.schedule(request);
+    if (response.status < 200 || response.status >= 300) throw new Error(`Magus Manga HTTP ${response.status} for ${url}`);
+    return JSON.parse(response.data);
   }
 }
 

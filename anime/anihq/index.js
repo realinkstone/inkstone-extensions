@@ -110,6 +110,9 @@ class Source {
     this.probed = new Map();
     this.probeBackoffUntil = 0;
     this.emptyBook = null;
+    this.searchActive = 0;
+    this.searchNext = 0;
+    this.searchWaiters = [];
   }
 
   async probe(slug) {
@@ -198,7 +201,7 @@ class Source {
         if (e && (e.kind === 'challenge' || e.kind === 'blocked')) throw e;
         if (attempt === attempts - 1) throw e;
       }
-      if (attempt < attempts - 1) await pause(900 * (attempt + 1));
+      if (attempt < attempts - 1) await pause((last && last.status === 429 ? 2500 : 900) * (attempt + 1));
     }
     return last;
   }
@@ -232,15 +235,32 @@ class Source {
     return this.nonceValue;
   }
 
+  async gated(task) {
+    while (this.searchActive >= 3) await new Promise((resolve) => this.searchWaiters.push(resolve));
+    this.searchActive++;
+    const wait = this.searchNext - Date.now();
+    this.searchNext = Math.max(Date.now(), this.searchNext) + 700;
+    if (wait > 0) await pause(wait);
+    try {
+      return await task();
+    } finally {
+      this.searchActive--;
+      const next = this.searchWaiters.shift();
+      if (next) next();
+    }
+  }
+
   async advanced(pairs, page) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const nonce = await this.nonce(attempt > 0);
-      const response = await this.send(AJAX, {
-        method: 'POST',
-        accept: 'application/json',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest', Origin: SITE, Referer: `${SITE}/` },
-        body: form([['action', 'advanced_search'], ['nonce', nonce], ['page', page]].concat(pairs)),
-      });
+      const response = await this.gated(() =>
+        this.send(AJAX, {
+          method: 'POST',
+          accept: 'application/json',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest', Origin: SITE, Referer: `${SITE}/` },
+          body: form([['action', 'advanced_search'], ['nonce', nonce], ['page', page]].concat(pairs)),
+        })
+      );
       const body = String(response.data || '').trim();
       if (response.status === 403 || body === '-1' || body === '0') {
         this.nonceValue = '';
