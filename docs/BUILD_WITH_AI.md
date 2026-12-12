@@ -2,11 +2,13 @@
 
 **This is in beta.** It's new, and extensions built by an AI can have bugs. Always run the test script and try the result in Boundless before you share it.
 
-You can have an AI assistant build a Boundless Reader extension for you. Point it at this page, tell it which site you want, and it can look the site over, write the code, test it against the real thing and package it for Inkstone. Everything it needs is below.
+You can have an AI assistant build an extension for Boundless Reader, Boundless Player or Sumizuri for you. Point it at this page, tell it which site you want, and it can look the site over, write the code, test it against the real thing and package it for Inkstone. Everything it needs is below.
 
-**The quick way.** Send your AI this message (swap in your own site):
+**The quick way.** Send your AI this message (swap in your own site and the app you are building for):
 
 > Read https://inkstone.web.app/docs/BUILD_WITH_AI.md and follow it to build a Boundless Reader extension for https://example.com
+
+Say `Boundless Reader` for manga, manhwa, comics and novels, `Boundless Player` for anime, drama, films and other video, or `Sumizuri` for comics, novels and anime.
 
 If your AI can't open links, paste this whole file into the chat first, then add the site on the last line.
 
@@ -29,7 +31,7 @@ Inkstone is an independent project. It isn't part of Boundless Reader, Boundless
 
 # Instructions for the AI
 
-You're building one extension for Boundless Reader: a single JavaScript file that lets the app browse, search and read one site. If the site is an anime site, the extension is for the video apps (Sumizuri and Boundless Player) and plays video instead: read "Anime (video) extensions (Sumizuri and Boundless Player)" in Step 2 before you start. Work through the steps in order. Ask the user a question only when you're truly blocked.
+You're building one extension for the app the user named (Boundless Reader, Boundless Player or Sumizuri): a single JavaScript file that lets the app browse, search and read or play one site. If the user named Boundless Player, or the site is an anime or other video site, the extension is for the video apps (Sumizuri and Boundless Player) and plays video instead, and Boundless Reader cannot open it, so say so when they asked for Reader on a video site: read "Anime (video) extensions (Sumizuri and Boundless Player)" in Step 2 before you start. Work through the steps in order. Ask the user a question only when you're truly blocked.
 
 If the user asked for OpenSpec, or this repository has an `openspec/` folder and they want a plan first, follow [OPENSPEC.md](https://inkstone.web.app/docs/OPENSPEC.md) instead: propose a change named `add-<id>-extension`, stop for review, then apply. The steps below still apply. Step 1 becomes the findings in the proposal and design, Step 2 becomes the spec and tasks, and Steps 3 to 5 become the tasks you check off.
 
