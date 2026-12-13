@@ -3,7 +3,7 @@ const CONFIG = {
   origin: 'https://mhscans.com',
   referer: false,
   imageHeaders: false,
-  rateLimit: { requestsPerSecond: 1 },
+  rateLimit: { requestsPerSecond: 6 },
   feeds: [
     { id: 'updated', name: 'Latest' },
     { id: 'views', name: 'Most Views' },
@@ -136,6 +136,7 @@ function mapStatus(text) {
 
 const PAGE_SIZE = 24;
 const CHAPTER_PAGE = 30;
+const CHAPTER_CONCURRENCY = 5;
 const OLD_PREFIX = 'mhscans-';
 const TYPES = /^(manga|manhwa|manhua|novel|webtoon|comic|donghua)$/i;
 
@@ -201,6 +202,37 @@ function parseCards($) {
     results.push(manga);
   });
   return { results, raw: cards.length };
+}
+
+function parseChaptersPage(html, rows, seen) {
+  const $ = cheerio.load(html);
+  let added = 0;
+  $('a[data-chapter-num]').each((_, el) => {
+    const link = $(el);
+    const href = (link.attr('href') || '').trim();
+    const num = parseFloat(link.attr('data-chapter-num'));
+    const label = cleanText(link.attr('data-chapter-label')) || (Number.isFinite(num) ? `Capitulo ${num}` : '');
+    if (!label) return;
+    const token = /^\/leer\/([^/?#]+)/.exec(href);
+    const locked = !token;
+    const id = token ? token[1] : `locked-${Number.isFinite(num) ? num : label}`;
+    if (seen.has(id)) return;
+    seen.add(id);
+    added++;
+    const price = /(?:💎|💰)\s*(\d+)/.exec(cleanText(link.text()));
+    const dateText = link
+      .find('span')
+      .map((__, s) => cleanText($(s).text()))
+      .get()
+      .find((t) => /^(hace|ahora|hoy|ayer|\d)/i.test(t) && !/^(nuevo|gratis)$/i.test(t));
+    rows.push({
+      id,
+      name: locked ? (price ? `${label} (Locked, ${price[1]} coins)` : `${label} (Locked)`) : label,
+      number: Number.isFinite(num) ? num : 0,
+      time: dateText ? parseReleaseDate(dateText) : undefined,
+    });
+  });
+  return added;
 }
 
 class Source {
@@ -298,39 +330,26 @@ class Source {
   async getChapters(mangaId) {
     const rows = [];
     const seen = new Set();
-    let pages = 1;
-    for (let page = 1; page <= pages && page <= 200; page++) {
-      const { html, response } = await this.comicPage(mangaId, `/chapters?page=${page}&asc=1`);
-      const total = parseInt(headerOf(response, 'x-pages'), 10);
-      if (page === 1 && total > 1) pages = total;
-      const $ = cheerio.load(html);
-      let added = 0;
-      $('a[data-chapter-num]').each((_, el) => {
-        const link = $(el);
-        const href = (link.attr('href') || '').trim();
-        const num = parseFloat(link.attr('data-chapter-num'));
-        const label = cleanText(link.attr('data-chapter-label')) || (Number.isFinite(num) ? `Capitulo ${num}` : '');
-        if (!label) return;
-        const token = /^\/leer\/([^/?#]+)/.exec(href);
-        const locked = !token;
-        const id = token ? token[1] : `locked-${Number.isFinite(num) ? num : label}`;
-        if (seen.has(id)) return;
-        seen.add(id);
-        added++;
-        const price = /(?:💎|💰)\s*(\d+)/.exec(cleanText(link.text()));
-        const dateText = link
-          .find('span')
-          .map((__, s) => cleanText($(s).text()))
-          .get()
-          .find((t) => /^(hace|ahora|hoy|ayer|\d)/i.test(t) && !/^(nuevo|gratis)$/i.test(t));
-        rows.push({
-          id,
-          name: locked ? (price ? `${label} (Locked, ${price[1]} coins)` : `${label} (Locked)`) : label,
-          number: Number.isFinite(num) ? num : 0,
-          time: dateText ? parseReleaseDate(dateText) : undefined,
-        });
-      });
-      if (added === 0) break;
+    const first = await this.comicPage(mangaId, '/chapters?page=1&asc=1');
+    const total = parseInt(headerOf(first.response, 'x-pages'), 10);
+    const pages = Number.isFinite(total) && total > 1 ? Math.min(total, 200) : 1;
+    const firstAdded = parseChaptersPage(first.html, rows, seen);
+    if (firstAdded > 0 && pages > 1) {
+      const base = `${SITE_BASE}/comics/${encodeURIComponent(first.slug)}/chapters`;
+      let stop = false;
+      for (let start = 2; start <= pages && !stop; start += CHAPTER_CONCURRENCY) {
+        const batch = [];
+        for (let p = start; p < start + CHAPTER_CONCURRENCY && p <= pages; p++) {
+          batch.push(this.requestHTML(`${base}?page=${p}&asc=1`));
+        }
+        const htmls = await Promise.all(batch);
+        for (const html of htmls) {
+          if (parseChaptersPage(html, rows, seen) === 0) {
+            stop = true;
+            break;
+          }
+        }
+      }
     }
     let last = -Infinity;
     return rows.map((r) => {
@@ -403,9 +422,11 @@ class Source {
   }
 
   async request(url) {
-    const manager = App.createRequestManager(CONFIG.rateLimit ? { rateLimit: CONFIG.rateLimit } : {});
+    if (!this.manager) {
+      this.manager = App.createRequestManager(CONFIG.rateLimit ? { rateLimit: CONFIG.rateLimit } : {});
+    }
     const request = App.createRequest({ url, method: 'GET', headers: { 'User-Agent': UA } });
-    const response = await manager.schedule(request);
+    const response = await this.manager.schedule(request);
     if (response.status === 401 || response.status === 403) {
       throw new Error(`${CONFIG.name} HTTP ${response.status}: the site refused the request`);
     }

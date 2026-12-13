@@ -5282,7 +5282,7 @@
     {
       "id": "mhscans",
       "name": "MHScans",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://mhscans.com",
       "iconUrl": "https://inkstone.web.app/mhscans/icon.png",
@@ -5301,7 +5301,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "f900902dc6d9e7cbb3d2f017f8d669bdc900591b3bf854790c1fc8b4d8aefc1d"
+      "sha256": "5cfe2d03dfb4fa75e124143ca1c2f2e357566c90a4d6eab7d18beb7ada78213d"
     },
     {
       "id": "monopolyscan",
