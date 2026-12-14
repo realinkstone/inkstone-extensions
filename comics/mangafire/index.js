@@ -294,6 +294,18 @@ function __mfHero() {
     for (var k = 0; k < links.length; k++) names.push(links[k].textContent.replace(/\s+/g, ' ').trim());
     credits.push({ label: __mfText(creditNodes[j], '.hero__label'), names: names });
   }
+  var alts = [];
+  var altNode = hero.querySelector('.hero__alt-text');
+  if (altNode) {
+    var altCopy = altNode.cloneNode(true);
+    var seps = altCopy.querySelectorAll('.hero__alt-separator');
+    for (var s = 0; s < seps.length; s++) seps[s].textContent = '\n';
+    var altLines = altCopy.textContent.split('\n');
+    for (var a = 0; a < altLines.length; a++) {
+      var alt = altLines[a].replace(/\s+/g, ' ').trim();
+      if (alt && alts.indexOf(alt) === -1) alts.push(alt);
+    }
+  }
   var groups = [];
   var groupNodes = document.querySelectorAll('.chip-group');
   for (var g = 0; g < groupNodes.length; g++) {
@@ -316,6 +328,7 @@ function __mfHero() {
     synopsisHtml: synopsis ? synopsis.innerHTML : '',
     groups: groups,
     tabs: tabs,
+    alts: alts,
   };
 }
 
@@ -327,8 +340,10 @@ function __mfRows() {
     if (!a) continue;
     var id = ((a.getAttribute('href') || '').split('/chapter/')[1] || '').split(/[?#\/]/)[0];
     if (!id) continue;
+    var flag = a.querySelector('img.flag');
     out.push({
       id: id,
+      flag: flag ? ((flag.getAttribute('src') || '').split('/').pop() || '').split('.')[0] : '',
       label: __mfText(rows[i], '.chapter__label'),
       vol: __mfText(rows[i], '.chapter__vol'),
       name: __mfText(rows[i], '.chapter__name'),
@@ -462,6 +477,22 @@ async function __mfReader() {
       collect();
       if (total && !missing(total).length) break;
     }
+  }
+  var strip = document.querySelectorAll('.reader-page');
+  if (strip.length && (!total || missing(total).length)) {
+    if (!total) total = strip.length;
+    for (var k = 0; k < strip.length; k++) {
+      collect();
+      var at = parseInt(strip[k].getAttribute('data-index') || '', 10);
+      var number = isNaN(at) ? k + 1 : at + 1;
+      if (found[number]) continue;
+      strip[k].scrollIntoView({ block: 'center' });
+      await __mfUntil(function () {
+        collect();
+        return found[number] ? true : null;
+      }, 2000);
+    }
+    collect();
   }
   var count = total || highest();
   var gone = missing(count);
@@ -624,6 +655,36 @@ function splitId(mangaId) {
     : { base: id, volumes: false };
 }
 
+const FLAG_LANGUAGES = { gb: 'en', us: 'en', fr: 'fr', br: 'pt-br' };
+
+function languageOf(row) {
+  const flag = String(row.flag || '').toLowerCase();
+  return FLAG_LANGUAGES[flag] || flag || undefined;
+}
+
+function wantedLanguages() {
+  const raw = App.getSourceSetting('chapterLanguages');
+  const text = raw === undefined || raw === null ? '' : String(raw).trim();
+  let list = [];
+  if (text.charAt(0) === '[') {
+    try {
+      const parsed = JSON.parse(text);
+      if (Array.isArray(parsed)) list = parsed;
+    } catch (e) {
+      list = [];
+    }
+  } else {
+    list = text.split(',');
+  }
+  const codes = [];
+  for (const value of list) {
+    if (typeof value !== 'string') continue;
+    const code = value.trim().toLowerCase();
+    if (code && !codes.includes(code)) codes.push(code);
+  }
+  return !codes.length || codes.includes('all') ? null : codes;
+}
+
 function toChapter(row, now) {
   const number = numberOf(row.label);
   const volume = numberOf(row.vol);
@@ -636,6 +697,8 @@ function toChapter(row, now) {
   const time = relativeTime(row.time, now);
   if (time !== undefined) chapter.time = time;
   if (volume !== undefined) chapter.volume = String(volume);
+  const language = languageOf(row);
+  if (language !== undefined) chapter.language = language;
   return chapter;
 }
 
@@ -683,6 +746,9 @@ function toDetails(hero, base, asVolumes) {
     webURL: `${SITE_BASE}/title/${base}`,
     medium: 'comics',
   };
+  const mainTitle = String(hero.title || '').toLowerCase();
+  const alts = (hero.alts || []).filter((name) => name.toLowerCase() !== mainTitle).slice(0, 30);
+  if (alts.length) info.altTitles = alts;
   return info;
 }
 
@@ -886,7 +952,11 @@ class Source {
     }
     const loaded = await this._title(id.base, 'chapters');
     const now = Date.now();
-    return (loaded.chapters || []).map((row) => toChapter(row, now));
+    const wanted = wantedLanguages();
+    const chapters = (loaded.chapters || []).map((row) => toChapter(row, now));
+    if (!wanted) return chapters;
+    const kept = chapters.filter((c) => c.language === undefined || wanted.includes(c.language));
+    return kept.length ? kept : chapters;
   }
 
   async getChapterDetails(mangaId, chapterId) {

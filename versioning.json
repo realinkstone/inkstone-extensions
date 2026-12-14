@@ -2874,13 +2874,14 @@
     {
       "id": "mangafire",
       "name": "MangaFire",
-      "version": "1.6.0",
+      "version": "1.7.0",
       "medium": "comics",
       "website": "https://mangafire.to",
       "iconUrl": "https://inkstone.web.app/mangafire/icon.png",
       "hosts": [
         "mangafire.to"
       ],
+      "author": "notkoharu",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks\n・Web View",
       "capabilities": [
         "browse",
@@ -2893,7 +2894,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "1f40c6ee98fa7976cbcb90dccb4dd3365eac5e6d902098bdd1afc331a14db8ab",
+      "sha256": "352b77aeb33c9490e4c898f2c64c59884ca9c42ad7b7b9ef5de673debb40b44f",
       "settingsSchema": [
         {
           "type": "select",
@@ -2908,6 +2909,36 @@
             {
               "value": "high",
               "label": "High"
+            }
+          ]
+        },
+        {
+          "type": "multiSelect",
+          "key": "chapterLanguages",
+          "label": "Chapter languages",
+          "default": [
+            "all"
+          ],
+          "options": [
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "all",
+              "label": "All languages"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "pt-br",
+              "label": "Portuguese (Brazil)"
+            },
+            {
+              "value": "es",
+              "label": "Spanish"
             }
           ]
         }

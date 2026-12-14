@@ -205,7 +205,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [MangaDex](comics/mangadex/index.js) | mangadex.org | English | Safe | 1.5.0 |
 | [MangaDNA](comics/mangadna/index.js) | mangadna.com | English | Mature | 1.0.0 |
 | [MangaDot](comics/mangadot/index.js) | mangadot.net | English | Mature | 1.1.0 |
-| [MangaFire](comics/mangafire/index.js) | mangafire.to | English | Mature | 1.6.0 |
+| [MangaFire](comics/mangafire/index.js) | mangafire.to | English | Mature | 1.7.0 |
 | [MangaFox](comics/mangafox/index.js) | fanfox.net | English | Adult | 1.0.0 |
 | [MangaFox.fun](comics/mangafoxfun/index.js) | mangafox.fun | English | Mature | 1.0.0 |
 | [MangaFreak](comics/mangafreak/index.js) | mangafreak.me | English | Adult | 1.0.1 |
@@ -271,7 +271,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Menudo-Fansub](comics/menudofansub/index.js) | menudo-fansub.com | Spanish | Safe | 1.1.0 |
 | [MGeko](comics/mgeko/index.js) | mgeko.cc | English | Safe | 1.0.0 |
 | [Mgread.io](comics/mangayy/index.js) | mgread.io | English | Mature | 2.0.0 |
-| [MHScans](comics/mhscans/index.js) | mhscans.com | Spanish | Safe | 1.1.0 |
+| [MHScans](comics/mhscans/index.js) | mhscans.com | Spanish | Safe | 1.1.1 |
 | [Miau Scan](comics/miauscan/index.js) | leer.lectovela.com | Spanish | Mature | 1.1.0 |
 | [Mist Scans](comics/mistscans/index.js) | mistscans.to | English | Mature | 1.0.0 |
 | [MKissa Manga](comics/mkissamanga/index.js) | mkissa.to | English | Mature | 1.1.0 |
@@ -615,6 +615,7 @@ Thanks to the people who built extensions for Inkstone.
 
 - [matsukiender-star](https://github.com/matsukiender-star): Animaceries Latino, AnimeAV1, AnimeJL, AnimeLatinoHD, AnimeMovil, Animenix, AnimeOnline.Ninja, AnzManga, ApollComics, AsiaLiveAction, AsiaLotus, Beatz Anime, BloomScans, ByMichiScan, Celestial Moon, CerberusSeries, CineCalidad, CinePlus123, Comics18, Cuevana, D9 Comics (ES), DarkRoom Fansub, DatGarScanlation, DoramasFlix, DoramasYT, DoujinHentai, Dragon Translation, Dynasty (Manhuako), El Vosque, Elejandría, EnchiladaScan, Eternal Mangas, FlixLatam, FokaScans, Gcomics, Gnula, HeavenManga, HentaiLA, HentaiMode, HManga, Ikigai Mangas, JabraScan, JenTranslation, JKAnime, Katanime, Kokkokutei Scan KT, KuManga, LACartoons, Latanime, League of Legends (ES), Lector Asteria, LectorJPG, LectorTMO.vip, Lectulandia, Leer Manhwas, LeerCapitulo, LeerMangaEsp, lHentai, LocoPelis, Luscious, MangaMukai, MangaOni, Mangas.in, MangaTV, MangoLibreria, Manhwa Latino, ManhwaShot, ManhwaWeb, Marmota, MegaBanana, Menudo-Fansub, Miau Scan, MonosChinos, MundoDonghua, MundoManhwa, NamiComi, NanaseProject (LMTO), Nora no Fansub, Novela en Español, Novelas Chafas, NovelasLigeras, OmniscientScan, PelisForte, Platinum Lily Scan, PoseidonHD, Pzykosis666HFansub, RagnaScans, Ranoa, RavenManga, Ritto, SayComic (ES), Seinagi, Seraphic Deviltry, SeriesKao, SeriesMetro, Shadow Manga, Shonen Semanal, SkyMangas, SpnManga, SubManhwa, SwordMangas, TaurusFansub, TioAnime, TmoManhwa, TopComicPorno, Traducciones Isekai, Traducciones Moonlight, Traducciones Moonlight Novelas, VerAnime, VerAnimes, Wikisource (Español), xkcd (ES), ZonaTMO.org
 - [omfgitsjesus](https://discord.com/users/177424485526274048): HiperDEX
+- notkoharu: MangaFire
 - [Inkstone](https://inkstone.web.app): the rest of the extensions
 
 ## Contributing
