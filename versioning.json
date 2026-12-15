@@ -2874,7 +2874,7 @@
     {
       "id": "mangafire",
       "name": "MangaFire",
-      "version": "1.7.0",
+      "version": "1.8.0",
       "medium": "comics",
       "website": "https://mangafire.to",
       "iconUrl": "https://inkstone.web.app/mangafire/icon.png",
@@ -2894,7 +2894,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "352b77aeb33c9490e4c898f2c64c59884ca9c42ad7b7b9ef5de673debb40b44f",
+      "sha256": "d6b337f00bcfa948b1c22da43b8dffa1e9d9b8737f6eae392f5563e1bd9a02df",
       "settingsSchema": [
         {
           "type": "select",
