@@ -13,6 +13,15 @@ function toManga(item) {
   return { mangaId: item.slug, title: item.name || item.slug, image: item.card_image || item.cover, webURL: `${SITE}/manga/${item.slug}`, medium: 'comics' };
 }
 
+function fixMojibake(text) {
+  if (!/[\u00c2-\u00f4][\u0080-\u00bf]/.test(text)) return text;
+  try {
+    return decodeURIComponent(escape(text));
+  } catch (e) {
+    return text;
+  }
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
@@ -105,7 +114,7 @@ class Source {
   async get(url) {
     const response = await this.requests.schedule(App.createRequest({ url, method: 'GET', headers: { Accept: 'text/html' } }));
     if (response.status < 200 || response.status >= 300) throw new Error(`Shonen Semanal: HTTP ${response.status}`);
-    return String(response.data);
+    return fixMojibake(String(response.data));
   }
 }
 

@@ -245,18 +245,12 @@ class Source {
       const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}/library`));
       const tags = [];
       const seen = new Set();
-      $('a[href*="genre="]').each((_, el) => {
-        const m = /[?&]genre=([^&#]+)/.exec($(el).attr('href') || '');
-        if (!m) return;
-        let name = m[1].replace(/\+/g, ' ');
-        try {
-          name = decodeURIComponent(name);
-        } catch (e) {
-        }
-        name = cleanText(name);
-        if (!name || seen.has(name)) return;
-        seen.add(name);
-        tags.push({ id: name, label: name });
+      $('a[href^="/genero/"]').each((_, el) => {
+        const m = /^\/genero\/([^/?#]+)/.exec(($(el).attr('href') || '').trim());
+        const name = cleanText($(el).text());
+        if (!m || !name || seen.has(m[1])) return;
+        seen.add(m[1]);
+        tags.push({ id: m[1], label: name });
       });
       return tags;
     } catch (e) {
@@ -273,14 +267,17 @@ class Source {
     const page = (metadata && metadata.page) || 1;
 
     const params = [];
+    let path = '/library';
     if (query) params.push('q=' + encodeURIComponent(query));
-    else params.push('sort=' + encodeURIComponent(feed));
-    if (tags.length > 0) params.push('genre=' + encodeURIComponent(tags[0].id));
+    else {
+      if (tags.length > 0) path = '/genero/' + encodeURIComponent(tags[0].id);
+      params.push('sort=' + encodeURIComponent(feed));
+    }
     if (page > 1) params.push('page=' + page);
 
     let html;
     try {
-      html = await this.requestHTML(`${SITE_BASE}/library?${params.join('&')}`);
+      html = await this.requestHTML(`${SITE_BASE}${path}?${params.join('&')}`);
     } catch (e) {
       if (page > 1) return { results: [], metadata: undefined };
       throw e;

@@ -5313,7 +5313,7 @@
     {
       "id": "mhscans",
       "name": "MHScans",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "medium": "comics",
       "website": "https://mhscans.com",
       "iconUrl": "https://inkstone.web.app/mhscans/icon.png",
@@ -5332,7 +5332,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "5cfe2d03dfb4fa75e124143ca1c2f2e357566c90a4d6eab7d18beb7ada78213d"
+      "sha256": "a60f4f950603a87de26ce2089b4ccf7ab437390015bbcdec1802bb9c4f543ccf"
     },
     {
       "id": "monopolyscan",
@@ -8312,11 +8312,12 @@
     {
       "id": "kickassanime",
       "name": "KickAssAnime",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "medium": "anime",
-      "website": "https://kaa.lt",
+      "website": "https://kaa.al",
       "iconUrl": "https://inkstone.web.app/kickassanime/icon.png",
       "hosts": [
+        "kaa.al",
         "kaa.lt",
         "krussdomi.com"
       ],
@@ -8331,7 +8332,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "330f072cf0cfb09690e26d54cb517e06d3ab17ea26c64ac510e9262cb42b12c3",
+      "sha256": "a50231bae0e9b83960a0cf728638badae72a2318d78bec01faa8dadcb2240b9d",
       "settingsSchema": [
         {
           "type": "select",
@@ -11763,7 +11764,7 @@
     {
       "id": "zenkai",
       "name": "Zenkai",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "medium": "anime",
       "website": "https://zenkai.to",
       "iconUrl": "https://inkstone.web.app/zenkai/icon.png",
@@ -11789,7 +11790,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "3a52b423388104970ab84a0e807181f5c9f43ccabc07f9e427bdf157698d6949"
+      "sha256": "d850a9191a5047f3cb90084edce2185af14cde8bb8e0e900614694823ba81dcf"
     },
     {
       "id": "wowtopix",
@@ -12973,7 +12974,7 @@
     {
       "id": "anixo",
       "name": "AniXo",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "medium": "anime",
       "website": "https://anixo.live",
       "iconUrl": "https://inkstone.web.app/anixo/icon.png",
@@ -12982,7 +12983,12 @@
         "graphql.anilist.co",
         "vidcloud.sbs",
         "*.vidcloud.sbs",
-        "*.tiktokcdn.com"
+        "*.tiktokcdn.com",
+        "media.hianimetv.ch",
+        "media2.hianimetv.ch",
+        "media.anix.re",
+        "media2.anix.re",
+        "megaup.buzz"
       ],
       "description": "Anime・Subbed・Dubbed\n\nCatalog・9,000+",
       "capabilities": [
@@ -16249,7 +16255,7 @@
     {
       "id": "shonensemanal",
       "name": "Shonen Semanal",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://mangas.shonensemanal.cc",
       "iconUrl": "https://inkstone.web.app/shonensemanal/icon.png",
@@ -16269,7 +16275,7 @@
       "contentRating": "safe",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "be7b6c4dd794d6d0c7b722cd7e23c83993763b7756279d31b62a82fb4885b48d"
+      "sha256": "814f68f9c4c8728a9b5c61f1b0c8b040ddb118d5b588e5ad668bdd5741d2c414"
     },
     {
       "id": "jabrascan",
@@ -16373,7 +16379,7 @@
     {
       "id": "xkcdes",
       "name": "xkcd (ES)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://es.xkcd.com",
       "iconUrl": "https://inkstone.web.app/xkcdes/icon.png",
@@ -16392,7 +16398,7 @@
       "contentRating": "safe",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "d5a19bbef1a9488c6138660365bc327a0ec9e400666278b69fd4c91b70f2a873"
+      "sha256": "f0580ecd844e44fd137af42d776aae5f135fcccaf9e3ddf206dc4395d070b3b1"
     },
     {
       "id": "d9comicses",

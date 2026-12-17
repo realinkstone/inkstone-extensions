@@ -55,6 +55,13 @@ function cardImage(src) {
   return s.replace('/anime/cover/large/', '/anime/cover/medium/');
 }
 
+function absoluteImage(src) {
+  const s = clean(src);
+  if (!s) return `${SITE}/assets/images/placeholders/poster.jpg`;
+  if (/^https?:\/\//.test(s)) return s;
+  return s.startsWith('//') ? `https:${s}` : `${SITE}/${s.replace(/^\//, '')}`;
+}
+
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 function base64Binary(text) {
   const s = String(text || '').replace(/[^A-Za-z0-9+/]/g, '');
@@ -545,7 +552,7 @@ class Source {
     if (facts.length) lines.push(facts.join(' | '));
     const info = {
       title,
-      image: clean($('#w-info .binfo .poster img').first().attr('src')),
+      image: absoluteImage($('#w-info .binfo .poster img').first().attr('src')),
       desc: lines.filter(Boolean).join('\n\n') || undefined,
       status,
       tags: genres,

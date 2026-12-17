@@ -1,4 +1,4 @@
-const SITE = 'https://kaa.lt';
+const SITE = 'https://kaa.al';
 const PLAYER_REFERER = 'https://krussdomi.com/';
 
 const LANGUAGE_CODES = {
