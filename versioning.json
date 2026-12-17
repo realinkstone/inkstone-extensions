@@ -11893,7 +11893,7 @@
     {
       "id": "kissasiacam",
       "name": "KissAsian (kissasia.cam)",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "medium": "anime",
       "website": "https://kissasia.cam",
       "iconUrl": "https://inkstone.web.app/kissasiacam/icon.png",
@@ -11902,7 +11902,7 @@
         "dramasub.top",
         "*.dramasub.top"
       ],
-      "description": "Drama・Movies\n\nCatalog・1,000+",
+      "description": "Drama・Movies\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
         "search",
@@ -11913,7 +11913,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "d9866f209fb0693535249c608051d3023a89cadcf6196f9766813f7a6bf3bd85",
+      "sha256": "ff7961bead99b1b80203bdf3ac18bb949246993f157b7ea1e0e02056eecda9e5",
       "settingsSchema": [
         {
           "type": "select",

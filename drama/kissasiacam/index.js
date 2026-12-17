@@ -1,25 +1,23 @@
 const SITE = 'https://kissasia.cam';
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
-const PAGE_SIZE = 24;
 const SERVER = 'KissAsia';
+const PAGE_SIZE = 20;
 
 const FEEDS = [
-  { id: 'latest', name: 'Latest Updates', params: { sort: 'last_update' } },
-  { id: 'popular', name: 'Popular', params: { sort: 'popular' } },
-  { id: 'new', name: 'New Releases', params: { sort: 'release_date' } },
-  { id: 'ongoing', name: 'Ongoing', params: { type: 'tv', status: 'Ongoing', sort: 'last_update' } },
-  { id: 'movies', name: 'Movies', params: { type: 'movie', sort: 'last_update' } },
-  { id: 'south-korea', name: 'South Korea', params: { country: 'KR', sort: 'last_update' } },
-  { id: 'china', name: 'China', params: { country: 'CN', sort: 'last_update' } },
-  { id: 'thailand', name: 'Thailand', params: { country: 'TH', sort: 'last_update' } },
-  { id: 'japan', name: 'Japan', params: { country: 'JP', sort: 'last_update' } },
-  { id: 'taiwan', name: 'Taiwan', params: { country: 'TW', sort: 'last_update' } },
-  { id: 'philippines', name: 'Philippines', params: { country: 'PH', sort: 'last_update' } },
+  { id: 'latest', name: 'Latest Updates', path: '/tvshows/' },
+  { id: 'trending', name: 'Trending', path: '/trending/' },
+  { id: 'movies', name: 'Movies', path: '/movies/' },
+  { id: 'korean', name: 'Korean Drama', path: '/genre/korean-drama/' },
+  { id: 'chinese', name: 'Chinese Drama', path: '/genre/chinese-drama/' },
+  { id: 'thai', name: 'Thai Drama', path: '/genre/thai-drama/' },
+  { id: 'japan', name: 'Japan Drama', path: '/genre/japan-drama/' },
+  { id: 'taiwan', name: 'Taiwan Drama', path: '/genre/taiwan-drama/' },
+  { id: 'philippines', name: 'Philippines', path: '/genre/philippines/' },
 ];
 
-const EXPLICIT_GENRES = ['vivamaxs', 'channel 18+', 'watch vivamax | asiaflix official site'];
-const HIDDEN_GENRES = ['vivamaxs', 'watch vivamax | asiaflix official site', 'talk'];
+const EXPLICIT_GENRE_SLUGS = ['vivamax', 'channel-18', '18', 'tbonx'];
+const HIDDEN_GENRES = ['vivamax', 'channel 18+', '18+', 'tbonx'];
 const SUGGESTIVE_TITLE = /\b(sex|sexy|sexual|erotic|erotica|nympho|seduce|seducing|seduction|porn|xxx)\b/i;
 
 const DEAD_STREAM_HOSTS = ['vidmmo.com'];
@@ -34,129 +32,61 @@ const LANGUAGE_CODES = {
   polish: 'pl', romanian: 'ro', greek: 'el', swedish: 'sv', czech: 'cs', hungarian: 'hu', nepali: 'ne', sinhala: 'si', mongolian: 'mn',
 };
 
-function slugify(text) {
-  return String(text || '')
-    .toLowerCase()
-    .replace(/&/g, ' ')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
-
 function cleanText(text) {
   return String(text === undefined || text === null ? '' : text).replace(/\s+/g, ' ').trim();
 }
 
-function parseGenres(value) {
-  let list = value;
-  if (typeof list === 'string') {
-    try {
-      list = JSON.parse(list);
-    } catch (e) {
-      list = [];
-    }
-  }
-  return (Array.isArray(list) ? list : []).map((g) => cleanText(g)).filter(Boolean);
+function decodeEntities(text) {
+  return String(text || '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&nbsp;/g, ' ');
 }
 
-function ratingOf(title, genres) {
-  for (const g of genres) {
-    const lower = g.toLowerCase();
-    if (EXPLICIT_GENRES.indexOf(lower) !== -1) return 18;
-  }
+function titleOf(text) {
+  return cleanText(decodeEntities(text));
+}
+
+function ratingOf(title, adult) {
+  if (adult) return 18;
   return SUGGESTIVE_TITLE.test(String(title || '')) ? 16 : 0;
 }
 
-function visibleGenres(genres) {
-  return genres.filter((g) => HIDDEN_GENRES.indexOf(g.toLowerCase()) === -1);
-}
-
-function coverUrl(path, size) {
-  const p = cleanText(path);
-  if (!p) return undefined;
-  const tmdb = /^https?:\/\/(?:image|media)\.themoviedb\.org\/t\/p\/[^/]+\/(.+)$/i.exec(p) || /^https?:\/\/image\.tmdb\.org\/t\/p\/[^/]+\/(.+)$/i.exec(p);
-  if (tmdb) return `https://image.tmdb.org/t/p/${size}/${tmdb[1]}`;
-  if (/^https?:\/\//i.test(p)) return p;
-  if (p.charAt(0) === '/') return `https://image.tmdb.org/t/p/${size}${p}`;
-  return undefined;
-}
-
-function pickCover(item, size) {
-  const poster = coverUrl(item.posterPath, size);
-  if (poster && !/^https?:\/\/(?:[^/]+\.)?dramasub\.top\//i.test(poster)) return poster;
-  const backdrop = coverUrl(item.backdropPath, size === 'w342' ? 'w500' : size);
-  if (backdrop && !/^https?:\/\/(?:[^/]+\.)?dramasub\.top\//i.test(backdrop) && backdrop.indexOf('wsrv.nl') === -1) return backdrop;
-  return poster;
-}
-
-function makeId(type, id, slug) {
-  return `${type === 'movie' ? 'movie' : 'tv'}-${id}-${slug}`;
+function makeId(type, slug) {
+  return `${type === 'movie' ? 'movie' : 'tv'}~${slug}`;
 }
 
 function parseId(mangaId) {
-  const m = /^(tv|movie)-(\d+)-(.+)$/.exec(String(mangaId || ''));
-  if (!m) throw new Error('KissAsian does not know this title id: ' + mangaId);
-  return { type: m[1], id: m[2], slug: m[3] };
+  const id = String(mangaId || '');
+  let m = /^(tv|movie)~(.+)$/.exec(id);
+  if (!m) m = /^(tv|movie)-\d+-(.+)$/.exec(id);
+  if (!m) throw new Error('KissAsian does not know this title id: ' + id);
+  return { type: m[1], slug: m[2] };
 }
 
 function pageUrlOf(ref) {
-  let slug = ref.slug;
-  try {
-    slug = decodeURIComponent(slug);
-  } catch (e) {
-  }
-  return `${SITE}/${ref.type === 'movie' ? 'movies' : 'drama'}/${encodeURIComponent(slug)}`;
+  return `${SITE}/${ref.type === 'movie' ? 'movies' : 'tvshows'}/${encodeURIComponent(ref.slug)}/`;
 }
 
-function mapStatus(text) {
-  const s = cleanText(text).toLowerCase();
-  if (s === 'ongoing') return 'ONGOING';
-  if (s === 'completed' || s === 'ended' || s === 'finished') return 'COMPLETED';
-  return 'UNKNOWN';
-}
-
-function yearOf(text) {
-  const m = /^(\d{4})/.exec(cleanText(text));
-  return m ? m[1] : undefined;
-}
-
-function toResult(item) {
-  const type = item.type === 'movie' ? 'movie' : 'tv';
-  const genres = parseGenres(item.genres);
-  const mangaId = makeId(type, item.id, item.slug);
-  const result = {
-    mangaId,
-    title: cleanText(item.title),
-    image: pickCover(item, 'w342'),
-    tags: visibleGenres(genres),
-    medium: 'anime',
-    webURL: pageUrlOf({ type, slug: item.slug }),
-    ageRating: ratingOf(item.title, genres),
-  };
-  const year = yearOf(item.releaseDate);
-  if (year) result.releaseDate = year;
-  const status = mapStatus(item.status);
-  if (type === 'tv') {
-    result.completed = status === 'COMPLETED';
-    const episodes = Number(item._count && item._count.episodes);
-    if (episodes > 0) result.chapters = episodes;
-  }
-  return result;
+function slugOfLink(href) {
+  const m = /\/(tvshows|movies)\/([^/?#]+)/.exec(String(href || ''));
+  return m ? { type: m[1] === 'movies' ? 'movie' : 'tv', slug: m[2] } : null;
 }
 
 function languageOf(track) {
-  const name = cleanText(track.language || track.label).toLowerCase();
+  const name = cleanText(track.label).toLowerCase();
   if (LANGUAGE_CODES[name]) return LANGUAGE_CODES[name];
   return /^[a-z]{2,3}(-[a-z]{2,4})?$/.test(name) ? name : name.replace(/[^a-z]/g, '').slice(0, 3);
 }
 
 function languageLabel(track) {
-  const raw = cleanText(track.label || track.language);
+  const raw = cleanText(track.label);
   if (!raw) return 'Subtitles';
-  if (raw.length <= 3) {
-    const known = Object.keys(LANGUAGE_CODES).filter((k) => LANGUAGE_CODES[k] === raw.toLowerCase())[0];
-    if (known) return known.charAt(0).toUpperCase() + known.slice(1);
-  }
-  return raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+  return raw.charAt(0).toUpperCase() + raw.slice(1);
 }
 
 function hostOf(url) {
@@ -181,11 +111,47 @@ function checkVideo(raw) {
   return { url, host, isHls: /\.m3u8$/i.test(path) };
 }
 
+function playerData(html) {
+  const marker = html.indexOf('var sbvpConfig');
+  if (marker === -1) return null;
+  const start = html.indexOf('{', marker);
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let i = start; i < html.length; i++) {
+    const ch = html.charAt(i);
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === '"') inString = false;
+    } else if (ch === '"') inString = true;
+    else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) {
+      try {
+        const config = JSON.parse(html.slice(start, i + 1));
+        const sets = config && config.initialData ? Object.keys(config.initialData).map((k) => config.initialData[k]) : [];
+        const first = sets.filter((s) => s && Array.isArray(s.videos))[0];
+        return first || null;
+      } catch (e) {
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
+function episodeKey(id) {
+  const m = /^s(\d+)-ep-(\d+(?:\.\d+)?)$/i.exec(String(id || ''));
+  return m ? { season: Number(m[1]), number: Number(m[2]) } : null;
+}
+
 class Source {
   constructor() {
     this.requests = App.createRequestManager({});
     this.genres = null;
     this.notices = new Map();
+    this.titles = new Map();
+    this.adult = null;
   }
 
   getSourceFeeds() {
@@ -195,16 +161,58 @@ class Source {
   async getSearchTags() {
     if (this.genres) return this.genres;
     try {
-      const data = await this.requestJSON(`${SITE}/api/genres`);
-      const list = (data && Array.isArray(data.genres) ? data.genres : [])
-        .map((g) => cleanText(g))
-        .filter((g) => g && HIDDEN_GENRES.indexOf(g.toLowerCase()) === -1);
-      this.genres = list.map((label) => ({ id: slugify(label), label }));
-      return this.genres;
+      const $ = cheerio.load(await this.requestHTML(`${SITE}/`));
+      const seen = new Set();
+      const list = [];
+      $('a[href*="/genre/"]').each((_, el) => {
+        const m = /\/genre\/([^/?#]+)/.exec($(el).attr('href') || '');
+        const label = titleOf($(el).text());
+        if (!m || !label || seen.has(m[1]) || EXPLICIT_GENRE_SLUGS.indexOf(m[1]) !== -1) return;
+        seen.add(m[1]);
+        list.push({ id: m[1], label });
+      });
+      if (list.length) this.genres = list;
+      return list;
     } catch (e) {
       console.error('KissAsian getSearchTags failed: ' + (e && e.message));
       return [];
     }
+  }
+
+  async adultSlugs() {
+    if (this.adult && Date.now() - this.adult.at < 30 * 60 * 1000) return this.adult.slugs;
+    const slugs = new Set();
+    try {
+      const genres = await this.requestJSON(`${SITE}/wp-json/wp/v2/genres?slug=${EXPLICIT_GENRE_SLUGS.join(',')}&per_page=20&_fields=id`);
+      const ids = (Array.isArray(genres) ? genres : []).map((g) => g.id).join(',');
+      if (ids) {
+        for (const type of ['movies', 'tvshows']) {
+          const first = await this.send({ url: `${SITE}/wp-json/wp/v2/${type}?genres=${ids}&per_page=100&page=1&_fields=slug`, method: 'GET', headers: { 'User-Agent': UA, Accept: 'application/json' } });
+          const pages = Math.min(Number(first.headers && (first.headers['x-wp-totalpages'] || first.headers['X-WP-TotalPages'])) || 1, 20);
+          const read = (data) => {
+            let rows = [];
+            try {
+              rows = JSON.parse(data);
+            } catch (e) {
+              rows = [];
+            }
+            (Array.isArray(rows) ? rows : []).forEach((r) => r && r.slug && slugs.add(type + '/' + r.slug));
+          };
+          read(first.data);
+          const rest = [];
+          for (let p = 2; p <= pages; p++) rest.push(this.requestJSON(`${SITE}/wp-json/wp/v2/${type}?genres=${ids}&per_page=100&page=${p}&_fields=slug`));
+          (await Promise.all(rest.map((r) => r.catch(() => [])))).forEach((rows) => (Array.isArray(rows) ? rows : []).forEach((r) => r && r.slug && slugs.add(type + '/' + r.slug)));
+        }
+        this.adult = { at: Date.now(), slugs };
+      }
+    } catch (e) {
+      if (e && (e.kind === 'challenge' || e.kind === 'blocked')) throw e;
+    }
+    return slugs;
+  }
+
+  isAdult(slugs, ref) {
+    return slugs.has((ref.type === 'movie' ? 'movies/' : 'tvshows/') + ref.slug);
   }
 
   async getSearchResults(request, metadata) {
@@ -213,125 +221,143 @@ class Source {
     const feedId = (request && request.feed) || FEEDS[0].id;
     const page = (metadata && metadata.page) || 1;
 
-    const params = { page, limit: PAGE_SIZE };
+    let path;
+    let search = '';
+    let genreAdult = false;
     if (query) {
-      params.q = query;
-    }
-    if (tags.length) {
-      params.genre = slugify(tags[0].id);
-    }
-    if (!query && !tags.length) {
-      Object.assign(params, (FEEDS.find((f) => f.id === feedId) || FEEDS[0]).params);
+      path = page > 1 ? `/page/${page}/` : '/';
+      search = `?s=${encodeURIComponent(query)}`;
+    } else if (tags.length) {
+      path = `/genre/${encodeURIComponent(tags[0].id)}/` + (page > 1 ? `page/${page}/` : '');
     } else {
-      params.sort = 'last_update';
+      const feed = FEEDS.filter((f) => f.id === feedId)[0] || FEEDS[0];
+      path = feed.path + (page > 1 ? `page/${page}/` : '');
     }
+    genreAdult = !query && tags.length > 0 && EXPLICIT_GENRE_SLUGS.indexOf(String(tags[0].id)) !== -1;
 
-    let data;
+    let html;
     try {
-      data = await this.requestJSON(`${SITE}/api/content?${qs(params)}`);
+      html = await this.requestHTML(`${SITE}${path}${search}`);
     } catch (e) {
-      if (page > 1 && !(e && e.kind === 'challenge')) return { results: [], metadata: undefined };
+      if (page > 1 && !(e && (e.kind === 'challenge' || e.kind === 'blocked'))) return { results: [], metadata: undefined };
       throw e;
     }
-    const items = data && Array.isArray(data.items) ? data.items : [];
+    const $ = cheerio.load(html);
+    const slugs = await this.adultSlugs();
     const results = [];
     const seen = new Set();
-    items.forEach((item) => {
-      if (!item || !item.id || !item.slug || !item.title) return;
-      const result = toResult(item);
-      if (seen.has(result.mangaId)) return;
-      seen.add(result.mangaId);
+    const add = (ref, title, image, label) => {
+      if (!ref || !title) return;
+      const mangaId = makeId(ref.type, ref.slug);
+      if (seen.has(mangaId)) return;
+      seen.add(mangaId);
+      const result = {
+        mangaId,
+        title,
+        image: image || undefined,
+        tags: [],
+        medium: 'anime',
+        webURL: pageUrlOf(ref),
+        ageRating: ratingOf(title, genreAdult || this.isAdult(slugs, ref)),
+      };
+      const year = /\((\d{4})\)\s*$/.exec(title);
+      if (year) result.releaseDate = year[1];
+      if (ref.type === 'tv') {
+        const ep = /^(?:EP|E)\.?\s*(\d+)/i.exec(label || '');
+        if (ep) result.chapters = Number(ep[1]);
+        result.completed = /^END/i.test(label || '');
+      }
       results.push(result);
+    };
+    $('article.item').each((_, el) => {
+      const card = $(el);
+      const link = card.find('.data h3 a').first();
+      add(slugOfLink(link.attr('href')), titleOf(link.text()), card.find('.poster img').first().attr('src'), cleanText(card.find('.rating').first().text()));
     });
-    return { results, metadata: results.length > 0 && data.hasNextPage === true ? { page: page + 1 } : undefined };
+    $('.result-item').each((_, el) => {
+      const card = $(el);
+      const link = card.find('.title a').first();
+      add(slugOfLink(link.attr('href')), titleOf(link.text()), card.find('.thumbnail img').first().attr('src'), '');
+    });
+    const more = html.indexOf(`/page/${page + 1}/`) !== -1;
+    return { results, metadata: results.length > 0 && more ? { page: page + 1 } : undefined };
   }
 
-  async findItem(ref, title) {
-    const text = cleanText(String(title || '').replace(/\s*\((?:19|20)\d{2}\)\s*$/, ''));
-    if (!text) return null;
-    try {
-      const data = await this.requestJSON(`${SITE}/api/content?${qs({ q: text, type: ref.type, limit: 50, sort: 'popular' })}`);
-      const items = data && Array.isArray(data.items) ? data.items : [];
-      return items.filter((i) => i && String(i.id) === ref.id)[0] || null;
-    } catch (e) {
-      if (e && e.kind === 'challenge') throw e;
-      return null;
-    }
+  titlePage(ref) {
+    const key = ref.type + '~' + ref.slug;
+    const hit = this.titles.get(key);
+    if (hit && Date.now() - hit.at < 180000) return hit.promise;
+    const promise = this.requestHTML(pageUrlOf(ref)).then((html) => {
+      if (!/<h1[^>]*>/.test(html)) throw new Error('KissAsian has no page for this title');
+      return html;
+    });
+    this.titles.set(key, { at: Date.now(), promise });
+    promise.catch(() => {
+      const now = this.titles.get(key);
+      if (now && now.promise === promise) this.titles.delete(key);
+    });
+    return promise;
   }
 
   async getMangaDetails(mangaId) {
     const ref = parseId(mangaId);
-    const url = pageUrlOf(ref);
-    const html = await this.requestHTML(url);
+    const html = await this.titlePage(ref);
     const $ = cheerio.load(html);
-    const heading = $('h1.detail-title').first();
-    if (!heading.length) throw new Error('KissAsian has no page for this title');
-    const title = cleanText(heading.text());
-
-    let ld = null;
-    $('script[type="application/ld+json"]').each((_, el) => {
-      if (ld) return;
-      try {
-        const data = JSON.parse($(el).contents().text());
-        if (data && (data['@type'] === 'TVSeries' || data['@type'] === 'Movie')) ld = data;
-      } catch (e) {
-      }
+    const title = titleOf($('.sheader h1').first().text());
+    if (!title) throw new Error('KissAsian has no page for this title');
+    const genres = [];
+    $('.sgeneros a').each((_, el) => {
+      const label = titleOf($(el).text());
+      if (label && genres.indexOf(label) === -1) genres.push(label);
     });
-    const genres = parseGenres(ld && ld.genre);
-    const metaLine = cleanText(heading.parent().find('p').eq(1).text());
-    const statusWord = cleanText(metaLine.split('|').pop());
-    const country = cleanText(metaLine.split('|')[0]);
-
-    const item = await this.findItem(ref, title);
+    const adult = genres.some((g) => HIDDEN_GENRES.indexOf(g.toLowerCase()) !== -1);
+    const synopsis = [];
+    $('#info .wp-content > p').each((_, el) => {
+      const text = cleanText($(el).text());
+      if (text) synopsis.push(text);
+    });
     const result = {
       title,
-      desc: cleanText($('.detail-desc-body').first().text()),
-      tags: visibleGenres(genres),
-      webURL: url,
+      desc: synopsis.join('\n\n'),
+      tags: genres.filter((g) => HIDDEN_GENRES.indexOf(g.toLowerCase()) === -1),
+      webURL: pageUrlOf(ref),
       medium: 'anime',
-      ageRating: ratingOf(title, genres),
+      ageRating: ratingOf(title, adult),
+      status: ref.type === 'movie' ? 'COMPLETED' : 'UNKNOWN',
     };
-    const status = ref.type === 'movie' ? 'COMPLETED' : mapStatus(statusWord);
-    result.status = status;
-    if (ref.type === 'tv') result.completed = status === 'COMPLETED';
-    const poster = item ? pickCover(item, 'w500') : undefined;
-    const backdrop = coverUrl(item ? item.backdropPath : ld && ld.image, 'w780');
-    const image = poster || coverUrl(ld && ld.image, 'w500');
-    if (image) result.image = image;
+    const poster = $('.sheader .poster img').first().attr('src');
+    if (poster) result.image = poster;
+    const backdrop = $('.backdrop-image').first().attr('src');
     if (backdrop) result.banner = backdrop;
-    if (item && item.originalTitle && cleanText(item.originalTitle) !== title) result.altTitles = [cleanText(item.originalTitle)];
-    const year = yearOf((ld && ld.datePublished) || cleanText($('p.detail-date').first().text()));
-    if (year) result.releaseDate = year;
-    if (country) result.tags = result.tags.concat([country]);
+    const original = cleanText($('.custom_fields').filter((_, el) => /original title/i.test($(el).text())).first().find('.valor').text());
+    if (original && original !== title && original.toLowerCase() !== title.replace(/\s*\(\d{4}\)\s*$/, '').toLowerCase()) result.altTitles = [original];
+    const year = /\((\d{4})\)\s*$/.exec(title);
+    if (year) result.releaseDate = year[1];
+    if (ref.type === 'tv') {
+      const data = playerData(html);
+      const videos = data ? data.videos : [];
+      if (videos.some((v) => v && v.upcoming === true)) result.status = 'ONGOING';
+    }
     return { mangaInfo: result };
   }
 
   async getChapters(mangaId) {
     const ref = parseId(mangaId);
-    if (ref.type === 'movie') return [{ id: ref.id, name: 'Movie', number: 1 }];
-    const list = await this.episodeList(ref.id);
-    const episodes = Array.isArray(list) ? list.filter((e) => e && e.id !== undefined && e.id !== null) : [];
-    if (!episodes.length) throw new Error('KissAsian lists no episodes for this title yet');
-    const seasons = new Set(episodes.map((e) => Number(e.seasonNum) || 1));
-    const rows = episodes.map((e) => {
-      const season = Number(e.seasonNum) || 1;
-      const number = Number(e.episodeNum);
-      const own = cleanText(e.title);
-      const generic = !own || /^episode\s*\d+(\.\d+)?$/i.test(own);
-      const label = Number.isFinite(number) ? `Episode ${number}` : own || 'Episode';
-      const row = { id: String(e.id), name: generic ? label : `${label}: ${own}`, season, number: Number.isFinite(number) ? number : undefined };
-      if (!generic) row.title = own;
-      const aired = e.airDate ? Date.parse(String(e.airDate)) : NaN;
-      if (Number.isFinite(aired) && aired > 1e11) row.time = aired;
-      const summary = cleanText(e.overview);
-      if (summary) row.summary = summary;
-      return row;
+    const html = await this.titlePage(ref);
+    const data = playerData(html);
+    const videos = (data ? data.videos : []).filter((v) => v && v.id && cleanText(v.videoUrl) && v.upcoming !== true);
+    if (!videos.length) throw new Error('KissAsian lists no episodes for this title yet');
+    if (ref.type === 'movie') return [{ id: String(videos[0].id), name: 'Movie', number: 1 }];
+    const seasons = new Set();
+    const rows = videos.map((v, i) => {
+      const key = episodeKey(v.id) || { season: 1, number: i + 1 };
+      seasons.add(key.season);
+      return { id: String(v.id), name: `Episode ${key.number}`, number: key.number, season: key.season };
     });
-    rows.sort((a, b) => b.season - a.season || (b.number || 0) - (a.number || 0));
+    rows.sort((a, b) => b.season - a.season || b.number - a.number);
     return rows.map((row) => {
       const season = row.season;
       delete row.season;
-      if (row.number === undefined) delete row.number;
       if (seasons.size > 1) {
         row.season = String(season);
         row.seasonName = `Season ${season}`;
@@ -340,98 +366,37 @@ class Source {
     });
   }
 
-  episodeList(contentId) {
-    this.episodeLists = this.episodeLists || new Map();
-    const hit = this.episodeLists.get(contentId);
-    if (hit && Date.now() - hit.at < 180000) return hit.promise;
-    const promise = this.requestJSON(`${SITE}/api/episodes?contentId=${encodeURIComponent(contentId)}`);
-    this.episodeLists.set(contentId, { at: Date.now(), promise });
-    promise.catch(() => {
-      if (this.episodeLists.get(contentId) && this.episodeLists.get(contentId).promise === promise) this.episodeLists.delete(contentId);
-    });
-    return promise;
-  }
-
   async getVideos(mangaId, chapterId) {
     const ref = parseId(mangaId);
-    const query = { contentId: ref.id };
-    if (ref.type === 'tv') query.episodeId = String(chapterId);
-    const [response, stored] = await Promise.all([
-      this.send({ url: `${SITE}/api/get-media?${qs(query)}`, method: 'GET', headers: { 'User-Agent': UA, Accept: 'application/json' } }),
-      ref.type === 'tv'
-        ? this.episodeList(ref.id).then(
-            (list) => {
-              const row = (Array.isArray(list) ? list : []).filter((e) => e && String(e.id) === String(chapterId))[0];
-              return row ? cleanText(row.videoUrl) : '';
-            },
-            (e) => {
-              if (e && (e.kind === 'challenge' || e.kind === 'blocked')) throw e;
-              return '';
-            }
-          )
-        : Promise.resolve(''),
-    ]);
-    let data = null;
-    try {
-      data = JSON.parse(response.data);
-    } catch (e) {
-      data = null;
-    }
-    const given = cleanText(data && data.videoUrl);
-    if (!stored && (response.status === 404 || (data && data.error))) {
-      throw new Error('KissAsian has no video for this episode yet' + (data && data.error ? ' (' + data.error + ')' : ''));
-    }
-    if (!stored && (response.status < 200 || response.status >= 300)) throw new Error(`KissAsian HTTP ${response.status}`);
+    const html = await this.titlePage(ref);
+    const data = playerData(html);
+    const video = (data ? data.videos : []).filter((v) => v && String(v.id) === String(chapterId))[0];
+    if (!video || !cleanText(video.videoUrl)) throw new Error('KissAsian has no video for this episode yet');
 
-    const candidates = [];
-    const problems = [];
-    const consider = (raw) => {
-      if (!raw) return;
-      const checked = checkVideo(raw);
-      if (checked.error) problems.push(checked.error);
-      else if (!candidates.some((c) => c.url === checked.url)) candidates.push(checked);
-    };
-    consider(stored);
-    consider(given);
-    candidates.slice().forEach((c) => {
-      const m = /^https:\/\/hugh\.cdn\.rumble\.cloud(\/video\/v\d+\/[0-9a-f]{2}\/[^?#]+\/master\.m3u8)$/i.exec(c.url);
-      if (!m) return;
-      const swapped = checkVideo('https://video1-ap-japan.cloudokyo.cloud' + m[1]);
-      if (swapped.error) return;
-      const stored = candidates.filter((x) => x.url === swapped.url)[0];
-      if (stored) candidates.splice(candidates.indexOf(c), 1);
-      else candidates.splice(candidates.indexOf(c), 0, swapped);
-    });
-    if (!candidates.length) throw new Error(problems[0] || 'KissAsian gave no usable video address for this episode');
+    const checked = checkVideo(video.videoUrl);
+    if (checked.error) throw new Error(checked.error);
 
     const subtitles = [];
     const seen = new Set();
-    ((data && data.subtitles) || []).forEach((t) => {
-      if (!t || !/^https?:\/\//i.test(String(t.url || ''))) return;
-      const url = String(t.url);
-      if (seen.has(url) || hostIn(hostOf(url), DEAD_SUBTITLE_HOSTS)) return;
+    (video.subtitles || []).forEach((t) => {
+      const url = cleanText(t && (t.file || t.url));
+      if (!/^https?:\/\//i.test(url) || seen.has(url) || hostIn(hostOf(url), DEAD_SUBTITLE_HOSTS)) return;
       seen.add(url);
       const entry = { url, label: languageLabel(t), language: languageOf(t) };
       const format = (/\.(vtt|srt|ass|ssa)(?:[?#]|$)/i.exec(url) || [])[1];
       if (format) entry.format = format.toLowerCase();
-      entry.isDefault = t.isDefault === true;
       subtitles.push(entry);
     });
-    subtitles.sort((a, b) => (b.isDefault ? 1 : 0) - (a.isDefault ? 1 : 0) || (b.language === 'en' ? 1 : 0) - (a.language === 'en' ? 1 : 0));
-    subtitles.forEach((t) => {
-      delete t.isDefault;
-    });
+    subtitles.sort((a, b) => (b.language === 'en' ? 1 : 0) - (a.language === 'en' ? 1 : 0));
     const usable = await this.withoutNotices(subtitles);
 
     const names = usable.map((t) => t.label);
     const soft = names.length ? ' Softsub: ' + (names.length <= 3 ? names.join(', ') : `${names[0]} and ${names.length - 1} more`) : '';
-    return candidates.slice(0, 3).map((c, i) => {
-      const headers = { Referer: SITE + '/' };
-      if (hostIn(c.host, NEEDS_AGENT_HOSTS)) headers['User-Agent'] = UA;
-      const entry = { url: c.url, quality: (c.isHls ? 'Auto' : 'Direct') + soft, type: c.isHls ? 'hls' : 'mp4', server: i === 0 ? SERVER : `${SERVER} ${i + 1}`, headers };
-      if (usable.length) entry.subtitles = usable;
-      return entry;
-    });
+    const headers = { Referer: SITE + '/' };
+    if (hostIn(checked.host, NEEDS_AGENT_HOSTS)) headers['User-Agent'] = UA;
+    const entry = { url: checked.url, quality: (checked.isHls ? 'Auto' : 'Direct') + soft, type: checked.isHls ? 'hls' : 'mp4', server: SERVER, headers };
+    if (usable.length) entry.subtitles = usable;
+    return [entry];
   }
 
   async withoutNotices(subtitles) {
@@ -501,13 +466,6 @@ class Source {
       throw new Error('KissAsian answered a page that is not data');
     }
   }
-}
-
-function qs(params) {
-  return Object.keys(params)
-    .filter((k) => params[k] !== undefined && params[k] !== null && params[k] !== '')
-    .map((k) => `${encodeURIComponent(k)}=${encodeURIComponent(String(params[k]))}`)
-    .join('&');
 }
 
 module.exports = { Source };

@@ -542,7 +542,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [DramaHQ](drama/dramahq/index.js) | dramahq.tv | English | Mature | 1.0.0 |
 | [Kat Drama](drama/katdrama/index.js) | dramahq.tv | English | Mature | 1.3.0 |
 | [KissAsian](drama/kissasian/index.js) | kissasian.com.gr | English | Mature | 1.0.7 |
-| [KissAsian (kissasia.cam)](drama/kissasiacam/index.js) | kissasia.cam | English | Mature | 1.1.0 |
+| [KissAsian (kissasia.cam)](drama/kissasiacam/index.js) | kissasia.cam | English | Mature | 2.0.0 |
 | [KissBae](drama/kissbae/index.js) | kissbae.com | English | Mature | 1.0.0 |
 | [MyAsianTV](drama/myasiantv/index.js) | myasiantv.here | English | Mature | 1.1.0 |
 
