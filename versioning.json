@@ -16822,29 +16822,6 @@
       "sha256": "655a98cebd277e0f981d4fe74f1ac8b406a90f48cb384b611e07306de538da5b"
     },
     {
-      "id": "webtoonclub",
-      "name": "WebtoonClub",
-      "version": "1.0.0",
-      "medium": "comics",
-      "website": "https://webtoonclub.com",
-      "iconUrl": "https://inkstone.web.app/webtoonclub/icon.png",
-      "hosts": [
-        "webtoonclub.com"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・20,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "mature",
-      "sha256": "a562ae466574a5aa4cefd65849efac9a3dee445002328de4b3b7647de54636ee"
-    },
-    {
       "id": "divascans",
       "name": "DivaScans",
       "version": "1.0.0",

@@ -55,7 +55,7 @@ Prefer to review a written plan before any code is written? This repo works with
 
 ## Extensions
 
-496 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
+495 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
 
 Each extension lives in the folder for what it offers: `comics`, `novels`, `mixed` for those that do both, or `anime`. The site still serves every one at `inkstone.web.app/<id>/index.js`, so the folders change nothing in the apps.
 
@@ -375,7 +375,6 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Webnex](comics/webnex/index.js) | webnex.cc | English | Mature | 1.0.0 |
 | [WEBTOON](comics/webtoons/index.js) | webtoons.com | English | Safe | 1.3.0 |
 | [Webtoon Hatti](comics/webtoonhatti/index.js) | webtoonhatti.club | Turkish | Safe | 1.1.0 |
-| [WebtoonClub](comics/webtoonclub/index.js) | webtoonclub.com | English | Mature | 1.0.0 |
 | [Webtooni](comics/webtooni/index.js) | webtooni.net | English | Adult | 1.0.0 |
 | [WebtoonScan](comics/webtoonscan/index.js) | webtoonscan.org | English | Adult | 1.0.0 |
 | [Weeb Central](comics/weebcentral/index.js) | weebcentral.com | English | Adult | 1.0.0 |
