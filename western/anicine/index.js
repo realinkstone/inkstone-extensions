@@ -468,7 +468,7 @@ class Source {
         if (clean(ep.overview)) row.summary = clean(ep.overview);
         if (Number(ep.runtime) > 0) row.duration = Number(ep.runtime) * 60;
         const t = dateMs(air);
-        if (t !== undefined) row.time = t;
+        if (t !== undefined && t > 1e11) row.time = t;
         rows.push(row);
       });
     });

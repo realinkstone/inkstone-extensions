@@ -478,11 +478,21 @@ class Source {
   }
 
   async getChaptersOfTitle(mangaId) {
-    const url = `${SITE}/${mangaId.replace(/^\/+/, '')}`;
-    const $ = cheerio.load(await this.get(url));
+    const path = mangaId.replace(/^\/+/, '');
+    let $ = cheerio.load(await this.get(`${SITE}/${path}`));
+    if (!$('#collapseExampled tbody tr').length) {
+      const raw = await this.get(`${SITE}/pages-anime.php?id=${encodeURIComponent('/' + path)}&fragmento=episodios`);
+      let html = '';
+      try {
+        html = String((JSON.parse(raw) || {}).html || '');
+      } catch (e) {
+        html = '';
+      }
+      $ = cheerio.load(html);
+    }
     const regular = [];
     const specials = [];
-    $('#collapseExampled tbody tr').each((index, row) => {
+    $('#collapseExampled tbody tr, table tbody tr').each((index, row) => {
       const cells = $(row).find('td');
       if (cells.length < 5) return;
       const format = cells.eq(1).text().trim().toLowerCase();

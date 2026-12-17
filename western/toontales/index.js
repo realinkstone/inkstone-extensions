@@ -1,13 +1,13 @@
 const SITE = 'https://www.toontales.net';
-const UPLOADS = SITE + '/wp-content/uploads/';
+const ART = SITE + '/art/ep/';
 
 const SERIES = [
-  ['looney-tunes', 'Looney Tunes', 'Wild-and-Woolly-Hare-330x496.jpg', 'Warner Bros. shorts: Bugs Bunny, Daffy Duck, Porky Pig, Sylvester, Road Runner and the rest.'],
-  ['merrie-melodies', 'Merrie Melodies', 'Whats-Opera-Doc-330x496.jpg', 'The second Warner Bros. shorts series, from the early musical cartoons to the late classics.'],
-  ['tom-and-jerry', 'Tom and Jerry', 'The-Cat-Concerto-330x496.jpg', 'The cat and mouse theatrical shorts.'],
-  ['the-pink-panther-show', 'The Pink Panther Show', 'The-Pink-Phink-330x496.jpg', 'The Pink Panther shorts by DePatie and Freleng.'],
-  ['disney', 'Disney Shorts', 'Steamboat-Willie-330x496.jpg', 'Mickey Mouse, Donald Duck, Goofy, Pluto and the Silly Symphonies.'],
-  ['popeye-the-sailor', 'Popeye the Sailor', 'Spinach-Packin-Popeye-330x496.jpg', 'Popeye, Olive Oyl and Bluto.'],
+  ['looney-tunes', 'Looney Tunes', 'looney-tunes-wild-and-woolly-hare.jpg', 'Warner Bros. shorts: Bugs Bunny, Daffy Duck, Porky Pig, Sylvester, Road Runner and the rest.'],
+  ['merrie-melodies', 'Merrie Melodies', 'merrie-melodies-whats-opera-doc.jpg', 'The second Warner Bros. shorts series, from the early musical cartoons to the late classics.'],
+  ['tom-and-jerry', 'Tom and Jerry', 'tom-and-jerry-the-cat-concerto.jpg', 'The cat and mouse theatrical shorts.'],
+  ['the-pink-panther-show', 'The Pink Panther Show', 'the-pink-panther-show-the-pink-phink.jpg', 'The Pink Panther shorts by DePatie and Freleng.'],
+  ['disney', 'Disney Shorts', 'disney-steamboat-willie.jpg', 'Mickey Mouse, Donald Duck, Goofy, Pluto and the Silly Symphonies.'],
+  ['popeye-the-sailor', 'Popeye the Sailor', 'popeye-the-sailor-spinach-packin-popeye.jpg', 'Popeye, Olive Oyl and Bluto.'],
 ];
 
 const CHARACTERS = [
@@ -75,15 +75,31 @@ class Source {
   cards(html) {
     const $ = cheerio.load(html);
     const out = [];
-    $('article.video').each((_, el) => {
+    $('a.c[href*="/short/"]').each((_, el) => {
       const item = $(el);
-      const m = /\/short\/([a-z0-9%_-]+)\/?$/i.exec(String(item.find('a[href*="/short/"]').first().attr('href') || ''));
+      const m = /\/short\/([a-z0-9%_-]+)\/?$/i.exec(String(item.attr('href') || ''));
       if (!m) return;
-      const title = clean(item.find('h3').first().text()) || clean(item.find('img').first().attr('alt'));
-      const series = /videos_categories-([a-z0-9-]+)/.exec(String(item.attr('class') || ''));
-      out.push({ slug: m[1], title, image: String(item.find('img').first().attr('src') || ''), series: series ? series[1] : '' });
+      const title = clean(item.find('b').first().text());
+      const art = /\/art\/ep\/([a-z0-9-]+?)(?:-(?:240|480))?\.jpg/i.exec(String(item.find('img').first().attr('src') || ''));
+      const series = art ? SERIES.map((r) => r[0]).find((k) => art[1].indexOf(k + '-') === 0) || '' : '';
+      out.push({ slug: m[1], title, image: art ? `${ART}${art[1]}-480.jpg` : '', series });
     });
     return out;
+  }
+
+  async everything() {
+    if (this.all && Date.now() - this.all.at < 1800000) return this.all.cards;
+    const seen = new Set();
+    const cards = [];
+    for (const row of SERIES) {
+      for (const c of await this.shortsOf(row[0])) {
+        if (seen.has(c.slug)) continue;
+        seen.add(c.slug);
+        cards.push(c);
+      }
+    }
+    this.all = { at: Date.now(), cards };
+    return cards;
   }
 
   lastPage(html) {
@@ -103,7 +119,7 @@ class Source {
   }
 
   seriesCard(row) {
-    return { mangaId: `series:${row[0]}`, title: row[1], image: UPLOADS + row[2], summary: 'Cartoon series', ageRating: 0, medium: 'anime' };
+    return { mangaId: `series:${row[0]}`, title: row[1], image: ART + row[2], summary: 'Cartoon series', ageRating: 0, medium: 'anime' };
   }
 
   async getSearchResults(request, metadata) {
@@ -113,7 +129,7 @@ class Source {
     const character = picked.map((id) => /^character:([a-z0-9-]+)$/.exec(id)).find(Boolean);
     const feed = SERIES.find((s) => s[0] === (request && request.feed));
     let url;
-    if (title) url = `${SITE}/?s=${encodeURIComponent(title)}&paged=${page}`;
+    if (title) url = '';
     else if (character) url = `${SITE}/characters/${character[1]}/${page > 1 ? `page/${page}/` : ''}`;
     else if (feed) url = `${SITE}/series/${feed[0]}/${page > 1 ? `page/${page}/` : ''}`;
     else return { results: SERIES.map((row) => this.seriesCard(row)) };
@@ -125,6 +141,12 @@ class Source {
         const name = simple(row[1]);
         if (words.length && words.every((w) => name.indexOf(w) >= 0)) results.push(this.seriesCard(row));
       }
+    }
+    if (title) {
+      const words = simple(title).split(' ').filter(Boolean);
+      const hits = (await this.everything()).filter((c) => words.every((w) => simple(c.title).indexOf(w) >= 0));
+      for (const c of hits.slice((page - 1) * 24, page * 24)) results.push(this.short(c));
+      return { results, metadata: hits.length > page * 24 ? { page: page + 1 } : undefined };
     }
     const html = await this.html(url);
     const cards = this.cards(html);
@@ -170,7 +192,7 @@ class Source {
       return {
         mangaInfo: {
           title: row[1],
-          image: UPLOADS + row[2],
+          image: ART + row[2],
           desc: row[3],
           status: 'COMPLETED',
           completed: true,
@@ -182,20 +204,20 @@ class Source {
       };
     }
     const $ = cheerio.load(await this.shortPage(slug));
-    const title = clean($('h1.video-title').first().text()) || clean($('h1').first().text());
+    const title = clean($('h1').first().text());
     if (!title) throw new Error('ToonTales: this page is not a short');
     const tags = ['Cartoon'];
-    $('a[href*="/characters/"], a[href*="/series/"]').each((_, el) => {
+    $('main a[href*="/characters/"], main a[href*="/series/"]').each((_, el) => {
       const name = clean($(el).text());
       const own = $(el).closest('.menu, header, footer, nav').length === 0;
-      if (own && name && tags.indexOf(name) < 0) tags.push(name);
+      if (own && name && !/^All\b/.test(name) && tags.indexOf(name) < 0) tags.push(name);
     });
     const dated = DATED.indexOf(slug) >= 0;
     const desc = clean($('meta[property="og:description"]').attr('content'));
     return {
       mangaInfo: {
         title,
-        image: String($('meta[property="og:image"]').attr('content') || ''),
+        image: (/"thumbnailUrl":"([^"]+)"/.exec(String($('script[type="application/ld+json"]').first().html() || '')) || [])[1] || '',
         desc: [dated ? DATED_NOTE : '', desc].filter(Boolean).join('\n\n') || undefined,
         status: 'COMPLETED',
         completed: true,
@@ -220,7 +242,7 @@ class Source {
     const slug = String(chapterId || '').trim();
     if (!/^[a-z0-9%_-]+$/i.test(slug)) throw new Error('ToonTales: unknown episode id ' + chapterId);
     const html = await this.shortPage(slug);
-    const m = /https:\/\/ww\.toontales\.net\/[^"'<>\\]+?\.mp4/.exec(html);
+    const m = /https:\/\/(?:www|ww)\.toontales\.net\/[^"'<>\\]+?\.mp4/.exec(html);
     if (!m) throw new Error('ToonTales: this short has no video file');
     return [{ url: m[0].replace(/ /g, '%20'), type: 'mp4', quality: 'Auto', server: 'ToonTales' }];
   }

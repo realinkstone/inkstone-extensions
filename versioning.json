@@ -9456,7 +9456,7 @@
     {
       "id": "beatzanime",
       "name": "Beatz Anime",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "medium": "anime",
       "website": "https://www.beatz-anime.net",
       "iconUrl": "https://inkstone.web.app/beatzanime/icon.png",
@@ -9477,7 +9477,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "c430d56b555b374bd3f97453d42a7b47d66134079aaa540a7234f1d2e75b4c4e"
+      "sha256": "c9c1a70c6ac5852b5bb2865ce6a361f421447da552921949f3e0659a3c8c1a4f"
     },
     {
       "id": "cinecalidad",
@@ -12912,7 +12912,7 @@
     {
       "id": "anicine",
       "name": "AniCine",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "medium": "anime",
       "website": "https://anicine.live",
       "iconUrl": "https://inkstone.web.app/anicine/icon.png",
@@ -12927,7 +12927,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "749c66fabc916646f18b24e5ecb3e2849f49ea517456ad0cf765e35560af1847",
+      "sha256": "96a4dcb8c1f902e191f9d22cd72ed6a77ecb1d2faa998eaa05b11e7f1f9e117a",
       "settingsSchema": [
         {
           "type": "select",
@@ -15797,7 +15797,7 @@
     {
       "id": "toontales",
       "name": "ToonTales",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "medium": "anime",
       "website": "https://www.toontales.net",
       "iconUrl": "https://inkstone.web.app/toontales/icon.png",
@@ -15834,7 +15834,7 @@
           ]
         }
       ],
-      "sha256": "d11e67e428c213b7145b3d5f1f2c8779553ba228b46fb3d9da5d9bd6820cc0d0"
+      "sha256": "1998a4ad4532614842bfa31eee3e00ffddcfa8eb0e838c1b7b8554c78c90e3f2"
     },
     {
       "id": "jpclassics",

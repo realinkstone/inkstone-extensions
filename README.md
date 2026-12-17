@@ -482,7 +482,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [AniWorld](anime/aniworld/index.js) | aniworld.to | German | Mature | 2.0.0 |
 | [AniXo](anime/anixo/index.js) | anixo.live | English | Mature | 1.2.1 |
 | [AniZone](anime/anizone/index.js) | anizone.to | English | Mature | 1.1.1 |
-| [Beatz Anime](anime/beatzanime/index.js) | beatz-anime.net | Spanish | Mature | 1.0.4 |
+| [Beatz Anime](anime/beatzanime/index.js) | beatz-anime.net | Spanish | Mature | 1.0.5 |
 | [HentaiLA](anime/hentaila/index.js) | hentaila.com | Spanish | Adult | 1.0.10 |
 | [HiAnimes](anime/hianimesse/index.js) | hianimes.se | English | Mature | 1.0.0 |
 | [Itasha](anime/itasha/index.js) | itasha.live | English | Mature | 1.1.0 |
@@ -554,7 +554,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | --- | --- | --- | --- | --- |
 | [1Flex](western/1flex/index.js) | 1flex.org | English | Mature | 1.1.0 |
 | [7Movies](western/7movies/index.js) | 7movies.ac | English | Mature | 1.1.0 |
-| [AniCine](western/anicine/index.js) | anicine.live | English | Mature | 1.1.1 |
+| [AniCine](western/anicine/index.js) | anicine.live | English | Mature | 1.1.2 |
 | [Animaceries Latino](western/animacerieslatino/index.js) | veramericandadlatino.blogspot.com | Spanish | Mature | 1.1.1 |
 | [arc018](western/arc018/index.js) | arc018.stream | English | Mature | 1.0.2 |
 | [ArrowTV](western/arrowtv/index.js) | arrowtv.net | English | Mature | 1.1.0 |
@@ -594,7 +594,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [ShuttleTV](western/shuttletv/index.js) | shuttletv.pk | English | Mature | 1.1.0 |
 | [Spacedom](western/spacedom/index.js) | spacedom.live | English | Mature | 1.1.0 |
 | [SweetFox](western/sweetfox/index.js) | sweetfox.app | English | Mature | 1.1.0 |
-| [ToonTales](western/toontales/index.js) | toontales.net | English | Safe | 1.0.0 |
+| [ToonTales](western/toontales/index.js) | toontales.net | English | Safe | 1.1.0 |
 | [Way2Movies](western/way2movies/index.js) | beta.way2movies.live | English | Mature | 1.1.0 |
 | [WCO](western/wco/index.js) | wco.tv | English | Mature | 1.1.0 |
 | [ZetMoon](western/zetmoon/index.js) | zetmoon.live | English | Mature | 1.1.0 |
