@@ -69,7 +69,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Amanga Planet](comics/amangaplanet/index.js) | amangaplanet.com.tr | Turkish | Safe | 1.0.0 |
 | [Amuy](comics/amuy/index.js) | apenasmaisumyaoi.com | Brazilian Portuguese | Adult | 1.1.0 |
 | [Anikiga](comics/anikiga/index.js) | anikiga.com | Turkish | Safe | 1.1.0 |
-| [Anime-Sama](comics/animesama/index.js) | anime-sama.to | French | Mature | 1.0.2 |
+| [Anime-Sama](comics/animesama/index.js) | anime-sama.tv | French | Mature | 1.0.3 |
 | [AnimeShinigami](comics/animeshinigami/index.js) | animeshinigami.com | Italian | Safe | 1.1.0 |
 | [AnzManga](comics/anzmanga/index.js) | anzmanga25.com | Spanish | Mature | 1.0.0 |
 | [ApollComics](comics/apollcomics/index.js) | apollcomics.es | Spanish | Mature | 1.1.0 |
@@ -183,7 +183,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [LeerCapitulo](comics/leercapitulo/index.js) | leercapitulo.co | Spanish | Adult | 1.0.2 |
 | [LeerMangaEsp](comics/leermangaesp/index.js) | mangalect.org | Spanish | Mature | 1.0.0 |
 | [LelManga](comics/lelmanga/index.js) | lelmanga.com | French | Adult | 1.1.0 |
-| [Lelscans](comics/lelscans/index.js) | lelscan.net | French | Safe | 1.1.2 |
+| [Lelscans](comics/lelscans/index.js) | lelscan.net | French | Safe | 1.2.0 |
 | [lHentai](comics/lhentai/index.js) | lhentai.com | Spanish | Adult | 1.0.0 |
 | [LHTranslation](comics/lhtranslation/index.js) | lhtranslation.net | English | Mature | 1.1.0 |
 | [LupiTeam](comics/lupiteam/index.js) | lupiteam.net | Italian | Safe | 1.1.0 |

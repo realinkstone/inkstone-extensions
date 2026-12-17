@@ -1389,7 +1389,7 @@
     {
       "id": "lelscans",
       "name": "Lelscans",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "medium": "comics",
       "website": "https://lelscan.net",
       "iconUrl": "https://inkstone.web.app/lelscans/icon.png",
@@ -1403,7 +1403,7 @@
       ],
       "language": "fr",
       "contentRating": "safe",
-      "sha256": "49bee32e0096153a51fde7f0aa4e04690033461d614832de5b10fbef37edfc45"
+      "sha256": "4bd138dfb692526f38a89afb9fb7ef781de9c315f51ce7578ce07c6ed1685c9f"
     },
     {
       "id": "globalcomix",
@@ -1446,9 +1446,9 @@
     {
       "id": "animesama",
       "name": "Anime-Sama",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "medium": "comics",
-      "website": "https://anime-sama.to",
+      "website": "https://anime-sama.tv",
       "iconUrl": "https://inkstone.web.app/animesama/icon.png",
       "description": "Manga・Manhwa・Manhua",
       "capabilities": [
@@ -1461,7 +1461,7 @@
       ],
       "language": "fr",
       "contentRating": "mature",
-      "sha256": "08c4ba40a0f9bfa1631220d25731dd9516e2af0df35c9ca440f035979466fb6c"
+      "sha256": "b8cb5cc64d712abe26785b7b9de18d27c401dc09849e715ba434c66688ac1a9c"
     },
     {
       "id": "cmanga",
