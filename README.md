@@ -205,7 +205,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [MangaDex](comics/mangadex/index.js) | mangadex.org | English | Safe | 1.5.0 |
 | [MangaDNA](comics/mangadna/index.js) | mangadna.com | English | Mature | 1.0.0 |
 | [MangaDot](comics/mangadot/index.js) | mangadot.net | English | Mature | 1.1.0 |
-| [MangaFire](comics/mangafire/index.js) | mangafire.to | English | Mature | 1.8.0 |
+| [MangaFire](comics/mangafire/index.js) | mangafire.to | English | Mature | 1.9.0 |
 | [MangaFox](comics/mangafox/index.js) | fanfox.net | English | Adult | 1.0.0 |
 | [MangaFox.fun](comics/mangafoxfun/index.js) | mangafox.fun | English | Mature | 1.0.0 |
 | [MangaFreak](comics/mangafreak/index.js) | mangafreak.me | English | Adult | 1.0.1 |
@@ -561,7 +561,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [ARTE](western/arte/index.js) | arte.tv | English | Mature | 1.0.0 |
 | [Atlantic](western/atlantic/index.js) | atlantic.bz | English | Mature | 1.1.0 |
 | [Best Series](western/bestseries/index.js) | bstsrs.in | English | Mature | 1.1.0 |
-| [Bingr](western/bingr/index.js) | bingr.one | English | Mature | 1.1.0 |
+| [Bingr](western/bingr/index.js) | bingr.st | English | Mature | 1.1.1 |
 | [Chillflix](western/chillflix/index.js) | chillflix.lol | English | Mature | 1.1.0 |
 | [CineCalidad](western/cinecalidad/index.js) | cinecalidad.org | Spanish | Mature | 1.0.4 |
 | [CinePlus123](western/cineplus123/index.js) | cineplus123.org | Spanish | Mature | 1.1.1 |

@@ -2874,7 +2874,7 @@
     {
       "id": "mangafire",
       "name": "MangaFire",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "medium": "comics",
       "website": "https://mangafire.to",
       "iconUrl": "https://inkstone.web.app/mangafire/icon.png",
@@ -2894,7 +2894,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "d6b337f00bcfa948b1c22da43b8dffa1e9d9b8737f6eae392f5563e1bd9a02df",
+      "sha256": "15349733e120ee0949200a6d4567caeb5ae45990a2ab7833b7867f849b7ebd26",
       "settingsSchema": [
         {
           "type": "select",
@@ -8910,13 +8910,13 @@
     {
       "id": "bingr",
       "name": "Bingr",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "anime",
-      "website": "https://bingr.one",
+      "website": "https://bingr.st",
       "iconUrl": "https://inkstone.web.app/bingr/icon.png",
       "hosts": [
-        "bingr.one",
-        "*.bingr.one",
+        "bingr.st",
+        "*.bingr.st",
         "*.workers.dev",
         "hakunaymatata.com",
         "*.hakunaymatata.com",
@@ -8937,7 +8937,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "bdb2cd45c2ad8bba04142041826d3e5aa37d48aeeca79052e58f97e732e14f6b",
+      "sha256": "23d72422e0586993cc4e30c9135f2c726c1daf4d1fb9a38c559662b85871daf0",
       "settingsSchema": [
         {
           "type": "select",

@@ -767,6 +767,56 @@ const SUGGESTIVE_GENRES = ['ecchi', 'mature'];
 const MINOR_TAGS = ['loli', 'shota'];
 const SAFE_RATINGS = 'safe,suggestive';
 
+const SORT_FEEDS = [
+  { id: 'views_7d', name: 'Most viewed · 7 days', sort: 'views_7d:desc' },
+  { id: 'views_30d', name: 'Most viewed · 30 days', sort: 'views_30d:desc' },
+  { id: 'views_total', name: 'Most viewed · all time', sort: 'views_total:desc' },
+  { id: 'score', name: 'Highest rated', sort: 'score:desc' },
+  { id: 'rank', name: 'Rank', sort: 'rank:asc' },
+  { id: 'follows', name: 'Most followed', sort: 'follows_total:desc' },
+  { id: 'added', name: 'Recently added', sort: 'created_at:desc' },
+  { id: 'year', name: 'Newest year', sort: 'year:desc' },
+  { id: 'title', name: 'Title (A–Z)', sort: 'title:asc' },
+];
+const OPTION_TAGS = [
+  ['type:manga', 'Type: Manga'], ['type:manhwa', 'Type: Manhwa'], ['type:manhua', 'Type: Manhua'], ['type:other', 'Type: Other'],
+  ['status:releasing', 'Status: Releasing'], ['status:finished', 'Status: Finished'], ['status:on_hiatus', 'Status: On Hiatus'],
+  ['status:discontinued', 'Status: Discontinued'], ['status:not_yet_released', 'Status: Not Yet Released'],
+  ['language:en', 'Language: English'], ['language:fr', 'Language: French'], ['language:es', 'Language: Spanish'],
+  ['language:es-la', 'Language: Spanish (LATAM)'], ['language:pt', 'Language: Portuguese'], ['language:pt-br', 'Language: Portuguese (Br)'],
+  ['language:ja', 'Language: Japanese'],
+  ['length:1-10', 'Length: 1–10 chapters'], ['length:10-50', 'Length: 10–50 chapters'], ['length:50-100', 'Length: 50–100 chapters'], ['length:100-', 'Length: 100+ chapters'],
+];
+for (let y = new Date().getUTCFullYear(); y >= 2000; y--) OPTION_TAGS.push([`year:${y}`, `Year: ${y}`]);
+const OPTION_PARAM = { type: 'types', status: 'statuses', language: 'languages' };
+
+function splitTags(names) {
+  const genres = [];
+  const groups = {};
+  let years = null;
+  let length = null;
+  for (const name of names) {
+    const m = /^(type|status|language|year|length):(.+)$/.exec(name);
+    if (!m) {
+      genres.push(name);
+    } else if (OPTION_PARAM[m[1]]) {
+      (groups[OPTION_PARAM[m[1]]] = groups[OPTION_PARAM[m[1]]] || []).push(m[2]);
+    } else if (m[1] === 'year') {
+      const y = parseInt(m[2], 10);
+      years = years ? [Math.min(years[0], y), Math.max(years[1], y)] : [y, y];
+    } else if (!length) {
+      length = m[2].split('-');
+    }
+  }
+  const parts = Object.keys(groups).map((k) => `${k}=${encodeURIComponent(groups[k].join(','))}`);
+  if (years) parts.push(`year_from=${years[0]}`, `year_to=${years[1]}`);
+  if (length) {
+    if (length[0]) parts.push(`min_chap=${length[0]}`);
+    if (length[1]) parts.push(`max_chap=${length[1]}`);
+  }
+  return { genres, extra: parts.join('&') };
+}
+
 function genreNames(request) {
   const list = request && Array.isArray(request.includedTags) ? request.includedTags : [];
   const out = [];
@@ -798,7 +848,7 @@ class Source {
     return [
       { id: 'trending', name: 'Trending' },
       { id: 'latest', name: 'Latest Updates' },
-    ];
+    ].concat(SORT_FEEDS.map((f) => ({ id: f.id, name: f.name })));
   }
 
   async _page(url, entry, args, timeoutMs) {
@@ -876,7 +926,7 @@ class Source {
         .then((value) => {
           const tags = (value && Array.isArray(value.tags) ? value.tags : []).filter((t) => t && t.name).map((t) => ({ id: t.name, label: t.name }));
           if (!tags.length) throw new Error('MangaFire genres failed: the filter menu was empty');
-          return tags;
+          return tags.concat(OPTION_TAGS.map((t) => ({ id: t[0], label: t[1] })));
         })
         .catch((e) => {
           this._tags = null;
@@ -886,18 +936,26 @@ class Source {
     return this._tags;
   }
 
-  async _filtered(query, names, page, metadata) {
+  async _filtered(query, names, page, metadata, feed) {
+    const split = splitTags(names);
+    names = split.genres;
     const ratings = names.some((n) => MINOR_TAGS.includes(n.toLowerCase())) ? SAFE_RATINGS : ALL_CONTENT_RATINGS;
-    const sort = query ? 'relevance:desc' : 'chapter_updated_at:desc';
+    const feedSort = SORT_FEEDS.find((f) => f.id === feed);
+    const sort = query ? 'relevance:desc' : feedSort ? feedSort.sort : feed === 'trending' ? 'trending:desc' : 'chapter_updated_at:desc';
     const base = `${SITE_BASE}/browse?${query ? `keyword=${encodeURIComponent(query)}&` : ''}sort=${sort}`;
     const known = metadata && typeof metadata.filter === 'string' ? metadata.filter : '';
     let listed;
+    if (!names.length) {
+      const url = `${base}${split.extra ? `&${split.extra}` : ''}&page=${page}&content_rating=${ratings}`;
+      const plain = await this._listingRaw(url, page, '__mfListing', {}, url);
+      return { results: plain.results, metadata: plain.metadata };
+    }
     if (known && page > 1) {
       const url = `${base}&${known}&page=${page}&content_rating=${ratings}`;
       listed = await this._listingRaw(url, page, '__mfListing', {}, url);
       listed.filter = known;
     } else {
-      const url = `${base}&page=1&content_rating=${ratings}`;
+      const url = `${base}${split.extra ? `&${split.extra}` : ''}&page=1&content_rating=${ratings}`;
       listed = await this._listingRaw(url, 1, '__mfGenreSearch', { names }, `g:${url}|${names.join('|')}`);
       if (!listed.filter) throw new Error('MangaFire genre filter failed: the page put no filter in its address');
     }
@@ -911,13 +969,18 @@ class Source {
     const page = Math.max(1, (metadata && parseInt(metadata.page, 10)) || 1);
 
     const names = genreNames(request);
-    if (names.length) return this._filtered(query, names, page, metadata);
+    if (names.length) return this._filtered(query, names, page, metadata, request && request.feed);
 
     if (!query && request && request.feed === 'latest') {
       return this._listing(
         `${SITE_BASE}/browse?sort=chapter_updated_at:desc&page=${page}&content_rating=${ALL_CONTENT_RATINGS}`,
         page
       );
+    }
+
+    const sortFeed = !query && request && SORT_FEEDS.find((f) => f.id === request.feed);
+    if (sortFeed) {
+      return this._listing(`${SITE_BASE}/browse?sort=${sortFeed.sort}&page=${page}&content_rating=${ALL_CONTENT_RATINGS}`, page);
     }
 
     if (!query) return this._trending(page);

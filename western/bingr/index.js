@@ -1,5 +1,5 @@
-const SITE = 'https://bingr.one';
-const API = 'https://api.bingr.one';
+const SITE = 'https://bingr.st';
+const API = 'https://api.bingr.st';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const SEAL_KEY = 'vY7#qL2!mZ9@wK4$';
 
