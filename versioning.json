@@ -16750,17 +16750,17 @@
       "sha256": "b6748bf559b95ddf3ab963cd15485f664637f96236ae937c9fcc86f340bc14d2"
     },
     {
-      "id": "mangahot",
-      "name": "MangaHot",
+      "id": "mangafast",
+      "name": "MangaFast",
       "version": "1.0.0",
       "medium": "comics",
-      "website": "https://mangahot.org",
-      "iconUrl": "https://inkstone.web.app/mangahot/icon.png",
+      "website": "https://mangafast.to",
+      "iconUrl": "https://inkstone.web.app/mangafast/icon.png",
       "hosts": [
-        "mangahot.org",
-        "*.mangahot.org"
+        "mangafast.to",
+        "*.mangafast.to"
       ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・600+",
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・90+",
       "capabilities": [
         "browse",
         "search",
@@ -16771,7 +16771,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "0f0f20b51b70cae0911a005920ed4e25e2ca6b5062544c0aed9742975fc717be"
+      "sha256": "8783c3072cc34f7759509a26dc3f6d7b6d01ca0c85131b7ce5f1761d396dcd31"
     },
     {
       "id": "webtoonscan",
