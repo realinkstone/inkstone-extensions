@@ -1,14 +1,12 @@
 const SITE_BASE = 'https://mangafire.to';
 const ALL_CONTENT_RATINGS = 'safe,suggestive,erotica,pornographic';
 const PAGE_SIZE = 30;
-const TRENDING_LIMIT = 60;
-const TRENDING_SKIP_PAGES = 4;
 const VOLUMES_SUFFIX = '~volumes';
 const CHECK_MARK = 'MF_SECURITY_CHECK';
 
 const LIST_TIMEOUT_MS = 60000;
-const TITLE_TIMEOUT_MS = 170000;
-const TITLE_WALK_BUDGET_MS = 120000;
+const TITLE_TIMEOUT_MS = 250000;
+const TITLE_WALK_BUDGET_MS = 200000;
 const READER_TIMEOUT_MS = 100000;
 
 const LISTING_TTL_MS = 60 * 1000;
@@ -430,6 +428,45 @@ async function __mfTitle(args) {
   return { hero: hero, chapters: chapters, chapterPages: chapterPages, volumes: volumes, volumePages: volumePages, volumesComplete: volumesComplete };
 }
 
+function __mfStripList(strip) {
+  if (!strip.length) return null;
+  var el = strip[0];
+  var key = null;
+  for (var k in el) {
+    if (k.indexOf('__reactFiber') === 0) key = k;
+  }
+  if (!key) return null;
+  function urlOf(item) {
+    if (!item || typeof item !== 'object') return null;
+    var url = null;
+    for (var f in item) {
+      var v = item[f];
+      if (typeof v === 'string' && /^https:\/\//.test(v)) {
+        if (url) return null;
+        url = v;
+      }
+    }
+    return url;
+  }
+  var fiber = el[key];
+  for (var depth = 0; fiber && depth < 8; depth++, fiber = fiber.return) {
+    var props = fiber.memoizedProps;
+    if (!props || typeof props !== 'object') continue;
+    for (var name in props) {
+      var list = props[name];
+      if (!Array.isArray(list) || list.length !== strip.length) continue;
+      var urls = [];
+      for (var i = 0; i < list.length; i++) {
+        var u = urlOf(list[i]);
+        if (!u) break;
+        urls.push(u);
+      }
+      if (urls.length === list.length) return urls;
+    }
+  }
+  return null;
+}
+
 async function __mfReader() {
   await __mfWait(
     function () {
@@ -489,6 +526,17 @@ async function __mfReader() {
   var strip = document.querySelectorAll('.reader-page');
   if (strip.length && (!total || missing(total).length)) {
     if (!total) total = strip.length;
+    collect();
+    var listed = total === strip.length ? __mfStripList(strip) : null;
+    if (listed) {
+      var agrees = true;
+      for (var drawn in found) {
+        if (listed[parseInt(drawn, 10) - 1] !== found[drawn]) agrees = false;
+      }
+      if (agrees) {
+        for (var li = 0; li < listed.length; li++) found[li + 1] = listed[li];
+      }
+    }
     for (var k = 0; k < strip.length; k++) {
       collect();
       var at = parseInt(strip[k].getAttribute('data-index') || '', 10);
@@ -535,6 +583,7 @@ const PAGE_FUNCTIONS = [
   __mfRows,
   __mfVolumeCards,
   __mfTitle,
+  __mfStripList,
   __mfReader,
 ];
 
@@ -636,22 +685,9 @@ function toPartialManga(card) {
     title: card.title,
     image: posterFor(card.poster, 300),
     status: 'UNKNOWN',
-    tags: [card.type ? card.type.toLowerCase() : undefined].filter(Boolean),
+    tags: [card.type ? card.type.split('\u00b7')[0].trim().toLowerCase() : undefined].filter(Boolean),
     chapters: numberOf(card.chapter),
     webURL: `${SITE_BASE}/title/${card.id}`,
-    medium: 'comics',
-  };
-}
-
-function trendingToPartialManga(item) {
-  return {
-    mangaId: `${item.hid}-${item.slug}`,
-    title: item.title,
-    image: item.poster && (item.poster.medium || item.poster.large),
-    status: mapStatus(item.status),
-    tags: [item.type].filter(Boolean),
-    chapters: item.latestChapter,
-    webURL: `${SITE_BASE}${item.url || '/title/' + item.hid + '-' + item.slug}`,
     medium: 'comics',
   };
 }
@@ -841,7 +877,6 @@ class Source {
     this._readers = new Map();
     this._tags = null;
     this._requests = null;
-    this._trendingShown = new Set();
   }
 
   getSourceFeeds() {
@@ -992,26 +1027,7 @@ class Source {
   }
 
   async _trending(page) {
-    if (page === 1) {
-      const json = await this.requestJSON(`${SITE_BASE}/api/top-titles?type=trending&days=7&limit=${TRENDING_LIMIT}`);
-      const items = Array.isArray(json && json.items) ? json.items : [];
-      const results = items.map((item) => trendingToPartialManga(item));
-      this._trendingShown = new Set(results.map((r) => r.mangaId));
-      return { results, metadata: results.length ? { page: 2 } : undefined };
-    }
-    let next = page;
-    for (let tries = 0; tries < TRENDING_SKIP_PAGES; tries++) {
-      const listed = await this._listing(
-        `${SITE_BASE}/browse?sort=trending:desc&page=${next - 1}&content_rating=${ALL_CONTENT_RATINGS}`,
-        next - 1
-      );
-      const results = listed.results.filter((r) => !this._trendingShown.has(r.mangaId));
-      results.forEach((r) => this._trendingShown.add(r.mangaId));
-      const metadata = listed.metadata ? { page: next + 1 } : undefined;
-      if (results.length || !metadata) return { results, metadata };
-      next += 1;
-    }
-    return { results: [], metadata: undefined };
+    return this._listing(`${SITE_BASE}/browse?sort=trending:desc&page=${page}&content_rating=${ALL_CONTENT_RATINGS}`, page);
   }
 
   _title(base, mode) {
