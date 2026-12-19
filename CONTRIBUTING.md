@@ -43,4 +43,4 @@ Accepted extensions credit you by name or handle. If you'd rather stay anonymous
 
 ## License
 
-By contributing, you agree your work is released under the [MIT license](LICENSE).
+By contributing, you agree your work is released under the [GNU General Public License v3.0](LICENSE).

@@ -1,6 +1,6 @@
 # Inkstone
 
-**Extension Registry.** Community-made extensions that add content to Boundless Reader, Boundless Player and Sumizuri. Free and open source under the MIT license.
+**Extension Registry.** Community-made extensions that add content to Boundless Reader, Boundless Player and Sumizuri. Free and open source under the GNU General Public License v3.0.
 
 Each extension is one small JavaScript file that your app downloads and runs on your device (in a sandbox, in Boundless Reader).
 
@@ -627,7 +627,7 @@ Inkstone doesn't host any content. The extensions are code that runs on your dev
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+GNU General Public License v3.0. See [LICENSE](LICENSE).
 
 ## Disclaimer
 

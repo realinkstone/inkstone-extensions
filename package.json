@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "description": "Community-made extensions that add content to Boundless Reader and Sumizuri",
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "devDependencies": {
     "cheerio": "^1.0.0",
     "crypto-js": "^4.2.0"
