@@ -483,7 +483,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [AniZone](anime/anizone/index.js) | anizone.to | English | Mature | 1.1.1 |
 | [Beatz Anime](anime/beatzanime/index.js) | beatz-anime.net | Spanish | Mature | 1.0.5 |
 | [HentaiLA](anime/hentaila/index.js) | hentaila.com | Spanish | Adult | 1.0.10 |
-| [HiAnimes](anime/hianimesse/index.js) | hianimes.se | English | Mature | 1.0.0 |
+| [HiAnimes](anime/hianimesse/index.js) | hianimes.se | English | Mature | 1.0.1 |
 | [Itasha](anime/itasha/index.js) | itasha.live | English | Mature | 1.1.0 |
 | [Japanese Animated Film Classics](anime/jpclassics/index.js) | animation.filmarchives.jp | English | Safe | 1.0.0 |
 | [JKAnime](anime/jkanime/index.js) | jkanime.net | Spanish | Mature | 1.0.8 |

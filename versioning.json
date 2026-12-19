@@ -12633,7 +12633,7 @@
     {
       "id": "hianimesse",
       "name": "HiAnimes",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "anime",
       "website": "https://hianimes.se",
       "iconUrl": "https://inkstone.web.app/hianimesse/icon.png",
@@ -12655,7 +12655,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "44f66384029b9d5544bd3d6870e4ed76e3dedec188cb7d416077404a42f29941"
+      "sha256": "4e620801a03dc420ce0e1fc597b9a7cbd5d2d5d2ce57bef637a32ba703df4a51"
     },
     {
       "id": "dramahood",

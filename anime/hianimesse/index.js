@@ -123,6 +123,16 @@ function base64Bytes(text) {
   return out;
 }
 
+const LABEL_LANGUAGES = {
+  english: 'en', arabic: 'ar', chinese: 'zh', danish: 'da', dutch: 'nl', finnish: 'fi', french: 'fr', german: 'de', indonesian: 'id', italian: 'it', japanese: 'ja', korean: 'ko',
+  norwegian: 'no', polish: 'pl', portuguese: 'pt', russian: 'ru', spanish: 'es', swedish: 'sv', thai: 'th', turkish: 'tr', vietnamese: 'vi', hindi: 'hi', hebrew: 'he', greek: 'el',
+};
+
+function languageOfLabel(label) {
+  const word = String(label || '').toLowerCase().replace(/[^a-z ]/g, ' ').trim().split(/\s+/)[0];
+  return LABEL_LANGUAGES[word] || '';
+}
+
 function readPlayerData(blob) {
   const bytes = base64Bytes(blob);
   let percent = '';
@@ -372,18 +382,20 @@ class Source {
     const subtitles = [];
     (Array.isArray(data.subtitles) ? data.subtitles : []).forEach((track) => {
       if (!track || typeof track.src !== 'string' || !/^https?:\/\//.test(track.src)) return;
-      const language = clean(track.lang).toLowerCase();
-      const item = { url: track.src, label: clean(track.label) || language || 'Subtitles', language };
+      const label = clean(track.label) || 'Subtitles';
+      const language = languageOfLabel(label);
+      const item = { url: track.src, label, language };
       if (language === 'en') subtitles.unshift(item);
       else subtitles.push(item);
     });
+    subtitles.sort((a, b) => (a.language === 'en' ? 0 : 1) - (b.language === 'en' ? 0 : 1));
     const entry = {
       url: data.src,
       quality: kind === 'dub' ? 'Auto Dub' : subtitles.length ? 'Auto Softsub' : 'Auto Sub',
       server: 'ZokoAnime',
       headers: { Referer: PLAYER_HEADERS.Referer, Origin: PLAYER_HEADERS.Origin },
     };
-    if (subtitles.length) entry.subtitles = subtitles.slice(0, 30);
+    if (subtitles.length) entry.subtitles = subtitles.slice(0, 8);
     const skip = data.skip || {};
     const intro = toMillis(skip.intro);
     const outro = toMillis(skip.outro);
