@@ -117,7 +117,76 @@ function __mfHighestShown() {
   return top;
 }
 
+function __mfPagerControl() {
+  var nav = document.querySelector('.chapters__panel nav.pagination');
+  if (!nav) return null;
+  var key = null;
+  for (var k in nav) {
+    if (k.indexOf('__reactFiber') === 0) key = k;
+  }
+  if (!key) return null;
+  var fiber = nav[key];
+  for (var depth = 0; fiber && depth < 4; depth++, fiber = fiber.return) {
+    var props = fiber.memoizedProps;
+    if (props && typeof props.onChange === 'function' && typeof props.lastPage === 'number' && typeof props.page === 'number') return props;
+  }
+  return null;
+}
+function __mfBusy() {
+  return !!document.querySelector('.chapters__panel [aria-busy="true"]');
+}
+async function __mfJumpWalk(readItems, budgetMs, batch) {
+  var first = __mfPagerControl();
+  if (!first || first.page !== 1 || __mfActivePage() !== 1 || !(first.lastPage >= 1)) return null;
+  var last = first.lastPage;
+  var all = [];
+  var seen = {};
+  var deadline = Date.now() + budgetMs;
+  function take(items) {
+    for (var i = 0; i < items.length; i++) {
+      if (!seen[items[i].id]) {
+        seen[items[i].id] = true;
+        all.push(items[i]);
+      }
+    }
+  }
+  function jump(page) {
+    var control = __mfPagerControl();
+    if (!control) throw new Error('the pager went away at page ' + page);
+    control.onChange(page);
+  }
+  take(readItems());
+  for (var start = 2; start <= last; start += batch) {
+    var current = __mfPagerControl();
+    if (current && current.lastPage >= 1) last = current.lastPage;
+    if (start > last) break;
+    if (Date.now() > deadline) throw new Error('the pager was too slow (stopped before page ' + start + ' of ' + last + ')');
+    var end = Math.min(last, start + batch - 1);
+    for (var ask = start; ask <= end; ask++) {
+      jump(ask);
+      await __mfTick();
+      await __mfSleep(0);
+    }
+    for (var want = start; want <= end; want++) {
+      var shown = false;
+      for (var attempt = 0; attempt < 2 && !shown; attempt++) {
+        if (__mfActivePage() !== want || attempt) jump(want);
+        shown = await __mfUntil(function () {
+          return __mfActivePage() === want && !__mfBusy() && readItems().length ? true : null;
+        }, 15000);
+      }
+      if (!shown) throw new Error('page ' + want + ' of ' + last + ' did not load');
+      take(readItems());
+    }
+  }
+  return { items: all, pages: last };
+}
 async function __mfWalk(readItems, budgetMs) {
+  var fast = await __mfJumpWalk(readItems, budgetMs, 10);
+  if (fast) return fast;
+  return __mfClickWalk(readItems, budgetMs);
+}
+async function __mfClickWalk(readItems, budgetMs) {
   var all = [];
   var seen = {};
   var pages = 0;
@@ -365,6 +434,47 @@ function __mfVolumeCards() {
   return out;
 }
 
+async function __mfPickLanguage(name) {
+  var toggle = null;
+  var buttons = document.querySelectorAll('.chapters__panel button[aria-label^="Language"]');
+  if (buttons.length) toggle = buttons[0];
+  if (!toggle) return false;
+  if ((toggle.getAttribute('aria-label') || '').indexOf(name) !== -1) return true;
+  toggle.click();
+  var option = await __mfUntil(function () {
+    var options = document.querySelectorAll('[role="option"]');
+    for (var i = 0; i < options.length; i++) {
+      if (options[i].textContent.replace(/\s+/g, ' ').trim() === name) return options[i];
+    }
+    return null;
+  }, 3000);
+  if (!option) {
+    toggle.click();
+    return false;
+  }
+  var beforeRows = __mfSignature(__mfRows());
+  var beforeControl = __mfPagerControl();
+  var beforeLast = beforeControl ? beforeControl.lastPage : 0;
+  function settled() {
+    var now = document.querySelector('.chapters__panel button[aria-label^="Language"]');
+    var label = now ? now.getAttribute('aria-label') || '' : '';
+    return label.indexOf(name) !== -1 && !__mfBusy() && (__mfActivePage() === 1 || !document.querySelector('.chapters__panel nav.pagination'));
+  }
+  option.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }));
+  var changed = await __mfUntil(function () {
+    if (!settled()) return null;
+    var control = __mfPagerControl();
+    var last = control ? control.lastPage : 0;
+    return __mfSignature(__mfRows()) !== beforeRows || last !== beforeLast ? true : null;
+  }, 4000);
+  if (!changed) {
+    var applied = await __mfUntil(function () {
+      return settled() ? true : null;
+    }, 8000);
+    if (!applied) throw new Error('the chapter language ' + name + ' did not apply');
+  }
+  return true;
+}
 async function __mfTitle(args) {
   await __mfWait(
     function () {
@@ -385,6 +495,7 @@ async function __mfTitle(args) {
   var chapters = [];
   var chapterPages = 0;
   if (args.chapters) {
+    if (args.language) await __mfPickLanguage(args.language);
     var firstRows = await __mfUntil(function () {
       return __mfRows().length ? true : null;
     }, 9000);
@@ -571,6 +682,10 @@ const PAGE_FUNCTIONS = [
   __mfActivePage,
   __mfPagerTarget,
   __mfHighestShown,
+  __mfPagerControl,
+  __mfBusy,
+  __mfJumpWalk,
+  __mfClickWalk,
   __mfWalk,
   __mfCards,
   __mfListing,
@@ -582,6 +697,7 @@ const PAGE_FUNCTIONS = [
   __mfHero,
   __mfRows,
   __mfVolumeCards,
+  __mfPickLanguage,
   __mfTitle,
   __mfStripList,
   __mfReader,
@@ -700,6 +816,8 @@ function splitId(mangaId) {
 }
 
 const FLAG_LANGUAGES = { gb: 'en', us: 'en', fr: 'fr', br: 'pt-br' };
+const PANEL_LANGUAGES = { en: 'English', fr: 'French', 'pt-br': 'Portuguese (Br)', es: 'Spanish' };
+const PANEL_ALL_LANGUAGES = 'All languages';
 
 function languageOf(row) {
   const flag = String(row.flag || '').toLowerCase();
@@ -1036,7 +1154,10 @@ class Source {
       chapters: mode === 'chapters',
       volumes: mode === 'volumes' ? 'walk' : 'probe',
     };
-    return this._memo(this._titles, `${base}|${mode}`, TITLE_TTL_MS, TITLE_MAX, () =>
+    const wanted = mode === 'chapters' ? wantedLanguages() : null;
+    const language = wanted && wanted.length === 1 ? PANEL_LANGUAGES[wanted[0]] : undefined;
+    if (mode === 'chapters') args.language = language || PANEL_ALL_LANGUAGES;
+    return this._memo(this._titles, `${base}|${mode}${language ? `|${language}` : ''}`, TITLE_TTL_MS, TITLE_MAX, () =>
       this._pageTwice(`${SITE_BASE}/title/${encodeURIComponent(base)}`, '__mfTitle', args, TITLE_TIMEOUT_MS).then((value) => {
         if (!value || !value.hero || !value.hero.title) throw new Error('MangaFire title failed: the page had no title');
         return value;
@@ -1045,8 +1166,11 @@ class Source {
   }
 
   _recent(base, mode) {
-    const hit = this._titles.get(`${base}|${mode}`);
-    return hit && Date.now() - hit.at < TITLE_TTL_MS ? hit.promise.catch(() => null) : null;
+    const prefix = `${base}|${mode}`;
+    for (const [key, hit] of this._titles) {
+      if ((key === prefix || key.startsWith(`${prefix}|`)) && Date.now() - hit.at < TITLE_TTL_MS) return hit.promise.catch(() => null);
+    }
+    return null;
   }
 
   async _reuse(base, modes, usable) {

@@ -206,7 +206,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [MangaDNA](comics/mangadna/index.js) | mangadna.com | English | Mature | 1.0.0 |
 | [MangaDot](comics/mangadot/index.js) | mangadot.net | English | Mature | 1.1.0 |
 | [MangaFast](comics/mangafast/index.js) | mangafast.to | English | Adult | 1.0.0 |
-| [MangaFire](comics/mangafire/index.js) | mangafire.to | English | Mature | 1.9.1 |
+| [MangaFire](comics/mangafire/index.js) | mangafire.to | English | Mature | 1.10.0 |
 | [MangaFox](comics/mangafox/index.js) | fanfox.net | English | Adult | 1.0.0 |
 | [MangaFox.fun](comics/mangafoxfun/index.js) | mangafox.fun | English | Mature | 1.0.0 |
 | [MangaFreak](comics/mangafreak/index.js) | mangafreak.me | English | Adult | 1.0.1 |
