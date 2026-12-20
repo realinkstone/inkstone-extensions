@@ -55,7 +55,7 @@ Prefer to review a written plan before any code is written? This repo works with
 
 ## Extensions
 
-495 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
+496 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
 
 Each extension lives in the folder for what it offers: `comics`, `novels`, `mixed` for those that do both, or `anime`. The site still serves every one at `inkstone.web.app/<id>/index.js`, so the folders change nothing in the apps.
 
@@ -465,6 +465,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [AniHQ](anime/anihq/index.js) | anihq.cc | English | Mature | 1.0.2 |
 | [Anikoto](anime/anikoto/index.js) | anikototv.bz | English | Mature | 1.0.12 |
 | [AniLight](anime/anilight/index.js) | anilight.live | English | Mature | 1.1.0 |
+| [Anime4up](anime/anime4up/index.js) | anime4up.boats | Arabic | Mature | 1.0.0 |
 | [AnimeAV1](anime/animeav1/index.js) | animeav1.com | Spanish | Mature | 1.1.1 |
 | [AnimeDUB](anime/animedub/index.js) | animedub.app | English | Mature | 1.1.0 |
 | [AnimeGG](anime/animegg/index.js) | animegg.org | English | Mature | 1.0.8 |

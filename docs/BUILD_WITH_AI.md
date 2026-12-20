@@ -482,6 +482,8 @@ async getVideos(mangaId, chapterId) {
 
 Run the test script. It does two jobs: it checks the extension is **compatible** with Boundless (loads in a bare sandbox, exports the right methods, has a valid `versioning.json` entry, matching `sha256`), and it checks the extension can **fetch real results** (browse, search, every feed, details, chapters and actually opening chapters, for two titles, plus loading the first cover and page image with the headers you return and the browser agent the app sends when you set none, and naming a bot check page as one). The full guide is in [TESTING.md](https://inkstone.web.app/docs/TESTING.md).
 
+If the person uses [Tsukuri](https://github.com/not-akari/Tsukuri), not-akari's desktop app for making and checking sources in this format (it runs on the [Hashiri](https://github.com/not-akari/Hashiri) engine), its own check, playground and network log are a good second look, and its README describes a command line and a local MCP server for tools on the same computer. The test script below is still the check this guide relies on, so run it either way.
+
 For an anime extension the script plays an episode instead of opening a chapter, and passing it means the stream answered, not that Sumizuri played it: say so in your report.
 
 Save this as `test-extension.mjs` next to your extension folder (or download it from https://inkstone.web.app/docs/test-extension.mjs):

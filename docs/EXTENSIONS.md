@@ -535,6 +535,18 @@ npm install cheerio
 node test-extension.mjs ./mysite/index.js "naruto"
 ```
 
+### Tsukuri and Hashiri
+
+[Tsukuri](https://github.com/not-akari/Tsukuri) is a desktop app by not-akari for making and
+testing sources in this format: an editor, a block builder that writes a plain
+`index.js` from the parts of a page you click, a playground that runs any
+method, a network log, and a check that walks every source the way an app
+would and keeps each run so you see what newly broke. It runs on
+[Hashiri](https://github.com/not-akari/Hashiri), its engine, a Kotlin Multiplatform library
+other apps can share. Both are MIT licensed and ship no sources. Tsukuri is
+tested on Windows; the Mac and Linux builds have not been run on a real
+computer yet. They are separate projects, not part of Inkstone.
+
 ## 7. Debugging
 
 Open Settings, then Support, then Error Log in the app. A file that would not

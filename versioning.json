@@ -17652,6 +17652,25 @@
       "language": "en",
       "contentRating": "mature",
       "sha256": "dadc04e7afaf754d87c8f277501f256413b7782aa7792f11bbad7e3f40ec8f20"
+    },
+    {
+      "id": "anime4up",
+      "name": "Anime4up",
+      "version": "1.0.0",
+      "medium": "anime",
+      "website": "https://anime4up.boats",
+      "iconUrl": "https://inkstone.web.app/anime4up/icon.png",
+      "description": "Anime・Subtitled in Arabic\n\nCatalog・1,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "ar",
+      "contentRating": "mature",
+      "sha256": "eb6bfcf4f7e485d49ac825b768636c73ce1deb01468e7efe11747f34f07dd7af"
     }
   ]
 }
