@@ -80,7 +80,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Aster Scans](comics/asterscans/index.js) | asterscans.com | English | Safe | 1.1.0 |
 | [AsuraScans](mixed/asurascans/index.js) | asurascans.com | English | Safe | 2.5.0 |
 | [Athrea Scans](comics/athreascans/index.js) | athreascans.com | English | Adult | 1.1.0 |
-| [Atsumaru](mixed/atsu/index.js) | atsu.moe | English | Mature | 1.1.0 |
+| [Atsumaru](mixed/atsu/index.js) | atsu.moe | English | Mature | 1.1.1 |
 | [Bega Translation](comics/begatranslation/index.js) | begatranslation.com | Spanish | Adult | 1.1.0 |
 | [BL village](comics/blvillage/index.js) | blvillage.com | Japanese | Adult | 1.2.0 |
 | [BloomScans](comics/bloomscans/index.js) | bloomscans.com | Spanish | Mature | 1.0.0 |
@@ -399,7 +399,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [17K Novel Network](novels/17k/index.js) | 17k.com | Chinese | Mature | 1.3.1 |
 | [AbertoVerse](novels/abertoverse/index.js) | abertoverse.com | English | Safe | 1.1.0 |
 | [AsuraScans](mixed/asurascans/index.js) | asurascans.com | English | Safe | 2.5.0 |
-| [Atsumaru](mixed/atsu/index.js) | atsu.moe | English | Mature | 1.1.0 |
+| [Atsumaru](mixed/atsu/index.js) | atsu.moe | English | Mature | 1.1.1 |
 | [Baka-Tsuki](novels/bakatsuki/index.js) | baka-tsuki.org | English | Mature | 1.0.0 |
 | [BookFrom](novels/bookfrom/index.js) | bookfrom.net | English | Mature | 1.1.0 |
 | [Chikari](mixed/chikari/index.js) | chikari.moe | English | Adult | 4.4.3 |

@@ -69,7 +69,12 @@ function parseJsonBody(text) {
 
 function cdnUrl(path, poster) {
   if (!path) return undefined;
-  const p = poster === false ? String(path) : String(path).replace(/\.avif$/i, '.webp');
+  const p =
+    poster === false
+      ? String(path)
+      : String(path)
+          .replace(/-w\d+\.avif$/i, '-large.webp')
+          .replace(/\.avif$/i, '.webp');
   if (/^https?:\/\//i.test(p)) return p;
   if (p.indexOf('/static/') === 0) return CDN_BASE + p;
   return `${CDN_BASE}/static/${p.replace(/^\/+/, '')}`;
