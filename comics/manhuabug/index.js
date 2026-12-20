@@ -292,6 +292,13 @@ function hasNextLink($) {
   return $('a.nextpostslink, a.next.page-numbers, .pagination a[rel="next"], link[rel="next"], .nav-previous a').length > 0;
 }
 
+function hiddenImage(el) {
+  for (let n = el; n && n.type === 'tag'; n = n.parent) {
+    if (/display\s*:\s*none|visibility\s*:\s*hidden/i.test((n.attribs && n.attribs.style) || '')) return true;
+  }
+  return false;
+}
+
 function slugKey(text) {
   let t = String(text || '');
   try {
@@ -323,12 +330,15 @@ class Source {
 
   async getSearchTags() {
     if (CONFIG.genres === 'none') return [];
+    if (CONFIG.genres === 'list') {
+      return (CONFIG.genreList || []).map((s) => ({ id: s.slice(0, s.indexOf('=')), label: s.slice(s.indexOf('=') + 1) }));
+    }
     try {
       const tags = [];
       const seen = new Set();
       if (CONFIG.genres === 'links') {
         const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}${CONFIG.archivePath}`));
-        $('a[href*="-genre/"]').each((_, el) => {
+        $(`a[href*="${CONFIG.genrePath || '-genre/'}"]`).each((_, el) => {
           const slug = ((($(el).attr('href') || '').split(/[?#]/)[0]).split('/').filter(Boolean).pop() || '').trim();
           const label = cleanText($(el).clone().children().remove().end().text()) || cleanText($(el).text());
           if (!slug || !label || seen.has(slug)) return;
@@ -367,7 +377,11 @@ class Source {
 
     let url;
     let parse;
-    if (query || tags.length > 0) {
+    if (CONFIG.genrePath && tags.length > 0) {
+      const ids = CONFIG.genreJoin ? tags.map((t) => encodeURIComponent(t.id)).join(CONFIG.genreJoin) : encodeURIComponent(tags[0].id);
+      url = `${SITE_BASE}${CONFIG.genrePath}${ids}/${page > 1 ? `page/${page}/` : ''}`;
+      parse = parseGrid;
+    } else if (query || tags.length > 0) {
       const path = page > 1 ? `/page/${page}/` : '/';
       let qs = `s=${encodeURIComponent(query)}&post_type=wp-manga`;
       tags.forEach((t) => (qs += `&genre[]=${encodeURIComponent(t.id)}`));
@@ -385,6 +399,7 @@ class Source {
       html = await this.requestHTML(url);
     } catch (e) {
       if (page > 1) return { results: [], metadata: undefined };
+      if (CONFIG.genrePath && tags.length > 0 && / HTTP 404$/.test(String(e && e.message))) return { results: [], metadata: undefined };
       throw e;
     }
     const $ = cheerio.load(html);
@@ -575,14 +590,16 @@ class Source {
     const html = await this.requestHTML(url);
     const $ = cheerio.load(html);
     const pages = [];
+    const hidden = [];
     const seen = new Set();
     $('img.wp-manga-chapter-img, .reading-content img, .page-break img').each((_, el) => {
       const e = $(el);
       const src = (e.attr('data-src') || e.attr('data-lazy-src') || e.attr('data-cfsrc') || e.attr('src') || '').trim();
       if (!src || /^data:/.test(src) || seen.has(src)) return;
       seen.add(src);
-      pages.push(absolute(src));
+      (hiddenImage(el) ? hidden : pages).push(absolute(src));
     });
+    if (pages.length === 0 && hidden.length > 0) pages.push(...hidden);
     if (pages.length === 0 || (MEDIUM === 'novel' && $('.chapter-type-text').length > 0)) {
       const body = $('.reading-content .text-left').first().length ? $('.reading-content .text-left').first() : $('.reading-content').first();
       body.find('script, style, .code-block, .adsbygoogle, ins, noscript').remove();
@@ -623,6 +640,18 @@ class Source {
     return fixMojibake(response.data);
   }
 }
+
+(function dropBadCovers() {
+  const proto = Source.prototype;
+  const inner = proto.getSearchResults;
+  if (typeof inner !== 'function') return;
+  proto.getSearchResults = async function () {
+    const out = await inner.apply(this, arguments);
+    const list = Array.isArray(out) ? out : out && out.results;
+    if (Array.isArray(list)) list.forEach((m) => { if (m && !/^https?:\/\//.test(String(m.image || ''))) delete m.image; });
+    return out;
+  };
+})();
 
 module.exports = { Source };
 

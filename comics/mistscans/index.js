@@ -363,6 +363,18 @@ class Source {
   }
 }
 
+(function dropBadCovers() {
+  const proto = Source.prototype;
+  const inner = proto.getSearchResults;
+  if (typeof inner !== 'function') return;
+  proto.getSearchResults = async function () {
+    const out = await inner.apply(this, arguments);
+    const list = Array.isArray(out) ? out : out && out.results;
+    if (Array.isArray(list)) list.forEach((m) => { if (m && !/^https?:\/\//.test(String(m.image || ''))) delete m.image; });
+    return out;
+  };
+})();
+
 module.exports = { Source };
 
 ;(function () {

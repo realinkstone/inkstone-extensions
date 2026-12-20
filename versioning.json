@@ -681,7 +681,7 @@
     {
       "id": "olympusscans",
       "name": "Olympus Scanlation",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://olympusbiblioteca.com",
       "iconUrl": "https://inkstone.web.app/olympusscans/icon.png",
@@ -696,7 +696,7 @@
       ],
       "language": "es",
       "contentRating": "adult",
-      "sha256": "11f34884be9f9e5e3c7162e61439c9437c2bcc438406cb9ca48773483e3b0ff4",
+      "sha256": "e92ef87a45ac48667459d3ff25fe0af992e3a0749b55be0e030f38862e818fcf",
       "hosts": [
         "olympusxyz.com"
       ],
@@ -2146,7 +2146,7 @@
     {
       "id": "mangaowl",
       "name": "MangaOwl",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "medium": "comics",
       "website": "https://mangaowl.io",
       "iconUrl": "https://inkstone.web.app/mangaowl/icon.png",
@@ -2161,7 +2161,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "0f9d8cd7d798084e0ec1fdf9895acb0482ad4ae3af05cffdbf1e179cb6246829"
+      "sha256": "a4f2e5e1136f9e4a1a97c70689526d7be931bdb6b8fee3077e95a31a5edb9a42"
     },
     {
       "id": "moboreader",
@@ -4909,7 +4909,7 @@
     {
       "id": "toonizy",
       "name": "Toonizy",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://toonizy.com",
       "iconUrl": "https://inkstone.web.app/toonizy/icon.png",
@@ -4928,7 +4928,6 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "74de3fbe2e9c84a957537688e1e3a46315b29164062dcdedcd56f3a6e4155844",
       "settingsSchema": [
         {
           "type": "select",
@@ -4946,7 +4945,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sha256": "160c336e3d1daa22f1d0a78ff7039b8125671ba0c183dc8f9aa52ec21c20c897"
     },
     {
       "id": "scythescans",
@@ -5704,7 +5704,7 @@
     {
       "id": "kamisamaexplorer",
       "name": "Kami Sama Explorer",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "medium": "comics",
       "website": "https://leitor.kamisama.com.br",
       "iconUrl": "https://inkstone.web.app/kamisamaexplorer/icon.png",
@@ -5723,9 +5723,6 @@
       ],
       "language": "pt-BR",
       "contentRating": "safe",
-      "sha256": "7bdaee2f0d57f5a6847433f5f8cfe20601a82bc6572e1e5afda26515d2722ba3",
-      "status": "broken",
-      "statusNote": "The reader site shows a \"Coming Soon\" page on every address.",
       "settingsSchema": [
         {
           "type": "select",
@@ -5747,7 +5744,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sha256": "18c2f6a0bf4d7d09b949ae0d905377c7efca37dd85861405fa90b8690b32a83a"
     },
     {
       "id": "nebulosascan",
@@ -6341,13 +6339,13 @@
     {
       "id": "mangalik",
       "name": "مانجا ليك",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
-      "website": "https://mangalik.net",
+      "website": "https://mangaleknet.com",
       "iconUrl": "https://inkstone.web.app/mangalik/icon.png",
       "hosts": [
-        "mangalik.net",
-        "*.mangalik.net"
+        "mangaleknet.com",
+        "*.mangaleknet.com"
       ],
       "description": "Manga・Manhwa・Manhua\n\nCatalog・20,000+",
       "capabilities": [
@@ -6360,7 +6358,6 @@
       ],
       "language": "ar",
       "contentRating": "safe",
-      "sha256": "6b0afade1279f85cb1ba348f6b5f1086a46af1f493527a85cb6516ee3df5770b",
       "settingsSchema": [
         {
           "type": "select",
@@ -6378,7 +6375,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sha256": "2ab07f1bb4c2fbf8fab2660d049c0b3d064a6bc95e35d3f5cef83c43e4bdd6c4"
     },
     {
       "id": "phoenixscans",
@@ -7400,12 +7398,13 @@
     {
       "id": "slowmanga",
       "name": "Slow Manga",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
-      "website": "https://www.slow-manga.net",
+      "website": "https://www.slowmanga.net",
+      "iconUrl": "https://inkstone.web.app/slowmanga/icon.png",
       "hosts": [
-        "slow-manga.net",
-        "*.slow-manga.net"
+        "slowmanga.net",
+        "*.slowmanga.net"
       ],
       "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+",
       "capabilities": [
@@ -7418,8 +7417,6 @@
       ],
       "language": "th",
       "contentRating": "mature",
-      "sha256": "d349bfc313cb073eaec2d3ba182bd60ccb094e31c8173a80d6aa23953091fff9",
-      "iconUrl": "https://inkstone.web.app/slowmanga/icon.png",
       "settingsSchema": [
         {
           "type": "select",
@@ -7437,7 +7434,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sha256": "6adde2f25f8c9f5b06536d6a6fb70e754a44c9375995babf3c38bc42b069f6c3"
     },
     {
       "id": "speedmanga",
@@ -7723,7 +7721,7 @@
     {
       "id": "doodmanga",
       "name": "Doodmanga",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://www.doodmanga.com",
       "iconUrl": "https://inkstone.web.app/doodmanga/icon.png",
@@ -7742,7 +7740,6 @@
       ],
       "language": "th",
       "contentRating": "safe",
-      "sha256": "3198484f82cdf54515a8afcc88040d8640cecd59fab030b42809166ce5be19a4",
       "settingsSchema": [
         {
           "type": "select",
@@ -7764,7 +7761,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sha256": "eba9d796ae28d6e2bab2d57d774b79696e189ef5d2b6f12998d9ce45c8ca5d4d"
     },
     {
       "id": "hizomanga",
@@ -7894,7 +7892,7 @@
     {
       "id": "manhuabug",
       "name": "ManhuaBug",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://www.manhuabug.com",
       "iconUrl": "https://inkstone.web.app/manhuabug/icon.png",
@@ -7913,7 +7911,6 @@
       ],
       "language": "th",
       "contentRating": "safe",
-      "sha256": "75f75394fe65a93a562a7ef24da161005efe8c97616dfc793d4e77beef38f63d",
       "settingsSchema": [
         {
           "type": "select",
@@ -7935,7 +7932,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sha256": "a2c0bb0aa0de036c444df20ba78b769b10373e0dbd2a98bb22af694278cfab19"
     },
     {
       "id": "manhwabreakup",
@@ -8765,11 +8763,10 @@
     {
       "id": "lmanime",
       "name": "LMAnime",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "anime",
       "website": "https://lmanime.com",
       "iconUrl": "https://inkstone.web.app/lmanime/icon.png",
-      "hosts": [],
       "description": "Donghua\n\nCatalog・300+",
       "capabilities": [
         "browse",
@@ -9619,7 +9616,7 @@
     {
       "id": "doramasflix",
       "name": "DoramasFlix",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "medium": "anime",
       "website": "https://doramasflix.in",
       "iconUrl": "https://inkstone.web.app/doramasflix/icon.png",
@@ -9636,7 +9633,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "b85b3d63ead65e782f7d6de96f3625a3ae909f2841860e563d59befc1ec9578c",
+      "sha256": "1dedd10d0a50254a57924512a3cfa474526c61d2041840c07d6068f8d905c136",
       "settingsSchema": [
         {
           "type": "select",
@@ -10366,7 +10363,7 @@
     {
       "id": "veranime",
       "name": "VerAnime",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "medium": "anime",
       "website": "https://verani.me",
       "iconUrl": "https://inkstone.web.app/veranime/icon.png",
@@ -10383,7 +10380,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "a9cc2da50facd1a74a5b33e013b9a133bc9f4064475f3c52f8bc9b39a2a19e5d",
+      "sha256": "51839fc5fa8ccb3d1a5ab5d75fe17e60031464c6bc09d8ebabeecb2ddd717713",
       "settingsSchema": [
         {
           "type": "select",
@@ -10506,7 +10503,7 @@
     {
       "id": "mangolibreria",
       "name": "MangoLibreria",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "medium": "comics",
       "website": "https://lectorfenix.com",
       "iconUrl": "https://inkstone.web.app/mangolibreria/icon.png",
@@ -10526,7 +10523,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "3e4df1122d58d4948ca968f9afffb590c3b67ca18dc50962856768adb0a0abea"
+      "sha256": "2d640b3093dab3f15f4507565646f480f9de5f4c75b3eaa60cff90440117377a"
     },
     {
       "id": "lectulandia",
@@ -10993,11 +10990,10 @@
     {
       "id": "cno",
       "name": "Cno.to",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "medium": "anime",
       "website": "https://cno.to",
       "iconUrl": "https://inkstone.web.app/cno/icon.png",
-      "hosts": [],
       "description": "Western・Anime\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -11036,11 +11032,10 @@
     {
       "id": "watchanimeworld",
       "name": "Watch Anime World",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "medium": "anime",
       "website": "https://watchanimeworld.one",
       "iconUrl": "https://inkstone.web.app/watchanimeworld/icon.png",
-      "hosts": [],
       "description": "Anime・Cartoons・Movies\n\nCatalog・400+",
       "capabilities": [
         "browse",
@@ -12175,7 +12170,7 @@
     {
       "id": "webnex",
       "name": "Webnex",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://webnex.cc",
       "iconUrl": "https://inkstone.web.app/webnex/icon.png",
@@ -12194,7 +12189,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "9981f8360084ee828878217266c5ac398c84fe310319fe9f693453563f3194df"
+      "sha256": "bd0dd5d6d8e1e120e68f960d34b95a9ea511894dcfd79c277fa1df85f5cb7c01"
     },
     {
       "id": "anidap",
@@ -12636,7 +12631,7 @@
     {
       "id": "novgo",
       "name": "Novgo",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "medium": "novel",
       "website": "https://novgo.net",
       "iconUrl": "https://inkstone.web.app/novgo/icon.png",
@@ -12655,7 +12650,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "21189f28b4a4d2ca0682dc40762382c18c84a9574821c41ee16d05a2546cf529"
+      "sha256": "9f14934fdcc627a197f3eca5a6c808727994248fbb789cd066692b961d418597"
     },
     {
       "id": "hianimesse",
@@ -14466,13 +14461,13 @@
     {
       "id": "manhwashot",
       "name": "ManhwaShot",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "medium": "comics",
-      "website": "https://manhwashot.lat",
+      "website": "https://manhwashox.org",
       "iconUrl": "https://inkstone.web.app/manhwashot/icon.png",
       "hosts": [
-        "manhwashot.lat",
-        "*.manhwashot.lat"
+        "manhwashox.org",
+        "*.manhwashox.org"
       ],
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
@@ -14487,7 +14482,7 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "d400ba06c118fc57606098ea356c5ba94f2541d08cbf0123a7f605395db0f0ec",
+      "sha256": "87ac1045d38a6c81c950f0a191e5d3cdd586b3c8f4de19ed183a8648124d26ed",
       "settingsSchema": [
         {
           "type": "select",
@@ -15610,7 +15605,7 @@
     {
       "id": "weloma",
       "name": "Weloma",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://weloma.art",
       "hosts": [
@@ -15628,7 +15623,7 @@
       ],
       "language": "ja",
       "contentRating": "mature",
-      "sha256": "3f25cdaacb56ae9d27a09cb0808478dd02789e5ec0e94274d7fafd4f6a49afac"
+      "sha256": "ed4607d3748f1ef96368be81a920ab76cd0cde7c8bbef8afd378b194638a31f8"
     },
     {
       "id": "novelupdates",
@@ -15730,7 +15725,7 @@
     {
       "id": "dramahq",
       "name": "DramaHQ",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "anime",
       "website": "https://dramahq.tv",
       "iconUrl": "https://inkstone.web.app/dramahq/icon.png",
@@ -15776,7 +15771,7 @@
           ]
         }
       ],
-      "sha256": "7acef27144864fb020858fc4e4aa391d6ece92ef3cc45ceb9a78b626aeb386ea"
+      "sha256": "1ea4d8c5a3e8537aa46e8ac471a671f2687d4ab47d3f90edabc58f1cb3892ebc"
     },
     {
       "id": "megacartoons",
@@ -16608,11 +16603,10 @@
     {
       "id": "animenix",
       "name": "Animenix",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "anime",
       "website": "https://animenix.com",
       "iconUrl": "https://inkstone.web.app/animenix/icon.png",
-      "hosts": [],
       "description": "Anime・Subtitled in Spanish",
       "capabilities": [
         "browse",
@@ -16630,11 +16624,10 @@
     {
       "id": "seriesmetro",
       "name": "SeriesMetro",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "anime",
       "website": "https://www3.seriesmetro.net",
       "iconUrl": "https://inkstone.web.app/seriesmetro/icon.png",
-      "hosts": [],
       "description": "Western・Series・Movies in Latin Spanish",
       "capabilities": [
         "browse",
@@ -17099,7 +17092,7 @@
     {
       "id": "mistscans",
       "name": "Mist Scans",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://mistscans.to",
       "iconUrl": "https://inkstone.web.app/mistscans/icon.png",
@@ -17121,7 +17114,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "66b2ada5a547f03702a1ce65c8171ec2b12d49c87bf5a5e69bb3c808cc64e15a"
+      "sha256": "73e271a20fdba35cd40c192a59e7074b28be9e527436dc195acf090873198dfe"
     },
     {
       "id": "elftoon",

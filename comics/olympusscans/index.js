@@ -31,9 +31,14 @@ function foldForSearch(text) {
   return out;
 }
 
+function absCover(u) {
+  u = String(u || '');
+  return u.charAt(0) === '/' && u.charAt(1) !== '/' ? SITE_BASE + u : u;
+}
+
 function toPartialManga(item) {
   if (!item || !item.slug || !item.name) return null;
-  const image = item.cover || '';
+  const image = absCover(item.cover);
   if (!image) return null;
 
   const statusRaw = typeof item.status === 'string' ? item.status : (item.status && item.status.name) || '';
@@ -178,7 +183,7 @@ class Source {
         return {
           mangaInfo: {
             title: cleanText(listed.name) || mangaId,
-            image: listed.cover || '',
+            image: absCover(listed.cover),
             desc: '',
             status: 'unknown',
             tags: [],
@@ -202,7 +207,7 @@ class Source {
     return {
       mangaInfo: {
         title: cleanText(data.name) || mangaId,
-        image: data.cover || '',
+        image: absCover(data.cover),
         desc: (data.summary || '').trim(),
         status: mapStatus(statusRaw),
         tags,
@@ -326,6 +331,18 @@ class Source {
     return response.data;
   }
 }
+
+(function dropBadCovers() {
+  const proto = Source.prototype;
+  const inner = proto.getSearchResults;
+  if (typeof inner !== 'function') return;
+  proto.getSearchResults = async function () {
+    const out = await inner.apply(this, arguments);
+    const list = Array.isArray(out) ? out : out && out.results;
+    if (Array.isArray(list)) list.forEach((m) => { if (m && !/^https?:\/\//.test(String(m.image || ''))) delete m.image; });
+    return out;
+  };
+})();
 
 module.exports = { Source };
 

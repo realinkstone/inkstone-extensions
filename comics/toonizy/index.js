@@ -35,26 +35,99 @@ const CONFIG = {
   ]
 };
 const SITE_BASE = CONFIG.origin;
+const MEDIUM = CONFIG.medium || 'comics';
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
-const RELATIVE_UNIT_MS = {
-  sec: 1000, secs: 1000, second: 1000, seconds: 1000,
-  min: 60000, mins: 60000, minute: 60000, minutes: 60000,
-  hour: 3600000, hours: 3600000,
-  day: 86400000, days: 86400000,
-  week: 604800000, weeks: 604800000,
-  month: 2592000000, months: 2592000000,
-  year: 31536000000, years: 31536000000,
-};
-const MONTHS = {
-  jan: 0, january: 0, feb: 1, february: 1, mar: 2, march: 2, apr: 3, april: 3, may: 4, jun: 5, june: 5,
-  jul: 6, july: 6, aug: 7, august: 7, sep: 8, sept: 8, september: 8, oct: 9, october: 9, nov: 10, november: 10,
-  dec: 11, december: 11,
+function plain(text) {
+  let t = String(text == null ? '' : text).toLowerCase();
+  try {
+    t = t.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  } catch (e) {
+  }
+  return t.replace(/\u0131/g, 'i').replace(/\s+/g, ' ').trim();
+}
+
+const UNIT_WORDS = [
+  [1000, ['sec', 'seg', 'saniye', 'detik', 'giay', 'sekunde', 'ثانية', 'ثواني', 'ثوان', 'วินาที']],
+  [60000, ['min', 'dakika', 'menit', 'phut', 'دقيقة', 'دقائق', 'دقايق', 'นาที']],
+  [3600000, ['hour', 'hr', 'hora', 'heure', 'saat', 'jam', 'gio', 'stunde', 'ora', 'ore', 'ساعة', 'ساعات', 'ชั่วโมง']],
+  [86400000, ['day', 'dia', 'jour', 'gun', 'hari', 'ngay', 'tag', 'giorn', 'يوم', 'أيام', 'ايام', 'วัน']],
+  [604800000, ['week', 'sem', 'hafta', 'minggu', 'tuan', 'woche', 'settiman', 'أسبوع', 'اسبوع', 'أسابيع', 'اسابيع', 'สัปดาห์']],
+  [2592000000, ['month', 'mes', 'mois', 'ay', 'bulan', 'thang', 'monat', 'mese', 'شهر', 'أشهر', 'اشهر', 'شهور', 'เดือน']],
+  [31536000000, ['year', 'ano', 'an', 'yil', 'tahun', 'nam', 'jahr', 'anno', 'سنة', 'سنوات', 'عام', 'ปี']],
+];
+
+function unitMs(word) {
+  const w = plain(word);
+  if (!w) return undefined;
+  let best = null;
+  UNIT_WORDS.forEach(([ms, stems]) => {
+    stems.forEach((stem) => {
+      const ok = /^[a-z]+$/.test(stem) ? (stem.length <= 2 ? w === stem || w === stem + 's' : w.indexOf(stem) === 0) : w === stem || w.indexOf(stem) === 0;
+      if (ok && (!best || stem.length > best.len)) best = { ms, len: stem.length };
+    });
+  });
+  return best ? best.ms : undefined;
+}
+
+const MONTH_NAMES = {
+  jan: 0, january: 0, ene: 0, enero: 0, janeiro: 0, janvier: 0, ocak: 0, januari: 0, januar: 0, gennaio: 0,
+  feb: 1, february: 1, febrero: 1, fev: 1, fevereiro: 1, fevrier: 1, subat: 1, februari: 1, februar: 1, febbraio: 1,
+  mar: 2, march: 2, marzo: 2, marco: 2, mars: 2, mart: 2, maret: 2, marz: 2,
+  apr: 3, april: 3, abr: 3, abril: 3, avril: 3, nisan: 3, aprile: 3,
+  may: 4, mayo: 4, maio: 4, mai: 4, mayis: 4, mei: 4, maggio: 4,
+  jun: 5, june: 5, junio: 5, junho: 5, juin: 5, haziran: 5, juni: 5, giugno: 5,
+  jul: 6, july: 6, julio: 6, julho: 6, juillet: 6, temmuz: 6, juli: 6, luglio: 6,
+  aug: 7, august: 7, ago: 7, set: 8, agosto: 7, aout: 7, agustos: 7, agustus: 7, augustus: 7,
+  sep: 8, sept: 8, september: 8, septiembre: 8, setembro: 8, septembre: 8, eylul: 8, settembre: 8,
+  oct: 9, october: 9, out: 9, octubre: 9, outubro: 9, octobre: 9, ekim: 9, oktober: 9, ottobre: 9, okt: 9,
+  nov: 10, november: 10, noviembre: 10, novembro: 10, novembre: 10, kasim: 10,
+  มกราคม: 0, กุมภาพันธ์: 1, มีนาคม: 2, เมษายน: 3, พฤษภาคม: 4, มิถุนายน: 5,
+  กรกฎาคม: 6, สิงหาคม: 7, กันยายน: 8, ตุลาคม: 9, พฤศจิกายน: 10, ธันวาคม: 11,
+  يناير: 0, فبراير: 1, مارس: 2, أبريل: 3, ابريل: 3, مايو: 4, يونيو: 5, يوليو: 6, أغسطس: 7, اغسطس: 7, سبتمبر: 8, أكتوبر: 9, اكتوبر: 9, نوفمبر: 10, ديسمبر: 11,
+  января: 0, февраля: 1, марта: 2, апреля: 3, мая: 4, июня: 5, июля: 6, августа: 7, сентября: 8, октября: 9, ноября: 10, декабря: 11,
+  dec: 11, december: 11, dic: 11, diciembre: 11, dez: 11, dezembro: 11, decembre: 11, aralik: 11, desember: 11, des: 11, dezember: 11, dicembre: 11,
 };
 
-const ADULT_GENRE = /^(adult|hentai|smut|erotica|nsfw|18\+|mature romance|sexual content)$/i;
-const SUGGESTIVE_GENRE = /^(mature|ecchi|borderline h)$/i;
+const YESTERDAY = /^(yesterday|ayer|ontem|hier|dun|kemarin|ieri|gestern|أمس|امس|hom qua|เมื่อวาน)$/;
+const TODAY = /^(just now|today|now|hoy|hoje|aujourd'hui|bugun|hari ini|oggi|heute|اليوم|ahora|agora|maintenant|simdi|baru saja|vua xong|hom nay)$/;
+
+function parseReleaseDate(text) {
+  const raw = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  if (!raw) return undefined;
+  const t = plain(raw).replace(/\s*,\s*/g, ' ').replace(/\bde\b|\bdel\b|\bdo\b|\bda\b|\bdi\b/g, ' ').replace(/\s+/g, ' ').trim();
+  if (TODAY.test(t)) return Date.now();
+  if (YESTERDAY.test(t)) return Date.now() - 86400000;
+  let m = /(\d+)\s*([^\d\s.,]+)/.exec(t);
+  if (m && /\b(ago|atras|hace|ha|il y a|once|lalu|truoc|vor|fa)\b|منذ|ที่แล้ว|ที่ผ่านมา/.test(t)) {
+    const ms = unitMs(m[2]);
+    if (ms !== undefined) return Date.now() - parseInt(m[1], 10) * ms;
+  }
+  m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/.exec(t);
+  if (m) {
+    const year = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+    return Number(m[2]) > 12 ? Date.UTC(year, Number(m[1]) - 1, Number(m[2])) : Date.UTC(year, Number(m[2]) - 1, Number(m[1]));
+  }
+  m = /^(\d{4})[./-](\d{1,2})[./-](\d{1,2})/.exec(t);
+  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  m = /^([^\d\s.]+)\.? (\d{1,2})(?:st|nd|rd|th)? (\d{4})$/.exec(t);
+  if (m && MONTH_NAMES[m[1]] !== undefined) return Date.UTC(+m[3], MONTH_NAMES[m[1]], +m[2]);
+  m = /^(\d{1,2})(?:st|nd|rd|th|\.)? ([^\d\s.]+)\.? (\d{4})$/.exec(t);
+  if (m && MONTH_NAMES[m[2]] !== undefined) return Date.UTC(+m[3], MONTH_NAMES[m[2]], +m[1]);
+  return undefined;
+}
+
+const ADULT_GENRE_WORDS = /^(adult|adults|adulto|adulte|adultos|adultes|hentai|smut|erotica|erotico|erotique|erotik|erotic|nsfw|\+?18\+?|18\+|mature romance|sexual content|sin censura|uncensored|dewasa|yetiskin|nguoi lon|ผู้ใหญ่|بالغين|للبالغين|r-?18|ecchi 18)$/;
+const SUGGESTIVE_GENRE_WORDS = /^(mature|maduro|madura|maduros|ecchi|borderline h|olgun|dewasa muda|truong thanh|ناضج|ايتشي|أيتشي|إيتشي|اتشي)$/;
+
+function genreAge(names) {
+  const set = (names || []).map((n) => plain(n));
+  if (set.some((n) => ADULT_GENRE_WORDS.test(n))) return 18;
+  if (set.some((n) => SUGGESTIVE_GENRE_WORDS.test(n))) return 16;
+  return 0;
+}
+
 
 function fixMojibake(text) {
   if (!/[\u00c2-\u00f4][\u0080-\u00bf]/.test(text)) return text;
@@ -72,7 +145,7 @@ function withImageAuth(target) {
 }
 
 function cleanText(text) {
-  return (text || '').replace(/\s+/g, ' ').trim();
+  return (text || '').replace(/\u00ad/g, '').replace(/\s+/g, ' ').trim();
 }
 
 function mapStatus(text) {
@@ -82,24 +155,6 @@ function mapStatus(text) {
   if (s.includes('hiatus') || s.includes('on hold') || s.includes('paused')) return 'HIATUS';
   if (s.includes('cancel') || s.includes('dropped') || s.includes('discontinued')) return 'CANCELLED';
   return 'UNKNOWN';
-}
-
-function parseReleaseDate(text) {
-  const t = cleanText(text).toLowerCase();
-  if (!t) return undefined;
-  let m = /^(\d+)\s*([a-z]+)\s+ago$/.exec(t);
-  if (m && RELATIVE_UNIT_MS[m[2]] !== undefined) return Date.now() - parseInt(m[1], 10) * RELATIVE_UNIT_MS[m[2]];
-  if (/^(just now|today)$/.test(t)) return Date.now();
-  if (t === 'yesterday') return Date.now() - 86400000;
-  m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(t);
-  if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]);
-  m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t);
-  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
-  m = /^([a-z]+)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/.exec(t);
-  if (m && MONTHS[m[1]] !== undefined) return Date.UTC(+m[3], MONTHS[m[1]], +m[2]);
-  m = /^(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]+)\.?,?\s+(\d{4})$/.exec(t);
-  if (m && MONTHS[m[2]] !== undefined) return Date.UTC(+m[3], MONTHS[m[2]], +m[1]);
-  return undefined;
 }
 
 function chapterNumberOf(slug, name) {
@@ -199,7 +254,7 @@ function parseGrid($) {
     const title = cleanText(card.find('.post-title a').first().text()) || cleanText(link.attr('title'));
     if (!title) return;
     seen.add(mangaId);
-    const manga = { mangaId, title, image: coverFrom(link.find('img').first()), medium: 'comics' };
+    const manga = { mangaId, title, image: coverFrom(link.find('img').first()), medium: MEDIUM === 'both' ? 'comics' : MEDIUM };
     withImageAuth(manga);
     manga.webURL = detailUrlOf(mangaId);
     if (cleanText(card.find('.manga-title-badges').first().text()).toLowerCase() === 'completed') manga.completed = true;
@@ -208,7 +263,7 @@ function parseGrid($) {
   return results;
 }
 
-function parseSearch($) {
+function parseSearch($, evidence) {
   const results = [];
   const seen = new Set();
   $('.c-tabs-item__content').each((_, el) => {
@@ -219,9 +274,13 @@ function parseSearch($) {
     const title = cleanText(card.find('.post-title a').first().text()) || cleanText(link.attr('title'));
     if (!title) return;
     seen.add(mangaId);
-    const manga = { mangaId, title, image: coverFrom(link.find('img').first()), medium: 'comics' };
+    const manga = { mangaId, title, image: coverFrom(link.find('img').first()), medium: MEDIUM === 'both' ? 'comics' : MEDIUM };
     withImageAuth(manga);
     manga.webURL = detailUrlOf(mangaId);
+    if (evidence && !cardCarriesGenre($, card, evidence)) {
+      evidence.dropped += 1;
+      return;
+    }
     const author = cleanText(card.find('.mg_author .summary-content').first().text());
     if (author) manga.author = author;
     results.push(manga);
@@ -233,6 +292,37 @@ function hasNextLink($) {
   return $('a.nextpostslink, a.next.page-numbers, .pagination a[rel="next"], link[rel="next"], .nav-previous a').length > 0;
 }
 
+function hiddenImage(el) {
+  for (let n = el; n && n.type === 'tag'; n = n.parent) {
+    if (/display\s*:\s*none|visibility\s*:\s*hidden/i.test((n.attribs && n.attribs.style) || '')) return true;
+  }
+  return false;
+}
+
+function slugKey(text) {
+  let t = String(text || '');
+  try {
+    t = decodeURIComponent(t);
+  } catch (e) {
+  }
+  return t.toLowerCase();
+}
+
+function cardCarriesGenre($, card, evidence) {
+  if (!evidence.any) return true;
+  let listed = false;
+  let hit = false;
+  card.find('.mg_genres a').each((_, a) => {
+    const parts = ((($(a).attr('href') || '').replace(/^https?:\/\/[^/]+/i, '')).split(/[?#]/)[0]).split('/').filter(Boolean);
+    if (parts.length < 2) return;
+    listed = true;
+    if (!evidence.base) evidence.base = '/' + parts.slice(0, -1).join('/') + '/';
+    if (evidence.want[slugKey(parts[parts.length - 1])]) hit = true;
+  });
+  if (listed) evidence.listed += 1;
+  return !listed || hit;
+}
+
 class Source {
   getSourceFeeds() {
     return CONFIG.feeds.map((f) => ({ id: f.id, name: f.name }));
@@ -240,12 +330,15 @@ class Source {
 
   async getSearchTags() {
     if (CONFIG.genres === 'none') return [];
+    if (CONFIG.genres === 'list') {
+      return (CONFIG.genreList || []).map((s) => ({ id: s.slice(0, s.indexOf('=')), label: s.slice(s.indexOf('=') + 1) }));
+    }
     try {
       const tags = [];
       const seen = new Set();
       if (CONFIG.genres === 'links') {
         const $ = cheerio.load(await this.requestHTML(`${SITE_BASE}${CONFIG.archivePath}`));
-        $('a[href*="-genre/"]').each((_, el) => {
+        $(`a[href*="${CONFIG.genrePath || '-genre/'}"]`).each((_, el) => {
           const slug = ((($(el).attr('href') || '').split(/[?#]/)[0]).split('/').filter(Boolean).pop() || '').trim();
           const label = cleanText($(el).clone().children().remove().end().text()) || cleanText($(el).text());
           if (!slug || !label || seen.has(slug)) return;
@@ -276,7 +369,7 @@ class Source {
   }
 
   async getSearchResults(request, metadata) {
-    if (request && request.medium && request.medium !== 'comics') return { results: [] };
+    if (request && request.medium && MEDIUM !== 'both' && request.medium !== MEDIUM) return { results: [] };
     const query = ((request && request.title) || '').trim();
     const tags = ((request && request.includedTags) || []).filter((t) => t && t.id);
     const feed = (request && request.feed) || CONFIG.feeds[0].id;
@@ -284,7 +377,11 @@ class Source {
 
     let url;
     let parse;
-    if (query || tags.length > 0) {
+    if (CONFIG.genrePath && tags.length > 0) {
+      const ids = CONFIG.genreJoin ? tags.map((t) => encodeURIComponent(t.id)).join(CONFIG.genreJoin) : encodeURIComponent(tags[0].id);
+      url = `${SITE_BASE}${CONFIG.genrePath}${ids}/${page > 1 ? `page/${page}/` : ''}`;
+      parse = parseGrid;
+    } else if (query || tags.length > 0) {
       const path = page > 1 ? `/page/${page}/` : '/';
       let qs = `s=${encodeURIComponent(query)}&post_type=wp-manga`;
       tags.forEach((t) => (qs += `&genre[]=${encodeURIComponent(t.id)}`));
@@ -302,11 +399,41 @@ class Source {
       html = await this.requestHTML(url);
     } catch (e) {
       if (page > 1) return { results: [], metadata: undefined };
+      if (CONFIG.genrePath && tags.length > 0 && / HTTP 404$/.test(String(e && e.message))) return { results: [], metadata: undefined };
       throw e;
     }
     const $ = cheerio.load(html);
-    const results = parse($);
-    const more = results.length > 0 && (hasNextLink($) || results.length >= CONFIG.pageSize);
+    const want = {};
+    tags.forEach((t) => {
+      want[slugKey(t.id)] = true;
+    });
+    const evidence = { any: tags.length > 0, want, dropped: 0, listed: 0, base: '' };
+    const all = parse($, evidence);
+    if (evidence.dropped > 0 && tags.length === 1 && !query && evidence.base) return this.genrePage(evidence.base, tags[0].id, feed, page);
+    if (evidence.any && evidence.listed === 0 && tags.length === 1 && !query && all.length > 0) {
+      const settled = await this.genrePage('/manga-genre/', tags[0].id, feed, page, true);
+      if (settled) return settled;
+    }
+    const skip = CONFIG.skipTitle ? new RegExp(CONFIG.skipTitle, 'i') : null;
+    const results = skip ? all.filter((r) => !skip.test(r.title || '')) : all;
+    const more = all.length > 0 && (hasNextLink($) || all.length >= CONFIG.pageSize);
+    return { results, metadata: more ? { page: page + 1 } : undefined };
+  }
+
+  async genrePage(base, id, feed, page, strict) {
+    const order = CONFIG.feeds.some((f) => f.id === feed) ? feed : CONFIG.feeds[0].id;
+    const url = `${SITE_BASE}${base}${seg(id)}/${page > 1 ? `page/${page}/` : ''}?m_orderby=${encodeURIComponent(order)}`;
+    let html;
+    try {
+      html = await this.requestHTML(url);
+    } catch (e) {
+      return strict ? null : { results: [], metadata: undefined };
+    }
+    const $ = cheerio.load(html);
+    const all = parseGrid($);
+    const skip = CONFIG.skipTitle ? new RegExp(CONFIG.skipTitle, 'i') : null;
+    const results = skip ? all.filter((r) => !skip.test(r.title || '')) : all;
+    const more = all.length > 0 && (hasNextLink($) || all.length >= CONFIG.pageSize);
     return { results, metadata: more ? { page: page + 1 } : undefined };
   }
 
@@ -357,11 +484,11 @@ class Source {
       completed: status === 'COMPLETED',
       tags,
       webURL: url,
-      medium: 'comics',
+      medium: MEDIUM === 'both' ? 'comics' : MEDIUM,
     };
     withImageAuth(info);
-    if (tags.some((t) => ADULT_GENRE.test(t))) info.ageRating = 18;
-    else if (tags.some((t) => SUGGESTIVE_GENRE.test(t))) info.ageRating = 16;
+    const age = genreAge(tags);
+    if (age) info.ageRating = age;
     return { mangaInfo: info };
   }
 
@@ -463,14 +590,29 @@ class Source {
     const html = await this.requestHTML(url);
     const $ = cheerio.load(html);
     const pages = [];
+    const hidden = [];
     const seen = new Set();
     $('img.wp-manga-chapter-img, .reading-content img, .page-break img').each((_, el) => {
       const e = $(el);
       const src = (e.attr('data-src') || e.attr('data-lazy-src') || e.attr('data-cfsrc') || e.attr('src') || '').trim();
       if (!src || /^data:/.test(src) || seen.has(src)) return;
       seen.add(src);
-      pages.push(absolute(src));
+      (hiddenImage(el) ? hidden : pages).push(absolute(src));
     });
+    if (pages.length === 0 && hidden.length > 0) pages.push(...hidden);
+    if (pages.length === 0 || (MEDIUM === 'novel' && $('.chapter-type-text').length > 0)) {
+      const body = $('.reading-content .text-left').first().length ? $('.reading-content .text-left').first() : $('.reading-content').first();
+      body.find('script, style, .code-block, .adsbygoogle, ins, noscript').remove();
+      const paragraphs = [];
+      body.find('p').each((_, el) => {
+        const text = cleanText($(el).text());
+        if (text) paragraphs.push(text);
+      });
+      if (paragraphs.join('').length >= 200) return { id: chapterId, mangaId, pages: [], text: paragraphs.join('\n\n') };
+    }
+    if (pages.length === 0 && /velnio-continue|complete the ad journey/i.test(html)) {
+      throw new Error(CONFIG.name + ' puts an ad step in front of this chapter (shown on every visit), so it can only be read on the site');
+    }
     if (pages.length === 0) throw new Error(CONFIG.name + ' returned no pages for this chapter');
     const details = { id: chapterId, mangaId, pages };
     withImageAuth(details);
@@ -498,6 +640,18 @@ class Source {
     return fixMojibake(response.data);
   }
 }
+
+(function dropBadCovers() {
+  const proto = Source.prototype;
+  const inner = proto.getSearchResults;
+  if (typeof inner !== 'function') return;
+  proto.getSearchResults = async function () {
+    const out = await inner.apply(this, arguments);
+    const list = Array.isArray(out) ? out : out && out.results;
+    if (Array.isArray(list)) list.forEach((m) => { if (m && !/^https?:\/\//.test(String(m.image || ''))) delete m.image; });
+    return out;
+  };
+})();
 
 module.exports = { Source };
 
