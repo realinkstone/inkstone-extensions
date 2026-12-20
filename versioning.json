@@ -2874,7 +2874,7 @@
     {
       "id": "mangafire",
       "name": "MangaFire",
-      "version": "1.10.0",
+      "version": "1.11.0",
       "medium": "comics",
       "website": "https://mangafire.to",
       "iconUrl": "https://inkstone.web.app/mangafire/icon.png",
@@ -2894,7 +2894,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "a72b51e1cce88fb27235022635529ad1956c1d43df2dad1af828c6a203a5590d",
+      "sha256": "da860bfc98fedf3c26632ec791682994a501227aa9854f7aea6aeea74a60a4ee",
       "settingsSchema": [
         {
           "type": "select",
@@ -2939,6 +2939,35 @@
             {
               "value": "es",
               "label": "Spanish"
+            }
+          ]
+        },
+        {
+          "type": "multiSelect",
+          "key": "contentRatings",
+          "label": "Content rating",
+          "default": [
+            "safe",
+            "suggestive",
+            "erotica",
+            "pornographic"
+          ],
+          "options": [
+            {
+              "value": "safe",
+              "label": "Safe"
+            },
+            {
+              "value": "suggestive",
+              "label": "Suggestive"
+            },
+            {
+              "value": "erotica",
+              "label": "Erotica"
+            },
+            {
+              "value": "pornographic",
+              "label": "Pornographic"
             }
           ]
         }

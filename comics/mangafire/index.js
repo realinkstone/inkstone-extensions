@@ -824,8 +824,8 @@ function languageOf(row) {
   return FLAG_LANGUAGES[flag] || flag || undefined;
 }
 
-function wantedLanguages() {
-  const raw = App.getSourceSetting('chapterLanguages');
+function settingList(key) {
+  const raw = App.getSourceSetting(key);
   const text = raw === undefined || raw === null ? '' : String(raw).trim();
   let list = [];
   if (text.charAt(0) === '[') {
@@ -844,7 +844,24 @@ function wantedLanguages() {
     const code = value.trim().toLowerCase();
     if (code && !codes.includes(code)) codes.push(code);
   }
+  return codes;
+}
+
+function wantedLanguages() {
+  const codes = settingList('chapterLanguages');
   return !codes.length || codes.includes('all') ? null : codes;
+}
+
+const RATING_LEVELS = ['safe', 'suggestive', 'erotica', 'pornographic'];
+
+function wantedRatings(onlyThese) {
+  let picked = settingList('contentRatings').filter((r) => RATING_LEVELS.includes(r));
+  if (!picked.length) picked = RATING_LEVELS.slice();
+  if (onlyThese) {
+    const narrowed = picked.filter((r) => onlyThese.includes(r));
+    return narrowed.length ? narrowed.join(',') : onlyThese.join(',');
+  }
+  return picked.join(',');
 }
 
 function toChapter(row, now) {
@@ -919,7 +936,6 @@ function toDetails(hero, base, asVolumes) {
 const EXPLICIT_GENRES = ['hentai', 'smut', 'adult', 'incest'];
 const SUGGESTIVE_GENRES = ['ecchi', 'mature'];
 const MINOR_TAGS = ['loli', 'shota'];
-const SAFE_RATINGS = 'safe,suggestive';
 
 const SORT_FEEDS = [
   { id: 'views_7d', name: 'Most viewed · 7 days', sort: 'views_7d:desc' },
@@ -1092,7 +1108,7 @@ class Source {
   async _filtered(query, names, page, metadata, feed) {
     const split = splitTags(names);
     names = split.genres;
-    const ratings = names.some((n) => MINOR_TAGS.includes(n.toLowerCase())) ? SAFE_RATINGS : ALL_CONTENT_RATINGS;
+    const ratings = wantedRatings(names.some((n) => MINOR_TAGS.includes(n.toLowerCase())) ? ['safe', 'suggestive'] : null);
     const feedSort = SORT_FEEDS.find((f) => f.id === feed);
     const sort = query ? 'relevance:desc' : feedSort ? feedSort.sort : feed === 'trending' ? 'trending:desc' : 'chapter_updated_at:desc';
     const base = `${SITE_BASE}/browse?${query ? `keyword=${encodeURIComponent(query)}&` : ''}sort=${sort}`;
@@ -1126,26 +1142,26 @@ class Source {
 
     if (!query && request && request.feed === 'latest') {
       return this._listing(
-        `${SITE_BASE}/browse?sort=chapter_updated_at:desc&page=${page}&content_rating=${ALL_CONTENT_RATINGS}`,
+        `${SITE_BASE}/browse?sort=chapter_updated_at:desc&page=${page}&content_rating=${wantedRatings()}`,
         page
       );
     }
 
     const sortFeed = !query && request && SORT_FEEDS.find((f) => f.id === request.feed);
     if (sortFeed) {
-      return this._listing(`${SITE_BASE}/browse?sort=${sortFeed.sort}&page=${page}&content_rating=${ALL_CONTENT_RATINGS}`, page);
+      return this._listing(`${SITE_BASE}/browse?sort=${sortFeed.sort}&page=${page}&content_rating=${wantedRatings()}`, page);
     }
 
     if (!query) return this._trending(page);
 
     return this._listing(
-      `${SITE_BASE}/browse?keyword=${encodeURIComponent(query)}&sort=relevance:desc&page=${page}&content_rating=${ALL_CONTENT_RATINGS}`,
+      `${SITE_BASE}/browse?keyword=${encodeURIComponent(query)}&sort=relevance:desc&page=${page}&content_rating=${wantedRatings()}`,
       page
     );
   }
 
   async _trending(page) {
-    return this._listing(`${SITE_BASE}/browse?sort=trending:desc&page=${page}&content_rating=${ALL_CONTENT_RATINGS}`, page);
+    return this._listing(`${SITE_BASE}/browse?sort=trending:desc&page=${page}&content_rating=${wantedRatings()}`, page);
   }
 
   _title(base, mode) {
