@@ -854,6 +854,10 @@ function wantedLanguages() {
 
 const RATING_LEVELS = ['safe', 'suggestive', 'erotica', 'pornographic'];
 
+const MINOR_THEME_IDS = ['268944', '268960'];
+const HIDDEN_TTL_MS = 30 * 60 * 1000;
+const HIDDEN_MAX_PAGES = 6;
+
 function wantedRatings(onlyThese) {
   let picked = settingList('contentRatings').filter((r) => RATING_LEVELS.includes(r));
   if (!picked.length) picked = RATING_LEVELS.slice();
@@ -1008,6 +1012,7 @@ class Source {
   constructor() {
     this._titles = new Map();
     this._listings = new Map();
+    this._hiddenIds = new Map();
     this._readers = new Map();
     this._tags = null;
     this._requests = null;
@@ -1070,9 +1075,34 @@ class Source {
     return entry.promise;
   }
 
+  async _hidden() {
+    try {
+      return await this._memo(this._hiddenIds, 'hidden', HIDDEN_TTL_MS, 1, async () => {
+        const ids = new Set();
+        for (const theme of MINOR_THEME_IDS) {
+          for (let page = 1; page <= HIDDEN_MAX_PAGES; page++) {
+            const url = `${SITE_BASE}/browse?content_rating=erotica,pornographic&theme_ids=${theme}&sort=title:asc&page=${page}`;
+            const listed = await this._listingRaw(url, page, '__mfListing', {}, url);
+            listed.results.forEach((r) => ids.add(r.mangaId));
+            if (!listed.metadata) break;
+          }
+        }
+        return ids;
+      });
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  async _hide(results, ratings) {
+    if (!/erotica|pornographic/.test(ratings === undefined ? wantedRatings() : ratings)) return results;
+    const hidden = await this._hidden();
+    return hidden.size ? results.filter((r) => !hidden.has(r.mangaId)) : results;
+  }
+
   async _listing(url, page) {
     const listed = await this._listingRaw(url, page, '__mfListing', {}, url);
-    return { results: listed.results, metadata: listed.metadata };
+    return { results: await this._hide(listed.results), metadata: listed.metadata };
   }
 
   async _listingRaw(url, page, entry, args, key) {
@@ -1117,7 +1147,7 @@ class Source {
     if (!names.length) {
       const url = `${base}${split.extra ? `&${split.extra}` : ''}&page=${page}&content_rating=${ratings}`;
       const plain = await this._listingRaw(url, page, '__mfListing', {}, url);
-      return { results: plain.results, metadata: plain.metadata };
+      return { results: await this._hide(plain.results, ratings), metadata: plain.metadata };
     }
     if (known && page > 1) {
       const url = `${base}&${known}&page=${page}&content_rating=${ratings}`;
@@ -1129,7 +1159,8 @@ class Source {
       if (!listed.filter) throw new Error('MangaFire genre filter failed: the page put no filter in its address');
     }
     const age = ratingForGenres(names);
-    const results = age === undefined ? listed.results : listed.results.map((r) => Object.assign({}, r, { ageRating: age }));
+    const shown = await this._hide(listed.results, ratings);
+    const results = age === undefined ? shown : shown.map((r) => Object.assign({}, r, { ageRating: age }));
     return { results, metadata: listed.metadata ? { page: listed.metadata.page, filter: listed.filter } : undefined };
   }
 
