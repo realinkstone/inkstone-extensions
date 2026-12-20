@@ -292,10 +292,11 @@ class Source {
     const page = (metadata && metadata.page) || 1;
 
     let url;
-    if (query) {
+    if (query && !(tags.length > 0 && CONFIG.archiveTitle)) {
       url = `${SITE_BASE}${page > 1 ? `/page/${page}/` : '/'}?s=${encodeURIComponent(query)}`;
     } else {
       let qs = `page=${page}&order=${encodeURIComponent(feed)}`;
+      if (query) qs += `&title=${encodeURIComponent(query)}`;
       tags.forEach((t) => String(t.id).split(',').forEach((id) => (qs += `&genre[]=${encodeURIComponent(id)}`)));
       url = `${SITE_BASE}${CONFIG.archivePath}?${qs}`;
     }

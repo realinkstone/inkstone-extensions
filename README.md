@@ -282,7 +282,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Natomanga](comics/natomanga/index.js) | saiyanmanga.com | English | Adult | 1.3.1 |
 | [Naver Webtoon](comics/navercomic/index.js) | comic.naver.com | Korean | Mature | 1.2.0 |
 | [Nebulosa Scan](comics/nebulosascan/index.js) | nebulosascan.com | Brazilian Portuguese | Mature | 1.1.0 |
-| [NekoScans](comics/nekoscans/index.js) | nekoproject.org | Spanish | Safe | 1.0.0 |
+| [NekoScans](comics/nekoscans/index.js) | nekoproject.org | Spanish | Safe | 1.0.1 |
 | [NetTruyen](comics/nettruyen/index.js) | nettruyenviet10.com | Vietnamese | Adult | 1.0.3 |
 | [Ngomik](comics/ngomik/index.js) | 02.ngomik.cc | Indonesian | Safe | 1.0.1 |
 | [NiAdd](comics/niadd/index.js) | es.niadd.com | Spanish | Mature | 1.0.0 |
@@ -604,7 +604,6 @@ These extensions are known to be broken right now:
 
 - **BloomScans** (`bloomscans`): The site refuses every visit with HTTP 403 (checked on 2026-12-08).
 - **Kami Sama Explorer** (`kamisamaexplorer`): The reader site shows a "Coming Soon" page on every address.
-- **NekoScans** (`nekoscans`): The site's domain has expired (checked on 2026-12-08).
 - **NirvanaManga** (`nirvanamanga`): The site's server answers HTTP 521 (down) on every address (checked on 2026-11-18 and 2026-11-19).
 - **RichtoScan** (`richtoscan`): The site's server answers HTTP 500 on every page (checked on 2026-11-18 and 2026-11-19).
 

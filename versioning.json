@@ -7212,7 +7212,7 @@
     {
       "id": "nekoscans",
       "name": "NekoScans",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://nekoproject.org",
       "iconUrl": "https://inkstone.web.app/nekoscans/icon.png",
@@ -7231,9 +7231,7 @@
       ],
       "language": "es",
       "contentRating": "safe",
-      "sha256": "539fd3937f9b3943a586ff02157c72943a6caf86bb02d9fcb21ab264947716d9",
-      "status": "broken",
-      "statusNote": "The site's domain has expired (checked on 2026-12-08)."
+      "sha256": "6d5a406130082745a59f8cdcc217e2924a8b41e537d2a825913fb82fe9270a46"
     },
     {
       "id": "ninjascan",
