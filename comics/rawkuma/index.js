@@ -115,34 +115,16 @@ class Source {
       { id: 'updated', name: 'Updated' },
       { id: 'popular', name: 'Popular' },
       { id: 'rating', name: 'Rating' },
-      { id: 'bookmarked', name: 'Bookmarked' },
+      { id: 'bookmarked', name: 'Trending' },
       { id: 'title', name: 'Title' },
     ];
   }
 
   async getSearchTags() {
     try {
-      const html = await this.requestHTML(LIBRARY_URL);
-      const $ = cheerio.load(html);
-      let data = null;
-      $('script').each((_, el) => {
-        if (data) return;
-        const text = $(el).html() || '';
-        const idx = text.indexOf('var searchTerms');
-        if (idx === -1) return;
-        const eq = text.indexOf('=', idx);
-        if (eq === -1) return;
-        let raw = text.slice(eq + 1).trim();
-        if (raw.charAt(raw.length - 1) === ';') raw = raw.slice(0, -1);
-        try {
-          data = JSON.parse(raw);
-        } catch (e) {
-        }
-      });
-      if (!data || !data.genre) return [];
+      const body = await this.requestJSON(`${SITE_BASE}/api/v1/genres`);
       const tags = [];
-      Object.keys(data.genre).forEach((key) => {
-        const g = data.genre[key];
+      (body && Array.isArray(body.data) ? body.data : []).forEach((g) => {
         if (g && g.slug && g.name) tags.push({ id: g.slug, label: cleanText(g.name) });
       });
       return tags;
@@ -161,115 +143,111 @@ class Source {
     const feed = (request && request.feed) || 'updated';
     const query = (request && request.title) || '';
     const includedTags = (request && request.includedTags) || [];
-    const excludedTags = (request && request.excludedTags) || [];
 
-    const fields = { page: String(page), orderby: feed, order: 'desc' };
-    if (query) fields.query = query;
+    const sort = { updated: 'updated', popular: 'views', rating: 'rating', bookmarked: 'weekly', title: 'title' }[feed] || 'updated';
+    const params = [`sort=${sort}`, `order=${sort === 'title' ? 'asc' : 'desc'}`, `page=${page}`, 'limit=24'];
+    if (query) params.push(`q=${encodeURIComponent(query)}`);
+    const first = includedTags.map((t) => t && t.id).filter(Boolean)[0];
+    if (first) params.push(`genre=${encodeURIComponent(first)}`);
 
-    const includedSlugs = includedTags.map((t) => t && t.id).filter(Boolean);
-    if (includedSlugs.length > 0) fields.genre = JSON.stringify(includedSlugs);
-
-    const excludedSlugs = excludedTags.map((t) => t && t.id).filter(Boolean);
-    if (excludedSlugs.length > 0) fields.genre_exclude = JSON.stringify(excludedSlugs);
-
-    const html = await this.requestSearchCards(fields);
-    const $ = loadFragment(html);
-    const results = parseSearchCards($);
-    const hasNext = results.length > 0 && hasNextPage($, page);
+    const body = await this.requestJSON(`${SITE_BASE}/api/v1/series?${params.join('&')}`);
+    const results = [];
+    (body && Array.isArray(body.data) ? body.data : []).forEach((row) => {
+      if (!row || !row.slug || !row.title) return;
+      const manga = {
+        mangaId: row.slug,
+        title: cleanText(row.title),
+        webURL: `${SITE_BASE}/series/${encodeURIComponent(row.slug)}`,
+        medium: 'comics',
+      };
+      if (/^https?:\/\//.test(row.coverUrl || '')) manga.image = row.coverUrl;
+      const rating = parseFloat(row.rating);
+      if (Number.isFinite(rating) && rating > 0) manga.rating = rating;
+      results.push(manga);
+    });
+    const pagination = (body && body.pagination) || {};
+    const hasNext = results.length > 0 && Number(pagination.currentPage || page) < Number(pagination.totalPages || 0);
 
     return { results, metadata: hasNext ? { page: page + 1 } : undefined };
   }
 
   async getMangaDetails(mangaId) {
-    const url = `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}/`;
-    const html = await this.requestHTML(url);
-    const $ = cheerio.load(html);
-    const ld = extractJsonLd($, 'ComicSeries');
+    const body = await this.requestJSON(`${SITE_BASE}/api/v1/series/${encodeURIComponent(mangaId)}`);
+    const d = body && body.data;
+    if (!d || !d.title) throw new Error('Rawkuma: title not found');
 
-    const title = cleanText((ld && ld.name) || $('h1[itemprop="name"]').first().text()) || mangaId;
+    const names = (list) => (Array.isArray(list) ? list.map((x) => cleanText(x && x.name)).filter(Boolean) : []);
+    const authors = names(d.authors);
+    names(d.artists).forEach((n) => {
+      if (authors.indexOf(n) === -1) authors.push(n);
+    });
+    const synopsis = cleanText(String(d.synopsis || '').replace(/<hr\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' '));
 
-    const image = (
-      $('[itemprop="image"] img').first().attr('src') ||
-      (ld && ld.image && ld.image.url) ||
-      ''
-    ).trim();
-
-    const author = ld && ld.author && ld.author.name ? cleanText(ld.author.name) : undefined;
-
-    let tags = [];
-    if (ld && Array.isArray(ld.genre)) {
-      tags = ld.genre.map((g) => cleanText(g)).filter(Boolean);
-    } else {
-      $('a[itemprop="genre"]').each((_, el) => {
-        const t = cleanText($(el).text());
-        if (t) tags.push(t);
-      });
-    }
-
-    const status = mapStatus((ld && ld.creativeWorkStatus) || '');
-    const desc = extractDescription($);
-
-    return {
-      mangaInfo: {
-        title,
-        image,
-        author,
-        desc,
-        status,
-        tags,
-        webURL: url,
-        medium: 'comics',
-      },
+    const mangaInfo = {
+      title: cleanText(d.title),
+      image: /^https?:\/\//.test(d.coverUrl || '') ? d.coverUrl : undefined,
+      desc: synopsis,
+      status: mapStatus(d.status),
+      tags: names(d.genres),
+      webURL: `${SITE_BASE}/series/${encodeURIComponent(mangaId)}`,
+      medium: 'comics',
     };
+    if (authors.length) mangaInfo.author = authors.join(', ');
+    return { mangaInfo };
   }
 
   async getChapters(mangaId) {
-    const url = `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}/`;
-    const html = await this.requestHTML(url);
-    const $ = cheerio.load(html);
-
     const raw = [];
-    $('#chapter-list > div[data-chapter-number]').each((_, el) => {
-      const item = $(el);
-      const link = item.find('a').first();
-      const href = link.attr('href') || '';
-      const chapterId = lastPathSegment(href);
-      if (!chapterId) return;
-
-      const name = cleanText(item.find('span').first().text());
-      const dateText = item.find('time').first().attr('datetime');
-      const time = dateText ? Date.parse(dateText) : NaN;
-      const number = parseFloat(item.attr('data-chapter-number'));
-
-      raw.push({ chapterId, name, time, number });
-    });
+    for (let page = 1; page <= 50; page++) {
+      const body = await this.requestJSON(`${SITE_BASE}/api/v1/series/${encodeURIComponent(mangaId)}/chapters?limit=200&page=${page}`);
+      const rows = body && Array.isArray(body.data) ? body.data : [];
+      rows.forEach((row) => {
+        if (!row || row.number === undefined || row.number === null) return;
+        raw.push(row);
+      });
+      const totalPages = Number(body && body.pagination && body.pagination.totalPages) || 1;
+      if (!rows.length || page >= totalPages) break;
+    }
 
     raw.reverse();
-
-    return raw.map((r) => {
+    return raw.map((row) => {
+      const number = Number(row.number);
       const chapter = {
-        id: r.chapterId,
-        chapterId: r.chapterId,
-        name: r.name || `Chapter ${r.number}`,
-        number: Number.isFinite(r.number) ? r.number : 0,
+        id: String(row.number),
+        chapterId: String(row.number),
+        name: cleanText(row.title) || `Chapter ${row.number}`,
+        number: Number.isFinite(number) ? number : 0,
       };
-      if (!Number.isNaN(r.time)) chapter.time = r.time;
+      const time = Date.parse(row.publishedAt || '');
+      if (!Number.isNaN(time)) chapter.time = time;
       return chapter;
     });
   }
 
   async getChapterDetails(mangaId, chapterId) {
-    const url = `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}/${encodeURIComponent(chapterId)}/`;
+    const url = `${SITE_BASE}/series/${encodeURIComponent(mangaId)}/chapter/${encodeURIComponent(chapterId)}`;
     const html = await this.requestHTML(url);
     const $ = cheerio.load(html);
 
     const pages = [];
-    $('section[data-image-data] img').each((_, el) => {
+    $('img.readerPage').each((_, el) => {
       const src = ($(el).attr('src') || '').trim();
-      if (src) pages.push(src);
+      if (/^https?:\/\//.test(src) && pages.indexOf(src) === -1) pages.push(src);
     });
+    if (pages.length === 0) throw new Error('Rawkuma: no pages found in this chapter');
 
     return { id: chapterId, mangaId, pages };
+  }
+
+  async requestJSON(url) {
+    const manager = App.createRequestManager({});
+    const request = App.createRequest({ url, method: 'GET', headers: { 'User-Agent': UA, Accept: 'application/json' } });
+    const response = await manager.schedule(request);
+    if (response.status < 200 || response.status >= 300) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const data = response.data;
+    return typeof data === 'string' ? JSON.parse(data) : data;
   }
 
   async requestHTML(url) {

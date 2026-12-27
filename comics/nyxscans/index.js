@@ -278,12 +278,17 @@ class Source {
       const idx = idxAttr !== undefined ? parseInt(idxAttr, 10) : found.length;
       found.push({ idx: Number.isNaN(idx) ? found.length : idx, src });
     });
+    if (found.length === 0) {
+      $('img').each((_, el) => {
+        const $el = $(el);
+        const src = ($el.attr('src') || '').trim();
+        const m = /\bPage\s+(\d+)\s*$/i.exec($el.attr('alt') || '');
+        if (m && /^https?:\/\//.test(src)) found.push({ idx: parseInt(m[1], 10), src });
+      });
+    }
     found.sort((a, b) => a.idx - b.idx);
     const pages = found.map((p) => p.src);
-    if (pages.length === 0) {
-      if (/Locked Chapter|Cost to Unlock/.test(html)) return { id: chapterId, mangaId, pages: [] };
-      throw new Error(`${CONFIG.name}: no pages for this chapter (not published yet, or the reader markup changed)`);
-    }
+    if (pages.length === 0) throw new Error(`${CONFIG.name}: no pages for this chapter (locked, or not published yet)`);
     const details = { id: chapterId, mangaId, pages };
     if (CONFIG.referer) details.referer = SITE_BASE + '/';
     return details;

@@ -369,6 +369,9 @@ class Source {
       headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml' },
     });
     const response = await manager.schedule(request);
+    if (/<title>\s*Just a moment/i.test(String(response.data || '').slice(0, 4000)) || (response.status === 403 && /cf-mitigated/i.test(JSON.stringify(response.headers || {})))) {
+      throw { message: "Ranobes: Cloudflare's check page came back instead of the site", kind: 'challenge', origin: SITE_BASE };
+    }
     if (softMissing && response.status === 404) return '';
     if (response.status < 200 || response.status >= 300) {
       throw new Error(`Ranobes HTTP ${response.status}`);

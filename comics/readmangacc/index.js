@@ -276,7 +276,7 @@ class Source {
     const pages = [];
     $('img').each((i, el) => {
       const url = absolute($(el).attr('src'));
-      if (!/\/\/bcdn\.readmanga\.cc\/comic\/[^\/]+\/[^\/]+\/[^\/]+\.(jpe?g|png|webp|gif|bmp)$/i.test(url) || url.indexOf('/cover/') >= 0) return;
+      if (!/\/\/bcdn\.readmanga\.cc\/comic\/[^\/]+\/[^\/]+\/[^\/]+\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(url) || url.indexOf('/cover/') >= 0) return;
       if (pages.indexOf(url) < 0) pages.push(url);
     });
     if (!pages.length) throw new Error('ReadManga has no pages for this chapter yet');

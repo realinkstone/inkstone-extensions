@@ -124,11 +124,11 @@ function parsePost(p) {
   const manga = {
     mangaId: p.slug,
     title: p.postTitle || p.slug,
-    image: p.featuredImage || '',
     tags,
     webURL: `${SITE_BASE}/series/${p.slug}`,
     medium: 'comics',
   };
+  if (p.featuredImage) manga.image = p.featuredImage;
   if (typeof p.averageRating === 'number' && p.averageRating > 0) manga.rating = p.averageRating;
   if (mapStatus(p.seriesStatus) === 'COMPLETED') manga.completed = true;
   const age = ageRatingOf(tags);
@@ -224,13 +224,13 @@ class Source {
     const status = mapStatus(post.seriesStatus);
     const info = {
       title: post.postTitle || mangaId,
-      image: post.featuredImage || '',
       desc: descriptionText(post.postContent),
       status,
       tags,
       webURL: `${SITE_BASE}/series/${encodeURIComponent(mangaId)}`,
       medium: 'comics',
     };
+    if (post.featuredImage) info.image = post.featuredImage;
     if (credits.length > 0) info.author = credits.join(' / ');
     if (status === 'COMPLETED') info.completed = true;
     const age = ageRatingOf(tags);
@@ -274,6 +274,14 @@ class Source {
       const idx = idxAttr !== undefined ? parseInt(idxAttr, 10) : found.length;
       found.push({ idx: Number.isNaN(idx) ? found.length : idx, src });
     });
+    if (found.length === 0) {
+      $('img').each((_, el) => {
+        const $el = $(el);
+        const src = ($el.attr('src') || '').trim();
+        const m = /\bPage\s+(\d+)\s*$/i.exec($el.attr('alt') || '');
+        if (m && /^https?:\/\//.test(src)) found.push({ idx: parseInt(m[1], 10), src });
+      });
+    }
     found.sort((a, b) => a.idx - b.idx);
     const pages = found.map((p) => p.src);
     if (pages.length === 0) throw new Error(`${CONFIG.name}: no pages for this chapter (locked, or not published yet)`);

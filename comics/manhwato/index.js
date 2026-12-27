@@ -194,7 +194,10 @@ class Source {
     const results = [];
     for (const { card, info } of rated) {
       if (query && genre && info.genres.indexOf(genre) < 0) continue;
-      results.push({ mangaId: card.slug, title: info.title, image: info.image || card.image, medium: 'comics', ageRating: ageOf(info, card.adultCard) });
+      const item = { mangaId: card.slug, title: info.title, medium: 'comics', ageRating: ageOf(info, card.adultCard) };
+      const cover = info.image || card.image;
+      if (cover) item.image = cover;
+      results.push(item);
     }
     const more = cards.length > 0 && (body.indexOf(`page=${page + 1}"`) >= 0 || body.indexOf('Next page') >= 0);
     return { results, metadata: more ? { page: page + 1 } : undefined };
@@ -206,7 +209,7 @@ class Source {
     const tags = info.genres.map((g) => { const hit = GENRES.find((x) => x[0] === g); return hit ? hit[1] : g; });
     const mangaInfo = {
       title: info.title,
-      image: info.image,
+      image: info.image || undefined,
       desc: info.desc || undefined,
       status: info.status,
       tags,

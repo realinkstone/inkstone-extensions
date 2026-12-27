@@ -79,22 +79,36 @@ class Source {
     return ['Acción', 'Artes Marciales', 'Aventuras', 'Ciencia Ficción', 'Comedia', 'Deportes', 'Drama', 'Ecchi', 'Escolares', 'Fantasía', 'Gore', 'Harem', 'Isekai', 'Magia', 'Misterio', 'Psicológico', 'Recuentos de la vida', 'Romance', 'Seinen', 'Shoujo', 'Shounen', 'Sobrenatural', 'Terror', 'Tragedia'].map((g) => ({ id: g, label: g }));
   }
 
+  async page(mangaId) {
+    return this.get(`${SITE}/manga/${encodeURIComponent(mangaId)}`);
+  }
+
   async title(mangaId) {
-    return flight(await this.get(`${SITE}/manga/${encodeURIComponent(mangaId)}`));
+    return flight(await this.page(mangaId));
   }
 
   async getMangaDetails(mangaId) {
-    const m = valueAfter(await this.title(mangaId), '"manga":');
-    if (!m || !m.slug) throw new Error('NanaseProject: this series is no longer on the site');
-    const info = toManga(m);
-    delete info.mangaId;
-    const tags = [m.type, m.demographic].concat(m.genres || []).filter((t) => typeof t === 'string' && t);
-    info.tags = tags;
-    info.desc = String(m.description || '').trim() || info.title;
-    info.status = STATUS[String(m.status || '').toLowerCase()] || 'UNKNOWN';
+    const html = await this.page(mangaId);
+    const data = flight(html);
+    const $ = cheerio.load(html);
+    const title = $('h1').first().text().replace(/\s+/g, ' ').trim();
+    if (!title) throw new Error('NanaseProject: this series is no longer on the site');
+    const info = { title, webURL: `${SITE}/manga/${mangaId}`, medium: 'comics' };
+    const cover = /"coverImage":("(?:[^"\\]|\\.)*")/.exec(data) || /"image":("(?:[^"\\]|\\.)*")/.exec(data);
+    info.image = cover ? JSON.parse(cover[1]) : $('meta[property="og:image"]').attr('content');
+    const desc = /"slug":"[^"]*","description":("(?:[^"\\]|\\.)*")/.exec(data);
+    info.desc = (desc ? JSON.parse(desc[1]) : $('meta[property="og:description"]').attr('content') || '').trim() || title;
+    const box = $('[class*="BetaMangaProfile_genres"]').first();
+    const genres = box.find('a[href^="/genero/"]').map((i, el) => $(el).text().trim()).get().filter(Boolean);
+    const facts = {};
+    $('dl[class*="facts"] > div').each((i, el) => {
+      facts[$(el).find('dt').first().text().trim().toLowerCase()] = $(el).find('dd').first().text().trim();
+    });
+    info.tags = [facts['tipo'], facts['demografía']].concat(genres).filter(Boolean);
+    info.status = STATUS[String(facts['estado'] || '').toLowerCase()] || 'UNKNOWN';
     info.completed = info.status === 'COMPLETED';
-    info.author = (m.scanGroups || []).map((g) => g.name).filter(Boolean).join(', ') || undefined;
-    if (!info.ageRating && tags.some((t) => ADULT.includes(t.toLowerCase()))) info.ageRating = 18;
+    if (facts['autor']) info.author = facts['autor'];
+    if (box.find('b').text().indexOf('+18') >= 0 || info.tags.some((t) => ADULT.includes(t.toLowerCase()))) info.ageRating = 18;
     return { mangaInfo: info };
   }
 
@@ -104,7 +118,7 @@ class Source {
     return list
       .filter((c) => c && c.slug && (!c.status || c.status === 'published'))
       .map((c) => {
-        const chapter = { id: c.slug, name: c.title ? `Capítulo ${c.number}: ${c.title}` : `Capítulo ${c.number}` };
+        const chapter = { id: c.slug, name: c.title && c.title[0] !== '$' ? `Capítulo ${c.number}: ${c.title}` : `Capítulo ${c.number}` };
         if (typeof c.number === 'number') chapter.number = c.number;
         const time = Date.parse(c.publishedAt || c.createdAt || '');
         if (!Number.isNaN(time)) chapter.time = time;

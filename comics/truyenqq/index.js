@@ -270,12 +270,14 @@ class Source {
     const $ = cheerio.load(html);
 
     const raw = [];
+    const seenIds = new Set();
     $('.works-chapter-item').each((_, el) => {
       const item = $(el);
       const link = item.find('.name-chap a').first();
       const href = link.attr('href') || '';
       const chapterId = extractChapterId(href, mangaId);
-      if (!chapterId) return;
+      if (!chapterId || seenIds.has(chapterId)) return;
+      seenIds.add(chapterId);
 
       const name = cleanText(link.text());
       const dateText = cleanText(item.find('.time-chap').first().text());

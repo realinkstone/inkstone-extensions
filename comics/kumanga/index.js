@@ -176,7 +176,9 @@ class Source {
     const redirect = /leer\/(\d+)/.exec(await this.get(`${SITE}/manga/${encodeURIComponent(mangaId)}/capitulo/${encodeURIComponent(chapterId)}`));
     if (!redirect) throw new Error('KuManga: the chapter page has no reader link');
     const html = await this.get(`${SITE}/manga/leer/${redirect[1]}`);
-    const encoded = /const\s+harness\s*=\s*"([^"]+)"/.exec(html) || /const\s+rImages\s*=\s*"([^"]+)"/.exec(html);
+    const alias = /(?:const|let|var)\s+harness\s*=\s*([A-Za-z_$][\w$]*)\s*[;\n]/.exec(html);
+    const named = alias && new RegExp('(?:const|let|var)\\s+' + alias[1].replace(/\$/g, '\\$') + '\\s*=\\s*"([^"]+)"').exec(html);
+    const encoded = named || /(?:const|let|var)\s+harness\s*=\s*"([^"]+)"/.exec(html) || /const\s+rImages\s*=\s*"([^"]+)"/.exec(html);
     if (!encoded) throw new Error('KuManga: the reader has no page list (the site changed where it keeps it)');
     return { id: chapterId, mangaId, pages: decrypt(encoded[1]).map(imageOf) };
   }

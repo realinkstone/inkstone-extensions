@@ -70,7 +70,10 @@ function parseCards($) {
     const title = cleanText(card.find('h3.title').first().text()) || cleanText(link.attr('title'));
     if (!title) return;
     seen.add(mangaId);
-    results.push({ mangaId, title, image: coverOf(card.find('img').first()), medium: 'anime', webURL: detailUrlOf(mangaId) });
+    const item = { mangaId, title, medium: 'anime', webURL: detailUrlOf(mangaId) };
+    const cover = coverOf(card.find('img').first());
+    if (cover) item.image = cover;
+    results.push(item);
   });
   return results;
 }
@@ -469,7 +472,7 @@ class Source {
     const status = mapStatus(textOf('Status'));
     const result = {
       title,
-      image,
+      image: image || undefined,
       desc: '',
       status,
       completed: status === 'COMPLETED',

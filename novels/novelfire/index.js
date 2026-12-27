@@ -1,4 +1,4 @@
-const SITE_BASE = 'https://novelfire.net';
+const SITE_BASE = 'https://novelxo.online';
 const CHAPTER_PAGE_LIMIT = 60;
 const CHAPTER_BATCH = 4;
 

@@ -143,13 +143,16 @@ class Source {
   async parseGrid(html) {
     const $ = cheerio.load(html);
     const cards = [];
-    $('div.comic-item').each((i, el) => {
+    $('article.comic-card, div.comic-item').each((i, el) => {
       const a = $(el).find('a[href*="/manga/"]').first();
       const href = String(a.attr('href') || '');
       const slug = href.split('/manga/')[1];
-      const title = clean($(el).find('.comic-title').text());
+      const img = $(el).find('img.v2-cover, img.image').first();
+      const title = clean($(el).find('h3, .comic-title').first().text()) || clean(img.attr('title'));
       if (!slug || !title) return;
-      let cover = String($(el).find('img.image').attr('data-src') || $(el).find('img').first().attr('data-src') || '');
+      let cover = String(img.attr('data-src') || '');
+      if (!cover || /blank\.gif/.test(cover)) cover = String(img.attr('src') || '');
+      if (/blank\.gif/.test(cover)) cover = '';
       if (cover.indexOf('//') === 0) cover = 'https:' + cover;
       const idMatch = /previewManga\(event,\s*'(\d+)'\)/.exec($.html(el)) || /\/cover\/(\d+)\//.exec(cover);
       cards.push({ slug: decodeSlug(slug), title, cover: /^https?:\/\//.test(cover) ? cover : '', id: idMatch ? idMatch[1] : '' });
@@ -209,13 +212,13 @@ class Source {
     const $ = cheerio.load(html);
     const title = clean($('h1.title').first().text());
     if (!title) throw new Error('VyManga: title not found');
-    const genres = $('a.label-badge[href*="/genre/"]');
+    const dd = (label) => $('dt').filter((i, el) => clean($(el).text()) === label).first().next('dd');
+    const genres = dd('Genres').find('a[href*="/genre/"]').length ? dd('Genres').find('a[href*="/genre/"]') : $('a.label-badge[href*="/genre/"]');
     const slugs = genres.map((i, el) => String($(el).attr('href') || '').split('/genre/')[1]).get();
-    const statusText = clean($('.pre-title:contains("Status")').parent().text()).toLowerCase();
-    let cover = String($('.img-manga img').first().attr('src') || '');
+    const statusText = clean($('span[class*="bg-sky-100"]').first().text() || $('.pre-title:contains("Status")').parent().text()).toLowerCase();
+    let cover = String($('img.manga-cover-main').first().attr('src') || $('.img-manga img').first().attr('src') || $('meta[property="og:image"]').attr('content') || '');
     if (cover.indexOf('//') === 0) cover = 'https:' + cover;
-    const authors = $('.pre-title:contains("Authors")')
-      .parent()
+    const authors = (dd('Authors').find('a').length ? dd('Authors') : $('.pre-title:contains("Authors")').parent())
       .find('a')
       .map((i, el) => clean($(el).text()))
       .get()

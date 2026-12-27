@@ -83,9 +83,9 @@
     {
       "id": "novelfire",
       "name": "NovelFire",
-      "version": "2.6.0",
+      "version": "2.7.0",
       "medium": "novel",
-      "website": "https://novelfire.net",
+      "website": "https://novelxo.online",
       "iconUrl": "https://inkstone.web.app/novelfire/icon.png",
       "description": "Web Novels・Light Novels\n\nCatalog・10,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
@@ -98,7 +98,13 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "9088935f6fddb59579794aafc4d972e5ad16aace36b079e3cce7aabb930a5d13"
+      "hosts": [
+        "novelxo.online",
+        "noveltop.site",
+        "novelpeak.org"
+      ],
+      "checked": "2026-12-27",
+      "sha256": "d34e67c4bb9dc93c79db7d19f9be088c104448048384ee5a776683e87a524c69"
     },
     {
       "id": "toonily",
@@ -260,7 +266,7 @@
     {
       "id": "mangafreak",
       "name": "MangaFreak",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "medium": "comics",
       "website": "https://mangafreak.me",
       "iconUrl": "https://inkstone.web.app/mangafreak/icon.png",
@@ -275,7 +281,8 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "e1aa53fea4607f7437adafecb10470b46383b81a56cf72132032ef7add671cbf"
+      "sha256": "daa821988ddfb8b5d00bffe2c78cfc7bcd1f58abd666374dbc3c06197390c0b9",
+      "checked": "2026-12-27"
     },
     {
       "id": "flamescans",
@@ -422,9 +429,9 @@
     {
       "id": "komiku",
       "name": "Komiku",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "medium": "comics",
-      "website": "https://komiku.org",
+      "website": "https://komiku.to",
       "iconUrl": "https://inkstone.web.app/komiku/icon.png",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・7,000+",
       "capabilities": [
@@ -437,7 +444,7 @@
       ],
       "language": "id",
       "contentRating": "adult",
-      "sha256": "f087f163785ed353e3d3cf2861c9e4c523f80b38c39a3fc269470f11e5be1e0e",
+      "sha256": "1872dc3f1c975baa98e0c490e2de2534d970fb0b8aad45638d35559c36924796",
       "settingsSchema": [
         {
           "type": "select",
@@ -459,7 +466,8 @@
             }
           ]
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     {
       "id": "hivetoon",
@@ -504,7 +512,7 @@
     {
       "id": "rawkuma",
       "name": "Rawkuma",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "medium": "comics",
       "website": "https://rawkuma.net",
       "iconUrl": "https://inkstone.web.app/rawkuma/icon.png",
@@ -519,7 +527,7 @@
       ],
       "language": "ja",
       "contentRating": "adult",
-      "sha256": "72628cb9c4101f50bf97ba13872e7c0fab91d81a879f852df55e3b914721f29f",
+      "sha256": "4e3b9bd6db94ec5f8f63accad6eb0dad862a9cf73a387b0dc680b15561c2c2b6",
       "settingsSchema": [
         {
           "type": "select",
@@ -537,7 +545,8 @@
             }
           ]
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     {
       "id": "tritinia",
@@ -800,11 +809,11 @@
     {
       "id": "kunmanga",
       "name": "KunManga",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "medium": "comics",
-      "website": "https://kunmanga.com",
+      "website": "https://www.kunmanga.online",
       "iconUrl": "https://inkstone.web.app/kunmanga/icon.png",
-      "description": "Manhwa\n\nRestrictions:\n・Cloudflare Checks",
+      "description": "Manhwa",
       "capabilities": [
         "browse",
         "search",
@@ -815,27 +824,8 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "f5f23c90384b05291e82b5e47127c74620123493029548f1e21d60c413098c99"
-    },
-    {
-      "id": "manhwaclan",
-      "name": "ManhwaClan",
-      "version": "1.0.1",
-      "medium": "comics",
-      "website": "https://manhwaclan.com",
-      "iconUrl": "https://inkstone.web.app/manhwaclan/icon.png",
-      "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "adult",
-      "sha256": "d574cad76048f908f4d1b4791ea9da8ae763b5234d1cae13f8ecb5ef7ad77882"
+      "checked": "2026-12-27",
+      "sha256": "3a4ed5176ef4332a6deaddb507b5f7ce753c44b33b5a1cc3bdf29effd3aa46aa"
     },
     {
       "id": "webtoons",
@@ -962,7 +952,7 @@
     {
       "id": "truyenqq",
       "name": "TruyenQQ",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "medium": "comics",
       "website": "https://truyenqqko.com",
       "iconUrl": "https://inkstone.web.app/truyenqq/icon.png",
@@ -977,7 +967,8 @@
       ],
       "language": "vi",
       "contentRating": "safe",
-      "sha256": "17e9dc5455823fe39b7cc63b62c7b0f450b2f2fdfed6413562be449973457561"
+      "sha256": "db1265a78ce9bb995040d8262f39a25c5102f2cd48aded32ad3dddf8ac7308f8",
+      "checked": "2026-12-27"
     },
     {
       "id": "freewebnovel",
@@ -1124,26 +1115,6 @@
       "language": "en",
       "contentRating": "adult",
       "sha256": "9c46661a592ba883ce4d19017507f34f807065612676ac0674aae047f040421c"
-    },
-    {
-      "id": "manhuafast",
-      "name": "ManhuaFast",
-      "version": "1.0.1",
-      "medium": "comics",
-      "website": "https://manhuafast.net",
-      "iconUrl": "https://inkstone.web.app/manhuafast/icon.png",
-      "description": "Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "mature",
-      "sha256": "32437a1865dd719026b6b8c3227b6ec5c960e574adfb7545497a8c4644e69cc0"
     },
     {
       "id": "manhwa18",
@@ -1526,9 +1497,9 @@
     {
       "id": "komikindo",
       "name": "Komikindo",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
-      "website": "https://komikindo.ch",
+      "website": "https://s1.komikindo.cv",
       "iconUrl": "https://inkstone.web.app/komikindo/icon.png",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・7,000+",
       "capabilities": [
@@ -1541,7 +1512,7 @@
       ],
       "language": "id",
       "contentRating": "adult",
-      "sha256": "3406368bf53094bdb619dae0f7f845ade1ec6b2a0449171f76003adbf76c4e07",
+      "sha256": "ad051881b38a5906cc2a5f5779d11c8a52f7301f72eef594d77dce2f3ed8fe6f",
       "settingsSchema": [
         {
           "type": "select",
@@ -1559,7 +1530,8 @@
             }
           ]
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     {
       "id": "manhuavn",
@@ -1600,28 +1572,6 @@
       "language": "ru",
       "contentRating": "adult",
       "sha256": "0e85a798914708e1ab630cb852d0387c3b7a5ce21293f3bdecda3514d03cca12"
-    },
-    {
-      "id": "nirvanamanga",
-      "name": "NirvanaManga",
-      "version": "1.0.1",
-      "medium": "comics",
-      "website": "https://nirvanamanga.com",
-      "iconUrl": "https://inkstone.web.app/nirvanamanga/icon.png",
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・20+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "tr",
-      "contentRating": "adult",
-      "sha256": "95dad978072f6a40c2d0128b7ef1bdf7bde407faee0fe274149f54c72e68f6ae",
-      "status": "broken",
-      "statusNote": "The site's server answers HTTP 521 (down) on every address (checked on 2026-11-18 and 2026-11-19)."
     },
     {
       "id": "remanga",
@@ -1906,7 +1856,7 @@
     {
       "id": "ranobes",
       "name": "Ranobes",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "medium": "novel",
       "website": "https://ranobes.top",
       "iconUrl": "https://inkstone.web.app/ranobes/icon.png",
@@ -1921,7 +1871,7 @@
       ],
       "language": "en",
       "contentRating": "adult",
-      "sha256": "9986f69876b926c55bf31253b1c920fdda02e127a3bfcd802a1182d534f073cc",
+      "sha256": "05977d0acf72965fafd0ab6b71248a369ece3bc51b42bcdc83dd215628277294",
       "settingsSchema": [
         {
           "type": "select",
@@ -1939,7 +1889,8 @@
             }
           ]
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     {
       "id": "manhwahq",
@@ -2559,319 +2510,6 @@
       "sha256": "b4aa807f933ad044f43d2dfc7a854e20829f7deacc910610498250942e5028b5"
     },
     {
-      "id": "kagane",
-      "name": "Kagane",
-      "version": "1.3.4",
-      "medium": "comics",
-      "website": "https://kagane.org",
-      "iconUrl": "https://inkstone.web.app/kagane/icon.png",
-      "hosts": [
-        "kagane.org",
-        "*.kagane.org",
-        "kagane.cx",
-        "*.kagane.cx",
-        "kagane.moe",
-        "*.kagane.moe",
-        "kagane.net",
-        "*.kagane.net",
-        "kstatic.to"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+\n\nRestrictions:\n・Cloudflare Checks\n・Web View",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "contentRating",
-          "label": "Content rating",
-          "default": "18",
-          "options": [
-            {
-              "value": "safe",
-              "label": "Safe (all ages)"
-            },
-            {
-              "value": "15",
-              "label": "15+ (fan service, romance, violence, mature themes)"
-            },
-            {
-              "value": "18",
-              "label": "18+ (everything, including explicit content)"
-            }
-          ]
-        },
-        {
-          "type": "select",
-          "key": "language",
-          "label": "Preferred chapter language",
-          "default": "en",
-          "options": [
-            {
-              "value": "any",
-              "label": "Any"
-            },
-            {
-              "value": "ja",
-              "label": "Japanese"
-            },
-            {
-              "value": "ko",
-              "label": "Korean"
-            },
-            {
-              "value": "zh-Hans",
-              "label": "Chinese (Simplified)"
-            },
-            {
-              "value": "zh-Hant",
-              "label": "Chinese (Traditional)"
-            },
-            {
-              "value": "en",
-              "label": "English"
-            },
-            {
-              "value": "af",
-              "label": "Afrikaans"
-            },
-            {
-              "value": "sq",
-              "label": "Albanian"
-            },
-            {
-              "value": "ar",
-              "label": "Arabic"
-            },
-            {
-              "value": "az",
-              "label": "Azerbaijani"
-            },
-            {
-              "value": "eu",
-              "label": "Basque"
-            },
-            {
-              "value": "be",
-              "label": "Belarusian"
-            },
-            {
-              "value": "bn",
-              "label": "Bengali"
-            },
-            {
-              "value": "bg",
-              "label": "Bulgarian"
-            },
-            {
-              "value": "my",
-              "label": "Burmese"
-            },
-            {
-              "value": "ca",
-              "label": "Catalan"
-            },
-            {
-              "value": "cv",
-              "label": "Chuvash"
-            },
-            {
-              "value": "hr",
-              "label": "Croatian"
-            },
-            {
-              "value": "cs",
-              "label": "Czech"
-            },
-            {
-              "value": "da",
-              "label": "Danish"
-            },
-            {
-              "value": "nl",
-              "label": "Dutch"
-            },
-            {
-              "value": "eo",
-              "label": "Esperanto"
-            },
-            {
-              "value": "et",
-              "label": "Estonian"
-            },
-            {
-              "value": "fil",
-              "label": "Filipino"
-            },
-            {
-              "value": "fi",
-              "label": "Finnish"
-            },
-            {
-              "value": "fr",
-              "label": "French"
-            },
-            {
-              "value": "ka",
-              "label": "Georgian"
-            },
-            {
-              "value": "de",
-              "label": "German"
-            },
-            {
-              "value": "el",
-              "label": "Greek"
-            },
-            {
-              "value": "he",
-              "label": "Hebrew"
-            },
-            {
-              "value": "hi",
-              "label": "Hindi"
-            },
-            {
-              "value": "hu",
-              "label": "Hungarian"
-            },
-            {
-              "value": "id",
-              "label": "Indonesian"
-            },
-            {
-              "value": "ga",
-              "label": "Irish"
-            },
-            {
-              "value": "it",
-              "label": "Italian"
-            },
-            {
-              "value": "jv",
-              "label": "Javanese"
-            },
-            {
-              "value": "kk",
-              "label": "Kazakh"
-            },
-            {
-              "value": "la",
-              "label": "Latin"
-            },
-            {
-              "value": "lt",
-              "label": "Lithuanian"
-            },
-            {
-              "value": "ms",
-              "label": "Malay"
-            },
-            {
-              "value": "mn",
-              "label": "Mongolian"
-            },
-            {
-              "value": "ne",
-              "label": "Nepali"
-            },
-            {
-              "value": "no",
-              "label": "Norwegian"
-            },
-            {
-              "value": "fa",
-              "label": "Persian"
-            },
-            {
-              "value": "pl",
-              "label": "Polish"
-            },
-            {
-              "value": "pt",
-              "label": "Portuguese"
-            },
-            {
-              "value": "pt-BR",
-              "label": "Portuguese (Brazil)"
-            },
-            {
-              "value": "ro",
-              "label": "Romanian"
-            },
-            {
-              "value": "ru",
-              "label": "Russian"
-            },
-            {
-              "value": "sr",
-              "label": "Serbian"
-            },
-            {
-              "value": "sk",
-              "label": "Slovak"
-            },
-            {
-              "value": "sl",
-              "label": "Slovenian"
-            },
-            {
-              "value": "es",
-              "label": "Spanish"
-            },
-            {
-              "value": "es-419",
-              "label": "Spanish (LATAM)"
-            },
-            {
-              "value": "sv",
-              "label": "Swedish"
-            },
-            {
-              "value": "ta",
-              "label": "Tamil"
-            },
-            {
-              "value": "te",
-              "label": "Telugu"
-            },
-            {
-              "value": "th",
-              "label": "Thai"
-            },
-            {
-              "value": "tr",
-              "label": "Turkish"
-            },
-            {
-              "value": "uk",
-              "label": "Ukrainian"
-            },
-            {
-              "value": "ur",
-              "label": "Urdu"
-            },
-            {
-              "value": "uz",
-              "label": "Uzbek"
-            },
-            {
-              "value": "vi",
-              "label": "Vietnamese"
-            }
-          ]
-        }
-      ],
-      "language": "en",
-      "contentRating": "safe",
-      "sha256": "39887d0d16b1257533a1dfe9c5b5c39319fc922f836ebf2dfedda863c67423ec"
-    },
-    {
       "id": "mangafire",
       "name": "MangaFire",
       "version": "1.11.1",
@@ -3096,7 +2734,7 @@
     {
       "id": "arenascans",
       "name": "Arena Scans",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "medium": "comics",
       "website": "https://arenascan.com",
       "iconUrl": "https://inkstone.web.app/arenascans/icon.png",
@@ -3115,7 +2753,8 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "b7603f5adbc24b0c588d82ba6a43b5e1d69afc8b6c3983afa7fbb921392947e7"
+      "sha256": "699641cbd284caa25347143729eda6f0f7282a104497865481f2f3406548b262",
+      "checked": "2026-12-27"
     },
     {
       "id": "athreascans",
@@ -3455,52 +3094,6 @@
       "sha256": "bba65acdd3e8b24632cf620cfab0b196ff19c965e918695458a8957caddfe23f"
     },
     {
-      "id": "lhtranslation",
-      "name": "LHTranslation",
-      "version": "1.1.0",
-      "medium": "comics",
-      "website": "https://lhtranslation.net",
-      "iconUrl": "https://inkstone.web.app/lhtranslation/icon.png",
-      "hosts": [
-        "lhtranslation.net",
-        "*.lhtranslation.net"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・90+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "mature",
-      "sha256": "7cda36c377591cdd5bfefc9f9b6ed92b9c6f66a900df95a659e94a9921984dc5",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "low",
-              "label": "Low (saves data)"
-            },
-            {
-              "value": "standard",
-              "label": "Standard"
-            },
-            {
-              "value": "high",
-              "label": "High"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "mangaeclipse",
       "name": "Manga Eclipse",
       "version": "1.1.0",
@@ -3749,30 +3342,6 @@
       "sha256": "8c1357854d2488161e6707b749e477e39736df406ab780cefa3e442481e15f19"
     },
     {
-      "id": "s2manga",
-      "name": "S2Manga",
-      "version": "1.0.3",
-      "medium": "comics",
-      "website": "https://s2read.com",
-      "iconUrl": "https://inkstone.web.app/s2manga/icon.png",
-      "hosts": [
-        "s2read.com",
-        "*.s2read.com"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・7,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "adult",
-      "sha256": "a1edc5f5ffba2338b0ec862a3ed88943b55d90084e05a8f368752e24e1914256"
-    },
-    {
       "id": "thunderscans",
       "name": "Thunder Scans",
       "version": "1.2.0",
@@ -3951,7 +3520,7 @@
     {
       "id": "zinmanga",
       "name": "Zinmanga",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "medium": "comics",
       "website": "https://www.zinmanga.net",
       "iconUrl": "https://inkstone.web.app/zinmanga/icon.png",
@@ -3970,12 +3539,13 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "00a935c064fb6eb767ad4ee62fd628ddec4f6f2cb02eaed43d37fb78ea89d57b"
+      "sha256": "2fd82c5e080b5f069e5765e1433f76df63aa0186db5fc16aca68f5f04a023295",
+      "checked": "2026-12-27"
     },
     {
       "id": "vortexscans",
       "name": "Vortex Scans",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://vortexscans.org",
       "iconUrl": "https://inkstone.web.app/vortexscans/icon.png",
@@ -3994,12 +3564,13 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "93836407ffa5b40fca7edeb10e040b170a43994e461528980f48989fd36b0b8f"
+      "sha256": "0f86e43db4e4eb0ada58f97e4e099f3fb8047bb9128de80fe0df6ef9f0b2f20e",
+      "checked": "2026-12-27"
     },
     {
       "id": "nyxscans",
       "name": "Nyx Scans",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "medium": "comics",
       "website": "https://nyxscans.com",
       "iconUrl": "https://inkstone.web.app/nyxscans/icon.png",
@@ -4018,12 +3589,13 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "998682ee43aec6bba167d0287979920bf5a9829e535ecf3ea6333525f547782c"
+      "sha256": "1357707e583f39d5f5009c094efcd4de71bd0e54d522d826daa7bf8df2457769",
+      "checked": "2026-12-27"
     },
     {
       "id": "sanascans",
       "name": "Sana Scans",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://sanascans.com",
       "iconUrl": "https://inkstone.web.app/sanascans/icon.png",
@@ -4042,36 +3614,12 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "b3f2271a5afd0be09c6c1391b46bfc61e82c107b11a47dc06df5b9694f50bdc4"
-    },
-    {
-      "id": "hijala",
-      "name": "Hijala Scans",
-      "version": "1.0.0",
-      "medium": "comics",
-      "website": "https://en-hijala.com",
-      "iconUrl": "https://inkstone.web.app/hijala/icon.png",
-      "hosts": [
-        "en-hijala.com",
-        "*.en-hijala.com"
-      ],
-      "description": "Manhwa・Manhua\n\nCatalog・100+\n\nRestrictions:\n・Locked Chapters",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "safe",
-      "sha256": "01b0b9f42b0e5127be0d945e0e1a7e757db8149bd09eb01a48321cdfcf9f2aaa"
+      "sha256": "4e0ba277ab62d3dc2e733237b1a24091c294dd4a8cd1bacf4cce31bfb515d912"
     },
     {
       "id": "orionscans",
       "name": "Orion Scans",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://orion-scans.com",
       "iconUrl": "https://inkstone.web.app/orionscans/icon.png",
@@ -4090,7 +3638,7 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "72a51ff7552817c37d2c683be681891cce56ed2e63114a074d51cbf7535653be"
+      "sha256": "715186e50563b06c2f97faa39d2a1aff9839047d009cf77de83af2ec2cdf0be8"
     },
     {
       "id": "renascans",
@@ -5952,48 +5500,6 @@
       "sha256": "e05d1cf120c641bf36b31d02794c55626eca8c243f4a09d0e436a8887883eb14"
     },
     {
-      "id": "mangawow",
-      "name": "MangaWOW",
-      "version": "1.1.0",
-      "medium": "comics",
-      "website": "https://mangawow.org",
-      "iconUrl": "https://inkstone.web.app/mangawow/icon.png",
-      "hosts": [
-        "mangawow.org",
-        "*.mangawow.org"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・500+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "tr",
-      "contentRating": "mature",
-      "sha256": "30c16f7ee6bc8992bb2cd1a5724bc1e5791163e1d9d877439ea11e951b576b77",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "standard",
-              "label": "Standard"
-            },
-            {
-              "value": "high",
-              "label": "High"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "ryamanga",
       "name": "Rüya Manga",
       "version": "1.1.0",
@@ -6175,30 +5681,6 @@
       "sha256": "7a7c743ad09db61c194f174d8f089e6388e107f6acaba3da9a85d8ff15fe540f"
     },
     {
-      "id": "inumanga",
-      "name": "Inu Manga",
-      "version": "1.0.3",
-      "medium": "comics",
-      "website": "https://www.inu-manga.net",
-      "iconUrl": "https://inkstone.web.app/inumanga/icon.png",
-      "hosts": [
-        "inu-manga.net",
-        "*.inu-manga.net"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "th",
-      "contentRating": "mature",
-      "sha256": "ce25b93ba84239e89e212c1a647ac66ab351e927a3e7049dfd63f8ec8c44b02b"
-    },
-    {
       "id": "truyentuoitho",
       "name": "TruyenTuoiTho",
       "version": "1.1.0",
@@ -6285,52 +5767,6 @@
             {
               "value": "high",
               "label": "High (very large files)"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "klikmanga",
-      "name": "KlikManga",
-      "version": "1.2.0",
-      "medium": "comics",
-      "website": "https://klikmanga.org",
-      "iconUrl": "https://inkstone.web.app/klikmanga/icon.png",
-      "hosts": [
-        "klikmanga.org",
-        "*.klikmanga.org"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "id",
-      "contentRating": "safe",
-      "sha256": "ffd878b95b28e58b2f80bf111f2f4c3c05869a4b516de30d8723191b6f6f0fca",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "low",
-              "label": "Low (saves data)"
-            },
-            {
-              "value": "standard",
-              "label": "Standard"
-            },
-            {
-              "value": "high",
-              "label": "High"
             }
           ]
         }
@@ -6773,7 +6209,7 @@
     {
       "id": "kumanga",
       "name": "KuManga",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://www.kumanga.com",
       "iconUrl": "https://inkstone.web.app/kumanga/icon.png",
@@ -6793,7 +6229,8 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "9bf996b7db7019b3af9b2d3a72593ab53cb3748edc62356308b64519bc6c760a"
+      "sha256": "3c0e35dc13ef749f4abb7143a59c5f3b2a7c9bb1add57d06e11e002648071b20",
+      "checked": "2026-12-27"
     },
     {
       "id": "zonatmoorg",
@@ -7054,72 +6491,6 @@
       ]
     },
     {
-      "id": "kaliscanorg",
-      "name": "KaliScan.org",
-      "version": "1.1.0",
-      "medium": "comics",
-      "website": "https://kaliscan.org",
-      "iconUrl": "https://inkstone.web.app/kaliscanorg/icon.png",
-      "hosts": [
-        "kaliscan.org",
-        "*.kaliscan.org"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・2,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "adult",
-      "sha256": "2fabb10a4154fed22dbd0d9c094323e6fa9a900113b220c87e9cf8fe756c1005",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "low",
-              "label": "Low (saves data)"
-            },
-            {
-              "value": "standard",
-              "label": "Standard"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "kuromanga",
-      "name": "Kuro Manga",
-      "version": "1.0.0",
-      "medium": "comics",
-      "website": "https://kuromanga.id",
-      "iconUrl": "https://inkstone.web.app/kuromanga/icon.png",
-      "hosts": [
-        "kuromanga.id",
-        "*.kuromanga.id"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・5,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "id",
-      "contentRating": "mature",
-      "sha256": "a5126cb46a53b6a58c30579f048454f058eafd3001cf819ebe4d71f835d10974"
-    },
-    {
       "id": "mangaisekaithai",
       "name": "MangaIsekaiThai",
       "version": "1.1.0",
@@ -7232,52 +6603,6 @@
       "sha256": "6d5a406130082745a59f8cdcc217e2924a8b41e537d2a825913fb82fe9270a46"
     },
     {
-      "id": "ninjascan",
-      "name": "Ninja Scan",
-      "version": "1.1.0",
-      "medium": "comics",
-      "website": "https://ninjacomics.xyz",
-      "iconUrl": "https://inkstone.web.app/ninjascan/icon.png",
-      "hosts": [
-        "ninjacomics.xyz",
-        "*.ninjacomics.xyz"
-      ],
-      "description": "Manga・Manhwa・Manhua",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "pt-BR",
-      "contentRating": "safe",
-      "sha256": "9a78f5b384ea0832121cfbee0b274ede51f1780a671f809fd7e9f93102f35f67",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "low",
-              "label": "Low (saves data)"
-            },
-            {
-              "value": "standard",
-              "label": "Standard"
-            },
-            {
-              "value": "high",
-              "label": "High (very large files)"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "nocturnesummer",
       "name": "Nocturne Summer",
       "version": "1.0.1",
@@ -7348,54 +6673,6 @@
       ]
     },
     {
-      "id": "richtoscan",
-      "name": "RichtoScan",
-      "version": "1.1.0",
-      "medium": "comics",
-      "website": "https://r1.richtoon.top",
-      "iconUrl": "https://inkstone.web.app/richtoscan/icon.png",
-      "hosts": [
-        "r1.richtoon.top",
-        "*.r1.richtoon.top"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・400+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "es",
-      "contentRating": "safe",
-      "sha256": "713d3608e5dca092100085d6ac0f7a0e38f6e215cce282b4b0e95c93365199c1",
-      "status": "broken",
-      "statusNote": "The site's server answers HTTP 500 on every page (checked on 2026-11-18 and 2026-11-19).",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "low",
-              "label": "Low (saves data)"
-            },
-            {
-              "value": "standard",
-              "label": "Standard"
-            },
-            {
-              "value": "high",
-              "label": "High (very large files)"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "slowmanga",
       "name": "Slow Manga",
       "version": "1.1.1",
@@ -7460,52 +6737,6 @@
       "language": "th",
       "contentRating": "mature",
       "sha256": "4597784a8b3def5c62e02bdad72327e1a58cf8c7c017b12e9c28fe929d0dbc21"
-    },
-    {
-      "id": "tanukimanga",
-      "name": "Tanuki-Manga",
-      "version": "1.1.0",
-      "medium": "comics",
-      "website": "https://www.tanuki-manga.net",
-      "iconUrl": "https://inkstone.web.app/tanukimanga/icon.png",
-      "hosts": [
-        "tanuki-manga.net",
-        "*.tanuki-manga.net"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "th",
-      "contentRating": "mature",
-      "sha256": "d7b06fbf4e5b51f432f559e2c26ab6aa29007e9505b241d068a6aacb60179e06",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "low",
-              "label": "Low (saves data)"
-            },
-            {
-              "value": "standard",
-              "label": "Standard"
-            },
-            {
-              "value": "high",
-              "label": "High"
-            }
-          ]
-        }
-      ]
     },
     {
       "id": "tonizutoon",
@@ -7598,30 +6829,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "zenithscans",
-      "name": "Zenith Scans",
-      "version": "1.0.0",
-      "medium": "comics",
-      "website": "https://zenithscans.com",
-      "iconUrl": "https://inkstone.web.app/zenithscans/icon.png",
-      "hosts": [
-        "zenithscans.com",
-        "*.zenithscans.com"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・40+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "tr",
-      "contentRating": "safe",
-      "sha256": "99aa170ce72406a5f7228e270a456753439e447dbfa8643c61e82233a92d7706"
     },
     {
       "id": "monoschinos",
@@ -8988,7 +8195,7 @@
     {
       "id": "kissasian",
       "name": "KissAsian",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "medium": "anime",
       "website": "https://kissasian.com.gr",
       "iconUrl": "https://inkstone.web.app/kissasian/icon.png",
@@ -9015,7 +8222,8 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "2c035ebcc205d49e27b6c3b47b81eef4bf47e87faa6882665d162b6c91ab75c2"
+      "sha256": "b454b5b4fcc0d133d266eb60d8a6ad8d145f55fd1817a6f3504b89f450d68ebb",
+      "checked": "2026-12-27"
     },
     {
       "id": "animeav1",
@@ -10481,7 +9689,7 @@
     {
       "id": "ikigaimangas",
       "name": "Ikigai Mangas",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "medium": "comics",
       "website": "https://ikigaimangas.com",
       "iconUrl": "https://inkstone.web.app/ikigaimangas/icon.png",
@@ -10498,7 +9706,8 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "02a1d55653465f0d089f43268bb91b83e0a96bc34b1354ec3d796e4d10c8c31a"
+      "sha256": "36c073d7c9f076b87120e2403906c391b70c0bdf37933c8cee7fd36cd01fa3be",
+      "checked": "2026-12-27"
     },
     {
       "id": "mangolibreria",
@@ -10715,7 +9924,7 @@
     {
       "id": "donghuaworld",
       "name": "DonghuaWorld",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "medium": "anime",
       "website": "https://donghuaworld.com",
       "iconUrl": "https://inkstone.web.app/donghuaworld/icon.png",
@@ -10739,61 +9948,8 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "b2ec86319f876c692b002704ac2e5618f80e28c7fdd40d0a873ec478528071e6"
-    },
-    {
-      "id": "animeparadise",
-      "name": "AnimeParadise",
-      "version": "1.1.0",
-      "medium": "anime",
-      "website": "https://www.animeparadise.moe",
-      "iconUrl": "https://inkstone.web.app/animeparadise/icon.png",
-      "hosts": [
-        "animeparadise.moe",
-        "*.animeparadise.moe",
-        "anilist.co",
-        "*.anilist.co",
-        "tmdb.org",
-        "*.tmdb.org",
-        "kitsu.app",
-        "*.kitsu.app",
-        "backblazeb2.com",
-        "*.backblazeb2.com"
-      ],
-      "description": "Anime\n\nCatalog・1,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "videos"
-      ],
-      "language": "en",
-      "contentRating": "mature",
-      "sha256": "170aabaa4499edaa4e3823f1684bb8f1bfabaeb0ccb3041f2b21146681aaacb4",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "low",
-              "label": "Low (saves data)"
-            },
-            {
-              "value": "standard",
-              "label": "Standard"
-            },
-            {
-              "value": "high",
-              "label": "High"
-            }
-          ]
-        }
-      ]
+      "sha256": "998ca83dc754454b291f15e1521d5cc4ac28fcf2a3018660d954cb949468e2a3",
+      "checked": "2026-12-27"
     },
     {
       "id": "nekomiru",
@@ -11200,157 +10356,6 @@
       ]
     },
     {
-      "id": "justmanga",
-      "name": "JustManga",
-      "version": "1.1.0",
-      "medium": "comics",
-      "website": "https://justanime.to/manga",
-      "iconUrl": "https://inkstone.web.app/justmanga/icon.png",
-      "hosts": [
-        "justanime.to",
-        "core.justanime.to",
-        "s4.anilist.co"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "mature",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "language",
-          "label": "Chapter language",
-          "default": "en",
-          "options": [
-            {
-              "value": "en",
-              "label": "English"
-            },
-            {
-              "value": "es",
-              "label": "Spanish"
-            },
-            {
-              "value": "es-419",
-              "label": "Spanish (Latin America)"
-            },
-            {
-              "value": "pt-br",
-              "label": "Portuguese (Brazil)"
-            },
-            {
-              "value": "pt",
-              "label": "Portuguese"
-            },
-            {
-              "value": "fr",
-              "label": "French"
-            },
-            {
-              "value": "de",
-              "label": "German"
-            },
-            {
-              "value": "it",
-              "label": "Italian"
-            },
-            {
-              "value": "ru",
-              "label": "Russian"
-            },
-            {
-              "value": "pl",
-              "label": "Polish"
-            },
-            {
-              "value": "tr",
-              "label": "Turkish"
-            },
-            {
-              "value": "ar",
-              "label": "Arabic"
-            },
-            {
-              "value": "id",
-              "label": "Indonesian"
-            },
-            {
-              "value": "vi",
-              "label": "Vietnamese"
-            },
-            {
-              "value": "th",
-              "label": "Thai"
-            },
-            {
-              "value": "zh",
-              "label": "Chinese"
-            },
-            {
-              "value": "ko",
-              "label": "Korean"
-            },
-            {
-              "value": "cs",
-              "label": "Czech"
-            },
-            {
-              "value": "el",
-              "label": "Greek"
-            },
-            {
-              "value": "hi",
-              "label": "Hindi"
-            },
-            {
-              "value": "sv",
-              "label": "Swedish"
-            },
-            {
-              "value": "tl",
-              "label": "Filipino"
-            },
-            {
-              "value": "ro",
-              "label": "Romanian"
-            },
-            {
-              "value": "fa",
-              "label": "Persian"
-            }
-          ]
-        },
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "low",
-              "label": "Low (saves data)"
-            },
-            {
-              "value": "standard",
-              "label": "Standard"
-            },
-            {
-              "value": "high",
-              "label": "High"
-            }
-          ]
-        }
-      ],
-      "sha256": "fd7184c33639141660326ecabb3bcd6fe0a0f518244c6d4b2cb06646247ebec0"
-    },
-    {
       "id": "xnovel",
       "name": "Xnovel",
       "version": "1.0.0",
@@ -11476,7 +10481,7 @@
     {
       "id": "vymanga",
       "name": "VyManga",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://mangavyvy.com",
       "iconUrl": "https://inkstone.web.app/vymanga/icon.png",
@@ -11491,7 +10496,8 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "8269aa333938055b5e74594eeefb908cd9b45cda1e0c962884f910cd6f2ebfbd"
+      "sha256": "03dcd7b79db6bdc5a04d8e882614f8b1174ff77d7fd083a318d039c99c5d77c7",
+      "checked": "2026-12-27"
     },
     {
       "id": "fropi",
@@ -11584,7 +10590,7 @@
     {
       "id": "readmangacc",
       "name": "ReadManga.cc",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://readmanga.cc",
       "iconUrl": "https://inkstone.web.app/readmangacc/icon.png",
@@ -11603,45 +10609,8 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "248a6cf8032ec6259a1c22169e94f9ebb1db9f273d91736549073b5664b2d5ab"
-    },
-    {
-      "id": "lightnovelto",
-      "name": "LightNovel.to",
-      "version": "1.1.0",
-      "medium": "novel",
-      "website": "https://lightnovel.to",
-      "iconUrl": "https://inkstone.web.app/lightnovelto/icon.png",
-      "description": "Web Novels・Light Novels\n\nCatalog・10,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "mature",
-      "sha256": "47e0f7ada761da9044a6b2e3d7415da815bd8e64c61b39d1a2e426fc3419515d",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "standard",
-              "label": "Standard"
-            },
-            {
-              "value": "high",
-              "label": "High"
-            }
-          ]
-        }
-      ]
+      "sha256": "a9af56f9171e5367fe056b230b34e77a5f4e1922857f1039d4aa37ac5be5c646",
+      "checked": "2026-12-27"
     },
     {
       "id": "bakatsuki",
@@ -11707,30 +10676,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "novelstime",
-      "name": "NovelsTime",
-      "version": "1.0.0",
-      "medium": "novel",
-      "website": "https://www.novelstime.com/",
-      "iconUrl": "https://inkstone.web.app/novelstime/icon.png",
-      "hosts": [
-        "www.novelstime.com"
-      ],
-      "description": "Web Novels\n\nCatalog・20,000+\n\nRestrictions:\n・Locked Chapters",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader",
-        "locked"
-      ],
-      "language": "en",
-      "contentRating": "mature",
-      "sha256": "271d25032eed196cb655960645b59b2f382ec91215075bdb604984f539fae788"
     },
     {
       "id": "mmani",
@@ -11915,7 +10860,7 @@
     {
       "id": "kissasiacam",
       "name": "KissAsian (kissasia.cam)",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "medium": "anime",
       "website": "https://kissasia.cam",
       "iconUrl": "https://inkstone.web.app/kissasiacam/icon.png",
@@ -11935,7 +10880,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "ff7961bead99b1b80203bdf3ac18bb949246993f157b7ea1e0e02056eecda9e5",
+      "sha256": "f414bfb94db07f12abbed261dddafcfe4db8f43276ff216dfdd62c151b0f5835",
       "settingsSchema": [
         {
           "type": "select",
@@ -11957,7 +10902,8 @@
             }
           ]
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     {
       "id": "anilight",
@@ -12056,7 +11002,7 @@
     {
       "id": "komix",
       "name": "Komix",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://komix.to",
       "iconUrl": "https://inkstone.web.app/komix/icon.png",
@@ -12074,7 +11020,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "cc1763f48594c6a93f1e5a0064905a09ca1de1b0dd4d6dfa0c3af5982de37dad",
+      "sha256": "896eae555be5e16b350ecee74140f58970bf536b736152cd36edf5e9be547845",
       "settingsSchema": [
         {
           "type": "select",
@@ -12096,31 +11042,8 @@
             }
           ]
         }
-      ]
-    },
-    {
-      "id": "novelcool",
-      "name": "NovelCool",
-      "version": "1.0.0",
-      "medium": "novel",
-      "website": "https://www.novelcool.com",
-      "iconUrl": "https://inkstone.web.app/novelcool/icon.png",
-      "hosts": [
-        "www.novelcool.com",
-        "img.novelcool.com"
       ],
-      "description": "Web Novels・Light Novels\n\nCatalog・2,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "mature",
-      "sha256": "9fb57484e27bc0da85b739ce2347c22476e4dbf7cd9d935da32c87759101c7e2"
+      "checked": "2026-12-27"
     },
     {
       "id": "projectsuki",
@@ -13987,7 +12910,7 @@
     {
       "id": "bestseries",
       "name": "Best Series",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "anime",
       "website": "https://bstsrs.in",
       "iconUrl": "https://inkstone.web.app/bestseries/icon.png",
@@ -14002,7 +12925,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "22011a203a253113e1a47a615ae4f3fa195c7fadb719c667ff42b3fdb90412fb",
+      "sha256": "06200ec2a8f5683746b96830a468b5cf8ed1bfd4079746f0ea00cbb70040fb73",
       "settingsSchema": [
         {
           "type": "select",
@@ -14024,7 +12947,8 @@
             }
           ]
         }
-      ]
+      ],
+      "checked": "2026-12-27"
     },
     {
       "id": "mkissa",
@@ -14852,33 +13776,6 @@
       "sha256": "aaddf76952d8b0b6ba4766b5f2100b96387694702c072adfda4e70d778b4a97a"
     },
     {
-      "id": "bloomscans",
-      "name": "BloomScans",
-      "version": "1.0.0",
-      "medium": "comics",
-      "website": "https://bloomscans.com",
-      "iconUrl": "https://inkstone.web.app/bloomscans/icon.png",
-      "hosts": [
-        "bloomscans.com"
-      ],
-      "description": "Manhwa・Manga\n\nCatalog・50+\n\nRestrictions:\n・Rate Limit",
-      "capabilities": [
-        "browse",
-        "search",
-        "chapters",
-        "details",
-        "genres",
-        "reader"
-      ],
-      "language": "es",
-      "contentRating": "mature",
-      "author": "matsukiender-star",
-      "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "f832c06ac16867a7f20b622d61d6a9501d509b9742a73a2865cdd76c0899cc7d",
-      "status": "broken",
-      "statusNote": "The site refuses every visit with HTTP 403 (checked on 2026-12-08)."
-    },
-    {
       "id": "ritto",
       "name": "Ritto",
       "version": "1.1.0",
@@ -15403,32 +14300,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "niadd",
-      "name": "NiAdd",
-      "version": "1.0.0",
-      "medium": "comics",
-      "website": "https://es.niadd.com",
-      "iconUrl": "https://inkstone.web.app/niadd/icon.png",
-      "hosts": [
-        "es.niadd.com",
-        "img11.niadd.com",
-        "movietop.cc",
-        "*.movietop.cc"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "es",
-      "contentRating": "mature",
-      "sha256": "8117adaa408c813e573db2cffa95d526f303fd96dd06cd040b20f21376b2daa5"
     },
     {
       "id": "readanybook",
@@ -16096,31 +14967,6 @@
       ]
     },
     {
-      "id": "lectortmovip",
-      "name": "LectorTMO.vip",
-      "version": "1.0.0",
-      "medium": "comics",
-      "website": "https://lectortmo.vip",
-      "iconUrl": "https://inkstone.web.app/lectortmovip/icon.png",
-      "hosts": [
-        "lectortmo.vip"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・500+",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "es",
-      "contentRating": "mature",
-      "author": "matsukiender-star",
-      "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "22522b2322c7cb634d4a382bf8b9b8713ce4799a18c96860828cfc44a7361da3"
-    },
-    {
       "id": "comics18",
       "name": "Comics18",
       "version": "1.0.0",
@@ -16448,35 +15294,9 @@
       "sha256": "8cf796d8eb4221f0edee1619d4b30c7f12de113ef8272e628156b198fe6f129d"
     },
     {
-      "id": "saycomices",
-      "name": "SayComic (ES)",
-      "version": "1.0.0",
-      "medium": "comics",
-      "website": "https://saycomic.com/es",
-      "iconUrl": "https://inkstone.web.app/saycomices/icon.png",
-      "hosts": [
-        "saycomic.com"
-      ],
-      "description": "Manhwa・Manhua\n\nRestrictions:\n・Locked Chapters\n・Rate Limit",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader",
-        "locked"
-      ],
-      "language": "es",
-      "contentRating": "mature",
-      "author": "matsukiender-star",
-      "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "a17da69dbdc4c53ead63633d09a03341a4b151b068afebcd7592ba6cd7328d1b"
-    },
-    {
       "id": "nanaseproject",
       "name": "NanaseProject (LMTO)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://nanaseproject.com",
       "iconUrl": "https://inkstone.web.app/nanaseproject/icon.png",
@@ -16496,7 +15316,8 @@
       "contentRating": "mature",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "ac1db557874e4dd2c7fb695fb27c27f3db3206c7b17afa158a1e627f9d3c4ba2"
+      "sha256": "31e75c1ee95fd5e2b1c0119232cc2065c6d35ccebfdc82fc879c8aefdd7bf5a1",
+      "checked": "2026-12-27"
     },
     {
       "id": "novelaschafas",
@@ -16968,7 +15789,7 @@
     {
       "id": "manhwato",
       "name": "Manhwato",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://manhwato.com/",
       "iconUrl": "https://inkstone.web.app/manhwato/icon.png",
@@ -16989,7 +15810,8 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "16df9ce660f3e3734f7024fe2aa748fdb45b318358969aa193750ddb3dfa1760"
+      "sha256": "7cfa50f8419a18b718486a42d9aaddd3e61dfc5350b522b101c601e3ff88f8e9",
+      "checked": "2026-12-27"
     },
     {
       "id": "xtoonhub",
@@ -17478,30 +16300,6 @@
       "sha256": "9b5ee291f12fb8e8975ca7960c532843d00e0912dcf8ef278a8ed0fb209d229a"
     },
     {
-      "id": "comicomoe",
-      "name": "comico.moe",
-      "version": "1.0.0",
-      "medium": "comics",
-      "website": "https://comico.moe/",
-      "iconUrl": "https://inkstone.web.app/comicomoe/icon.png",
-      "hosts": [
-        "comico.moe",
-        "*.comico.moe"
-      ],
-      "description": "Manga・Manhwa・Manhua\n\nCatalog・70,000+\n\nRestrictions:\n・Rate Limit",
-      "capabilities": [
-        "browse",
-        "search",
-        "genres",
-        "details",
-        "chapters",
-        "reader"
-      ],
-      "language": "en",
-      "contentRating": "mature",
-      "sha256": "edf7679d1ed6691ee4d7679a13e11ce5f0abadf2123a518b098003f47fd01797"
-    },
-    {
       "id": "rinkocomics",
       "name": "Rinko Comics",
       "version": "1.0.0",
@@ -17671,6 +16469,60 @@
       "language": "ar",
       "contentRating": "mature",
       "sha256": "eb6bfcf4f7e485d49ac825b768636c73ce1deb01468e7efe11747f34f07dd7af"
+    },
+    {
+      "id": "animeparadise",
+      "name": "AnimeParadise",
+      "version": "1.1.0",
+      "medium": "anime",
+      "website": "https://www.animeparadise.moe",
+      "iconUrl": "https://inkstone.web.app/animeparadise/icon.png",
+      "hosts": [
+        "animeparadise.moe",
+        "*.animeparadise.moe",
+        "anilist.co",
+        "*.anilist.co",
+        "tmdb.org",
+        "*.tmdb.org",
+        "kitsu.app",
+        "*.kitsu.app",
+        "backblazeb2.com",
+        "*.backblazeb2.com"
+      ],
+      "description": "Anime\n\nCatalog・1,000+",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "videos"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "sha256": "170aabaa4499edaa4e3823f1684bb8f1bfabaeb0ccb3041f2b21146681aaacb4",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "coverQuality",
+          "label": "Cover quality",
+          "default": "standard",
+          "options": [
+            {
+              "value": "low",
+              "label": "Low (saves data)"
+            },
+            {
+              "value": "standard",
+              "label": "Standard"
+            },
+            {
+              "value": "high",
+              "label": "High"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -244,7 +244,7 @@ class Source {
     let url;
     let parse;
     if (query) {
-      url = `${SITE_BASE}/Find/${encodeURIComponent(query)}?page=${page}`;
+      url = `${SITE_BASE}/Find/${encodeURIComponent(query)}${page > 1 ? '/' + page : ''}`;
       parse = parseSearchResults;
     } else if (includedTags.length > 0 && includedTags[0] && includedTags[0].id) {
       url = `${SITE_BASE}/Genre/${encodeURIComponent(includedTags[0].id)}/${page}`;

@@ -5,7 +5,7 @@ const SERVER = 'KissAsia';
 const PAGE_SIZE = 20;
 
 const FEEDS = [
-  { id: 'latest', name: 'Latest Updates', path: '/tvshows/' },
+  { id: 'latest', name: 'Latest Updates', path: '/series/' },
   { id: 'trending', name: 'Trending', path: '/trending/' },
   { id: 'movies', name: 'Movies', path: '/movies/' },
   { id: 'korean', name: 'Korean Drama', path: '/genre/korean-drama/' },
@@ -69,11 +69,11 @@ function parseId(mangaId) {
 }
 
 function pageUrlOf(ref) {
-  return `${SITE}/${ref.type === 'movie' ? 'movies' : 'tvshows'}/${encodeURIComponent(ref.slug)}/`;
+  return `${SITE}/${ref.type === 'movie' ? 'movies' : 'series'}/${encodeURIComponent(ref.slug)}/`;
 }
 
 function slugOfLink(href) {
-  const m = /\/(tvshows|movies)\/([^/?#]+)/.exec(String(href || ''));
+  const m = /\/(tvshows|series|movies)\/([^/?#]+)/.exec(String(href || ''));
   return m ? { type: m[1] === 'movies' ? 'movie' : 'tv', slug: m[2] } : null;
 }
 
@@ -312,7 +312,7 @@ class Source {
     });
     const adult = genres.some((g) => HIDDEN_GENRES.indexOf(g.toLowerCase()) !== -1);
     const synopsis = [];
-    $('#info .wp-content > p').each((_, el) => {
+    $('#info .wp-content > p, #info .dp-synopsis-body p').each((_, el) => {
       const text = cleanText($(el).text());
       if (text) synopsis.push(text);
     });

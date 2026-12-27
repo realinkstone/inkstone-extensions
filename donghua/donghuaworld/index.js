@@ -591,22 +591,11 @@ class Source {
   }
 
   async getSearchTags() {
-    if (CONFIG.genres === 'none') return [];
     try {
-      const html = await this.requestHTML(`${SITE_BASE}${CONFIG.archivePath}`);
-      const $ = cheerio.load(html);
-      const labels = {};
-      $('label[for]').each((_, el) => {
-        labels[$(el).attr('for')] = cleanText($(el).text());
-      });
+      const list = await this.requestJSON(`${SITE_BASE}/api/genres`);
       const tags = [];
-      const seen = new Set();
-      $('input[name="genre[]"]').each((_, el) => {
-        const id = ($(el).attr('value') || '').trim();
-        const label = labels[$(el).attr('id')] || cleanText($(el).parent().text());
-        if (!id || !label || seen.has(id)) return;
-        seen.add(id);
-        tags.push({ id, label });
+      (Array.isArray(list) ? list : []).forEach((g) => {
+        if (g && g.slug && g.name) tags.push({ id: g.slug, label: cleanText(g.name) });
       });
       return tags;
     } catch (e) {
@@ -621,64 +610,53 @@ class Source {
     const feed = (request && request.feed) || CONFIG.feeds[0].id;
     const page = (metadata && metadata.page) || 1;
 
-    let url;
-    if (query) {
-      url = `${SITE_BASE}${page > 1 ? `/page/${page}/` : '/'}?s=${encodeURIComponent(query)}`;
-    } else {
-      let qs = `page=${page}&order=${encodeURIComponent(feed)}`;
-      tags.forEach((t) => (qs += `&genre[]=${encodeURIComponent(t.id)}`));
-      url = `${SITE_BASE}${CONFIG.archivePath}?${qs}`;
-    }
+    const sort = { update: 'latest', popular: 'popular', latest: 'latest', title: 'title' }[feed] || 'latest';
+    let qs = `page=${page}&sort=${sort}&limit=24`;
+    if (query) qs += `&search=${encodeURIComponent(query)}`;
+    if (tags.length) qs += `&genre=${encodeURIComponent(tags[0].id)}`;
 
-    let html;
+    let body;
     try {
-      html = await this.requestHTML(url);
+      body = await this.requestJSON(`${SITE_BASE}/api/series?${qs}`);
     } catch (e) {
       if (page > 1) return { results: [], metadata: undefined };
       throw e;
     }
-    const $ = cheerio.load(html);
-    const results = parseGrid($);
-    return { results, metadata: results.length > 0 && hasNext($) ? { page: page + 1 } : undefined };
+    const results = [];
+    (body && Array.isArray(body.data) ? body.data : []).forEach((row) => {
+      if (!row || !row.slug || !row.title) return;
+      const item = { mangaId: row.slug, title: cleanText(row.title), medium: 'anime', webURL: `${SITE_BASE}/series/${seg(row.slug)}` };
+      const image = absolute(row.poster_url || row.cover_url || '');
+      if (image) item.image = image;
+      results.push(withImageAuth(item));
+    });
+    const hasMore = body && body.pagination && body.pagination.hasNext;
+    return { results, metadata: results.length > 0 && hasMore ? { page: page + 1 } : undefined };
   }
 
   async getMangaDetails(mangaId) {
-    const url = detailUrlOf(mangaId);
-    const $ = cheerio.load(await this.requestHTML(url));
-    const title = cleanText($('h1.entry-title').first().text()) || cleanText($('h1').first().text()) || mangaId;
-    const image = absolute($('meta[property="og:image"]').attr('content') || coverFrom($('.thumb img').first()));
-
+    const d = await this.requestJSON(`${SITE_BASE}/api/series/${seg(mangaId)}`);
+    if (!d || !d.title) throw new Error(CONFIG.name + ': title not found');
     const tags = [];
-    $('.genxed a, .mgen a').each((_, el) => {
-      const t = cleanText($(el).text());
+    (Array.isArray(d.genres) ? d.genres : []).forEach((g) => {
+      const t = cleanText(g && g.name);
       if (t && tags.indexOf(t) < 0) tags.push(t);
     });
-
-    const paragraphs = [];
-    $('.synp .entry-content p, .synp .entry-content').each((_, el) => {
-      const node = $(el);
-      if (node.is('div') && node.find('p').length) return;
-      const t = cleanText(node.text());
-      if (t && !/^(english|indonesia|indonesian|portugu[eê]s|espa[nñ]ol|العربية)$/i.test(t) && paragraphs.indexOf(t) < 0) paragraphs.push(t);
-    });
-    while (paragraphs.length > 1 && /^watch\b.*\b(streaming|online|english sub)/i.test(paragraphs[0])) paragraphs.shift();
-
-    const status = mapStatus(infoField($, 'Status'));
+    const status = mapStatus(d.release_status || '');
     const info = {
-      title,
-      image,
-      desc: paragraphs.join('\n\n'),
+      title: cleanText(d.title),
+      desc: String(d.synopsis || '').trim(),
       status,
       completed: status === 'COMPLETED',
       tags,
-      webURL: url,
+      webURL: `${SITE_BASE}/series/${seg(mangaId)}`,
       medium: 'anime',
     };
-    const studio = infoField($, 'Studio') || infoField($, 'Network');
+    const image = absolute(d.poster_url || d.cover_url || '');
+    if (image) info.image = image;
+    const studio = cleanText(d.studio || d.network || '');
     if (studio) info.author = studio;
-    const released = infoField($, 'Released');
-    const year = /(\d{4})/.exec(released);
-    if (year) info.releaseDate = year[1];
+    if (d.release_year) info.releaseDate = String(d.release_year);
     const age = genreAge(tags);
     if (age) info.ageRating = age;
     withImageAuth(info);
@@ -709,65 +687,29 @@ class Source {
   }
 
   async getChaptersOfTitle(mangaId) {
-    const $ = cheerio.load(await this.requestHTML(detailUrlOf(mangaId)));
+    const body = await this.requestJSON(`${SITE_BASE}/api/series/${seg(mangaId)}/episodes?sort=desc`);
     const rows = [];
-    const seen = new Set();
-    $('.eplister li').each((idx, el) => {
-      const li = $(el);
-      const link = li.find('a').first();
-      const href = (link.attr('href') || '').trim();
-      const path = href.replace(/^https?:\/\/[^/]+/i, '').split(/[?#]/)[0].replace(/^\/+|\/+$/g, '');
-      if (!path || seen.has(path)) return;
-      seen.add(path);
-      const title = cleanText(li.find('.epl-title').first().text());
-      const label = parseEpisodeLabel(li.find('.epl-num').first().text(), title);
-      const time = parseReleaseDate(li.find('.epl-date').first().text());
+    (body && Array.isArray(body.episodes) ? body.episodes : []).forEach((ep) => {
+      if (!ep || !ep.slug) return;
+      const number = Number(ep.episode_number);
       const row = {
-        id: path.replace(/\//g, '~'),
-        chapterId: path.replace(/\//g, '~'),
-        name: title || (label.number !== undefined ? `Episode ${label.number}` : path),
-        number: label.number,
+        id: ep.slug,
+        chapterId: ep.slug,
+        name: `Episode ${ep.episode_number}`,
+        number: Number.isFinite(number) ? number : undefined,
       };
-      if (time !== undefined) row.time = time;
-      rows.push({ row, season: label.season });
+      const time = Date.parse(ep.release_date || '');
+      if (!Number.isNaN(time)) row.time = time;
+      rows.push({ row, season: null });
     });
     if (!rows.length) throw new Error(CONFIG.name + ' has no episodes for this title yet');
 
-    const named = rows.map((r) => r.season);
-    const titleSeason = seasonIn(cleanText($('h1.entry-title').first().text()));
-    const lowest = Math.min(...named.filter((x) => x !== null));
-    const plain = rows.filter((r) => r.season === null && r.row.number !== undefined && !EXTRA.test(r.row.name)).length;
-    if (titleSeason === null && Number.isFinite(lowest)) {
-      const base = plain >= 3 && lowest >= 2 ? 1 : null;
-      const after = [];
-      let ahead = null;
-      for (let i = rows.length - 1; i >= 0; i--) {
-        if (named[i] !== null) ahead = named[i];
-        after[i] = ahead;
-      }
-      let before = null;
-      const seasons = rows.map((r, i) => {
-        if (r.season !== null) {
-          before = r.season;
-          return r.season;
-        }
-        if (base !== null && r.row.number !== undefined && !EXTRA.test(r.row.name)) return base;
-        return before !== null ? before : after[i];
-      });
-      if (new Set(seasons).size > 1) {
-        rows.forEach((r, i) => {
-          r.row.season = String(seasons[i]);
-          r.row.seasonName = `Season ${seasons[i]}`;
-        });
-      }
-    }
     return rows.map((r) => r.row);
   }
 
   async getVideos(mangaId, chapterId) {
-    const epUrl = episodeUrlOf(chapterId);
-    const html = await this.requestHTML(epUrl);
-    const $ = cheerio.load(html);
+    const epUrl = `${SITE_BASE}/`;
+    const detail = await this.requestJSON(`${SITE_BASE}/api/series/${seg(mangaId)}/episode/${seg(chapterId)}`);
 
     const embeds = [];
     const seenEmbed = new Set();
@@ -781,12 +723,9 @@ class Source {
       embeds.push({ label: cleanText(label) || 'Player', src });
     };
     const mirrorPages = [];
-    $('select.mirror option').each((_, o) => {
-      const value = $(o).attr('value') || '';
-      if (/^https?:\/\//i.test(value)) mirrorPages.push({ label: $(o).text(), url: value });
-      else if (value) add($(o).text(), embedUrlFrom(decodeMirror(value)));
+    (detail && Array.isArray(detail.servers) ? detail.servers : []).forEach((srv) => {
+      if (srv && srv.embed_url) add(srv.server_name || srv.server_label || 'Player', embedUrlFrom(srv.embed_url));
     });
-    $('#pembed iframe, .video-content iframe, .player-embed iframe').each((_, f) => add('Player', absolute($(f).attr('src') || $(f).attr('data-src') || '')));
     const videos = [];
     const seenVideo = new Set();
     const removed = [];
@@ -921,6 +860,12 @@ class Source {
 
   async getChapterDetails(mangaId, chapterId) {
     return { id: chapterId, mangaId, pages: [] };
+  }
+
+  async requestJSON(url) {
+    const response = await this.requests.schedule(App.createRequest({ url, method: 'GET', headers: { 'User-Agent': UA, Accept: 'application/json' } }));
+    if (response.status < 200 || response.status >= 300) throw new Error(`${CONFIG.name} HTTP ${response.status}`);
+    return typeof response.data === 'string' ? JSON.parse(response.data) : response.data;
   }
 
   async requestHTML(url, referer) {

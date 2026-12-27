@@ -1,5 +1,5 @@
 const LANDING = 'https://ikigaimangas.com';
-const FALLBACK = 'https://visorikigai.gettocaboca.com';
+const FALLBACK = 'https://visualikigai.cmpunjabrashancard.pk';
 const IMAGE_CDN = 'https://image2.ikigaimangas.cloud';
 const BROWSER = {
   'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
@@ -78,7 +78,9 @@ class Source {
           const landing = await this.get(LANDING);
           const script = (/on:click="(q-[\w-]+\.js)#[^"]*"[^>]*>\s*Ir al sitio/.exec(landing) || [])[1];
           const target = (/i\("(https:\/\/[^"]+)"\)/.exec(await this.get(`${LANDING}/build/${script}`)) || [])[1];
-          const canonical = (/<link rel="canonical" href="(https:\/\/[^/"]+)/.exec(await this.get(target)) || [])[1];
+          const page = await this.get(target);
+          const link = /<link\b[^>]*\brel="canonical"[^>]*>/.exec(page);
+          const canonical = (/\bhref="(https:\/\/[^/"]+)/.exec(link ? link[0] : '') || [])[1];
           return canonical || FALLBACK;
         } catch (e) {
           return FALLBACK;
@@ -92,7 +94,7 @@ class Source {
     const response = await this.send({
       url: `${site}/?qfunc=${qfunc}`,
       method: 'POST',
-      headers: { 'X-QRL': qfunc, 'Content-Type': 'application/qwik-json', Accept: 'application/json' },
+      headers: { Origin: site, 'X-QRL': qfunc, 'Content-Type': 'application/qwik-json', Accept: 'application/json' },
       body: JSON.stringify({ _entry: '1', _objs: [`\u0002_#s_${qfunc}`, ['0']] }),
     }).catch(() => null);
     try {
@@ -263,12 +265,12 @@ class Source {
     const site = await this.origin();
     const url = `${site}/series/${encodeURIComponent(mangaId)}/`;
     const first = cheerio.load(await this.get(url));
-    const last = Math.max(1, ...first('nav[aria-label="pagination"] > a[q\\:key^="page-"]').map((i, el) => parseInt((first(el).attr('q:key') || '').split('-')[1], 10) || 1).get());
+    const last = Math.max(1, ...first('nav[aria-label="Paginación"] > a[q\\:key^="page-"], nav[aria-label="pagination"] > a[q\\:key^="page-"]').map((i, el) => parseInt((first(el).attr('q:key') || '').split('-')[1], 10) || 1).get());
     const pages = [first].concat(await Promise.all(Array.from({ length: last - 1 }, (_, i) => this.get(`${url}?pagina=${i + 2}`).then((html) => cheerio.load(html)))));
-    const chapters = pages.flatMap(($) => $('section.card > ul.grid a.card')
+    const chapters = pages.flatMap(($) => $('ul.grid > li > a[href^="/capitulo/"], section.card > ul.grid a.card')
       .map((i, el) => {
         const id = ($(el).attr('href') || '').replace(/^https?:\/\/[^/]+/, '').replace(/^\/+|\/+$/g, '').replace(/\//g, '~');
-        const name = $(el).find('.card-body .card-title').first().text().trim();
+        const name = $(el).find('.card-body .card-title, h3').first().text().trim();
         const number = parseFloat((/([\d.]+)/.exec(name) || [])[1]);
         const time = Date.parse(($(el).find('time').attr('datetime') || '').replace(/\s*\(.*\)$/, ''));
         return id && { id, chapterId: id, name, number: Number.isNaN(number) ? undefined : number, time: Number.isNaN(time) ? undefined : time };

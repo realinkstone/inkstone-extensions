@@ -231,7 +231,13 @@ class Source {
         results = this.parseCards(cheerio.load(r.text), r.base);
         if (page > 1) break;
       }
-      return results.length ? { results, metadata: { page: page + 1 } } : { results };
+      const before = new Set((metadata && metadata.seen) || []);
+      const shown = results.map((x) => x.mangaId);
+      if (before.size) {
+        const fresh = results.filter((x) => !before.has(x.mangaId));
+        if (fresh.length) results = fresh;
+      }
+      return results.length ? { results, metadata: { page: page + 1, seen: shown } } : { results };
     }
     const sort = feed.sort || 'date';
     let r;

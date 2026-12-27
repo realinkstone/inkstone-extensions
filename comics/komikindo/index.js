@@ -1,4 +1,4 @@
-const SITE_BASE = 'https://komikindo.ch';
+const SITE_BASE = 'https://s1.komikindo.cv';
 const BROWSE_URL = `${SITE_BASE}/daftar-manga/`;
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
@@ -80,6 +80,19 @@ function fieldText($, label) {
 
 function parseListingCards($) {
   const results = [];
+  $('article.k3-card').each((_, el) => {
+    const card = $(el);
+    const titleLink = card.find('h3 a').first();
+    const mangaId = extractMangaId(titleLink.attr('href') || '');
+    if (!mangaId) return;
+    const image = (card.find('.k3-pic img').first().attr('src') || '').trim();
+    if (!image) return;
+    const manga = { mangaId, title: cleanText(titleLink.text()) || mangaId, image, webURL: `${SITE_BASE}/komik/${seg(mangaId)}/`, medium: 'comics' };
+    const rating = parseFloat(cleanText(card.find('.k3-score').first().text()));
+    if (Number.isFinite(rating)) manga.rating = rating;
+    results.push(manga);
+  });
+  if (results.length) return results;
   $('.animepost').each((_, el) => {
     const card = $(el);
     const titleLink = card.find('.bigors .tt h3 a').first();
@@ -204,21 +217,34 @@ class Source {
     const thumbImage = $('.thumb img').first().attr('src');
     const image = (ogImage || thumbImage || '').trim();
 
-    const writer = fieldText($, 'Pengarang');
-    const artist = fieldText($, 'Ilustrator');
+    const ksFact = (label) => {
+      let out = '';
+      $('.ks-facts > span').each((_, el) => {
+        if (cleanText($(el).find('b').first().text()).replace(/:\s*$/, '') === label) {
+          const clone = $(el).clone();
+          clone.find('b').remove();
+          out = cleanText(clone.text());
+          return false;
+        }
+      });
+      return out;
+    };
+    const writer = fieldText($, 'Pengarang') || ksFact('Pengarang');
+    const artist = fieldText($, 'Ilustrator') || ksFact('Ilustrator');
     const author = [writer, artist].filter(Boolean).join(', ');
 
-    const status = mapStatus(fieldText($, 'Status'));
+    const status = mapStatus(fieldText($, 'Status') || ksFact('Status'));
 
     const descParts = [];
     $('.entry-content-single p').each((_, el) => {
       const t = cleanText($(el).text());
       if (t) descParts.push(t);
     });
-    const desc = descParts.length > 0 ? descParts.join(' ') : cleanText($('.entry-content-single').text());
+    const ksDesc = cleanText($('p[itemprop="description"]').first().text());
+    const desc = ksDesc || (descParts.length > 0 ? descParts.join(' ') : cleanText($('.entry-content-single').text()));
 
     const tags = [];
-    $('.genre-info a[rel="tag"]').each((_, el) => {
+    $('.genre-info a[rel="tag"], .ks-genres a[rel="tag"]').each((_, el) => {
       const t = cleanText($(el).text());
       if (t) tags.push(t);
     });
@@ -256,7 +282,9 @@ class Source {
 
       const numText = link.find('chapter').text().trim();
       const number = parseChapterNumber(numText);
-      const name = cleanText(link.text()) || `Chapter ${number}`;
+      const nameLink = link.clone();
+      nameLink.find('small').remove();
+      const name = cleanText(nameLink.text()) || `Chapter ${number}`;
       const dateText = cleanText(item.find('.dt a').first().text());
       const time = parseRelativeDate(dateText);
 

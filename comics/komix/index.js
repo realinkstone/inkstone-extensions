@@ -190,7 +190,10 @@ class Source {
           const have = nameList(it.genres).concat(nameList(it.extra_meta && it.extra_meta.genres)).map((g) => lower(g));
           if (!wanted.slice(1).every((w) => have.indexOf(w.replace(/-/g, ' ')) >= 0)) continue;
         }
-        results.push({ mangaId: slug, title, image: coverOf(it, 480), medium: 'comics', ageRating: ageOf(it) });
+        const item = { mangaId: slug, title, medium: 'comics', ageRating: ageOf(it) };
+        const cover = coverOf(it, 480);
+        if (cover) item.image = cover;
+        results.push(item);
       }
       more = list.length > 0 && page * 60 < Number((data && data.totalCount) || 0);
       page += 1;
@@ -225,7 +228,7 @@ class Source {
     for (const n of nameList(m.genres).concat(nameList(meta.genres))) if (tags.indexOf(n) < 0) tags.push(n);
     const info = {
       title,
-      image: coverOf(m, 0),
+      image: coverOf(m, 0) || undefined,
       status: statusOf(m.status || meta.status),
       tags,
       webURL: `${SITE}/title/${m.slug || mangaId}`,
@@ -271,18 +274,25 @@ class Source {
     const cut = String(chapterId).indexOf('~');
     const number = cut >= 0 ? String(chapterId).slice(0, cut) : String(chapterId);
     const group = cut >= 0 ? decodeURIComponent(String(chapterId).slice(cut + 1)) : '';
-    let path = `/title/${encodeURIComponent(slug)}/chapter/${encodeURIComponent(number)}`;
-    if (group) path += `?group=${encodeURIComponent(group)}`;
-    const html = await this.get(path, 'text/html');
-    const text = flight(html);
-    const at = text.indexOf('"chapter":{"id"');
-    const start = at >= 0 ? text.indexOf('"pages":[', at) : -1;
-    if (start < 0) throw new Error(`Komix has no pages for this chapter (${raw})`);
+    const query = group ? `?group=${encodeURIComponent(group)}` : '';
     let list = [];
     try {
-      list = JSON.parse(arrayAt(text, start + 8));
+      const data = await this.json(`/api/page-data/chapter/${encodeURIComponent(slug)}/${encodeURIComponent(number)}${query}`);
+      list = (data && data.chapter && Array.isArray(data.chapter.pages) && data.chapter.pages) || [];
     } catch (e) {
-      throw new Error('Komix: the chapter pages could not be read');
+      list = [];
+    }
+    if (!list.length) {
+      const html = await this.get(`/title/${encodeURIComponent(slug)}/chapter/${encodeURIComponent(number)}${query}`, 'text/html');
+      const text = flight(html);
+      const at = text.indexOf('"chapter":{"id"');
+      const start = at >= 0 ? text.indexOf('"pages":[', at) : -1;
+      if (start < 0) throw new Error(`Komix has no pages for this chapter (${raw})`);
+      try {
+        list = JSON.parse(arrayAt(text, start + 8));
+      } catch (e) {
+        throw new Error('Komix: the chapter pages could not be read');
+      }
     }
     const pages = list
       .slice()

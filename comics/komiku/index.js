@@ -1,4 +1,4 @@
-const SITE_BASE = 'https://komiku.org';
+const SITE_BASE = 'https://komiku.to';
 const API_BASE = 'https://api.komiku.org';
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
@@ -108,15 +108,25 @@ class Source {
 
   async getSearchTags() {
     try {
-      const html = await this.requestHTML(`${SITE_BASE}/pustaka/`);
-      const $ = cheerio.load(html);
-      const tags = [];
-      $('select[name="genre"] option[value]').each((_, el) => {
-        const id = ($(el).attr('value') || '').trim();
-        if (!id) return;
-        const label = cleanText($(el).text()).replace(/\s*\([\d.,]+\)\s*$/, '');
-        if (label) tags.push({ id, label });
-      });
+      const raw = await this.requestHTML(`${SITE_BASE}/pustaka/__data.json`);
+      const doc = typeof raw === 'string' ? JSON.parse(raw) : raw;
+      let tags = [];
+      for (const node of doc.nodes || []) {
+        const table = node && node.data;
+        if (!Array.isArray(table)) continue;
+        const get = (i) => (typeof i === 'number' && i >= 0 ? table[i] : undefined);
+        for (const entry of table) {
+          if (!entry || typeof entry !== 'object' || Array.isArray(entry) || !Array.isArray(get(entry.genres))) continue;
+          const found = [];
+          for (const gi of get(entry.genres)) {
+            const g = get(gi);
+            const id = g && get(g.slug);
+            const label = g && get(g.name);
+            if (typeof id === 'string' && typeof label === 'string' && id && label) found.push({ id, label });
+          }
+          if (found.length > tags.length) tags = found;
+        }
+      }
       return tags;
     } catch (e) {
       console.error('Komiku getSearchTags failed: ' + (e && e.message));
@@ -170,38 +180,37 @@ class Source {
   }
 
   async getMangaDetails(mangaId) {
-    const url = `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}/`;
+    const url = `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}`;
     const html = await this.requestHTML(url);
     const $ = cheerio.load(html);
 
-    const titleCell = findTableValue($, 'Judul');
-    const title = (titleCell ? cleanText(titleCell.text()) : '') || mangaId;
+    let ld = {};
+    $('script[type="application/ld+json"]').each((_, el) => {
+      try {
+        const j = JSON.parse($(el).contents().text());
+        if (j && j['@type'] === 'ComicSeries') ld = j;
+      } catch (e) {}
+    });
+    const title = cleanText(ld.name || '') || cleanText($('#comic-title').first().text()).replace(/^Komik\s+/i, '') || mangaId;
 
-    let image = ($('.ims img').first().attr('src') || '').trim();
+    let image = String(ld.image || $('meta[property="og:image"]').attr('content') || '').trim();
     if (!/^https?:\/\//.test(image)) image = '';
 
-    const authorCell = findTableValue($, 'Author');
-    const author = authorCell ? cleanText(authorCell.text()) : undefined;
-
-    const statusCell = findTableValue($, 'Status');
-    const status = mapStatus(statusCell ? statusCell.text() : '');
-
-    const ratingCell = findTableValue($, 'Rating');
-    const ageRating = ratingCell ? parseAgeRating(ratingCell.text()) : undefined;
-
-    const readersCell = findTableValue($, 'Pembaca');
-    const views = readersCell ? parseViews(readersCell.text()) : undefined;
+    const author = undefined;
+    const status = mapStatus($('a[href^="/status/"]').first().text());
+    const ageMatch = /age_rating:(\d+)/.exec(html);
+    const ageRating = ageMatch ? parseInt(ageMatch[1], 10) : undefined;
+    const viewsMatch = /views_total:(\d+)/.exec(html);
+    const views = viewsMatch ? parseInt(viewsMatch[1], 10) : undefined;
 
     const tags = [];
-    const genreCell = findTableValue($, 'Genre');
-    if (genreCell) {
-      genreCell.find('a').each((_, a) => {
-        const t = cleanText($(a).text());
-        if (t) tags.push(t);
-      });
-    }
+    const genreDd = $('dt').filter((_, dt) => cleanText($(dt).text()) === 'Genre').first().next('dd');
+    genreDd.find('a[href^="/genre/"]').each((_, a) => {
+      const t = cleanText($(a).text());
+      if (t && tags.indexOf(t) === -1) tags.push(t);
+    });
 
-    const desc = cleanText($('.desc[itemprop="description"]').first().text());
+    const desc = cleanText(ld.description || '');
 
     const mangaInfo = {
       title,
@@ -220,21 +229,22 @@ class Source {
   }
 
   async getChapters(mangaId) {
-    const url = `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}/`;
+    const url = `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}`;
     const html = await this.requestHTML(url);
     const $ = cheerio.load(html);
 
     const raw = [];
-    $('#daftarChapter tr[itemprop="itemListElement"]').each((_, tr) => {
-      const $tr = $(tr);
-      const link = $tr.find('td.judulseries a').first();
+    $('li.chapter-row').each((_, li) => {
+      const $li = $(li);
+      const link = $li.find('a[href]').first();
       const href = link.attr('href') || '';
       const chapterId = lastPathSegment(href);
       if (!chapterId) return;
 
-      const name = cleanText(link.text());
-      const dateText = $tr.find('td.tanggalseries').first().text();
-      const time = parseChapterDate(dateText);
+      const name = cleanText($li.find('a span.visit').first().text()) || cleanText(link.text());
+      const iso = $li.find('time[datetime]').first().attr('datetime') || '';
+      const parsed = Date.parse(iso);
+      const time = Number.isNaN(parsed) ? undefined : parsed;
 
       raw.push({ chapterId, name, number: parseChapterNumber(name), time });
     });
@@ -249,15 +259,22 @@ class Source {
   }
 
   async getChapterDetails(mangaId, chapterId) {
-    const url = `${SITE_BASE}/${encodeURIComponent(chapterId)}/`;
+    const url = `${SITE_BASE}/${encodeURIComponent(chapterId)}`;
     const html = await this.requestHTML(url);
     const $ = cheerio.load(html);
 
     const pages = [];
-    $('#Baca_Komik img.ww').each((_, img) => {
-      const src = ($(img).attr('data-src') || $(img).attr('data-lazy-src') || $(img).attr('src') || '').trim();
-      if (/^https?:\/\//.test(src)) pages.push(src);
+    const section = $('section[data-chapter]').first();
+    section.find('[data-page] img').each((_, img) => {
+      const src = ($(img).attr('src') || $(img).attr('data-src') || '').trim();
+      if (/^https?:\/\//.test(src) && pages.indexOf(src) === -1) pages.push(src);
     });
+    if (pages.length === 0) {
+      $('#Baca_Komik img.ww').each((_, img) => {
+        const src = ($(img).attr('data-src') || $(img).attr('data-lazy-src') || $(img).attr('src') || '').trim();
+        if (/^https?:\/\//.test(src)) pages.push(src);
+      });
+    }
     if (pages.length === 0) throw new Error('Komiku: no pages found in this chapter');
 
     return { id: chapterId, mangaId, pages };

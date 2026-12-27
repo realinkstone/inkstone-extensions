@@ -1,4 +1,4 @@
-const SITE_BASE = 'https://kunmanga.com';
+const SITE_BASE = 'https://www.kunmanga.online';
 const UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 
@@ -258,25 +258,18 @@ class Source {
   }
 
   async getChapters(mangaId) {
-    const url = `${SITE_BASE}/manga/${encodeURIComponent(mangaId)}/`;
-    const html = await this.requestHTML(url);
-    const $ = cheerio.load(html);
-
-    const raw = [];
-    $('li.wp-manga-chapter').each((_, el) => {
-      const $el = $(el);
-      const link = $el.find('a').first();
-      const href = link.attr('href') || '';
-      const chapterId = lastPathSegment(href);
-      if (!chapterId) return;
-
-      const name = cleanText(link.text());
-      const dateText = $el.find('.chapter-release-date i').first().text().trim();
-      const time = dateText ? parseReleaseDate(dateText) : undefined;
-
-      raw.push({ chapterId, name, time });
-    });
-
+    const slug = encodeURIComponent(decodeURIComponent(mangaId));
+    const text = await this.requestHTML(`${SITE_BASE}/api/comics/${slug}/chapters`);
+    let data;
+    try { data = JSON.parse(text); } catch (e) { data = null; }
+    const list = (data && data.data && data.data.chapters) || [];
+    const raw = list
+      .filter((c) => c && c.chapter_slug)
+      .map((c) => ({
+        chapterId: c.chapter_slug,
+        name: cleanText(c.chapter_name || c.chapter_slug),
+        time: c.updated_at && !isNaN(Date.parse(c.updated_at)) ? Date.parse(c.updated_at) : undefined,
+      }));
     raw.reverse();
 
     let lastNumber = -Infinity;
