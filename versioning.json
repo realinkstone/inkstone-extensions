@@ -2639,7 +2639,7 @@
     {
       "id": "toongrab",
       "name": "ToonGrab",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "medium": "comics",
       "website": "https://toongrab.com",
       "iconUrl": "https://inkstone.web.app/toongrab/icon.png",
@@ -2659,29 +2659,8 @@
       ],
       "language": "en",
       "contentRating": "safe",
-      "sha256": "c41a06f02b51cf90e30a50827a586b7d2d7dc06175843a570e667e20847f32c0",
-      "settingsSchema": [
-        {
-          "type": "select",
-          "key": "coverQuality",
-          "label": "Cover quality",
-          "default": "standard",
-          "options": [
-            {
-              "value": "low",
-              "label": "Low (saves data)"
-            },
-            {
-              "value": "standard",
-              "label": "Standard"
-            },
-            {
-              "value": "high",
-              "label": "High"
-            }
-          ]
-        }
-      ]
+      "sha256": "ac05319aa457015e8afeb076e46ba989c6ae7d41516f187801a32e8bafb84ab3",
+      "checked": "2026-12-28"
     },
     {
       "id": "dynastyscans",

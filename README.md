@@ -327,7 +327,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [TmoManhwa](comics/tmomanhwa/index.js) | tmomanhwa.com | Spanish | Adult | 1.1.1 |
 | [TonizuToon](comics/tonizutoon/index.js) | tonizu.top | Turkish | Safe | 1.1.0 |
 | [ToonGod](comics/toongod/index.js) | toongod.org | English | Adult | 1.2.0 |
-| [ToonGrab](comics/toongrab/index.js) | toongrab.com | English | Safe | 1.1.0 |
+| [ToonGrab](comics/toongrab/index.js) | toongrab.com | English | Safe | 1.1.1 |
 | [Toonily](comics/toonily/index.js) | toonily.com | English | Adult | 1.4.0 |
 | [Toonizy](comics/toonizy/index.js) | toonizy.com | English | Safe | 1.1.1 |
 | [TOONTOP](comics/toontop/index.js) | toontop.io | English | Mature | 1.0.0 |
