@@ -523,29 +523,44 @@ closes on its own.
 
 ## 6. Testing
 
-`test-extension.mjs` checks that your extension is compatible with Boundless
-(loads in a bare sandbox, exports the right methods, has a valid listing entry
-and a matching `sha256`) and that it can fetch real results from the live site
-(browse, search, every feed, details, chapters and actually opening them, plus
-loading the first cover and page image the way the app would). See
-[TESTING.md](TESTING.md) for how to run it and read the output.
+### RepoDex
+
+[RepoDex](https://github.com/realinkstone/RepoDex) is our free desktop app for
+making and testing sources in this format, and the way we recommend to build
+one. Open your repository and it gives you an editor, a block builder that
+writes a plain `index.js` from the parts of a page you click, a playground that
+runs any method, a network log, and a check that walks every source the way an
+app would and keeps each run, so you see what newly broke. The same checks work
+in a terminal:
+
+```bash
+repodex check ./my-repo mysite      # one source, step by step
+repodex check-all ./my-repo         # every source at once
+repodex hashes ./my-repo --fix      # write the sha256 of changed files
+```
+
+It also has an MCP server for AI apps. All commands are in its
+[command line guide](https://github.com/realinkstone/RepoDex/blob/main/docs/CLI.md).
+
+RepoDex is a fork of not-akari's
+[Tsukuri](https://github.com/Sumizuri/Tsukuri) and its engine
+[Hashiri](https://github.com/Sumizuri/Hashiri), kept to this format only. All
+are MIT licensed and ship no sources.
+
+### Test script
+
+No RepoDex on this computer? `test-extension.mjs` needs only Node. It checks
+that your extension is compatible with Boundless (loads in a bare sandbox,
+exports the right methods, has a valid listing entry and a matching `sha256`)
+and that it can fetch real results from the live site (browse, search, every
+feed, details, chapters and actually opening them, plus loading the first
+cover and page image the way the app would). See [TESTING.md](TESTING.md) for
+how to run it and read the output.
 
 ```bash
 npm install cheerio
 node test-extension.mjs ./mysite/index.js "naruto"
 ```
-
-### Tsukuri and Hashiri
-
-[Tsukuri](https://github.com/not-akari/Tsukuri) is a desktop app by not-akari for making and
-testing sources in this format: an editor, a block builder that writes a plain
-`index.js` from the parts of a page you click, a playground that runs any
-method, a network log, and a check that walks every source the way an app
-would and keeps each run so you see what newly broke. It runs on
-[Hashiri](https://github.com/not-akari/Hashiri), its engine, a Kotlin Multiplatform library
-other apps can share. Both are MIT licensed and ship no sources. Tsukuri is
-tested on Windows; the Mac and Linux builds have not been run on a real
-computer yet. They are separate projects, not part of Inkstone.
 
 ## 7. Debugging
 

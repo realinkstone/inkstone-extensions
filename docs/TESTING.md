@@ -2,6 +2,8 @@
 
 One script checks two things: that your extension is **compatible** with Boundless Reader, and that it can **actually fetch real results** from the site. Run it before you submit, and again after every change.
 
+**Have [RepoDex](https://inkstone.web.app/repodex)?** Use it while you build: press Check on a source, or run `repodex check <repo> <id>`. It covers the same ground in a window and shows every request. This script is the check that needs only Node, and the one to run last.
+
 You need Node 18 or newer. It works offline for the first half and needs the internet for the second.
 
 ## Run it

@@ -10,6 +10,8 @@
       "medium": "both",
       "website": "https://asurascans.com",
       "iconUrl": "https://inkstone.web.app/asurascans/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manhua・Novels\n\nCatalog・500+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -67,6 +69,8 @@
       "medium": "both",
       "website": "https://chikari.moe",
       "iconUrl": "https://inkstone.web.app/chikari/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Light Novels\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -87,6 +91,8 @@
       "medium": "novel",
       "website": "https://novelxo.online",
       "iconUrl": "https://inkstone.web.app/novelfire/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nCatalog・10,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -113,6 +119,8 @@
       "medium": "comics",
       "website": "https://toonily.com",
       "iconUrl": "https://inkstone.web.app/toonily/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Webtoons\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -152,6 +160,8 @@
       "medium": "comics",
       "website": "https://mangakatana.com",
       "iconUrl": "https://inkstone.web.app/mangakatana/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -172,6 +182,8 @@
       "medium": "comics",
       "website": "https://mangabuddy1.co.uk",
       "iconUrl": "https://inkstone.web.app/mangabuddy/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・60,000+",
       "capabilities": [
         "browse",
@@ -192,6 +204,8 @@
       "medium": "comics",
       "website": "https://www.mangagoku.com",
       "iconUrl": "https://inkstone.web.app/mangakakalot/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・90,000+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -212,6 +226,8 @@
       "medium": "comics",
       "website": "https://www.saiyanmanga.com",
       "iconUrl": "https://inkstone.web.app/natomanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・90,000+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -232,6 +248,8 @@
       "medium": "novel",
       "website": "https://www.royalroad.com",
       "iconUrl": "https://inkstone.web.app/royalroad/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -270,6 +288,8 @@
       "medium": "comics",
       "website": "https://mangafreak.me",
       "iconUrl": "https://inkstone.web.app/mangafreak/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nCatalog・9,000+",
       "capabilities": [
         "browse",
@@ -291,6 +311,8 @@
       "medium": "comics",
       "website": "https://flamecomics.xyz",
       "iconUrl": "https://inkstone.web.app/flamescans/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -311,6 +333,8 @@
       "medium": "comics",
       "website": "https://mangapill.com",
       "iconUrl": "https://inkstone.web.app/mangapill/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga",
       "capabilities": [
         "browse",
@@ -331,6 +355,8 @@
       "medium": "comics",
       "website": "https://www.mgeko.cc",
       "iconUrl": "https://inkstone.web.app/mgeko/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・8,000+",
       "capabilities": [
         "browse",
@@ -351,6 +377,8 @@
       "medium": "comics",
       "website": "https://manhuaplus.org",
       "iconUrl": "https://inkstone.web.app/manhuaplus/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・700+",
       "capabilities": [
         "browse",
@@ -371,6 +399,8 @@
       "medium": "comics",
       "website": "https://kingofshojo.com",
       "iconUrl": "https://inkstone.web.app/kingofshojo/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+",
       "capabilities": [
         "browse",
@@ -413,6 +443,8 @@
       "medium": "comics",
       "website": "https://weebcentral.com",
       "iconUrl": "https://inkstone.web.app/weebcentral/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -433,6 +465,8 @@
       "medium": "comics",
       "website": "https://komiku.to",
       "iconUrl": "https://inkstone.web.app/komiku/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・7,000+",
       "capabilities": [
         "browse",
@@ -476,6 +510,8 @@
       "medium": "comics",
       "website": "https://hivetoons.org",
       "iconUrl": "https://inkstone.web.app/hivetoon/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manhua\n\nCatalog・300+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -496,6 +532,8 @@
       "medium": "comics",
       "website": "https://www.mangahere.cc",
       "iconUrl": "https://inkstone.web.app/mangahere/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -516,6 +554,8 @@
       "medium": "comics",
       "website": "https://rawkuma.net",
       "iconUrl": "https://inkstone.web.app/rawkuma/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・9,000+",
       "capabilities": [
         "browse",
@@ -555,6 +595,8 @@
       "medium": "comics",
       "website": "https://tritinia.org",
       "iconUrl": "https://inkstone.web.app/tritinia/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・50+",
       "capabilities": [
         "browse",
@@ -597,6 +639,8 @@
       "medium": "comics",
       "website": "https://mangadistrict.com",
       "iconUrl": "https://inkstone.web.app/mangadistrict/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nCatalog・5,000+",
       "capabilities": [
         "browse",
@@ -617,6 +661,8 @@
       "medium": "comics",
       "website": "https://m.manhuagui.com",
       "iconUrl": "https://inkstone.web.app/manhuagui/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhua\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -655,6 +701,8 @@
       "medium": "comics",
       "website": "https://www.scan-vf.net",
       "iconUrl": "https://inkstone.web.app/scanvf/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・20+",
       "capabilities": [
         "browse",
@@ -675,6 +723,8 @@
       "medium": "comics",
       "website": "https://inmanga.com",
       "iconUrl": "https://inkstone.web.app/inmanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・5,000+",
       "capabilities": [
         "browse",
@@ -694,6 +744,8 @@
       "medium": "comics",
       "website": "https://olympusbiblioteca.com",
       "iconUrl": "https://inkstone.web.app/olympusscans/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manhua\n\nCatalog・800+",
       "capabilities": [
         "browse",
@@ -735,6 +787,8 @@
       "medium": "novel",
       "website": "https://novelbuddy.me",
       "iconUrl": "https://inkstone.web.app/novelbuddy/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -755,6 +809,8 @@
       "medium": "comics",
       "website": "https://www.mangatown.com",
       "iconUrl": "https://inkstone.web.app/mangatown/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -775,6 +831,8 @@
       "medium": "comics",
       "website": "https://manhwatop.com",
       "iconUrl": "https://inkstone.web.app/manhwatop/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -813,6 +871,8 @@
       "medium": "comics",
       "website": "https://www.kunmanga.online",
       "iconUrl": "https://inkstone.web.app/kunmanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa",
       "capabilities": [
         "browse",
@@ -834,6 +894,8 @@
       "medium": "comics",
       "website": "https://www.webtoons.com",
       "iconUrl": "https://inkstone.web.app/webtoons/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Webtoons",
       "capabilities": [
         "browse",
@@ -898,6 +960,8 @@
       "medium": "novel",
       "website": "https://novelfull.net",
       "iconUrl": "https://inkstone.web.app/novelfull/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -918,6 +982,8 @@
       "medium": "novel",
       "website": "https://readnovelfull.com",
       "iconUrl": "https://inkstone.web.app/readnovelfull/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -956,6 +1022,8 @@
       "medium": "comics",
       "website": "https://truyenqqko.com",
       "iconUrl": "https://inkstone.web.app/truyenqq/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -976,6 +1044,8 @@
       "version": "1.2.2",
       "medium": "novel",
       "website": "https://freewebnovel.com",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nRestrictions:\n・Cloudflare Checks\n・Web View",
       "capabilities": [
         "browse",
@@ -1001,6 +1071,8 @@
       "medium": "novel",
       "website": "https://www.scribblehub.com",
       "iconUrl": "https://inkstone.web.app/scribblehub/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -1021,6 +1093,8 @@
       "medium": "comics",
       "website": "https://www.toongod.org",
       "iconUrl": "https://inkstone.web.app/toongod/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・2,000+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -1063,6 +1137,8 @@
       "medium": "comics",
       "website": "https://nettruyenviet10.com",
       "iconUrl": "https://inkstone.web.app/nettruyen/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -1083,6 +1159,8 @@
       "medium": "comics",
       "website": "https://www.viz.com",
       "iconUrl": "https://inkstone.web.app/viz/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・200+",
       "capabilities": [
         "browse",
@@ -1103,6 +1181,8 @@
       "medium": "comics",
       "website": "https://www.mangago.me",
       "iconUrl": "https://inkstone.web.app/mangago/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -1123,6 +1203,8 @@
       "medium": "comics",
       "website": "https://manhwa18.cc",
       "iconUrl": "https://inkstone.web.app/manhwa18/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Webtoons\n\nCatalog・6,000+",
       "capabilities": [
         "browse",
@@ -1146,6 +1228,8 @@
       "medium": "comics",
       "website": "https://mangahub.io",
       "iconUrl": "https://inkstone.web.app/mangahub/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -1166,6 +1250,8 @@
       "medium": "comics",
       "website": "https://tapas.io",
       "iconUrl": "https://inkstone.web.app/tapas/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Comics・Webtoons\n\nCatalog・40,000+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -1186,6 +1272,8 @@
       "medium": "novel",
       "website": "https://www.wuxiaworld.com",
       "iconUrl": "https://inkstone.web.app/wuxiaworld/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nCatalog・200+",
       "capabilities": [
         "browse",
@@ -1206,6 +1294,8 @@
       "medium": "novel",
       "website": "https://www.wuxiabox.com",
       "iconUrl": "https://inkstone.web.app/readwn/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nCatalog・100,000+",
       "capabilities": [
         "browse",
@@ -1226,6 +1316,8 @@
       "medium": "novel",
       "website": "https://www.webnovel.com",
       "iconUrl": "https://inkstone.web.app/webnovel/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nRestrictions:\n・Cloudflare Checks\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -1268,6 +1360,8 @@
       "medium": "comics",
       "website": "https://manhuahot.com",
       "iconUrl": "https://inkstone.web.app/manhuahot/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhua\n\nCatalog・300+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -1306,6 +1400,8 @@
       "medium": "comics",
       "website": "https://manhuaus.club",
       "iconUrl": "https://inkstone.web.app/manhuaus/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -1326,6 +1422,8 @@
       "medium": "comics",
       "website": "https://gdscans.com",
       "iconUrl": "https://inkstone.web.app/gdscans/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga",
       "capabilities": [
         "browse",
@@ -1364,6 +1462,8 @@
       "medium": "comics",
       "website": "https://lelscan.net",
       "iconUrl": "https://inkstone.web.app/lelscans/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・30+",
       "capabilities": [
         "browse",
@@ -1383,6 +1483,8 @@
       "medium": "comics",
       "website": "https://globalcomix.com",
       "iconUrl": "https://inkstone.web.app/globalcomix/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Comics",
       "capabilities": [
         "browse",
@@ -1421,6 +1523,8 @@
       "medium": "comics",
       "website": "https://anime-sama.tv",
       "iconUrl": "https://inkstone.web.app/animesama/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua",
       "capabilities": [
         "browse",
@@ -1441,6 +1545,8 @@
       "medium": "comics",
       "website": "https://cmangavn.com",
       "iconUrl": "https://inkstone.web.app/cmanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -1461,6 +1567,8 @@
       "medium": "comics",
       "website": "https://comicfury.com",
       "iconUrl": "https://inkstone.web.app/comicfury/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Comics\n\nCatalog・900+",
       "capabilities": [
         "browse",
@@ -1481,6 +1589,8 @@
       "medium": "comics",
       "website": "https://lector-mangas.lat",
       "iconUrl": "https://inkstone.web.app/lectormanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manhua・Comics\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -1501,6 +1611,8 @@
       "medium": "comics",
       "website": "https://s1.komikindo.cv",
       "iconUrl": "https://inkstone.web.app/komikindo/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・7,000+",
       "capabilities": [
         "browse",
@@ -1540,6 +1652,8 @@
       "medium": "comics",
       "website": "https://manhuavn.top",
       "iconUrl": "https://inkstone.web.app/manhuavn/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -1560,6 +1674,8 @@
       "medium": "comics",
       "website": "https://wamanga.ru",
       "iconUrl": "https://inkstone.web.app/wamanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -1580,6 +1696,8 @@
       "medium": "comics",
       "website": "https://remanga.org",
       "iconUrl": "https://inkstone.web.app/remanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・50,000+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -1601,6 +1719,8 @@
       "medium": "comics",
       "website": "https://turkmanga.org",
       "iconUrl": "https://inkstone.web.app/turkmanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -1621,6 +1741,8 @@
       "medium": "comics",
       "website": "https://www.tilkiscans.com",
       "iconUrl": "https://inkstone.web.app/tilkiscans/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nCatalog・70+",
       "capabilities": [
         "browse",
@@ -1659,6 +1781,8 @@
       "medium": "comics",
       "website": "https://inkstory.net",
       "iconUrl": "https://inkstone.web.app/inkstory/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua",
       "capabilities": [
         "browse",
@@ -1679,6 +1803,8 @@
       "medium": "comics",
       "website": "https://yurimanga.net",
       "iconUrl": "https://yurimanga.net/favicon.ico",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga",
       "capabilities": [
         "browse",
@@ -1702,6 +1828,8 @@
       "medium": "comics",
       "website": "https://keikomik.net",
       "iconUrl": "https://inkstone.web.app/keikomik/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・200+",
       "capabilities": [
         "browse",
@@ -1722,6 +1850,8 @@
       "medium": "comics",
       "website": "https://blvillage.com",
       "iconUrl": "https://inkstone.web.app/blvillage/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -1742,6 +1872,8 @@
       "medium": "comics",
       "website": "https://lelmanga.com",
       "iconUrl": "https://inkstone.web.app/lelmanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・300+",
       "capabilities": [
         "browse",
@@ -1780,6 +1912,8 @@
       "medium": "comics",
       "website": "https://manga-scantrad.io",
       "iconUrl": "https://inkstone.web.app/mangascantrad/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -1822,6 +1956,8 @@
       "medium": "comics",
       "website": "https://mangaread.org",
       "iconUrl": "https://inkstone.web.app/mangaread/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -1860,6 +1996,8 @@
       "medium": "novel",
       "website": "https://ranobes.top",
       "iconUrl": "https://inkstone.web.app/ranobes/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nRestrictions:\n・Cloudflare Checks\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -1899,6 +2037,8 @@
       "medium": "comics",
       "website": "https://manhwahq.com",
       "iconUrl": "https://inkstone.web.app/manhwahq/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -1937,6 +2077,8 @@
       "medium": "novel",
       "website": "https://libread.com",
       "iconUrl": "https://inkstone.web.app/libread/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・1,000+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -1957,6 +2099,8 @@
       "medium": "novel",
       "website": "https://www.wattpad.com",
       "iconUrl": "https://inkstone.web.app/wattpad/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -1999,6 +2143,8 @@
       "medium": "novel",
       "website": "https://www.webfic.com",
       "iconUrl": "https://inkstone.web.app/webfic/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -2019,6 +2165,8 @@
       "medium": "novel",
       "website": "https://www.qidian.com",
       "iconUrl": "https://inkstone.web.app/qidian/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels",
       "capabilities": [
         "browse",
@@ -2061,6 +2209,8 @@
       "medium": "novel",
       "website": "https://www.goodnovel.com",
       "iconUrl": "https://inkstone.web.app/goodnovel/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -2081,6 +2231,8 @@
       "medium": "novel",
       "website": "https://www.17k.com",
       "iconUrl": "https://inkstone.web.app/17k/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・10,000+\n\nRestrictions:\n・Web View",
       "capabilities": [
         "browse",
@@ -2101,6 +2253,8 @@
       "medium": "comics",
       "website": "https://mangaowl.io",
       "iconUrl": "https://inkstone.web.app/mangaowl/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -2121,6 +2275,8 @@
       "medium": "novel",
       "website": "https://www.moboreader.com",
       "iconUrl": "https://inkstone.web.app/moboreader/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・8,000+",
       "capabilities": [
         "browse",
@@ -2141,6 +2297,8 @@
       "medium": "novel",
       "website": "https://www.dreame.com",
       "iconUrl": "https://inkstone.web.app/dreame/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -2183,6 +2341,8 @@
       "medium": "novel",
       "website": "https://www.jjwxc.net",
       "iconUrl": "https://inkstone.web.app/jjwxc/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels",
       "capabilities": [
         "browse",
@@ -2203,6 +2363,8 @@
       "medium": "comics",
       "website": "https://mangaplaza.com",
       "iconUrl": "https://inkstone.web.app/mangaplaza/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・10,000+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -2223,6 +2385,8 @@
       "medium": "comics",
       "website": "https://comic.naver.com",
       "iconUrl": "https://inkstone.web.app/navercomic/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Webtoons\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -2265,6 +2429,8 @@
       "medium": "comics",
       "website": "https://mangatoon.mobi",
       "iconUrl": "https://inkstone.web.app/mangatoon/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Webtoons\n\nCatalog・2,000+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -2322,6 +2488,8 @@
       "medium": "comics",
       "website": "https://mangadex.org",
       "iconUrl": "https://inkstone.web.app/mangadex/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・90,000+",
       "capabilities": [
         "browse",
@@ -2648,6 +2816,8 @@
         "*.toongrab.com",
         "*.r2.dev"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・300+",
       "capabilities": [
         "browse",
@@ -2673,6 +2843,8 @@
         "dynasty-scans.com",
         "*.dynasty-scans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・1,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -2697,6 +2869,8 @@
         "comicland.org",
         "*.comicland.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Webtoons\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -2721,6 +2895,8 @@
         "arenascan.com",
         "*.arenascan.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・5,000+",
       "capabilities": [
         "browse",
@@ -2746,6 +2922,8 @@
         "athreascans.com",
         "*.athreascans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・300+",
       "capabilities": [
         "browse",
@@ -2788,6 +2966,8 @@
         "cocomic.co",
         "*.cocomic.co"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -2812,6 +2992,8 @@
         "evascans.net",
         "*.evascans.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・200+",
       "capabilities": [
         "browse",
@@ -2858,6 +3040,8 @@
         "gakamangas.com",
         "*.gakamangas.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -2904,6 +3088,8 @@
         "hunlightcomics.com",
         "*.hunlightcomics.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・30+",
       "capabilities": [
         "browse",
@@ -2949,6 +3135,8 @@
         "kokomangas.com",
         "*.kokomangas.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua",
       "capabilities": [
         "browse",
@@ -2991,6 +3179,8 @@
         "ksgroupscans.com",
         "*.ksgroupscans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・50+",
       "capabilities": [
         "browse",
@@ -3037,6 +3227,8 @@
         "lagoonscans.net",
         "*.lagoonscans.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua",
       "capabilities": [
         "browse",
@@ -3083,6 +3275,8 @@
         "mangaeclipse.com",
         "*.mangaeclipse.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10+",
       "capabilities": [
         "browse",
@@ -3125,6 +3319,8 @@
         "mangasushi.org",
         "*.mangasushi.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・40+",
       "capabilities": [
         "browse",
@@ -3171,6 +3367,8 @@
         "mgread.io",
         "*.mgread.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・6,000+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -3195,6 +3393,8 @@
         "manhuanext.com",
         "*.manhuanext.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhua",
       "capabilities": [
         "browse",
@@ -3241,6 +3441,8 @@
         "manhwareads.com",
         "*.manhwareads.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・60+",
       "capabilities": [
         "browse",
@@ -3265,6 +3467,8 @@
         "rackusreads.com",
         "*.rackusreads.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・20+",
       "capabilities": [
         "browse",
@@ -3307,6 +3511,8 @@
         "ravenscans.org",
         "*.ravenscans.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -3331,6 +3537,8 @@
         "en-thunderscans.com",
         "*.en-thunderscans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Web Novels\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -3373,6 +3581,8 @@
         "violetmanga.com",
         "*.violetmanga.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・700+",
       "capabilities": [
         "browse",
@@ -3415,6 +3625,8 @@
         "yakshacomics.com",
         "*.yakshacomics.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・60+",
       "capabilities": [
         "browse",
@@ -3461,6 +3673,8 @@
         "bunmanga.com",
         "*.bunmanga.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・200+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -3507,6 +3721,8 @@
         "zinmanga.net",
         "*.zinmanga.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・90,000+",
       "capabilities": [
         "browse",
@@ -3532,6 +3748,8 @@
         "vortexscans.org",
         "*.vortexscans.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・400+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -3557,6 +3775,8 @@
         "nyxscans.com",
         "*.nyxscans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・600+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -3582,6 +3802,8 @@
         "sanascans.com",
         "*.sanascans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nCatalog・700+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -3606,6 +3828,8 @@
         "orion-scans.com",
         "*.orion-scans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nCatalog・300+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -3630,6 +3854,8 @@
         "renascans.net",
         "*.renascans.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manhua・Manga\n\nCatalog・80+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -3676,6 +3902,8 @@
         "magustoon.org",
         "*.magustoon.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・900+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -3700,6 +3928,8 @@
         "kencomics.com",
         "*.kencomics.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・200+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -3744,6 +3974,8 @@
         "*.2xstorage.com",
         "storage.waitst.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・90,000+",
       "capabilities": [
         "browse",
@@ -3768,6 +4000,8 @@
         "novelarchive.st",
         "*.novelarchive.st"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nCatalog・200,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -3816,6 +4050,8 @@
         "quantumscans.org",
         "*.quantumscans.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Novels\n\nCatalog・1,000+\n\nRestrictions:\n・Rate Limit\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -3861,6 +4097,8 @@
         "shadownovels.com",
         "*.shadownovels.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・100+\n\nRestrictions:\n・Rate Limit\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -3904,6 +4142,8 @@
         "ezmanga.org",
         "*.ezmanga.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・800+\n\nRestrictions:\n・Rate Limit\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -3947,6 +4187,8 @@
         "atsu.moe",
         "*.atsu.moe"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Web Novels\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -4134,6 +4376,8 @@
         "akazascans.org",
         "*.akazascans.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・20+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -4176,6 +4420,8 @@
         "asterscans.com",
         "*.asterscans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nCatalog・10+",
       "capabilities": [
         "browse",
@@ -4218,6 +4464,8 @@
         "reader.decadencescans.com",
         "*.reader.decadencescans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・70+",
       "capabilities": [
         "browse",
@@ -4264,6 +4512,8 @@
         "grabber.zone",
         "*.grabber.zone"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Comics\n\nCatalog・200+",
       "capabilities": [
         "browse",
@@ -4310,6 +4560,8 @@
         "madarascans.net",
         "*.madarascans.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・400+",
       "capabilities": [
         "browse",
@@ -4356,6 +4608,8 @@
         "manhuaplus.com",
         "*.manhuaplus.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -4402,6 +4656,8 @@
         "rokaricomics.com",
         "*.rokaricomics.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nCatalog・300+",
       "capabilities": [
         "browse",
@@ -4444,6 +4700,8 @@
         "toonizy.com",
         "*.toonizy.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manhua\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -4486,6 +4744,8 @@
         "scythescans.com",
         "*.scythescans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・60+",
       "capabilities": [
         "browse",
@@ -4527,6 +4787,8 @@
       "version": "1.0.0",
       "medium": "comics",
       "website": "https://fanfox.net",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -4552,6 +4814,8 @@
         "mangak.io",
         "*.mangak.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -4575,6 +4839,8 @@
         "demonicscans.org",
         "*.demonicscans.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -4600,6 +4866,8 @@
         "roliascan.com",
         "*.roliascan.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -4624,6 +4892,8 @@
         "manhwabuddy.com",
         "*.manhwabuddy.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -4648,6 +4918,8 @@
         "manhwagalaxy.com",
         "*.manhwagalaxy.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -4672,6 +4944,8 @@
         "manhwaonline.org",
         "*.manhwaonline.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -4696,6 +4970,8 @@
         "manhwaddict.com",
         "*.manhwaddict.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・900+",
       "capabilities": [
         "browse",
@@ -4720,6 +4996,8 @@
         "tcbonepiecechapters.com",
         "*.tcbonepiecechapters.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・10+",
       "capabilities": [
         "browse",
@@ -4743,6 +5021,8 @@
         "lectorhades.latamtoon.com",
         "*.lectorhades.latamtoon.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -4789,6 +5069,8 @@
         "inventariooculto.com",
         "*.inventariooculto.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・30+",
       "capabilities": [
         "browse",
@@ -4831,6 +5113,8 @@
         "kazokuden.com",
         "*.kazokuden.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -4877,6 +5161,8 @@
         "mhscans.com",
         "*.mhscans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・600+\n\nRestrictions:\n・Rate Limit\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -4901,6 +5187,8 @@
         "monopolymanhua.com",
         "*.monopolymanhua.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・50+",
       "capabilities": [
         "browse",
@@ -4947,6 +5235,8 @@
         "ragnarokscanlation.org",
         "*.ragnarokscanlation.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・40+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -4993,6 +5283,8 @@
         "rakuentranslations.com",
         "*.rakuentranslations.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・30+",
       "capabilities": [
         "browse",
@@ -5039,6 +5331,8 @@
         "uchuujinmangas.com",
         "*.uchuujinmangas.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -5063,6 +5357,8 @@
         "undertranslations.com",
         "*.undertranslations.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・40+",
       "capabilities": [
         "browse",
@@ -5105,6 +5401,8 @@
         "yuri-online.com",
         "*.yuri-online.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・400+",
       "capabilities": [
         "browse",
@@ -5151,6 +5449,8 @@
         "cafecomyaoi.com.br",
         "*.cafecomyaoi.com.br"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -5197,6 +5497,8 @@
         "hotcabaretscan.com",
         "*.hotcabaretscan.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・80+",
       "capabilities": [
         "browse",
@@ -5239,6 +5541,8 @@
         "leitor.kamisama.com.br",
         "*.leitor.kamisama.com.br"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・30+",
       "capabilities": [
         "browse",
@@ -5285,6 +5589,8 @@
         "nebulosascan.com",
         "*.nebulosascan.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・40+",
       "capabilities": [
         "browse",
@@ -5331,6 +5637,8 @@
         "tsundoku.com.br",
         "*.tsundoku.com.br"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・70+",
       "capabilities": [
         "browse",
@@ -5377,6 +5685,8 @@
         "anikiga.com",
         "*.anikiga.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10+",
       "capabilities": [
         "browse",
@@ -5419,6 +5729,8 @@
         "ghostoon.com",
         "*.ghostoon.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・200+",
       "capabilities": [
         "browse",
@@ -5465,6 +5777,8 @@
         "nabicix.com",
         "*.nabicix.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・50+",
       "capabilities": [
         "browse",
@@ -5489,6 +5803,8 @@
         "ruyamanga2.com",
         "*.ruyamanga2.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -5531,6 +5847,8 @@
         "tarotscans.com",
         "*.tarotscans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -5555,6 +5873,8 @@
         "tortugaceviri.com",
         "*.tortugaceviri.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -5601,6 +5921,8 @@
         "trmangaoku.com",
         "*.trmangaoku.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -5646,6 +5968,8 @@
         "flash-manga.net",
         "*.flash-manga.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・900+",
       "capabilities": [
         "browse",
@@ -5670,6 +5994,8 @@
         "truyentuoitho.com",
         "*.truyentuoitho.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・200+",
       "capabilities": [
         "browse",
@@ -5716,6 +6042,8 @@
         "animeshinigami.com",
         "*.animeshinigami.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10+",
       "capabilities": [
         "browse",
@@ -5762,6 +6090,8 @@
         "mangaleknet.com",
         "*.mangaleknet.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -5804,6 +6134,8 @@
         "phoenixscans.com",
         "*.phoenixscans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・60+",
       "capabilities": [
         "browse",
@@ -5850,6 +6182,8 @@
         "lupiteam.net",
         "*.lupiteam.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・6",
       "capabilities": [
         "browse",
@@ -5896,6 +6230,8 @@
         "fmteam.fr",
         "*.fmteam.fr"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・20+",
       "capabilities": [
         "browse",
@@ -5942,6 +6278,8 @@
         "manga-corporation.com",
         "*.manga-corporation.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・20+",
       "capabilities": [
         "browse",
@@ -5988,6 +6326,8 @@
         "reader.gtothegreatsite.net",
         "*.reader.gtothegreatsite.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・80+",
       "capabilities": [
         "browse",
@@ -6034,6 +6374,8 @@
         "tuttoanimemanga.net",
         "*.tuttoanimemanga.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -6080,6 +6422,8 @@
         "sleepytranslations.com",
         "*.sleepytranslations.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Light Novels\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -6126,6 +6470,8 @@
         "wuxiaworld.site",
         "*.wuxiaworld.site"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・5,000+",
       "capabilities": [
         "browse",
@@ -6172,6 +6518,8 @@
         "02.ngomik.cc",
         "*.02.ngomik.cc"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -6248,6 +6596,8 @@
         "abertoverse.com",
         "*.abertoverse.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・8",
       "capabilities": [
         "browse",
@@ -6294,6 +6644,8 @@
         "3asq.online",
         "*.3asq.online"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・300+",
       "capabilities": [
         "browse",
@@ -6340,6 +6692,8 @@
         "amangaplanet.com.tr",
         "*.amangaplanet.com.tr"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10+",
       "capabilities": [
         "browse",
@@ -6364,6 +6718,8 @@
         "leitor.borutoexplorer.com.br",
         "*.leitor.borutoexplorer.com.br"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10+",
       "capabilities": [
         "browse",
@@ -6410,6 +6766,8 @@
         "houseofotakusv2.xyz",
         "*.houseofotakusv2.xyz"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・40+",
       "capabilities": [
         "browse",
@@ -6434,6 +6792,8 @@
         "mangafree.info",
         "*.mangafree.info"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・800+",
       "capabilities": [
         "browse",
@@ -6480,6 +6840,8 @@
         "mangaisekaithai.net",
         "*.mangaisekaithai.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・80+",
       "capabilities": [
         "browse",
@@ -6522,6 +6884,8 @@
         "mangalivre.to",
         "*.mangalivre.to"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -6568,6 +6932,8 @@
         "nekoproject.org",
         "*.nekoproject.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・50+",
       "capabilities": [
         "browse",
@@ -6592,6 +6958,8 @@
         "nocfsb.com",
         "*.nocfsb.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・700+",
       "capabilities": [
         "browse",
@@ -6616,6 +6984,8 @@
         "ruahapchanhday2.com",
         "*.ruahapchanhday2.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -6662,6 +7032,8 @@
         "slowmanga.net",
         "*.slowmanga.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -6704,6 +7076,8 @@
         "speed-manga.com",
         "*.speed-manga.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -6728,6 +7102,8 @@
         "tonizu.top",
         "*.tonizu.top"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10+",
       "capabilities": [
         "browse",
@@ -6774,6 +7150,8 @@
         "yurionair.top",
         "*.yurionair.top"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・400+",
       "capabilities": [
         "browse",
@@ -6915,6 +7293,8 @@
         "doodmanga.com",
         "*.doodmanga.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・900+",
       "capabilities": [
         "browse",
@@ -6961,6 +7341,8 @@
         "hizomanga.net",
         "*.hizomanga.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua",
       "capabilities": [
         "browse",
@@ -7003,6 +7385,8 @@
         "kmansin09.top",
         "*.kmansin09.top"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -7044,6 +7428,8 @@
         "mangakimi.com",
         "*.mangakimi.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -7086,6 +7472,8 @@
         "manhuabug.com",
         "*.manhuabug.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -7132,6 +7520,8 @@
         "manhwabreakup.com",
         "*.manhwabreakup.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -7178,6 +7568,8 @@
         "sing-manga.com",
         "*.sing-manga.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -7202,6 +7594,8 @@
         "apenasmaisumyaoi.com",
         "*.apenasmaisumyaoi.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -7248,6 +7642,8 @@
         "1668manga.com",
         "*.1668manga.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -7272,6 +7668,8 @@
         "bokugents.com",
         "*.bokugents.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -7296,6 +7694,8 @@
         "begatranslation.com",
         "*.begatranslation.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -7342,6 +7742,8 @@
         "webtoonhatti.club",
         "*.webtoonhatti.club"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -7388,6 +7790,8 @@
         "gaiatoon.com",
         "*.gaiatoon.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -7430,6 +7834,8 @@
         "animegg.org",
         "*.animegg.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -7454,6 +7860,8 @@
         "animeheaven.me",
         "*.animeheaven.me"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime",
       "capabilities": [
         "browse",
@@ -7482,6 +7890,8 @@
         "arydigital.tv",
         "*.arydigital.tv"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Drama\n\nCatalog・300+",
       "capabilities": [
         "browse",
@@ -7507,6 +7917,8 @@
         "*.xin-cdn.xyz",
         "*.vid-cdn.xyz"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・2,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -7532,6 +7944,8 @@
         "kaa.lt",
         "krussdomi.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -7575,6 +7989,8 @@
         "mediacache.cc",
         "*.mediacache.cc"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -7676,6 +8092,8 @@
         "vidhide.com",
         "earnvids.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・300+",
       "capabilities": [
         "browse",
@@ -7715,6 +8133,8 @@
         "vidhide.com",
         "earnvids.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -7776,6 +8196,8 @@
         "vidhide.com",
         "earnvids.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・200+",
       "capabilities": [
         "browse",
@@ -7815,6 +8237,8 @@
         "vidhide.com",
         "earnvids.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・40+",
       "capabilities": [
         "browse",
@@ -7872,6 +8296,8 @@
         "vidhide.com",
         "earnvids.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・900+",
       "capabilities": [
         "browse",
@@ -7911,6 +8337,8 @@
         "vidhide.com",
         "earnvids.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・200+",
       "capabilities": [
         "browse",
@@ -7953,6 +8381,8 @@
       "medium": "anime",
       "website": "https://lmanime.com",
       "iconUrl": "https://inkstone.web.app/lmanime/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・300+",
       "capabilities": [
         "browse",
@@ -8021,6 +8451,8 @@
         "*.hydrahd.me",
         "vidfast.vc"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western\n\nCatalog・100,000+",
       "capabilities": [
         "browse",
@@ -8082,6 +8514,8 @@
         "opensubtitles-v3.strem.io",
         "*.opensubtitles-v3.strem.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western",
       "capabilities": [
         "browse",
@@ -8136,6 +8570,8 @@
         "*.streamrip.fun",
         "cno.to"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western",
       "capabilities": [
         "browse",
@@ -8190,6 +8626,8 @@
         "drama3.click",
         "*.drama3.click"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Drama\n\nCatalog・500+",
       "capabilities": [
         "browse",
@@ -9845,6 +10283,8 @@
         "myasiantv.here",
         "*.myasiantv.here"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Drama\n\nCatalog・2,000+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -9865,6 +10305,8 @@
       "medium": "anime",
       "website": "https://onlyflix.to",
       "iconUrl": "https://inkstone.web.app/onlyflix/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western\n\nCatalog・50,000+",
       "capabilities": [
         "browse",
@@ -9916,6 +10358,8 @@
         "*.rumble.com",
         "*.rumble.cloud"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・900+",
       "capabilities": [
         "browse",
@@ -9952,6 +10396,8 @@
         "thetvdb.com",
         "*.thetvdb.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -9982,6 +10428,8 @@
         "thetvdb.com",
         "*.thetvdb.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -10044,6 +10492,8 @@
         "xanivsrc13.org",
         "xanivsrc14.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -10087,6 +10537,8 @@
       "website": "https://dramahq.tv",
       "iconUrl": "https://inkstone.web.app/katdrama/icon.png",
       "hosts": [],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Drama\n\nCatalog・5,000+",
       "capabilities": [
         "browse",
@@ -10129,6 +10581,8 @@
       "medium": "anime",
       "website": "https://cno.to",
       "iconUrl": "https://inkstone.web.app/cno/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Anime\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -10171,6 +10625,8 @@
       "medium": "anime",
       "website": "https://watchanimeworld.one",
       "iconUrl": "https://inkstone.web.app/watchanimeworld/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Cartoons・Movies\n\nCatalog・400+",
       "capabilities": [
         "browse",
@@ -10218,6 +10674,8 @@
         "api.mangade.io",
         "s3-load.ttr.group"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manga・Manhua\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -10238,6 +10696,8 @@
       "medium": "novel",
       "website": "https://lnmtl.com",
       "iconUrl": "https://inkstone.web.app/lnmtl/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・800+",
       "capabilities": [
         "browse",
@@ -10261,6 +10721,8 @@
       "hosts": [
         "mangadot.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・70,000+",
       "capabilities": [
         "browse",
@@ -10303,6 +10765,8 @@
       "medium": "comics",
       "website": "https://mangack.com",
       "iconUrl": "https://inkstone.web.app/mangack/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manga・Manhua\n\nCatalog・700+",
       "capabilities": [
         "browse",
@@ -10344,6 +10808,8 @@
       "hosts": [
         "xnovel.me"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -10364,6 +10830,8 @@
       "medium": "comics",
       "website": "https://mangamikan.com",
       "iconUrl": "https://inkstone.web.app/mangamikan/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -10384,6 +10852,8 @@
       "medium": "comics",
       "website": "https://aquamanga.io",
       "iconUrl": "https://inkstone.web.app/aquamanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -10422,6 +10892,8 @@
       "medium": "novel",
       "website": "https://knoxt.space",
       "iconUrl": "https://inkstone.web.app/knoxt/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・600+",
       "capabilities": [
         "browse",
@@ -10464,6 +10936,8 @@
       "medium": "comics",
       "website": "https://mangavyvy.com",
       "iconUrl": "https://inkstone.web.app/vymanga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・90,000+",
       "capabilities": [
         "browse",
@@ -10490,6 +10964,8 @@
         "media.fropi.net",
         "*.relay-core.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・100+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -10511,6 +10987,8 @@
       "medium": "comics",
       "website": "https://danke.moe",
       "iconUrl": "https://inkstone.web.app/danke/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・600+",
       "capabilities": [
         "browse",
@@ -10530,6 +11008,8 @@
       "medium": "comics",
       "website": "https://hachirumi.com",
       "iconUrl": "https://inkstone.web.app/hachirumi/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -10553,6 +11033,8 @@
         "manhuabuddy.com",
         "*.manhuabuddy.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Comics\n\nCatalog・5,000+",
       "capabilities": [
         "browse",
@@ -10577,6 +11059,8 @@
         "readmanga.cc",
         "bcdn.readmanga.cc"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+",
       "capabilities": [
         "browse",
@@ -10598,6 +11082,8 @@
       "medium": "novel",
       "website": "https://www.baka-tsuki.org",
       "iconUrl": "https://inkstone.web.app/bakatsuki/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Light Novels\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -10621,6 +11107,8 @@
       "hosts": [
         "woopread.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・80+",
       "capabilities": [
         "browse",
@@ -10672,6 +11160,8 @@
         "*.1imgdarr.top",
         "*.ims2.top"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -10725,6 +11215,8 @@
         "cdn.anipixcdn.co",
         "cdn.myanimelist.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・8,000+",
       "capabilities": [
         "browse",
@@ -10756,6 +11248,8 @@
         "*.mycdn.me",
         "*.okcdn.ru"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・200+",
       "capabilities": [
         "browse",
@@ -10805,6 +11299,8 @@
         "*.mycdn.me",
         "*.okcdn.ru"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -10848,6 +11344,8 @@
         "dramasub.top",
         "*.dramasub.top"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Drama・Movies\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -10899,6 +11397,8 @@
         "image.tmdb.org",
         "artworks.thetvdb.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・9,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -10941,6 +11441,8 @@
         "novelhi.com",
         "img.novelhi.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・2,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -10965,6 +11467,8 @@
         "wuxia.click",
         "cdn.wuxiaworld.eu"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -10988,6 +11492,8 @@
       "hosts": [
         "komix.to"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・7,000+",
       "capabilities": [
         "browse",
@@ -11034,6 +11540,8 @@
       "hosts": [
         "projectsuki.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・300+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -11080,6 +11588,8 @@
         "webnex.cc",
         "images.webnex.cc"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・70,000+\n\nRestrictions:\n・Web View",
       "capabilities": [
         "browse",
@@ -11100,6 +11610,8 @@
       "medium": "anime",
       "website": "https://anidap.lol",
       "iconUrl": "https://inkstone.web.app/anidap/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・8,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -11142,6 +11654,8 @@
       "medium": "anime",
       "website": "https://kissbae.com",
       "iconUrl": "https://inkstone.web.app/kissbae/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Drama・Movies・Variety Shows\n\nCatalog・8,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -11163,6 +11677,8 @@
       "medium": "anime",
       "website": "https://justanime.to",
       "iconUrl": "https://inkstone.web.app/justanime/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・4,000+",
       "capabilities": [
         "browse",
@@ -11206,6 +11722,8 @@
         "video.kawaii-anime.com",
         "s4.anilist.co"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・4,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -11255,6 +11773,8 @@
         "ik.imagekit.io",
         "artworks.thetvdb.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・6,000+",
       "capabilities": [
         "browse",
@@ -11299,6 +11819,8 @@
         "graphql.anilist.co",
         "s4.anilist.co"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -11344,6 +11866,8 @@
         "s4.anilist.co",
         "image.tmdb.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -11386,6 +11910,8 @@
       "medium": "anime",
       "website": "https://animedub.app",
       "iconUrl": "https://inkstone.web.app/animedub/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・90+",
       "capabilities": [
         "browse",
@@ -11428,6 +11954,8 @@
       "medium": "anime",
       "website": "https://anistream.one/",
       "iconUrl": "https://inkstone.web.app/anistream/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・8,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -11475,6 +12003,8 @@
         "wuxiadreams.com",
         "*.wuxiadreams.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・300+",
       "capabilities": [
         "browse",
@@ -11499,6 +12029,8 @@
         "novelping.com",
         "images.novelping.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -11541,6 +12073,8 @@
         "novgo.net",
         "*.novgo.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels\n\nCatalog・7,000+",
       "capabilities": [
         "browse",
@@ -11568,6 +12102,8 @@
         "*.dramahot.top",
         "*.drama1.cfd"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -11611,6 +12147,8 @@
         "mxdrop.click",
         "*.mxcontent.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Drama\n\nCatalog・80+",
       "capabilities": [
         "browse",
@@ -11631,6 +12169,8 @@
       "medium": "anime",
       "website": "https://itasha.live",
       "iconUrl": "https://inkstone.web.app/itasha/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・8,000+",
       "capabilities": [
         "browse",
@@ -11674,6 +12214,8 @@
         "api.oriyami.com",
         "cdn.oriyami.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Comics\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -11720,6 +12262,8 @@
         "linkmanga.com",
         "*.linkmanga.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -11740,6 +12284,8 @@
       "medium": "novel",
       "website": "https://www.scrollerspub.com",
       "iconUrl": "https://inkstone.web.app/scrollerspub/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels\n\nCatalog・10,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -11782,6 +12328,8 @@
         "vidhide.com",
         "earnvids.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Donghua\n\nCatalog・200+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -11820,6 +12368,8 @@
       "medium": "anime",
       "website": "https://anihq.cc",
       "iconUrl": "https://inkstone.web.app/anihq/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -11840,6 +12390,8 @@
       "medium": "anime",
       "website": "https://anicine.live",
       "iconUrl": "https://inkstone.web.app/anicine/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV・Anime",
       "capabilities": [
         "browse",
@@ -11882,6 +12434,8 @@
       "medium": "anime",
       "website": "https://animesuge.cz",
       "iconUrl": "https://inkstone.web.app/animesuge/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Movies\n\nCatalog・9,000+",
       "capabilities": [
         "browse",
@@ -11914,6 +12468,8 @@
         "media2.anix.re",
         "megaup.buzz"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Subbed・Dubbed\n\nCatalog・9,000+",
       "capabilities": [
         "browse",
@@ -11956,6 +12512,8 @@
       "medium": "anime",
       "website": "https://spacedom.live/",
       "iconUrl": "https://inkstone.web.app/spacedom/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -12003,6 +12561,8 @@
         "api.q62flix.ws",
         "proxy.7movie.ws"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・70+",
       "capabilities": [
         "browse",
@@ -12054,6 +12614,8 @@
         "*.vimeo.com",
         "*.vimeocdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・Silent Films\n\nCatalog・400+",
       "capabilities": [
         "browse",
@@ -12074,6 +12636,8 @@
       "medium": "anime",
       "website": "https://arc018.stream",
       "iconUrl": "https://inkstone.web.app/arc018/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・40,000+",
       "capabilities": [
         "browse",
@@ -12098,6 +12662,8 @@
         "archive.org",
         "*.archive.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・Silent Films・Serials\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -12118,6 +12684,8 @@
       "medium": "anime",
       "website": "https://ghostflix.st",
       "iconUrl": "https://inkstone.web.app/ghostflix/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -12160,6 +12728,8 @@
       "medium": "anime",
       "website": "https://www.primeshows.org",
       "iconUrl": "https://inkstone.web.app/primeshows/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -12202,6 +12772,8 @@
       "medium": "anime",
       "website": "https://watch.corsflix.net",
       "iconUrl": "https://inkstone.web.app/corsflix/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -12244,6 +12816,8 @@
       "medium": "anime",
       "website": "https://chillflix.lol",
       "iconUrl": "https://inkstone.web.app/chillflix/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV",
       "capabilities": [
         "browse",
@@ -12286,6 +12860,8 @@
       "medium": "anime",
       "website": "https://arrowtv.net",
       "iconUrl": "https://inkstone.web.app/arrowtv/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -12328,6 +12904,8 @@
       "medium": "anime",
       "website": "https://beta.way2movies.live/",
       "iconUrl": "https://inkstone.web.app/way2movies/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -12370,6 +12948,8 @@
       "medium": "anime",
       "website": "https://lfmx.app/",
       "iconUrl": "https://inkstone.web.app/moanatv/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -12412,6 +12992,8 @@
       "medium": "anime",
       "website": "https://nepu.us/",
       "iconUrl": "https://inkstone.web.app/nepu/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV・Anime\n\nCatalog・100,000+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -12464,6 +13046,8 @@
         "wcostream.com",
         "*.wcostream.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Cartoons・Anime\n\nCatalog・3,000+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -12494,6 +13078,8 @@
         "opensubtitles-v3.strem.io",
         "*.opensubtitles-v3.strem.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -12545,6 +13131,8 @@
         "opensubtitles-v3.strem.io",
         "*.opensubtitles-v3.strem.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -12596,6 +13184,8 @@
         "opensubtitles-v3.strem.io",
         "*.opensubtitles-v3.strem.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -12647,6 +13237,8 @@
         "opensubtitles-v3.strem.io",
         "*.opensubtitles-v3.strem.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -12701,6 +13293,8 @@
         "opensubtitles-v3.strem.io",
         "*.opensubtitles-v3.strem.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -12754,6 +13348,8 @@
         "opensubtitles-v3.strem.io",
         "*.opensubtitles-v3.strem.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -12813,6 +13409,8 @@
         "opensubtitles-v3.strem.io",
         "*.opensubtitles-v3.strem.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -12851,6 +13449,8 @@
       "medium": "anime",
       "website": "https://atlantic.bz",
       "iconUrl": "https://inkstone.web.app/atlantic/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・TV\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -12893,6 +13493,8 @@
       "medium": "anime",
       "website": "https://bstsrs.in",
       "iconUrl": "https://inkstone.web.app/bestseries/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・TV\n\nRestrictions:\n・Recent Episodes Only",
       "capabilities": [
         "browse",
@@ -12955,6 +13557,8 @@
         "s4.anilist.co",
         "static.wixstatic.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime\n\nCatalog・10,000+\n\nRestrictions:\n・Cloudflare Checks\n・Rate Limit\n\nAlso known as AllManga and AllAnime",
       "capabilities": [
         "browse",
@@ -13001,6 +13605,8 @@
         "ytimgf.youtube-anime.com",
         "s4.anilist.co"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+\n\nRestrictions:\n・Cloudflare Checks\n・Web View\n・Rate Limit\n\nAlso known as AllManga",
       "capabilities": [
         "browse",
@@ -14249,6 +14855,8 @@
       "medium": "comics",
       "website": "https://www.komiwa.net",
       "iconUrl": "https://inkstone.web.app/komiwa/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Novels\n\nCatalog・20,000+\n\nRestrictions:\n・Web View",
       "capabilities": [
         "browse",
@@ -14292,6 +14900,8 @@
         "readanybook.com",
         "files.readanybook.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Books\n\nCatalog・400,000+",
       "capabilities": [
         "browse",
@@ -14335,6 +14945,8 @@
         "bookfrom.net",
         "picture.bookfrom.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Books\n\nCatalog・700,000+",
       "capabilities": [
         "browse",
@@ -14376,6 +14988,8 @@
       "hosts": [
         "library.memoryoftheworld.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Books\n\nCatalog・100,000+\n\nRestrictions:\n・Book Files",
       "capabilities": [
         "browse",
@@ -14462,6 +15076,8 @@
         "weloma.art",
         "*.weloma.art"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・8,000+",
       "capabilities": [
         "browse",
@@ -14486,6 +15102,8 @@
         "novelupdates.com",
         "*.novelupdates.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Web Novels・Light Novels・Novels\n\nRestrictions:\n・Cloudflare Checks\n・Rate Limit\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -14512,6 +15130,8 @@
         "assets.nfbcdn.ca",
         "*.cloudfront.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・Documentaries・Animation\n\nCatalog・4,000+",
       "capabilities": [
         "browse",
@@ -14560,6 +15180,8 @@
         "api-cdn.arte.tv",
         "*.akamaized.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Documentaries・Movies・Series\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -14588,6 +15210,8 @@
         "*.hakunaymatata.com",
         "*.r2.cloudflarestorage.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Drama・Series・Movies",
       "capabilities": [
         "browse",
@@ -14636,6 +15260,8 @@
         "www.funniermoments.net",
         "ww.funniermoments.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Cartoons\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -14677,6 +15303,8 @@
         "www.toontales.net",
         "ww.toontales.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Cartoons・Classic Shorts\n\nCatalog・1,000+",
       "capabilities": [
         "browse",
@@ -14719,6 +15347,8 @@
         "animation.filmarchives.jp",
         "h10.cs.nii.ac.jp"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Classic Films・1917 to 1944\n\nCatalog・60+",
       "capabilities": [
         "browse",
@@ -14744,6 +15374,8 @@
         "archive.org",
         "*.archive.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Western・Movies・Cartoons・Classics\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -15506,6 +16138,8 @@
       "hosts": [
         "mangaberri.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・400+",
       "capabilities": [
         "browse",
@@ -15530,6 +16164,8 @@
         "manhuatop.org",
         "*.manhuatop.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・9,000+",
       "capabilities": [
         "browse",
@@ -15556,6 +16192,8 @@
         "imgcdn.co",
         "*.imgcdn.co"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -15580,6 +16218,8 @@
         "mangafast.to",
         "*.mangafast.to"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・90+",
       "capabilities": [
         "browse",
@@ -15604,6 +16244,8 @@
         "webtoonscan.org",
         "*.webtoonscan.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manhua・Webtoons\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -15628,6 +16270,8 @@
         "manhwahub.to",
         "*.manhwahub.to"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manhua・Webtoons\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -15652,6 +16296,8 @@
         "divascans.org",
         "media.divascans.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・1,000+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -15676,6 +16322,8 @@
         "kuramanga.com",
         "shadowabyss.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nCatalog・4,000+",
       "capabilities": [
         "browse",
@@ -15703,6 +16351,8 @@
         "*.img01.org",
         "*.img02.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Comics\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -15728,6 +16378,8 @@
         "api.toontop.io",
         "rx.toontop.io"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・8,000+",
       "capabilities": [
         "browse",
@@ -15752,6 +16404,8 @@
         "mangadna.com",
         "*.mangadna.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa・Manhua・Webtoons\n\nCatalog・6,000+",
       "capabilities": [
         "browse",
@@ -15778,6 +16432,8 @@
         "stcdn.manhwato.com",
         "media.manhwato.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+",
       "capabilities": [
         "browse",
@@ -15803,6 +16459,8 @@
         "xtoonhub1.com",
         "*.xtoonhub1.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manhwa\n\nCatalog・3,000+",
       "capabilities": [
         "browse",
@@ -15827,6 +16485,8 @@
         "toonverse.net",
         "*.toonverse.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・7,000+",
       "capabilities": [
         "browse",
@@ -15853,6 +16513,8 @@
         "scp.keterfoundation.com",
         "*.keterfoundation.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・20,000+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -15877,6 +16539,8 @@
         "silentquill.net",
         "*.silentquill.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga\n\nCatalog・100+\n\nRestrictions:\n・Rate Limit",
       "capabilities": [
         "browse",
@@ -15903,6 +16567,8 @@
         "cdn.meowing.org",
         "wsrv.nl"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・200+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -15928,6 +16594,8 @@
         "elftoon.net",
         "*.elftoon.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・100+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -15955,6 +16623,8 @@
         "mghcdn.com",
         "*.mghcdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・40,000+",
       "capabilities": [
         "browse",
@@ -15981,6 +16651,8 @@
         "mghcdn.com",
         "*.mghcdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -16007,6 +16679,8 @@
         "mghcdn.com",
         "*.mghcdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・60,000+",
       "capabilities": [
         "browse",
@@ -16033,6 +16707,8 @@
         "mghcdn.com",
         "*.mghcdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+",
       "capabilities": [
         "browse",
@@ -16059,6 +16735,8 @@
         "mghcdn.com",
         "*.mghcdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・20,000+",
       "capabilities": [
         "browse",
@@ -16085,6 +16763,8 @@
         "cdn.meowing.org",
         "wsrv.nl"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・200+\n\nRestrictions:\n・Rate Limit\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -16112,6 +16792,8 @@
         "hcgcontent.com",
         "*.hcgcontent.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa\n\nCatalog・500+",
       "capabilities": [
         "browse",
@@ -16136,6 +16818,8 @@
         "mangadass.com",
         "*.mangadass.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・2,000+",
       "capabilities": [
         "browse",
@@ -16162,6 +16846,8 @@
         "mghcdn.com",
         "*.mghcdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・40,000+",
       "capabilities": [
         "browse",
@@ -16188,6 +16874,8 @@
         "mghcdn.com",
         "*.mghcdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・30,000+",
       "capabilities": [
         "browse",
@@ -16214,6 +16902,8 @@
         "mghcdn.com",
         "*.mghcdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・60,000+",
       "capabilities": [
         "browse",
@@ -16240,6 +16930,8 @@
         "mghcdn.com",
         "*.mghcdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・4,000+",
       "capabilities": [
         "browse",
@@ -16266,6 +16958,8 @@
         "mghcdn.com",
         "*.mghcdn.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・10,000+",
       "capabilities": [
         "browse",
@@ -16291,6 +16985,8 @@
         "cdn.rinkocomics.com",
         "*.cdn.rinkocomics.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Webtoons\n\nCatalog・400+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -16317,6 +17013,8 @@
         "api.arventoons.com",
         "*.api.arventoons.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・100+",
       "capabilities": [
         "browse",
@@ -16343,6 +17041,8 @@
         "media.valirscans.org",
         "*.media.valirscans.org"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・600+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -16367,6 +17067,8 @@
         "kaynscans.com",
         "*.kaynscans.com"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・400+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -16391,6 +17093,8 @@
         "drakecomic.net",
         "*.drakecomic.net"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua・Webtoons\n\nCatalog・100+\n\nRestrictions:\n・Locked Chapters",
       "capabilities": [
         "browse",
@@ -16417,6 +17121,8 @@
         "all1.chapt.top",
         "*.chapt.top"
       ],
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Manga・Manhwa・Manhua\n\nCatalog・9,000+\n\nRestrictions:\n・Cloudflare Checks",
       "capabilities": [
         "browse",
@@ -16437,6 +17143,8 @@
       "medium": "anime",
       "website": "https://anime4up.boats",
       "iconUrl": "https://inkstone.web.app/anime4up/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
       "description": "Anime・Subtitled in Arabic\n\nCatalog・1,000+",
       "capabilities": [
         "browse",

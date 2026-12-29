@@ -22,6 +22,7 @@ If they don't, follow `docs/BUILD_WITH_AI.md` directly.
 
 - One folder per extension, named after its `id` (lowercase), containing `index.js`. It goes in `comics/` for `medium: "comics"`, `novels/` for `"novel"`, `mixed/` for `"both"` and, for video, `anime/`, `donghua/`, `drama/` or `western/` by the first word of the description (all four use `"anime"` as the medium), for example `comics/mysite/index.js`. Anime extensions add `getVideos` and only play in apps with a video player, such as Sumizuri. The site still serves each one at `/<id>/index.js`.
 - No comments in `index.js`. Put notes in the pull request.
+- Use RepoDex when it is installed (`repodex check . <id>`, or its MCP tools). `docs/BUILD_WITH_AI.md` lists them.
 - Run the test script before finishing, and fix every `FAIL`:
 
 ```bash
