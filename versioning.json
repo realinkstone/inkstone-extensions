@@ -867,7 +867,7 @@
     {
       "id": "kunmanga",
       "name": "KunManga",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "medium": "comics",
       "website": "https://www.kunmanga.online",
       "iconUrl": "https://inkstone.web.app/kunmanga/icon.png",
@@ -885,7 +885,7 @@
       "language": "en",
       "contentRating": "adult",
       "checked": "2026-12-27",
-      "sha256": "3a4ed5176ef4332a6deaddb507b5f7ce753c44b33b5a1cc3bdf29effd3aa46aa"
+      "sha256": "35efa5e6d50072962e4b89a7bd6d2654cd72646790b911167a0193a42b0fb080"
     },
     {
       "id": "webtoons",
@@ -17156,6 +17156,71 @@
       "language": "ar",
       "contentRating": "mature",
       "sha256": "eb6bfcf4f7e485d49ac825b768636c73ce1deb01468e7efe11747f34f07dd7af"
+    },
+    {
+      "id": "onisaga",
+      "name": "OniSaga",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://onisaga.com",
+      "hosts": [
+        "onisaga.com",
+        "*.onisaga.com"
+      ],
+      "iconUrl": "https://inkstone.web.app/onisaga/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・50,000+\n\nRestrictions:\n・Cloudflare Checks",
+      "capabilities": [
+        "browse",
+        "search",
+        "genres",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "adult",
+      "settingsSchema": [
+        {
+          "type": "select",
+          "key": "language",
+          "label": "Chapter language",
+          "default": "en",
+          "options": [
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "ja",
+              "label": "Japanese"
+            },
+            {
+              "value": "pt-BR",
+              "label": "Portuguese (Brazil)"
+            },
+            {
+              "value": "es-419",
+              "label": "Spanish (Latin America)"
+            },
+            {
+              "value": "es",
+              "label": "Spanish"
+            },
+            {
+              "value": "fr",
+              "label": "French"
+            },
+            {
+              "value": "default",
+              "label": "Site default"
+            }
+          ]
+        }
+      ],
+      "checked": "2026-12-29",
+      "sha256": "471d62052360ecc5fe2bb3de76a3a59e2be1404a00cc4418ce2833dba14ce774"
     },
     {
       "id": "animeparadise",

@@ -91,7 +91,7 @@ function parseMangaListPage($) {
       mangaId,
       title,
       image,
-      referer: SITE_BASE,
+      referer: SITE_BASE + '/',
       webURL: `${SITE_BASE}/manga/${mangaId}/`,
       medium: 'comics',
     };
@@ -121,7 +121,7 @@ function parseSearchResultsPage($) {
       mangaId,
       title,
       image,
-      referer: SITE_BASE,
+      referer: SITE_BASE + '/',
       webURL: `${SITE_BASE}/manga/${mangaId}/`,
       medium: 'comics',
     };
@@ -246,7 +246,7 @@ class Source {
       mangaInfo: {
         title,
         image,
-        referer: SITE_BASE,
+        referer: SITE_BASE + '/',
         author,
         desc,
         status,

@@ -55,7 +55,7 @@ Prefer to review a written plan before any code is written? This repo works with
 
 ## Extensions
 
-471 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
+472 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
 
 Each extension lives in the folder for what it offers: `comics`, `novels`, `mixed` for those that do both, or `anime`. The site still serves every one at `inkstone.web.app/<id>/index.js`, so the folders change nothing in the apps.
 
@@ -162,7 +162,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Koreli Scans](comics/koreliscans/index.js) | nabicix.com | Turkish | Safe | 1.0.3 |
 | [KSGroupScans](comics/ksgroupscans/index.js) | ksgroupscans.com | English | Mature | 1.1.0 |
 | [KuManga](comics/kumanga/index.js) | kumanga.com | Spanish | Adult | 1.1.1 |
-| [KunManga](comics/kunmanga/index.js) | kunmanga.online | English | Adult | 1.2.0 |
+| [KunManga](comics/kunmanga/index.js) | kunmanga.online | English | Adult | 1.2.1 |
 | [KuraManga](comics/kuramanga/index.js) | kuramanga.com | English | Adult | 1.0.0 |
 | [Lagoon Scans](comics/lagoonscans/index.js) | lagoonscans.net | English | Safe | 1.2.0 |
 | [League of Legends (ES)](comics/leagueoflegendses/index.js) | universe.leagueoflegends.com | Spanish | Safe | 1.0.0 |
@@ -278,6 +278,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Olympus Scanlation](comics/olympusscans/index.js) | olympusbiblioteca.com | Spanish | Adult | 1.1.1 |
 | [OmniscientScan](comics/omniscientscan/index.js) | omniscan.site | Spanish | Safe | 1.0.0 |
 | [OneManga.info](comics/onemangainfo/index.js) | onemanga.info | English | Mature | 1.0.0 |
+| [OniSaga](comics/onisaga/index.js) | onisaga.com | English | Adult | 1.0.0 |
 | [Orion Scans](comics/orionscans/index.js) | orion-scans.com | English | Safe | 1.0.1 |
 | [OriYami](comics/oriyami/index.js) | oriyami.com | English | Mature | 1.1.0 |
 | [Phoenix Scans](comics/phoenixscans/index.js) | phoenixscans.com | Italian | Mature | 1.1.0 |
