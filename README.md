@@ -55,7 +55,7 @@ Prefer to review a written plan before any code is written? This repo works with
 
 ## Extensions
 
-472 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
+473 extensions right now. Ratings are Safe, Mature or Adult, and some extensions also rate each title on its own.
 
 Each extension lives in the folder for what it offers: `comics`, `novels`, `mixed` for those that do both, or `anime`. The site still serves every one at `inkstone.web.app/<id>/index.js`, so the folders change nothing in the apps.
 
@@ -96,6 +96,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [ComicFury](comics/comicfury/index.js) | comicfury.com | English | Adult | 1.0.0 |
 | [ComicLand](comics/comicland/index.js) | comicland.org | English | Adult | 1.0.0 |
 | [Comics18](comics/comics18/index.js) | comics18.org | Spanish | Adult | 1.0.0 |
+| [Comix](comics/comix/index.js) | comix.li | English | Mature | 1.0.0 |
 | [D9 Comics (ES)](comics/d9comicses/index.js) | d9comics.com | Spanish | Safe | 1.0.0 |
 | [Danke fürs Lesen](comics/danke/index.js) | danke.moe | English | Mature | 1.0.0 |
 | [DarkRoom Fansub](comics/darkroomfansub/index.js) | lector-darkroomfansub.blogspot.com | Spanish | Mature | 1.0.0 |

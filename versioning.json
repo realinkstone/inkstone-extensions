@@ -17223,6 +17223,33 @@
       "sha256": "471d62052360ecc5fe2bb3de76a3a59e2be1404a00cc4418ce2833dba14ce774"
     },
     {
+      "id": "comix",
+      "name": "Comix",
+      "version": "1.0.0",
+      "medium": "comics",
+      "website": "https://comix.li",
+      "hosts": [
+        "comix.li",
+        "comix.st",
+        "comix.ws"
+      ],
+      "iconUrl": "https://inkstone.web.app/comix/icon.png",
+      "author": "realinkstone",
+      "authorUrl": "https://github.com/realinkstone",
+      "description": "Manga・Manhwa・Manhua\n\nCatalog・80,000+\n\nRestrictions:\n・Web View",
+      "capabilities": [
+        "browse",
+        "search",
+        "details",
+        "chapters",
+        "reader"
+      ],
+      "language": "en",
+      "contentRating": "mature",
+      "checked": "2026-12-29",
+      "sha256": "16265e01b0759ed5a6c1f5725519a8645f538f8cd8b468d096ce57ccf184bc43"
+    },
+    {
       "id": "animeparadise",
       "name": "AnimeParadise",
       "version": "1.1.0",
