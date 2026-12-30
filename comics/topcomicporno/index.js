@@ -236,6 +236,27 @@ function fieldText($, label) {
   return cleanText(el.text());
 }
 
+function parseMqCards($) {
+  const results = [];
+  const seen = new Set();
+  $('.mq-card').each((_, el) => {
+    const card = $(el);
+    const link = card.find('a.mq-card-story, a').first();
+    const mangaId = idFromHref(link.attr('href'));
+    if (!mangaId || seen.has(mangaId)) return;
+    const title = cleanText(card.find('.mq-card-title, h3, h2, .post-title').first().text()) || cleanText(link.attr('title'));
+    if (!title) return;
+    seen.add(mangaId);
+    const manga = { mangaId, title, image: coverFrom(link.find('img').first()), medium: MEDIUM === 'both' ? 'comics' : MEDIUM };
+    withImageAuth(manga);
+    manga.ageRating = 18;
+    manga.webURL = detailUrlOf(mangaId);
+    if (/complet/i.test(cleanText(card.find('.manga-title-badges').first().text()))) manga.completed = true;
+    results.push(manga);
+  });
+  return results;
+}
+
 function parseGrid($) {
   const results = [];
   const seen = new Set();
@@ -254,7 +275,7 @@ function parseGrid($) {
     if (cleanText(card.find('.manga-title-badges').first().text()).toLowerCase() === 'completed') manga.completed = true;
     results.push(manga);
   });
-  return results;
+  return results.length > 0 ? results : parseMqCards($);
 }
 
 function parseSearch($) {
