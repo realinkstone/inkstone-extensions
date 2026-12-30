@@ -113,6 +113,29 @@ function absolute(url) {
   return /^https?:\/\//i.test(url) ? url : SITE + (url.charAt(0) === '/' ? '' : '/') + url;
 }
 
+async function playlistSeconds(requests, master, masterUrl) {
+  const line = String(master).split('\n').map((l) => l.trim()).filter((l) => l && l.charAt(0) !== '#')[0];
+  if (!line) return -1;
+  let base = masterUrl.replace(/[?#].*$/, '');
+  base = base.slice(0, base.lastIndexOf('/') + 1);
+  const url = /^https?:\/\//i.test(line) ? line : line.charAt(0) === '/' ? SITE + line : base + line;
+  let text = '';
+  try {
+    const answer = await Promise.race([
+      requests.schedule(App.createRequest({ url, method: 'GET', headers: { 'User-Agent': UA, Accept: '*/*' } })),
+      pause(8000).then(() => null),
+    ]);
+    if (!answer || answer.status < 200 || answer.status >= 300) return -1;
+    text = String(answer.data || '');
+  } catch (e) {
+    return -1;
+  }
+  if (text.indexOf('#EXTM3U') !== 0) return -1;
+  let total = 0;
+  for (const m of text.match(/#EXTINF:[\d.]+/g) || []) total += Number(m.slice(8)) || 0;
+  return total;
+}
+
 async function pool(items, limit, fn) {
   const out = new Array(items.length);
   let next = 0;
@@ -541,8 +564,18 @@ class Source {
       this.skips(key, minutes),
     ]);
     const shown = subtitles.slice(0, 3).map((s) => s.label);
+    const clip = await Promise.all(owns.map(async (s, at) => {
+      if (!minutes || masters[at].indexOf('#EXTM3U') !== 0) return false;
+      const short = async (m) => { const secs = await playlistSeconds(this.requests, m, absolute(s.url)); return secs >= 0 && secs < minutes * 60 * 0.5; };
+      if (!(await short(masters[at]))) return false;
+      await pause(1500);
+      const again = await this.call(relative(s.url), true).catch(() => '');
+      if (again.indexOf('#EXTM3U') === 0 && !(await short(again))) { masters[at] = again; return false; }
+      return true;
+    }));
     const videos = [];
     owns.forEach((s, at) => {
+      if (clip[at]) return;
       if (masters[at].indexOf('#EXTM3U') !== 0) return;
       let top = 0;
       for (const h of masters[at].match(/RESOLUTION=\d+x(\d+)/g) || []) top = Math.max(top, Number(h.split('x')[1]) || 0);

@@ -205,7 +205,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [MangaHere.onl](comics/mangahereonl/index.js) | mangahere.onl | English | Mature | 1.0.0 |
 | [MangaHub](comics/mangahub/index.js) | mangahub.io | English | Adult | 1.0.1 |
 | [MangaIsekaiThai](comics/mangaisekaithai/index.js) | mangaisekaithai.net | Thai | Safe | 1.1.0 |
-| [MangaK](comics/mangak/index.js) | mangak.io | English | Mature | 1.0.0 |
+| [MangaK](comics/mangak/index.js) | mangak.io | English | Mature | 1.0.1 |
 | [Mangakakalot](comics/mangakakalot/index.js) | mangagoku.com | English | Adult | 1.3.1 |
 | [Mangakakalot.fun](comics/mangakakalotfun/index.js) | mangakakalot.fun | English | Mature | 1.0.0 |
 | [MangaKatana](comics/mangakatana/index.js) | mangakatana.com | English | Adult | 1.1.3 |
@@ -542,7 +542,7 @@ Video extensions use `medium: "anime"` and a `getVideos` method. Sumizuri plays 
 | [Chillflix](western/chillflix/index.js) | chillflix.lol | English | Mature | 1.1.0 |
 | [CineCalidad](western/cinecalidad/index.js) | cinecalidad.org | Spanish | Mature | 1.0.4 |
 | [CinePlus123](western/cineplus123/index.js) | cineplus123.org | Spanish | Mature | 1.1.1 |
-| [Cno.to](western/cno/index.js) | cno.to | English | Mature | 1.1.2 |
+| [Cno.to](western/cno/index.js) | cno.to | English | Mature | 1.1.3 |
 | [CorsFlix](western/corsflix/index.js) | watch.corsflix.net | English | Mature | 1.1.0 |
 | [Cuevana](western/cuevana/index.js) | cuevana3.eu | Spanish | Mature | 1.1.1 |
 | [Danish Silent Film](western/danishsilentfilm/index.js) | stumfilm.dk | English | Mature | 1.1.0 |

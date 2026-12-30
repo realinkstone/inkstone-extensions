@@ -43,6 +43,7 @@ function isBlockedTagName(name) {
 
 function ageRatingFor(isAdult, contentRating, genres) {
   const slugs = (genres || []).map((g) => String((g && g.slug) || '').toLowerCase());
+  if (!contentRating && slugs.length === 0 && isAdult !== true) return undefined;
   let age = 0;
   if (contentRating === 'suggestive') age = 16;
   if (slugs.some((s) => SUGGESTIVE_GENRES.has(s))) age = Math.max(age, 16);
