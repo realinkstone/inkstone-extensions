@@ -439,6 +439,15 @@ class Source {
       info.backdrop = `${IMG}w1280${art.backdrop}`;
     }
     if (d.year) info.year = String(d.year);
+    if (Number(d.rating) > 0) info.rating = Math.round(Number(d.rating) * 10) / 10;
+    if (Number(d.runtime) > 0) info.runtime = Math.round(Number(d.runtime));
+    const cert = clean(d.certification);
+    if (cert && cert.length <= 12) info.certification = cert;
+    if (clean(d.tagline)) info.tagline = clean(d.tagline);
+    const clips = (Array.isArray(d.videos) ? d.videos : []).filter((v) => v && /^youtube$/i.test(String(v.site)) && /^[\w-]{11}$/.test(String(v.key)) && clean(v.name));
+    const rank = (v) => (/^trailer$/i.test(v.type) ? (v.official ? 0 : 1) : 2);
+    const videos = clips.map((v, at) => ({ v, at })).sort((a, b) => rank(a.v) - rank(b.v) || a.at - b.at).slice(0, 24).map(({ v }) => ({ key: String(v.key), name: clean(v.name), type: clean(v.type) || 'Clip' }));
+    if (videos.length) info.videos = videos;
     const photos = [];
     const shots = d.photos && typeof d.photos === 'object' ? d.photos : {};
     for (const [group, kindName, size, limit] of [['stills', 'still', 'w780', 12], ['posters', 'poster', 'w500', 10]]) {
