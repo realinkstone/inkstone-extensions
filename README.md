@@ -140,7 +140,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Hot Cabaret Scan](comics/hotcabaretscan/index.js) | hotcabaretscan.com | Brazilian Portuguese | Mature | 1.1.0 |
 | [House Of Otakus](comics/houseofotakus/index.js) | houseofotakusv2.xyz | Spanish | Safe | 1.0.1 |
 | [Hunlight Comics](comics/hunlightcomics/index.js) | hunlightcomics.com | English | Safe | 1.1.0 |
-| [Ikigai Mangas](comics/ikigaimangas/index.js) | ikigaimangas.com | Spanish | Adult | 1.2.0 |
+| [Ikigai Mangas](comics/ikigaimangas/index.js) | ikigaimangas.com | Spanish | Adult | 1.2.1 |
 | [InkStory](comics/inkstory/index.js) | inkstory.net | Russian | Mature | 1.1.1 |
 | [InManga](comics/inmanga/index.js) | inmanga.com | Spanish | Safe | 1.1.1 |
 | [Inventario Oculto](comics/inventariooculto/index.js) | inventariooculto.com | Spanish | Adult | 1.1.0 |
@@ -162,7 +162,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Komix](comics/komix/index.js) | komix.to | English | Mature | 1.1.1 |
 | [Koreli Scans](comics/koreliscans/index.js) | nabicix.com | Turkish | Safe | 1.0.3 |
 | [KSGroupScans](comics/ksgroupscans/index.js) | ksgroupscans.com | English | Mature | 1.1.0 |
-| [KuManga](comics/kumanga/index.js) | kumanga.com | Spanish | Adult | 1.1.1 |
+| [KuManga](comics/kumanga/index.js) | kumanga.com | Spanish | Adult | 1.1.2 |
 | [KunManga](comics/kunmanga/index.js) | kunmanga.online | English | Adult | 1.2.1 |
 | [KuraManga](comics/kuramanga/index.js) | kuramanga.com | English | Adult | 1.0.0 |
 | [Lagoon Scans](comics/lagoonscans/index.js) | lagoonscans.net | English | Safe | 1.2.0 |
@@ -334,7 +334,7 @@ Each extension lives in the folder for what it offers: `comics`, `novels`, `mixe
 | [Toonizy](comics/toonizy/index.js) | toonizy.com | English | Safe | 1.1.1 |
 | [TOONTOP](comics/toontop/index.js) | toontop.io | English | Mature | 1.0.0 |
 | [ToonVerse](comics/toonverse/index.js) | toonverse.net | English | Mature | 1.0.0 |
-| [TopComicPorno](comics/topcomicporno/index.js) | topcomicporno.com | Spanish | Adult | 1.0.0 |
+| [TopComicPorno](comics/topcomicporno/index.js) | topcomicporno.com | Spanish | Adult | 1.0.1 |
 | [TopManhua](comics/topmanhua/index.js) | manhuatop.org | English | Mature | 1.0.0 |
 | [Tortuga Ceviri](comics/tortugaceviri/index.js) | tortugaceviri.com | Turkish | Safe | 1.2.0 |
 | [Traducciones Moonlight](comics/traduccionesmoonlight/index.js) | traduccionesmoonlight.com | Spanish | Adult | 1.0.0 |
