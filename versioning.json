@@ -10106,7 +10106,7 @@
     {
       "id": "ikigaimangas",
       "name": "Ikigai Mangas",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "medium": "comics",
       "website": "https://ikigaimangas.com",
       "iconUrl": "https://inkstone.web.app/ikigaimangas/icon.png",
@@ -10123,7 +10123,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "36c073d7c9f076b87120e2403906c391b70c0bdf37933c8cee7fd36cd01fa3be",
+      "sha256": "fe8e3126a14f1c95caeff576a7cb151662632094163286ce8754bb2d2b4a1900",
       "checked": "2026-12-27"
     },
     {
@@ -15529,7 +15529,7 @@
     {
       "id": "topcomicporno",
       "name": "TopComicPorno",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "medium": "comics",
       "website": "https://topcomicporno.com",
       "iconUrl": "https://inkstone.web.app/topcomicporno/icon.png",
@@ -15549,7 +15549,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "e06e210ff4bddb16a80191562a5f9d5220238220e7487c8a0901922494f276f5",
+      "sha256": "6b87ae4cf42b9df9a1cf20e18d82620f94dacc29651b23a94d80493c12d701b6",
       "settingsSchema": [
         {
           "type": "select",

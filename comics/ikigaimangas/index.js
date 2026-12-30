@@ -223,21 +223,21 @@ class Source {
       return { results };
     }
     const genres = chosen.map((id) => `&generos[]=${id}`).join('');
-    const url = feed === 'latest' ? `${site}/?pagina=${page}` : `${site}/series/?tipos[]=comic${genres}&pagina=${page}`;
+    const url = feed === 'latest' ? `${site}/nuevos-capitulos/?pagina=${page}` : `${site}/series/?tipos[]=comic${genres}&pagina=${page}`;
     const [html, mature] = await Promise.all([this.get(url), this.matureFlags()]);
     const $ = cheerio.load(html);
-    const cards = feed === 'latest' ? $('section[aria-labelledby="new-chapters-heading"] > ul.grid').last().find('a.card') : $('section[aria-labelledby="archive-heading"] > ul.grid a.card');
+    const cards = $(feed === 'latest' ? 'section[aria-labelledby="chapters-heading"], section[aria-labelledby="new-chapters-heading"]' : 'section[aria-labelledby="archive-heading"]').find('a[href*="/series/"]:has(img)');
     const titles = cards
       .map((i, el) => {
         const mangaId = slugOf($(el).attr('href'));
-        const title = ($(el).find('.card-body .card-title').first().text() || $(el).find('h3').first().text()).trim();
+        const title = ($(el).find('.card-body .card-title').first().text() || $(el).find('h3').first().text() || $(el).find('img').attr('alt') || '').trim();
         const badges = $(el).find('li.badge').map((j, badge) => $(badge).text().trim()).get();
         return mangaId && { mangaId, title, image: $(el).find('img').attr('src'), headers: IMAGE_HEADERS, ageRating: cardAge(mature, mangaId, badges), medium: 'comics' };
       })
       .get()
       .filter(Boolean);
     const results = Array.from(new Map(titles.map((title) => [title.mangaId, title])).values());
-    const next = $('nav[aria-label="pagination"] > a:last-child').not('[class*="btn-disabled"]').length;
+    const next = $('nav[aria-label="pagination"] a, nav[aria-label="Paginación"] a').filter((i, el) => Number((/[?&]pagina=(\d+)/.exec($(el).attr('href') || '') || [])[1]) > page).length;
     return { results, metadata: results.length && next ? { page: page + 1 } : undefined };
   }
 
@@ -245,15 +245,15 @@ class Source {
     const site = await this.origin();
     const $ = cheerio.load(await this.get(`${site}/series/${encodeURIComponent(mangaId)}/`));
     const main = $('main').first();
-    const tags = main.find('.card-body > ul > li > a[href*="?generos"]').map((i, el) => $(el).text().trim()).get();
+    const tags = main.find('.card-body > ul > li > a[href*="?generos"], h1 ~ ul a[href*="?generos"]').map((i, el) => $(el).text().trim()).get();
     return {
       mangaInfo: {
-        title: main.find('.card-body .card-title').first().text().trim() || mangaId,
-        image: main.find('article.card figure > img').attr('src'),
+        title: main.find('h1, .card-body .card-title').first().text().trim() || mangaId,
+        image: main.find('article.card figure > img, img[alt^="Portada de"]').first().attr('src'),
         headers: IMAGE_HEADERS,
         ageRating: ageOfTags(tags),
-        desc: main.find('.card-body > p').first().text().trim(),
-        status: STATUS[main.find('figure > ul a[href*="?estados"]').first().text().trim().toLowerCase()] || 'UNKNOWN',
+        desc: main.find('.card-body > p').first().text().trim() || ($('meta[name="description"]').attr('content') || '').trim(),
+        status: STATUS[main.find('a[href*="?estados"]').first().text().trim().toLowerCase()] || 'UNKNOWN',
         tags,
         webURL: `${site}/series/${mangaId}/`,
         medium: 'comics',
