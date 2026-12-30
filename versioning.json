@@ -6536,7 +6536,7 @@
     {
       "id": "kumanga",
       "name": "KuManga",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "medium": "comics",
       "website": "https://www.kumanga.com",
       "iconUrl": "https://inkstone.web.app/kumanga/icon.png",
@@ -6556,7 +6556,7 @@
       "contentRating": "adult",
       "author": "matsukiender-star",
       "authorUrl": "https://github.com/matsukiender-star",
-      "sha256": "3c0e35dc13ef749f4abb7143a59c5f3b2a7c9bb1add57d06e11e002648071b20",
+      "sha256": "c2a0a3e483107551151b60e53aa1e1de806afcd2d3e2a656e5e80451a43e2b46",
       "checked": "2026-12-27"
     },
     {
