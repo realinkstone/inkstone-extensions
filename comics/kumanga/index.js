@@ -82,15 +82,15 @@ class Source {
     const $ = cheerio.load(await this.get(`${SITE}/mangalist?${params.join('&')}`));
     const tags = ids.map((id) => GENRE_LABELS.get(id));
     const ageRating = ids.some((id) => MATURE_GENRE_IDS.has(id)) ? 16 : undefined;
-    const results = $('ul.results li.km-li-crd')
+    const results = $('ul.results li.km-li-crd, ul.kk_search li.kk_s_eli')
       .map((i, el) => {
         const card = $(el);
-        const mangaId = mangaIdOf(card.attr('onclick'));
+        const mangaId = mangaIdOf(card.attr('onclick') || card.find('a.kk_s_link').attr('href'));
         if (!mangaId) return null;
         const item = {
           mangaId,
-          title: card.find('p.km-title-p-card').text().trim() || mangaId,
-          image: card.find('img.km-img-crd').attr('src') || coverOf(mangaId),
+          title: card.find('p.km-title-p-card, .kk_s_title').first().text().trim() || mangaId,
+          image: card.find('img.km-img-crd').attr('src') || card.find('img.kk_s_img').attr('data-src') || coverOf(mangaId),
           medium: 'comics',
         };
         if (tags.length) item.tags = tags;
@@ -184,7 +184,7 @@ class Source {
   }
 
   get(url) {
-    return this.send({ url, method: 'GET', headers: { Accept: 'text/html' } });
+    return this.send({ url, method: 'GET', headers: { Accept: 'text/html', Referer: `${SITE}/` } });
   }
 
   async send(request) {
