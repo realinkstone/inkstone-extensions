@@ -10577,7 +10577,7 @@
     {
       "id": "cno",
       "name": "Cno.to",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "medium": "anime",
       "website": "https://cno.to",
       "iconUrl": "https://inkstone.web.app/cno/icon.png",
@@ -10594,7 +10594,7 @@
       ],
       "language": "en",
       "contentRating": "mature",
-      "sha256": "54c16a47ce5eb1dfef2bb3e88d484e2b62143eed5393196ea05668d0abc45fd4",
+      "sha256": "9e7feb019f1ecbdbad826cee1b898aba046357e3d510e0fb049e66e46d112d93",
       "settingsSchema": [
         {
           "type": "select",

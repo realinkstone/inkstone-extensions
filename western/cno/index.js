@@ -1,4 +1,12 @@
 const SITE = 'https://cno.to';
+const SITES = [{ site: SITE, api: '/api' }, { site: 'https://beta.cno.to', api: '/screen-api' }];
+let active = 0;
+function apiPath(path) {
+  return String(path).replace(/^\/api\//, SITES[active].api + '/');
+}
+function siteUrl(path) {
+  return SITES[active].site + apiPath(path);
+}
 
 function artOf(d) {
   if (!d || !/^\/[\w.-]+\.png$/.test(String(d.logo || ''))) return null;
@@ -110,7 +118,7 @@ function hasOwnStream(sources) {
 }
 
 function absolute(url) {
-  return /^https?:\/\//i.test(url) ? url : SITE + (url.charAt(0) === '/' ? '' : '/') + url;
+  return /^https?:\/\//i.test(url) ? url : SITES[active].site + apiPath(url.charAt(0) === '/' ? url : '/' + url);
 }
 
 async function playlistSeconds(requests, master, masterUrl) {
@@ -118,7 +126,7 @@ async function playlistSeconds(requests, master, masterUrl) {
   if (!line) return -1;
   let base = masterUrl.replace(/[?#].*$/, '');
   base = base.slice(0, base.lastIndexOf('/') + 1);
-  const url = /^https?:\/\//i.test(line) ? line : line.charAt(0) === '/' ? SITE + line : base + line;
+  const url = /^https?:\/\//i.test(line) ? line : line.charAt(0) === '/' ? siteUrl(line) : base + line;
   let text = '';
   try {
     const answer = await Promise.race([
@@ -246,21 +254,41 @@ class Source {
   }
 
   async call(path, asText) {
-    let response = null;
-    for (let attempt = 0; attempt < 2; attempt++) {
-      const url = `${SITE}${path}${attempt ? `${path.indexOf('?') >= 0 ? '&' : '?'}r=${Date.now()}` : ''}`;
-      response = await this.requests.schedule(App.createRequest({ url, method: 'GET', headers: { 'User-Agent': UA, Accept: asText ? '*/*' : 'application/json' } }));
-      if (response.status !== 429 && (response.status < 502 || response.status > 504)) break;
-      if (attempt === 0) await pause(1500);
+    let failure = null;
+    for (const at of [active, 1 - active]) {
+      let response = null;
+      try {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const real = String(path).replace(/^\/api\//, SITES[at].api + '/');
+          const url = `${SITES[at].site}${real}${attempt ? `${real.indexOf('?') >= 0 ? '&' : '?'}r=${Date.now()}` : ''}`;
+          response = await this.requests.schedule(App.createRequest({ url, method: 'GET', headers: { 'User-Agent': UA, Accept: asText ? '*/*' : 'application/json' } }));
+          if (response.status !== 429 && (response.status < 502 || response.status > 504)) break;
+          if (attempt === 0) await pause(1500);
+        }
+      } catch (e) {
+        failure = failure || e;
+        continue;
+      }
+      if (response.status === 403 || response.status >= 500) {
+        failure = failure || new Error(`Cno.to: HTTP ${response.status}`);
+        continue;
+      }
+      if (response.status === 404) throw new Error('Cno.to: not found (HTTP 404)');
+      if (response.status < 200 || response.status >= 300) throw new Error(`Cno.to: HTTP ${response.status}`);
+      let value;
+      if (asText) value = String(response.data || '');
+      else {
+        try {
+          value = typeof response.data === 'string' ? JSON.parse(response.data) : response.data;
+        } catch (e) {
+          failure = failure || new Error('Cno.to answered something that is not JSON');
+          continue;
+        }
+      }
+      active = at;
+      return value;
     }
-    if (response.status === 404) throw new Error('Cno.to: not found (HTTP 404)');
-    if (response.status < 200 || response.status >= 300) throw new Error(`Cno.to: HTTP ${response.status}`);
-    if (asText) return String(response.data || '');
-    try {
-      return typeof response.data === 'string' ? JSON.parse(response.data) : response.data;
-    } catch (e) {
-      throw new Error('Cno.to answered something that is not JSON');
-    }
+    throw failure || new Error('Cno.to did not answer');
   }
 
   async detail(kind, id) {
@@ -638,7 +666,7 @@ class Source {
     } catch (e) {
       return [];
     }
-    const fileUrl = (id) => `${SITE}/api/subs/file/${key}/${id}.vtt`;
+    const fileUrl = (id) => siteUrl(`/api/subs/file/${key}/${id}.vtt`);
     const byLanguage = new Map();
     for (const f of files) {
       if (!f || !f.id || !f.lang) continue;

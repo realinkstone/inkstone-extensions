@@ -217,6 +217,10 @@ just blank in the UI, which is much harder to debug than a crash.
   photos: [{ url: 'https://…', kind: 'still' | 'poster' }],   // optional, on mangaInfo: a Photos rail on the title's page
   related: [{ mangaId, title, image, year }],                  // optional, on mangaInfo: More Like This, titles of the same source
   trailer: 'https://…/master.m3u8',                            // optional, on mangaInfo of a video source: a short clip of the title
+  videos: [{ key: 'uJqaGLmZpGo', name: 'Final Trailer', type: 'Trailer', seconds: 161 }],   // optional, on mangaInfo: YouTube clips of the title
+  runtime: 151,           // optional, on mangaInfo: whole minutes of the film or of one episode
+  certification: 'PG-13', // optional, on mangaInfo: as the site writes it, at most 12 characters
+  tagline: 'The epic conclusion.',   // optional, on mangaInfo
 }
 ```
 
@@ -227,6 +231,13 @@ only one stays a poster. (Boundless Player, 2026-11-12; other readers ignore the
 title, which ARY Plus sends. The Boundless Player plays it silent in the Mac hero and hover card in place of the first episode, and
 falls back to the episode when there is none. Leave it out when the site has only a YouTube link or a Matroska file. (Boundless Player,
 2026-12-11, in the next build; other readers ignore it.)
+
+`videos` lists the title's YouTube clips for the Boundless Player's title page: `key` is the 11 character YouTube id only, never an
+address, `name` is required, `type` is a word such as Trailer, Teaser, Clip or Featurette, and `seconds` is a whole number, left out
+when the site does not give it. Up to 24 are kept, in your order, so put the main official trailer first, and leave out anything that is
+not on YouTube. `runtime`, `certification` and `tagline` fill the title page's line under the logo; a wrong or missing one is skipped and
+the title still loads. `rating` (out of 10) and `author` (the director) are read as before. Keep YouTube out of `trailer`. (Boundless
+Player, 2026-12-30, in the next build; other readers ignore them.)
 
 The app reads `mangaId`, `title`, `image`, `desc` or `summary`, `tags`, `chapters`, `completed`,
 `publisher`, `status`, `ageRating`, `medium`, `author`, `rating`, `volumesId`, and `referer` or
